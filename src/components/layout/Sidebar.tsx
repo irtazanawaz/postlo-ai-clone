@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
@@ -44,9 +45,7 @@ export default function Sidebar() {
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-white/5 shrink-0">
           {!isCollapsed && (
-            <span className="text-xl font-bold gradient-primary-text truncate">
-              Postlo AI
-            </span>
+            <Image src="/images/Logo.png" alt="Postlo AI" width={120} height={28} className="object-contain" />
           )}
 
           <button

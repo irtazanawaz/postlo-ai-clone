@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Dashboard",
-};
+import { usePageTitle } from "@/hooks/usePageTitle";
 
 export default function DashboardPage() {
+  usePageTitle("Dashboard");
+
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-semibold text-slate-900">Dashboard</h1>
       <p className="text-slate-500 mt-1">Welcome back to Postlo AI.</p>
     </div>
   );

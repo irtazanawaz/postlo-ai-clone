@@ -1,0 +1,30 @@
+import { STATS } from "@/lib/landing-constants";
+
+const valueStyle: React.CSSProperties = {
+  fontFamily: "var(--font-hero)",
+  fontWeight: 500, fontSize: 44, lineHeight: "44px", letterSpacing: "-2px",
+  background: "linear-gradient(96.29deg,#F0EEF8 0%,#6B6880 100%)",
+  WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
+};
+
+const labelStyle: React.CSSProperties = {
+  fontFamily: "var(--font-sans)",
+  fontWeight: 400, fontSize: 12, lineHeight: "16px",
+  letterSpacing: "0.02em", textTransform: "uppercase", color: "#f9f9f9",
+};
+
+export default function Stats() {
+  return (
+    <section style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+      <div className="flex flex-row justify-center items-stretch flex-wrap">
+        {STATS.map(({ value, label }, i) => (
+          <div key={label} className="flex flex-col items-start"
+            style={{ padding: "40px", gap: 8, borderRight: i < STATS.length - 1 ? "1px solid rgba(255,255,255,0.07)" : "none" }}>
+            <span style={valueStyle}>{value}</span>
+            <span style={labelStyle}>{label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

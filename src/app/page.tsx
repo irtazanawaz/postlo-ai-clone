@@ -1,5 +1,19 @@
-import { redirect } from "next/navigation";
+import { Navbar, Hero, Stats, Features, Testimonials, Footer } from "@/components/landing";
+import CustomCursor from "@/components/landing/CustomCursor";
 
 export default function Home() {
-  redirect("/dashboard");
+  return (
+    <>
+      <CustomCursor />
+      <Navbar />
+      <Hero />
+      <Stats />
+      <Features />
+      {/* AIStudio coming */}
+      {/* HowItWorks coming  */}
+      <Testimonials />
+      {/* CTA coming */}
+      <Footer />
+    </>
+  );
 }
