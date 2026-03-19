@@ -51,12 +51,12 @@ export default function CustomCursor() {
     <>
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 z-[9999] pointer-events-none w-[12px] h-[12px] rounded-full"
+        className="fixed top-0 left-0 z-9999 pointer-events-none w-3 h-3 rounded-full"
         style={{ background: "#ff6b35", willChange: "transform" }}
       />
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 z-[9998] pointer-events-none w-[32px] h-[32px] rounded-full"
+        className="fixed top-0 left-0 z-9998 pointer-events-none w-8 h-8 rounded-full"
         style={{
           border: "1.5px solid rgba(123,47,255,0.8)",
           willChange: "transform",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Afacad } from "next/font/google";
 import { Toaster } from "react-hot-toast";
+import CustomCursor from "@/components/landing/CustomCursor";
 import "./globals.css";
 
 const dmSans  = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${dmSans.variable} ${afacad.variable} antialiased`} suppressHydrationWarning>
+        <CustomCursor />
         {children}
         <Toaster
           position="top-right"

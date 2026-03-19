@@ -1,0 +1,46 @@
+import Link from "next/link";
+import Reveal from "@/components/landing/Reveal";
+
+export default function CTA() {
+  return (
+    <section className="relative overflow-hidden" style={{ background: "#0f0f0f", padding: "80px 24px" }}>
+
+      <div style={{
+        position: "absolute",
+        width: 700, height: 700,
+        top: "50%", left: "50%", transform: "translate(-50%,-50%)",
+        background: "#7B2FFF", opacity: 0.08,
+        filter: "blur(60px)", borderRadius: 400,
+        pointerEvents: "none",
+      }} />
+
+      <Reveal>
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
+          <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 24 }}>
+            Get Started Today
+          </p>
+          <h2 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: "clamp(2.5rem,7vw,72px)", lineHeight: "76px", textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 24 }}>
+            WRITE IT.<br />
+            GENERATE IT.<br />
+            POST IT <br /> EVERYWHERE.
+          </h2>
+          <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 17, lineHeight: "27px", color: "#9a98aa", maxWidth: 480, margin: "0 auto 44px" }}>
+            Join 2,400+ creators who use Postlo to create more in less time. Start free, no credit card required.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="/dashboard"
+              className="btn-purple-glow text-white font-semibold w-full sm:w-auto text-center"
+              style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", padding: "15px 36px", borderRadius: 100, fontFamily: "var(--font-sans)", fontSize: 15 }}>
+              Start for Free →
+            </Link>
+            <a href="#pricing"
+              className="transition-all hover:-translate-y-0.5 hover:text-white w-full sm:w-auto text-center"
+              style={{ border: "1px solid rgba(255,255,255,0.13)", padding: "15px 36px", borderRadius: 100, fontFamily: "var(--font-sans)", fontSize: 15, color: "#f0eef8" }}>
+              View Pricing
+            </a>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}

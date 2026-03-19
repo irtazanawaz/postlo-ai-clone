@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS, AI_STUDIO_NAV_STYLE } from "@/lib/landing-constants";
@@ -10,6 +11,7 @@ import { NAV_LINKS, AI_STUDIO_NAV_STYLE } from "@/lib/landing-constants";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -35,20 +37,27 @@ export default function Navbar() {
 
         <nav className="hidden md:flex items-center gap-6 lg:gap-8">
           {NAV_LINKS.map(({ label, href }) => (
-            <a key={href} href={href}
-              className="text-[14px] font-medium whitespace-nowrap transition-colors text-muted2 hover:text-white cursor-pointer">
-              {label}
-            </a>
+            href.startsWith("/") ? (
+              <Link key={href} href={href}
+                className={cn("text-[14px] font-medium whitespace-nowrap transition-colors hover:text-white cursor-pointer", pathname === href ? "text-white" : "text-muted2")}>
+                {label}
+              </Link>
+            ) : (
+              <a key={href} href={href}
+                className="text-[14px] font-medium whitespace-nowrap transition-colors text-muted2 hover:text-white cursor-pointer">
+                {label}
+              </a>
+            )
           ))}
           <a href="#ai-studio"
             className="flex items-center px-3.25 py-1.25 rounded-full text-[11px] font-semibold tracking-[0.5px] whitespace-nowrap transition-opacity hover:opacity-80 cursor-pointer"
             style={AI_STUDIO_NAV_STYLE}>
             ✦ AI Studio — New
           </a>
-          <a href="#support"
-            className="text-[14px] font-medium whitespace-nowrap transition-colors text-muted2 hover:text-white cursor-pointer">
+          <Link href="#support"
+            className={cn("text-[14px] font-medium whitespace-nowrap transition-colors hover:text-white cursor-pointer", pathname === "/support" ? "text-white" : "text-muted2")}>
             Support
-          </a>
+          </Link>
           <Link href="/dashboard"
             className="btn-purple-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95 cursor-pointer"
             style={{ background: "#7b2fff" }}>
@@ -75,20 +84,27 @@ export default function Navbar() {
       >
         <div className="px-6 py-5 flex flex-col items-center gap-4">
           {NAV_LINKS.map(({ label, href }) => (
-            <a key={href} href={href} onClick={closeMobile}
-              className="text-[15px] font-medium py-1 transition-colors text-muted2 hover:text-white cursor-pointer text-center w-full">
-              {label}
-            </a>
+            href.startsWith("/") ? (
+              <Link key={href} href={href} onClick={closeMobile}
+                className={cn("text-[15px] font-medium py-1 transition-colors hover:text-white cursor-pointer text-center w-full", pathname === href ? "text-white" : "text-muted2")}>
+                {label}
+              </Link>
+            ) : (
+              <a key={href} href={href} onClick={closeMobile}
+                className="text-[15px] font-medium py-1 transition-colors text-muted2 hover:text-white cursor-pointer text-center w-full">
+                {label}
+              </a>
+            )
           ))}
           <a href="#ai-studio" onClick={closeMobile}
             className="inline-flex items-center px-3.25 py-1.25 rounded-full text-[11px] font-semibold tracking-[0.5px] cursor-pointer"
             style={AI_STUDIO_NAV_STYLE}>
             ✦ AI Studio — New
           </a>
-          <a href="#support" onClick={closeMobile}
-            className="text-[15px] font-medium py-1 transition-colors text-muted2 hover:text-white cursor-pointer text-center w-full">
+          <Link href="" onClick={closeMobile}
+            className={cn("text-[15px] font-medium py-1 transition-colors hover:text-white cursor-pointer text-center w-full", pathname === "/support" ? "text-white" : "text-muted2")}>
             Support
-          </a>
+          </Link>
           <Link href="/dashboard" onClick={closeMobile}
             className="px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold mt-1 cursor-pointer"
             style={{ background: "#7b2fff" }}>

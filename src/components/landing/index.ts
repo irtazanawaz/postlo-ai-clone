@@ -1,9 +1,9 @@
 export { default as Navbar }       from "./Navbar";
-export { default as Hero }         from "./Hero";
-export { default as Stats }        from "./Stats";
-export { default as Features }     from "./Features";
-export { default as AIStudio }     from "./AIStudio";
-export { default as HowItWorks }   from "./HowItWorks";
-export { default as Testimonials } from "./Testimonials";
-export { default as CTA }          from "./CTA";
 export { default as Footer }       from "./Footer";
+export { default as Hero }         from "./home/Hero";
+export { default as Stats }        from "./home/Stats";
+export { default as Features }     from "./home/Features";
+export { default as AIStudio }     from "./home/AIStudio";
+export { default as HowItWorks }   from "./home/HowItWorks";
+export { default as Testimonials } from "./home/Testimonials";
+export { default as CTA }          from "./home/CTA";
