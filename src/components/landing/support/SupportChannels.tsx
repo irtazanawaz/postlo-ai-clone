@@ -33,7 +33,7 @@ export default function SupportChannels() {
                 {ch.primary && <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg,#7B2FFF,#FF6B4A)" }} />}
                 <span style={{ fontSize: 36, marginBottom: 16, display: "block" }}>{ch.icon}</span>
                 <div style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 15, color: "#f0eef8", marginBottom: 8 }}>{ch.name}</div>
-                <div style={{ fontFamily: "var(--font-sans)", fontWeight: 400, fontSize: 13, lineHeight: "21px", color: "#6b6880", marginBottom: 20 }}>{ch.desc}</div>
+                <div style={{ fontFamily: "var(--font-sans)", fontWeight: 400, fontSize: 13, lineHeight: "21px", color: "#6b6880", marginBottom: 20, minHeight: 63 }}>{ch.desc}</div>
                 <span style={{ fontSize: 11, fontWeight: 600, padding: "4px 12px", borderRadius: 100, background: badge.bg, border: `1px solid ${badge.border}`, color: badge.color }}>{ch.meta}</span>
               </div>
             </Reveal>
