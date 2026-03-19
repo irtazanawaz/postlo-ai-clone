@@ -24,7 +24,7 @@ export const HERO_AI_TOOLS = [
 ];
 
 export const NAV_LINKS = [
-  { label: "How It Works", href: "#how-it-works" },
+  { label: "How It Works", href: "/how-it-works" },
   { label: "Pricing",      href: "#pricing"      },
 ];
 
