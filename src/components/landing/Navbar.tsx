@@ -54,7 +54,7 @@ export default function Navbar() {
             style={AI_STUDIO_NAV_STYLE}>
             ✦ AI Studio — New
           </a>
-          <Link href="#support"
+          <Link href="/support"
             className={cn("text-[14px] font-medium whitespace-nowrap transition-colors hover:text-white cursor-pointer", pathname === "/support" ? "text-white" : "text-muted2")}>
             Support
           </Link>
