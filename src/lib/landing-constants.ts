@@ -101,6 +101,189 @@ export const AI_STUDIO_TOOLS = [
   },
 ];
 
+// ─── Pricing page ────────────────────────────────────────────────────────────
+
+export const PRICING_PLANS = {
+  starter: { m: 0,  y: 0  },
+  creator: { m: 19, y: 13 },
+  agency:  { m: 59, y: 41 },
+};
+
+export const PRICING_ADDONS = [
+  { icon: "👤", name: "Extra Team Member",   price: "+$9 / month",       desc: "Add a collaborator to your Creator account. Full posting access with role-based permissions." },
+  { icon: "🏷️", name: "Extra Brand Account", price: "+$12 / month",      desc: "Manage an additional brand with its own connected platforms, calendar and analytics." },
+  { icon: "🤖", name: "AI Credits Top-Up",   price: "+$5 / 500 credits", desc: "Need more AI caption rewrites or hashtag batches? Top up your AI credits anytime." },
+];
+
+export const PRICING_TESTIMONIALS = [
+  { stars: 5, text: "\"The Creator plan pays for itself in the first week. I used to pay a VA $200/month just to repost my content. Postlo does it for $19.\"", name: "Raza M.",   handle: "Travel Creator · 220K followers",   avatarBg: "rgba(123,47,255,0.2)", avatarColor: "#B78FFF", initial: "R" },
+  { stars: 5, text: "\"We manage 6 clients on the Agency plan. The white-label reports alone make it worth the upgrade — clients love getting professional analytics.\"", name: "Nina T.",   handle: "Social Media Agency · 12 clients",  avatarBg: "rgba(255,107,74,0.2)", avatarColor: "#FFAA90", initial: "N" },
+  { stars: 5, text: "\"Started on free, upgraded to Creator within the first month. The AI caption optimizer alone is worth it — my LinkedIn engagement tripled.\"",    name: "Kamil A.", handle: "Tech Creator · 45K followers",       avatarBg: "rgba(34,212,107,0.15)", avatarColor: "#7AFFB8", initial: "K" },
+];
+
+export const PRICING_FAQS = [
+  { q: "Can I switch plans at any time?",                         a: "Yes — you can upgrade or downgrade instantly from your account settings. Upgrades are prorated immediately. Downgrades take effect at the end of your current billing cycle so you get full value from your current plan." },
+  { q: "What happens when I hit the 10-post limit on Starter?",   a: "You'll get a notification when you're approaching your limit. Once reached, you can continue drafting posts but won't be able to publish until the next month or until you upgrade to Creator." },
+  { q: "Do you offer refunds?",                                   a: "We offer a full refund within 7 days of your first paid charge if you're not satisfied. After that, we don't offer prorated refunds but you can cancel at any time and retain access until the end of your billing period." },
+  { q: "Is there a discount for non-profits or students?",        a: "Yes — we offer a 50% discount for verified students and registered non-profit organizations. Contact our support team with proof and we'll set it up within 24 hours." },
+  { q: "What payment methods do you accept?",                     a: "We accept all major credit and debit cards (Visa, Mastercard, Amex), PayPal, and Apple Pay. For Agency annual plans, we also accept bank transfers. All payments are processed securely through Stripe." },
+];
+
+export const PRICING_COMPARE_ROWS: { section?: string; feature?: string; starter?: string | boolean; creator?: string | boolean; agency?: string | boolean }[] = [
+  { section: "Publishing" },
+  { feature: "Platforms connected",              starter: "3",   creator: "7",         agency: "7"         },
+  { feature: "Posts per month",                  starter: "10",  creator: "Unlimited", agency: "Unlimited" },
+  { feature: "Image posts",                      starter: true,  creator: true,        agency: true        },
+  { feature: "Video & Reels",                    starter: false, creator: true,        agency: true        },
+  { feature: "Carousel posts",                   starter: false, creator: true,        agency: true        },
+  { section: "AI Features" },
+  { feature: "AI caption optimizer",             starter: false, creator: true,        agency: true        },
+  { feature: "Smart hashtag suggestions",        starter: false, creator: true,        agency: true        },
+  { feature: "Best time scheduling AI",          starter: false, creator: true,        agency: true        },
+  { feature: "Content performance AI",           starter: false, creator: true,        agency: true        },
+  { section: "Analytics" },
+  { feature: "Basic analytics",                  starter: true,  creator: true,        agency: true        },
+  { feature: "Advanced cross-platform analytics",starter: false, creator: true,        agency: true        },
+  { feature: "PDF / CSV export",                 starter: false, creator: true,        agency: true        },
+  { feature: "White-label reports",              starter: false, creator: false,       agency: true        },
+  { section: "Team & Collaboration" },
+  { feature: "Team members",                     starter: "1",   creator: "1",         agency: "5"         },
+  { feature: "Brand accounts",                   starter: "1",   creator: "1",         agency: "10"        },
+  { feature: "Client approval workflows",        starter: false, creator: false,       agency: true        },
+  { feature: "API access",                       starter: false, creator: false,       agency: true        },
+  { section: "Support" },
+  { feature: "Community support",                starter: true,  creator: true,        agency: true        },
+  { feature: "Email support",                    starter: false, creator: true,        agency: true        },
+  { feature: "Priority 24hr support",            starter: false, creator: false,       agency: true        },
+  { feature: "Dedicated account manager",        starter: false, creator: false,       agency: true        },
+];
+
+// ─── How It Works page ───────────────────────────────────────────────────────
+
+export const HOW_IT_WORKS_TIMELINE_STEPS = [
+  {
+    icon: "🔗", num: "Step 01", title: "Connect your accounts",
+    desc: "Sign up and link your social media profiles in under 2 minutes. Postlo uses industry-standard OAuth — we never store your passwords. Simply authorize each platform and you're in.",
+    tags: [
+      { label: "📸 Instagram",    type: "purple" },
+      { label: "🎵 TikTok",       type: "purple" },
+      { label: "𝕏 Twitter/X",    type: "purple" },
+      { label: "💼 LinkedIn",     type: "purple" },
+      { label: "👥 Facebook",     type: "purple" },
+      { label: "🔒 OAuth Secure", type: "green"  },
+    ],
+  },
+  {
+    icon: "✍️", num: "Step 02", title: "Create your content",
+    desc: "Write your caption once in Postlo's smart composer. Upload images, videos, reels or carousels. Our AI automatically adapts your caption per platform — turning your Instagram caption into a Twitter thread, a LinkedIn article intro, and a TikTok hook all at once.",
+    tags: [
+      { label: "🖼️ Images",          type: "purple" },
+      { label: "🎬 Videos",           type: "purple" },
+      { label: "🎠 Carousels",        type: "purple" },
+      { label: "✨ AI Caption Adapt", type: "coral"  },
+      { label: "🤖 Smart Hashtags",   type: "coral"  },
+    ],
+  },
+  {
+    icon: "🚀", num: "Step 03", title: "Post now — or schedule it",
+    desc: "Hit publish once. Postlo simultaneously distributes your content to every selected platform. Or use Smart Schedule to post at the optimal time for each platform's algorithm — maximizing reach automatically.",
+    tags: [
+      { label: "⚡ Instant Publish",   type: "green" },
+      { label: "📅 Smart Schedule",    type: "green" },
+      { label: "📊 Track Performance", type: "green" },
+    ],
+  },
+];
+
+export const HOW_IT_WORKS_FEATURES = [
+  {
+    num: "01", label: "Connect", reverse: false, visual: "platforms",
+    title: "All your platforms, one dashboard",
+    desc: "Stop juggling five different apps. Postlo brings every social account under one roof — with real-time connection health monitoring.",
+    bullets: ["Secure OAuth — no password storage", "Auto-reconnect when tokens expire", "Per-platform permission control", "Connect multiple accounts per platform"],
+  },
+  {
+    num: "02", label: "Create", reverse: true, visual: "compose",
+    title: "Write once, speak every platform's language",
+    desc: "Each platform has its own tone, limits and culture. Postlo's AI rewrites your caption for each — so your Instagram stays visual, your LinkedIn stays professional, your Twitter stays punchy.",
+    bullets: ["AI caption optimizer per platform", "Trending hashtag suggestions", "Image, video, carousel, reel support", "Live preview per platform"],
+  },
+  {
+    num: "03", label: "Schedule", reverse: false, visual: "schedule",
+    title: "Post at the perfect moment, every time",
+    desc: "Postlo's Smart Schedule analyzes your audience's activity patterns and automatically posts when they're most likely to engage — separately for each platform.",
+    bullets: ["AI-optimized posting windows", "Visual drag-and-drop calendar", "Bulk schedule weeks in advance", "Timezone-aware per platform"],
+  },
+  {
+    num: "04", label: "Analyze", reverse: true, visual: "analytics",
+    title: "Know exactly what's working",
+    desc: "No more bouncing between seven different analytics dashboards. Postlo brings all your performance data into one clean view so you can double down on what works.",
+    bullets: ["Cross-platform performance view", "Best performing content insights", "Follower growth tracking", "Exportable PDF reports"],
+  },
+];
+
+export const HOW_IT_WORKS_FAQS = [
+  { q: "Does Postlo support all content types — images, videos, reels?",        a: "Yes — Postlo supports images (JPG, PNG, GIF), videos (MP4, MOV up to 4GB), carousels/slideshows, reels, and short-form video. Each format is automatically formatted to meet each platform's specifications." },
+  { q: "Can I customize the caption per platform, or is it always the same?",   a: "Both! By default, our AI adapts your caption per platform automatically. But you can also manually edit the version for each platform individually — giving you full control when you need it." },
+  { q: "Is my social media login data safe with Postlo?",                        a: "Absolutely. We use OAuth 2.0 for all platform connections — the same system used by major apps worldwide. We never see or store your passwords. You can revoke access from your social platform settings at any time." },
+  { q: "What happens if one platform fails to publish?",                         a: "Postlo automatically retries failed publishes and notifies you immediately if a post couldn't go through. Other platforms will still publish successfully, and you'll see a clear error report with the reason and a one-click retry option." },
+  { q: "Can I connect multiple accounts for the same platform?",                 a: "Yes! On the Creator and Agency plans, you can connect multiple accounts per platform — perfect if you manage both a personal brand and a business page." },
+];
+
+// ─── Support page ────────────────────────────────────────────────────────────
+
+export const SUPPORT_CHANNELS = [
+  { icon: "💬", name: "Submit a Ticket", desc: "Send us a detailed message and we'll get back to you with a thorough answer.", meta: "⚡ Under 2 hours", metaType: "fast", primary: true, scrollToForm: true },
+  { icon: "📧", name: "Email Us",         desc: "Send a direct email for billing or account-level queries.",                   meta: "support@postlo.ai",  metaType: "fast"   },
+  { icon: "🟣", name: "Discord Community",desc: "Join 1,200+ creators. Ask questions, share tips, get help from the community.", meta: "🟣 Active now",    metaType: "medium" },
+  { icon: "📖", name: "Help Center",      desc: "Browse 120+ articles covering every feature, platform and common question.",  meta: "Self-serve",         metaType: "slow"   },
+];
+
+export const SUPPORT_QUICK_LINKS = [
+  { icon: "🔗", text: "How to connect Instagram"        },
+  { icon: "📅", text: "Setting up smart scheduling"     },
+  { icon: "🤖", text: "Using the AI caption optimizer"  },
+  { icon: "💳", text: "How billing works"               },
+  { icon: "🎬", text: "Uploading videos & reels"        },
+  { icon: "📊", text: "Understanding your analytics"    },
+];
+
+export const SUPPORT_RESPONSE_TIMES = [
+  { icon: "💬", channel: "Support Ticket", time: "Under 2 hrs",  type: "fast"   },
+  { icon: "💬", channel: "Live Chat",       time: "Under 5 min",  type: "fast"   },
+  { icon: "📧", channel: "Email",           time: "Under 4 hrs",  type: "medium" },
+  { icon: "🟣", channel: "Discord",         time: "Community",    type: "medium" },
+  { icon: "📖", channel: "Help Center",     time: "Self-serve",   type: "slow"   },
+];
+
+export const SUPPORT_FAQS = [
+  { q: "Why isn't my post publishing to Instagram?",         a: "This is usually caused by an expired access token. Go to Connected Accounts in your dashboard and click Reconnect on Instagram. You may also need to ensure your Instagram account is a Business or Creator account — personal accounts have limited API access." },
+  { q: "My video failed to upload. What are the file requirements?", a: "Postlo supports MP4 and MOV formats up to 4GB. For best results, use H.264 codec, minimum 720p resolution. If your file is valid but still failing, try a fresh upload or contact support with your ticket ID and file details." },
+  { q: "I was charged but my plan wasn't upgraded. What do I do?",   a: "This sometimes happens due to a brief payment processing delay. Wait a few minutes and refresh your account. If your plan still shows as Starter after 10 minutes, contact us via the form above with your receipt number and we'll fix it immediately." },
+  { q: "How do I cancel my subscription?",                   a: "You can cancel anytime from Settings → Billing → Cancel Subscription. You'll retain full access until the end of your current billing period. No hidden fees or penalties. We'll also send you a confirmation email once cancelled." },
+  { q: "Can I request a feature that isn't in Postlo yet?",  a: "Absolutely — and we take feature requests seriously. Use the support form above and select \"Feature Request\" as the topic. Our product team reviews all requests weekly. Highly upvoted features are prioritized in our roadmap." },
+];
+
+export const SUPPORT_TOPICS = [
+  "🔗 Connecting a social account",
+  "📅 Scheduling & publishing issues",
+  "💳 Billing & subscriptions",
+  "🤖 AI features",
+  "📊 Analytics & reporting",
+  "🔒 Account & security",
+  "🐛 Bug report",
+  "💡 Feature request",
+  "Other",
+];
+
+export const timeBadge = (type: string) => {
+  if (type === "fast")   return { bg: "rgba(34,212,107,0.1)",  border: "rgba(34,212,107,0.2)",  color: "#22D46B" };
+  if (type === "medium") return { bg: "rgba(123,47,255,0.12)", border: "rgba(123,47,255,0.2)",  color: "#B78FFF" };
+  return                        { bg: "rgba(255,255,255,0.05)", border: "rgba(255,255,255,0.07)", color: "#9A98AA" };
+};
+
+// ─── Footer ──────────────────────────────────────────────────────────────────
+
 export const FOOTER_NAV: Record<string, string[]> = {
   Product: ["How It Works", "AI Studio", "Media Gallery", "Changelog"],
   Pricing: ["Plans", "For Agencies", "AI Add-ons"],

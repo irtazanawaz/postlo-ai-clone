@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FOOTER_NAV, FOOTER_SOCIALS } from "@/lib/landing-constants";
+import Reveal from "@/components/landing/Reveal";
 
 export default function Footer() {
   return (
     <footer style={{ background: "#12121A", borderTop: "1px solid rgba(255,255,255,0.07)", padding: "54px 24px 40px" }}>
       <div className="max-w-6xl mx-auto">
-
+        <Reveal>
         <div className="flex flex-col md:flex-row justify-between gap-10 mb-14">
           <div style={{ maxWidth: 240 }}>
             <Link href="/">
@@ -53,6 +54,7 @@ export default function Footer() {
             ))}
           </div>
         </div>
+        </Reveal>
       </div>
     </footer>
   );

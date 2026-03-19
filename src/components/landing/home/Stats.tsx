@@ -1,4 +1,5 @@
 import { STATS } from "@/lib/landing-constants";
+import Reveal from "@/components/landing/Reveal";
 
 const valueStyle: React.CSSProperties = {
   fontFamily: "var(--font-hero)",
@@ -16,13 +17,15 @@ const labelStyle: React.CSSProperties = {
 export default function Stats() {
   return (
     <section style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-      <div className="flex flex-row justify-center items-stretch flex-wrap">
+      <div className="flex flex-row justify-center items-stretch lg:flex-nowrap flex-wrap">
         {STATS.map(({ value, label }, i) => (
-          <div key={label} className="flex flex-col items-start"
-            style={{ padding: "40px", gap: 8, borderRight: i < STATS.length - 1 ? "1px solid rgba(255,255,255,0.07)" : "none" }}>
-            <span style={valueStyle}>{value}</span>
-            <span style={labelStyle}>{label}</span>
-          </div>
+          <Reveal key={label} delay={i === 0 ? 0 : i === 1 ? 100 : 200}>
+            <div className="flex flex-col items-start"
+              style={{ padding: "40px", gap: 8, borderRight: i < STATS.length - 1 ? "1px solid rgba(255,255,255,0.07)" : "none" }}>
+              <span style={valueStyle}>{value}</span>
+              <span style={labelStyle}>{label}</span>
+            </div>
+          </Reveal>
         ))}
       </div>
     </section>

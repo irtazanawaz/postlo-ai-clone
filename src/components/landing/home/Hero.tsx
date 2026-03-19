@@ -5,6 +5,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { HERO_PLATFORMS, HERO_TABS, HERO_AI_TOOLS } from "@/lib/landing-constants";
 import { TabSwitcher } from "@/components/ui";
+import Reveal from "@/components/landing/Reveal";
 
 export default function Hero() {
   const [activeTab, setActiveTab]           = useState<"composer" | "studio">("composer");
@@ -48,7 +49,7 @@ export default function Hero() {
         zIndex: 3, pointerEvents: "none",
       }} />
 
-      <div className="relative z-10 w-full max-w-4xl mx-auto px-5 text-center">
+      <Reveal><div className="relative z-10 w-full max-w-4xl mx-auto px-5 text-center">
 
         <div className="inline-flex items-center gap-2 rounded-full mb-10"
           style={{
@@ -242,9 +243,9 @@ export default function Hero() {
             )}
           </div>
         </div>
-      </div>
+      </div></Reveal>
 
-      <div className="relative z-10 w-full mt-10"
+      <Reveal delay={200}><div className="relative z-10 w-full mt-10"
         style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
         <div className="flex flex-row flex-wrap justify-center items-center gap-x-3 gap-y-3"
           style={{ padding: "28px 60px" }}>
@@ -259,7 +260,7 @@ export default function Hero() {
             </div>
           ))}
         </div>
-      </div>
+      </div></Reveal>
     </section>
   );
 }
