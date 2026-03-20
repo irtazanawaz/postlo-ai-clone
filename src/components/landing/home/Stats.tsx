@@ -16,12 +16,12 @@ const labelStyle: React.CSSProperties = {
 
 export default function Stats() {
   return (
-    <section style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-      <div className="flex flex-row justify-center items-stretch lg:flex-nowrap flex-wrap">
+    <section className="bg-dark2 border-y border-border">
+      <div className="grid grid-cols-2 lg:grid-cols-4 w-full">
         {STATS.map(({ value, label }, i) => (
           <Reveal key={label} delay={i === 0 ? 0 : i === 1 ? 100 : 200}>
-            <div className="flex flex-col items-start"
-              style={{ padding: "40px", gap: 8, borderRight: i < STATS.length - 1 ? "1px solid rgba(255,255,255,0.07)" : "none" }}>
+            <div className={`flex flex-col items-start px-10 sm:px-16 py-6 sm:py-10 h-full ${i < STATS.length - 1 ? "lg:[border-right:1px_solid_rgba(255,255,255,0.07)]" : ""}`}
+              style={{ gap: 8 }}>
               <span style={valueStyle}>{value}</span>
               <span style={labelStyle}>{label}</span>
             </div>

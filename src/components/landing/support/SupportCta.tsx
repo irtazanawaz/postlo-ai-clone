@@ -8,16 +8,16 @@ export default function SupportCta() {
   }
 
   return (
-    <section style={{ textAlign: "center", padding: "120px 60px", position: "relative", overflow: "hidden" }}>
-      <div style={{ position: "absolute", width: 700, height: 700, background: "#7B2FFF", borderRadius: "50%", filter: "blur(100px)", opacity: 0.08, top: "50%", left: "50%", transform: "translate(-50%,-50%)" }} />
+    <section className="px-6 sm:px-16 py-20 sm:py-28 text-center relative overflow-hidden">
+      <div className="absolute w-175 h-175 bg-purple rounded-full blur-[100px] opacity-[0.08] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
       <Reveal>
-        <div style={{ position: "relative", zIndex: 1, maxWidth: 660, margin: "0 auto" }}>
-          <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 14 }}>Still need help?</p>
-          <h2 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: "clamp(2rem,5vw,60px)", lineHeight: "63px", textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8", marginBottom: 22 }}>We respond to every message.</h2>
+        <div className="relative z-10 max-w-165 mx-auto">
+          <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">Still need help?</p>
+          <h2 className="text-[28px] md:text-[40px] lg:text-[60px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8", marginBottom: 22 }}>We respond <br /> to every <br /> message.</h2>
           <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", marginBottom: 44 }}>Our support team is real humans who care about making your experience great. No bots, no scripts.</p>
-          <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
-            <a onClick={scrollToForm} href="#contact-form" style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)", color: "white", padding: "16px 36px", borderRadius: 100, fontSize: 15, fontWeight: 600, textDecoration: "none", display: "inline-block", fontFamily: "var(--font-sans)", cursor: "pointer" }}>Send a Message →</a>
-            <a href="#pricing" style={{ background: "transparent", color: "#F0EEF8", padding: "16px 36px", borderRadius: 100, fontSize: 15, fontWeight: 500, textDecoration: "none", border: "1px solid rgba(255,255,255,0.07)", display: "inline-block", fontFamily: "var(--font-sans)" }}>View Pricing</a>
+          <div className="flex gap-3.5 justify-center flex-wrap">
+            <a onClick={scrollToForm} href="#contact-form" className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-white no-underline cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(123,47,255,0.45)]" style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)" }}>Send a Message →</a>
+            <a href="#pricing" className="inline-block py-4 px-9 rounded-full text-[15px] font-medium text-off-white no-underline border border-border bg-transparent transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/6 hover:border-white/20">View Pricing</a>
           </div>
         </div>
       </Reveal>

@@ -19,7 +19,7 @@ export default function CTA() {
           <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 24 }}>
             Get Started Today
           </p>
-          <h2 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: "clamp(2.5rem,7vw,72px)", lineHeight: "76px", textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 24 }}>
+          <h2 className="text-[32px] md:text-[48px] lg:text-[72px] leading-tight lg:leading-19" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 24 }}>
             WRITE IT.<br />
             GENERATE IT.<br />
             POST IT <br /> EVERYWHERE.
@@ -33,7 +33,7 @@ export default function CTA() {
               style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", padding: "15px 36px", borderRadius: 100, fontFamily: "var(--font-sans)", fontSize: 15 }}>
               Start for Free →
             </Link>
-            <a href="#pricing"
+            <a href="/pricing"
               className="transition-all hover:-translate-y-0.5 hover:text-white w-full sm:w-auto text-center"
               style={{ border: "1px solid rgba(255,255,255,0.13)", padding: "15px 36px", borderRadius: 100, fontFamily: "var(--font-sans)", fontSize: 15, color: "#f0eef8" }}>
               View Pricing

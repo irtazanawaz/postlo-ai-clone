@@ -25,7 +25,7 @@ export const HERO_AI_TOOLS = [
 
 export const NAV_LINKS = [
   { label: "How It Works", href: "/how-it-works" },
-  { label: "Pricing",      href: "#pricing"      },
+  { label: "Pricing",      href: "/pricing"      },
 ];
 
 export const AI_STUDIO_NAV_STYLE = {
@@ -110,9 +110,9 @@ export const PRICING_PLANS = {
 };
 
 export const PRICING_ADDONS = [
-  { icon: "👤", name: "Extra Team Member",   price: "+$9 / month",       desc: "Add a collaborator to your Creator account. Full posting access with role-based permissions." },
-  { icon: "🏷️", name: "Extra Brand Account", price: "+$12 / month",      desc: "Manage an additional brand with its own connected platforms, calendar and analytics." },
-  { icon: "🤖", name: "AI Credits Top-Up",   price: "+$5 / 500 credits", desc: "Need more AI caption rewrites or hashtag batches? Top up your AI credits anytime." },
+  { icon: "/icons/👤.png", name: "Extra Team Member",   price: "+$9 / month",       desc: "Add a collaborator to your Creator account. Full posting access with role-based permissions." },
+  { icon: "/icons/🏷️.png", name: "Extra Brand Account", price: "+$12 / month",      desc: "Manage an additional brand with its own connected platforms, calendar and analytics." },
+  { icon: "/icons/🤖.png", name: "AI Credits Top-Up",   price: "+$5 / 500 credits", desc: "Need more AI caption rewrites or hashtag batches? Top up your AI credits anytime." },
 ];
 
 export const PRICING_TESTIMONIALS = [
@@ -162,35 +162,52 @@ export const PRICING_COMPARE_ROWS: { section?: string; feature?: string; starter
 
 export const HOW_IT_WORKS_TIMELINE_STEPS = [
   {
-    icon: "🔗", num: "Step 01", title: "Connect your accounts",
-    desc: "Sign up and link your social media profiles in under 2 minutes. Postlo uses industry-standard OAuth — we never store your passwords. Simply authorize each platform and you're in.",
+    icon: "/icons/🔗.png", num: "Step 01", title: "Connect your accounts",
+    desc: "Link all your social profiles in under 2 minutes via secure OAuth. Postlo never stores your passwords. Connect Instagram, TikTok, LinkedIn, Twitter/X, Facebook, YouTube and Pinterest.",
     tags: [
       { label: "📸 Instagram",    type: "purple" },
       { label: "🎵 TikTok",       type: "purple" },
       { label: "𝕏 Twitter/X",    type: "purple" },
       { label: "💼 LinkedIn",     type: "purple" },
-      { label: "👥 Facebook",     type: "purple" },
       { label: "🔒 OAuth Secure", type: "green"  },
     ],
   },
   {
-    icon: "✍️", num: "Step 02", title: "Create your content",
-    desc: "Write your caption once in Postlo's smart composer. Upload images, videos, reels or carousels. Our AI automatically adapts your caption per platform — turning your Instagram caption into a Twitter thread, a LinkedIn article intro, and a TikTok hook all at once.",
+    icon: "/icons/✍️.png", num: "Step 02", title: "Write — or let AI write for you",
+    desc: "Use Postlo's composer to write your caption manually, or activate the AI Post Writer. Just describe your idea in plain language and AI generates platform-optimised captions for every channel — tailored tone, hashtags included.",
     tags: [
-      { label: "🖼️ Images",          type: "purple" },
-      { label: "🎬 Videos",           type: "purple" },
-      { label: "🎠 Carousels",        type: "purple" },
-      { label: "✨ AI Caption Adapt", type: "coral"  },
-      { label: "🤖 Smart Hashtags",   type: "coral"  },
+      { label: "✏️ Manual Compose",   type: "purple" },
+      { label: "✦ AI Post Writer",    type: "coral"  },
+      { label: "💬 Caption Optimizer", type: "coral"  },
+      { label: "🏷️ Auto Hashtags",    type: "purple" },
     ],
   },
   {
-    icon: "🚀", num: "Step 03", title: "Post now — or schedule it",
-    desc: "Hit publish once. Postlo simultaneously distributes your content to every selected platform. Or use Smart Schedule to post at the optimal time for each platform's algorithm — maximizing reach automatically.",
+    icon: "/icons/🎨.png", num: "Step 03", title: "Generate visuals with AI Studio",
+    desc: "Head to AI Studio to generate stunning images or short videos from a text prompt. Choose your style, format and platform. All generated assets save to your personal Media Gallery instantly.",
     tags: [
-      { label: "⚡ Instant Publish",   type: "green" },
-      { label: "📅 Smart Schedule",    type: "green" },
-      { label: "📊 Track Performance", type: "green" },
+      { label: "🖼️ AI Image Gen",  type: "coral"  },
+      { label: "🎬 AI Video Gen",  type: "coral"  },
+      { label: "🗂️ Media Gallery", type: "purple" },
+      { label: "🎨 10+ Styles",    type: "purple" },
+    ],
+  },
+  {
+    icon: "/icons/📅.png", num: "Step 04", title: "Schedule at the perfect moment",
+    desc: "Post immediately or use Smart Schedule — AI analyses your audience's activity patterns and automatically chooses the optimal posting window per platform to maximise reach and engagement.",
+    tags: [
+      { label: "⚡ Post Now",            type: "green" },
+      { label: "📅 Smart Schedule",      type: "coral" },
+      { label: "🌍 Per-Platform Timing", type: "purple" },
+    ],
+  },
+  {
+    icon: "/icons/📊.png", num: "Step 05", title: "Track everything in one place",
+    desc: "After publishing, Postlo tracks performance across every platform in your unified analytics dashboard. See reach, engagement, follower growth and best-performing content — all in one view.",
+    tags: [
+      { label: "📈 Unified Analytics", type: "purple" },
+      { label: "📊 Growth Tracking",   type: "green"  },
+      { label: "📄 PDF Export",        type: "purple" },
     ],
   },
 ];
@@ -198,27 +215,38 @@ export const HOW_IT_WORKS_TIMELINE_STEPS = [
 export const HOW_IT_WORKS_FEATURES = [
   {
     num: "01", label: "Connect", reverse: false, visual: "platforms",
+    badge: "All Plans — Free",
     title: "All your platforms, one dashboard",
-    desc: "Stop juggling five different apps. Postlo brings every social account under one roof — with real-time connection health monitoring.",
-    bullets: ["Secure OAuth — no password storage", "Auto-reconnect when tokens expire", "Per-platform permission control", "Connect multiple accounts per platform"],
+    desc: "Stop juggling five different apps. Connect every account with secure OAuth — no passwords stored, full connection health monitoring in real time.",
+    bullets: ["Secure OAuth — no password storage", "Auto-reconnect when tokens expire", "Per-platform permission control", "Multiple accounts per platform (Agency)"],
   },
   {
     num: "02", label: "Create", reverse: true, visual: "compose",
+    badge: "Creator & Agency",
     title: "Write once, speak every platform's language",
     desc: "Each platform has its own tone, limits and culture. Postlo's AI rewrites your caption for each — so your Instagram stays visual, your LinkedIn stays professional, your Twitter stays punchy.",
     bullets: ["AI caption optimizer per platform", "Trending hashtag suggestions", "Image, video, carousel, reel support", "Live preview per platform"],
   },
   {
-    num: "03", label: "Schedule", reverse: false, visual: "schedule",
+    num: "03", label: "AI Image", reverse: false, visual: "image-gen",
+    badge: "Creator & Agency",
+    title: "Type a prompt, get a post-ready image",
+    desc: "Describe a visual in plain language and Postlo's AI image generator creates stunning, platform-optimised visuals in seconds — no designer, no stock photos needed.",
+    bullets: ["Text-to-image in seconds", "10+ visual styles to choose from", "Auto-sized per platform format", "Saved directly to Media Gallery"],
+  },
+  {
+    num: "04", label: "AI Video", reverse: true, visual: "video-gen",
+    badge: "Creator & Agency",
+    title: "From prompt to viral video in minutes",
+    desc: "Describe your video concept and let AI produce short-form content ready to post on TikTok, Reels and YouTube Shorts — motion, pacing and format handled automatically.",
+    bullets: ["Text-to-video generation", "9:16 vertical format for Reels & TikTok", "Cinematic, trending and minimal styles", "Auto-export to your content queue"],
+  },
+  {
+    num: "05", label: "Schedule", reverse: false, visual: "schedule",
+    badge: "Creator & Agency",
     title: "Post at the perfect moment, every time",
     desc: "Postlo's Smart Schedule analyzes your audience's activity patterns and automatically posts when they're most likely to engage — separately for each platform.",
     bullets: ["AI-optimized posting windows", "Visual drag-and-drop calendar", "Bulk schedule weeks in advance", "Timezone-aware per platform"],
-  },
-  {
-    num: "04", label: "Analyze", reverse: true, visual: "analytics",
-    title: "Know exactly what's working",
-    desc: "No more bouncing between seven different analytics dashboards. Postlo brings all your performance data into one clean view so you can double down on what works.",
-    bullets: ["Cross-platform performance view", "Best performing content insights", "Follower growth tracking", "Exportable PDF reports"],
   },
 ];
 
@@ -233,10 +261,10 @@ export const HOW_IT_WORKS_FAQS = [
 // ─── Support page ────────────────────────────────────────────────────────────
 
 export const SUPPORT_CHANNELS = [
-  { icon: "💬", name: "Submit a Ticket", desc: "Send us a detailed message and we'll get back to you with a thorough answer.", meta: "⚡ Under 2 hours", metaType: "fast", primary: true, scrollToForm: true },
-  { icon: "📧", name: "Email Us",         desc: "Send a direct email for billing or account-level queries.",                   meta: "support@postlo.ai",  metaType: "fast"   },
-  { icon: "🟣", name: "Discord Community",desc: "Join 1,200+ creators. Ask questions, share tips, get help from the community.", meta: "🟣 Active now",    metaType: "medium" },
-  { icon: "📖", name: "Help Center",      desc: "Browse 120+ articles covering every feature, platform and common question.",  meta: "Self-serve",         metaType: "slow"   },
+  { icon: "/icons/Ticket icon.png",  name: "Submit a Ticket",  desc: "Send us a detailed message and we'll get back to you with a thorough answer.", meta: "⚡ Under 2 hours", metaType: "fast",   primary: true, scrollToForm: true },
+  { icon: "/icons/Email icon.png",   name: "Email Us",          desc: "Send a direct email for billing or account-level queries.",                   meta: "support@postlo.ai", metaType: "fast"            },
+  { icon: "/icons/Discord icon.png", name: "Discord Community", desc: "Join 1,200+ creators. Ask questions, share tips, get help from the community.", meta: "Active now",      metaType: "medium"          },
+  { icon: "/icons/Helpicon.png",     name: "Help Center",       desc: "Browse 120+ articles covering every feature, platform and common question.",  meta: "Self-serve",        metaType: "slow"            },
 ];
 
 export const SUPPORT_QUICK_LINKS = [

@@ -8,16 +8,16 @@ export default function HowItWorksFaq() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section style={{ padding: "100px 60px", background: "#12121A" }}>
-      <div style={{ maxWidth: 800, margin: "0 auto" }}>
+    <section className="px-6 sm:px-16 py-16 sm:py-24 bg-dark2">
+      <div className="max-w-200 mx-auto">
         <Reveal>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 14 }}>FAQ</p>
-            <h2 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: "clamp(2rem,5vw,60px)", lineHeight: "63px", textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8" }}>Questions answered</h2>
+          <div className="text-center mb-14">
+            <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">FAQ</p>
+            <h2 className="text-[28px] md:text-[40px] lg:text-[60px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8" }}>Questions <br /> answered</h2>
           </div>
         </Reveal>
         <Reveal delay={100}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 2, borderRadius: 20, overflow: "hidden" }}>
+          <div className="flex flex-col gap-0.5 rounded-[20px] overflow-hidden">
             {HOW_IT_WORKS_FAQS.map(({ q, a }, i) => {
               const isOpen = openFaq === i;
               return (

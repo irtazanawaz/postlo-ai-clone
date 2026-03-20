@@ -18,7 +18,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-row gap-14">
+          <div className="flex flex-row flex-wrap gap-8 sm:gap-14">
             {Object.entries(FOOTER_NAV).map(([group, items]) => (
               <div key={group}>
                 <p style={{ fontFamily: "var(--font-hero)", fontWeight: 700, fontSize: 14, lineHeight: "14px", letterSpacing: "1.5px", textTransform: "uppercase", color: "#6b6880", marginBottom: 18 }}>

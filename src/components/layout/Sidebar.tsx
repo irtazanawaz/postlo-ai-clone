@@ -5,8 +5,14 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
+  PenLine,
   Sparkles,
-  Settings,
+  ImageIcon,
+  Film,
+  Images,
+  CalendarDays,
+  Link2,
+  BarChart2,
   ChevronLeft,
   ChevronRight,
   X,
@@ -14,11 +20,43 @@ import {
 import { cn } from "@/lib/utils";
 import { useSidebarStore } from "@/store/sidebarStore";
 
-const navItems = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/dashboard/generate", label: "Generate", icon: Sparkles },
-  { href: "/dashboard/settings", label: "Settings", icon: Settings },
+type Badge = "new" | "ai" | "premium" | null;
+
+const NAV_SECTIONS = [
+  {
+    label: "WORKSPACE",
+    items: [
+      { href: "/dashboard",        label: "Overview",       icon: LayoutDashboard, badge: null     },
+      { href: "/dashboard/create", label: "Create Post",    icon: PenLine,         badge: "new" as Badge },
+    ],
+  },
+  {
+    label: "AI TOOLS",
+    items: [
+      { href: "/dashboard/ai-writer",  label: "AI Post Writer",    icon: Sparkles,   badge: "ai" as Badge },
+      { href: "/dashboard/ai-image",   label: "AI Image Studio",   icon: ImageIcon,  badge: "ai" as Badge },
+      { href: "/dashboard/ai-video",   label: "AI Video Generator",icon: Film,       badge: "ai" as Badge },
+      { href: "/dashboard/ai-gallery", label: "AI Media Gallery",  icon: Images,     badge: null           },
+    ],
+  },
+  {
+    label: "PUBLISHING",
+    items: [
+      { href: "/dashboard/schedule",  label: "Schedule",           icon: CalendarDays, badge: null },
+      { href: "/dashboard/accounts",  label: "Connected Accounts", icon: Link2,        badge: null },
+      { href: "/dashboard/analytics", label: "Analytics",          icon: BarChart2,    badge: null },
+    ],
+  },
 ];
+
+function BadgePill({ type }: { type: Badge }) {
+  if (!type) return null;
+  if (type === "new")
+    return <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full" style={{ background: "rgba(34,212,107,0.15)", color: "#22D46B" }}>New</span>;
+  if (type === "ai")
+    return <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full" style={{ background: "rgba(123,47,255,0.2)", color: "#B78FFF" }}>AI</span>;
+  return null;
+}
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -36,87 +74,109 @@ export default function Sidebar() {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-30 flex flex-col bg-surface-900 border-r border-white/5",
+          "fixed inset-y-0 left-0 z-30 flex flex-col border-r",
           "transition-all duration-300 ease-in-out",
           "lg:static lg:z-auto lg:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full",
-          isCollapsed ? "lg:w-16" : "w-64 lg:w-60"
+          isCollapsed ? "lg:w-16" : "w-60 lg:w-60"
         )}
+        style={{ background: "#13131f", borderColor: "rgba(255,255,255,0.05)" }}
       >
-        <div className="h-16 flex items-center justify-between px-4 border-b border-white/5 shrink-0">
+        {/* Logo */}
+        <div className="h-14 flex items-center justify-between px-4 shrink-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
           {!isCollapsed && (
-            <Image src="/images/Logo.png" alt="Postlo AI" width={120} height={28} className="object-contain" />
+            <div className="flex items-center gap-1.5">
+              <Image src="/images/Logo.png" alt="Postlo" width={90} height={22} className="object-contain" />
+              <span className="size-1.5 rounded-full" style={{ background: "#22D46B", boxShadow: "0 0 6px #22D46B" }} />
+            </div>
           )}
-
           <button
             onClick={() => { close(); toggleCollapse(); }}
             className={cn(
-              "p-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition-colors cursor-pointer",
-              "lg:flex hidden",
+              "p-1.5 rounded-lg transition-colors cursor-pointer lg:flex hidden hover:bg-white/5",
               isCollapsed && "mx-auto"
             )}
+            style={{ color: "#6b6880" }}
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {isCollapsed ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
           </button>
-
           <button
             onClick={close}
-            className="p-1.5 rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200 transition-colors cursor-pointer lg:hidden"
+            className="p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer lg:hidden"
+            style={{ color: "#6b6880" }}
           >
             <X className="size-4" />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-4 px-2 space-y-1">
-          {navItems.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href;
-            return (
-              <Link
-                key={href}
-                href={href}
-                onClick={close}
-                title={isCollapsed ? label : undefined}
-                className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
-                  active
-                    ? "bg-primary-600/20 text-primary-400"
-                    : "text-slate-400 hover:bg-white/5 hover:text-slate-200",
-                  isCollapsed && "lg:justify-center lg:px-0"
-                )}
-              >
-                <Icon className="size-4 shrink-0" />
-                <span
-                  className={cn(
-                    "transition-all duration-200 whitespace-nowrap overflow-hidden",
-                    isCollapsed ? "lg:hidden lg:w-0" : "w-auto"
-                  )}
-                >
+        {/* Nav */}
+        <nav className="flex-1 overflow-y-auto py-3 px-2.5 flex flex-col gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {NAV_SECTIONS.map(({ label, items }) => (
+            <div key={label}>
+              {!isCollapsed && (
+                <p className="px-2 mb-1.5 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "#6b6880", fontFamily: "var(--font-sans)" }}>
                   {label}
-                </span>
-              </Link>
-            );
-          })}
+                </p>
+              )}
+              <div className="flex flex-col gap-0.5">
+                {items.map(({ href, label: itemLabel, icon: Icon, badge }) => {
+                  const active = pathname === href;
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={close}
+                      title={isCollapsed ? itemLabel : undefined}
+                      className={cn(
+                        "flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors text-[13px]",
+                        active ? "font-medium" : "font-normal hover:bg-white/5",
+                        isCollapsed && "lg:justify-center lg:px-0"
+                      )}
+                      style={{
+                        background: active ? "rgba(123,47,255,0.15)" : undefined,
+                        border: active ? "1px solid rgba(123,47,255,0.2)" : "1px solid transparent",
+                        color: active ? "#F0EEF8" : "#8A88A0",
+                        fontFamily: "var(--font-sans)",
+                      }}
+                    >
+                      <Icon className="size-4 shrink-0" style={{ color: active ? "#F0EEF8" : "#8A88A0" }} />
+                      <span className={cn("flex-1 flex items-center justify-between whitespace-nowrap overflow-hidden transition-all duration-200", isCollapsed ? "lg:hidden lg:w-0" : "w-auto")}>
+                        {itemLabel}
+                        <BadgePill type={badge} />
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
 
-        <div className="border-t border-white/5 p-3 shrink-0">
-          <div
-            className={cn(
-              "flex items-center gap-3 px-2 py-2 rounded-lg",
-              isCollapsed && "lg:justify-center lg:px-0"
-            )}
-          >
-            <div className="size-8 rounded-full gradient-primary flex items-center justify-center text-white text-xs font-semibold shrink-0">
-              U
+        {/* Credits + User */}
+        <div className="shrink-0 p-3 flex flex-col gap-3" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+          {!isCollapsed && (
+            <div>
+              <div className="flex items-center justify-between mb-1.5 px-1">
+                <div className="flex items-center gap-1" style={{ color: "#9a98aa", fontSize: 11, fontFamily: "var(--font-sans)" }}>
+                  <span>🎬</span>
+                  <span>Video Credits</span>
+                </div>
+                <span style={{ fontSize: 11, color: "#9a98aa", fontFamily: "var(--font-sans)" }}>31/50</span>
+              </div>
+              <div className="h-1 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.06)" }}>
+                <div className="h-full rounded-full" style={{ width: "62%", background: "linear-gradient(90deg,#22D46B,#00C8FF)" }} />
+              </div>
             </div>
-            <div
-              className={cn(
-                "flex-1 min-w-0 transition-all duration-200",
-                isCollapsed ? "lg:hidden" : "block"
-              )}
-            >
-              <p className="text-sm font-medium text-slate-200 truncate">User</p>
-              <p className="text-xs text-slate-500 truncate">user@example.com</p>
+          )}
+
+          <div className={cn("flex items-center gap-2.5 px-1", isCollapsed && "lg:justify-center lg:px-0")}>
+            <div className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style={{ background: "linear-gradient(135deg,#7B2FFF,#FF6B4A)" }}>
+              S
+            </div>
+            <div className={cn("flex-1 min-w-0 transition-all duration-200", isCollapsed ? "lg:hidden" : "block")}>
+              <p style={{ fontSize: 12, fontWeight: 600, color: "#f0eef8", fontFamily: "var(--font-sans)" }}>Sara Mitchell</p>
+              <p style={{ fontSize: 10, color: "#6b6880", fontFamily: "var(--font-sans)" }}>Creator Plan</p>
             </div>
           </div>
         </div>
