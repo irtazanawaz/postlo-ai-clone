@@ -3,7 +3,7 @@ import Reveal from "@/components/landing/Reveal";
 export default function SupportStatus() {
   return (
     <Reveal>
-      <div style={{ padding: "28px 60px", background: "#1C1C28", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+      <div className="px-6 sm:px-16 py-7" style={{ background: "#1C1C28", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 20 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600, color: "#22D46B" }}>
             <span style={{ width: 10, height: 10, background: "#22D46B", borderRadius: "50%", display: "inline-block" }} />

@@ -68,9 +68,9 @@ export default function Hero() {
           </span>
         </div>
 
-        <h1 style={{
+        <h1 className="text-[38px] sm:text-[60px] lg:text-[104px]" style={{
           fontFamily: "var(--font-hero)",
-          fontWeight: 500, fontSize: "clamp(40px,9vw,104px)",
+          fontWeight: 500,
           lineHeight: 0.92, letterSpacing: 0,
           textTransform: "uppercase", textAlign: "center",
           marginBottom: 28,
@@ -133,7 +133,7 @@ export default function Hero() {
             </div>
 
             {activeTab === "composer" ? (
-              <div className="grid grid-cols-2 gap-3 p-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4">
                 <div className="rounded-xl p-4 flex flex-col gap-3"
                   style={{ background: "#232330", border: "1px solid rgba(255,255,255,0.08)" }}>
                   <p style={{ fontFamily: "var(--font-sans)", fontSize: 9, letterSpacing: "0.18em", color: "#6b6880", fontWeight: 600, textTransform: "uppercase", textAlign: "center" }}>
@@ -245,10 +245,9 @@ export default function Hero() {
         </div>
       </div></Reveal>
 
-      <Reveal delay={200}><div className="relative z-10 w-full mt-10"
+     <div className="relative z-10 w-full mt-10"
         style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-        <div className="flex flex-row flex-wrap justify-center items-center gap-x-3 gap-y-3"
-          style={{ padding: "28px 60px" }}>
+        <div className="flex flex-row flex-wrap justify-center items-center gap-x-3 gap-y-3 px-4 sm:px-16 py-7">
           <span style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: 12, lineHeight: "16px", letterSpacing: "1px", textTransform: "uppercase", color: "#6b6880", marginRight: 4 }}>
             Works With
           </span>
@@ -260,7 +259,7 @@ export default function Hero() {
             </div>
           ))}
         </div>
-      </div></Reveal>
+      </div>
     </section>
   );
 }

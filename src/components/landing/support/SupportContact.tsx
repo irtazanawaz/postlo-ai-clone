@@ -25,8 +25,8 @@ export default function SupportContact() {
   }
 
   return (
-    <section id="contact-form" style={{ padding: "80px 60px" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 420px", gap: 32, maxWidth: 1100, margin: "0 auto", alignItems: "start" }}>
+    <section id="contact-form" className="px-6 sm:px-16 py-16 sm:py-20">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-8" style={{ maxWidth: 1100, margin: "0 auto", alignItems: "start" }}>
 
         {/* FORM */}
         <Reveal>
@@ -49,7 +49,7 @@ export default function SupportContact() {
               </div>
             ) : (
               <div style={{ padding: 32 }}>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
+                <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 16, marginBottom: 16 }}>
                   {[["First Name","firstName","Ayesha"],["Last Name","lastName","Khan"]].map(([label, key, ph]) => (
                     <div key={key}>
                       <label style={{ fontSize: 12, fontWeight: 600, letterSpacing: 0.5, color: "#9A98AA", textTransform: "uppercase", marginBottom: 8, display: "block" }}>{label}</label>

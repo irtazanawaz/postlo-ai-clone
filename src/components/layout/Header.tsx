@@ -4,6 +4,12 @@ import { Bell, Menu, Plus, Sparkles } from "lucide-react";
 import { useSidebarStore } from "@/store/sidebarStore";
 import { useHeaderStore } from "@/store/headerStore";
 
+function getFormattedDate() {
+  return new Date().toLocaleDateString("en-US", {
+    weekday: "long", month: "long", day: "numeric", year: "numeric",
+  });
+}
+
 export default function Header() {
   const toggle   = useSidebarStore((s) => s.toggle);
   const pageName = useHeaderStore((s) => s.title);
@@ -18,9 +24,14 @@ export default function Header() {
         >
           <Menu className="size-5" />
         </button>
-        <h1 style={{ fontFamily: "var(--font-hero)", fontWeight: 700, fontSize: 20, color: "#f0eef8" }}>
-          {pageName}
-        </h1>
+        <div>
+          <h1 style={{ fontFamily: "var(--font-hero)", fontWeight: 700, fontSize: 20, color: "#f0eef8", lineHeight: 1.2 }}>
+            {pageName}
+          </h1>
+          <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#6b6880", lineHeight: 1.3 }}>
+            {getFormattedDate()}
+          </p>
+        </div>
       </div>
 
       <div className="flex items-center gap-2">

@@ -9,7 +9,7 @@ import Reveal from "@/components/landing/Reveal";
 
 type TitleBarProps = { label: string; icon: string; gradient: string };
 
-const TitleBar = ({ label, icon, gradient }: TitleBarProps) => (
+export const TitleBar = ({ label, icon, gradient }: TitleBarProps) => (
   <div>
     <div style={{ height: 3, background: gradient }} />
     <div className="flex items-center justify-between" style={{ padding: "10px 14px", background: "#1e1e2c", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
@@ -22,7 +22,7 @@ const TitleBar = ({ label, icon, gradient }: TitleBarProps) => (
   </div>
 );
 
-const mockupShell: React.CSSProperties = { background: "#1c1c28", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, overflow: "hidden" };
+export const mockupShell: React.CSSProperties = { background: "#1c1c28", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, overflow: "hidden" };
 
 const CAPTIONS = [
   "🔥 POV: You're living inside my creative chaos today. New series drops this week — the one I've been scared to make. Drop a 🎬 if you're in!",
@@ -30,7 +30,7 @@ const CAPTIONS = [
   "🎬 The series I've been building for months is finally here. Behind-the-scenes, no filter. Tag someone who needs to see this.",
 ];
 
-const PostWriterMockup = () => {
+export const PostWriterMockup = () => {
   const [idea, setIdea]             = useState("Behind-the-scenes day as a creator, launching new video series...");
   const [captionIdx, setCaptionIdx] = useState(0);
   const [platforms, setPlatforms]   = useState(new Set(["📸 Insta", "🎵 TikTok", "💼 LinkedIn"]));
@@ -104,7 +104,7 @@ const IMAGE_GRID_CELLS = [
 
 const IMAGE_STYLE_TABS = ["Photorealistic", "Cinematic", "Illustration", "Minimal"];
 
-const ImageGenMockup = () => {
+export const ImageGenMockup = () => {
   const [activeStyle, setActiveStyle]   = useState("Photorealistic");
   const [selectedImg, setSelectedImg]   = useState(0);
   const [imgPrompt, setImgPrompt]       = useState("");
@@ -161,7 +161,7 @@ const VIDEO_SETTINGS = [
   { label: "Platform", value: "TikTok / Reels" },
 ];
 
-const VideoGenMockup = () => {
+export const VideoGenMockup = () => {
   const [videoPrompt, setVideoPrompt] = useState("");
   const [progress, setProgress]       = useState(0);
   const [generating, setGenerating]   = useState(false);
@@ -232,15 +232,15 @@ const VideoGenMockup = () => {
 
 export default function AIStudio() {
   return (
-    <section id="ai-studio" style={{ background: "#0a0a0f", padding: "100px 24px" }}>
+    <section id="ai-studio" style={{ background: "#0a0a0f", padding: "60px 24px" }} className="lg:py-25!">
       <div className="max-w-6xl mx-auto">
 
         <Reveal>
-          <div className="text-center mb-20">
+          <div className="text-center mb-10 lg:mb-20">
             <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 20 }}>
               AI Studio
             </p>
-            <h2 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: "clamp(2rem,5vw,62px)", lineHeight: "64px", textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 20 }}>
+            <h2 className="text-[28px] md:text-[40px] lg:text-[62px] leading-tight lg:leading-16" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 20 }}>
               THREE AI TOOLS. INFINITE CONTENT.
             </h2>
             <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 460, margin: "0 auto" }}>
@@ -249,11 +249,11 @@ export default function AIStudio() {
           </div>
         </Reveal>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 80 }}>
+        <div className="flex flex-col gap-12 lg:gap-20">
           {AI_STUDIO_TOOLS.map(({ number, label, badgeText, badge, title, description, bullets }, i) => {
             const Mockup = [PostWriterMockup, ImageGenMockup, VideoGenMockup][i];
             return (
-              <div key={number} className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div key={number} className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
                 <Reveal delay={0}>
                   <div className={i % 2 !== 0 ? "lg:order-2" : ""}>
                     <Mockup />

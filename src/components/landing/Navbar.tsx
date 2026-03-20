@@ -101,7 +101,7 @@ export default function Navbar() {
             style={AI_STUDIO_NAV_STYLE}>
             ✦ AI Studio — New
           </a>
-          <Link href="" onClick={closeMobile}
+          <Link href="/support" onClick={closeMobile}
             className={cn("text-[15px] font-medium py-1 transition-colors hover:text-white cursor-pointer text-center w-full", pathname === "/support" ? "text-white" : "text-muted2")}>
             Support
           </Link>

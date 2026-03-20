@@ -3,15 +3,15 @@ import Reveal from "@/components/landing/Reveal";
 
 export default function Features() {
   return (
-    <section id="features" style={{ background: "#12121A", padding: "80px 24px" }}>
+    <section id="features" className="bg-dark2 px-6 py-20">
       <div className="max-w-6xl mx-auto">
 
         <Reveal>
           <div className="text-center mb-16">
-            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 20 }}>
+            <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-5">
               Everything You Need
             </p>
-            <h2 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: "clamp(2rem,5vw,60px)", lineHeight: "63px", textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 20 }}>
+            <h2 className="text-3xl md:text-4xl lg:text-[60px] lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 20 }}>
               POST SMARTER. CREATE FASTER.
             </h2>
             <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 460, margin: "0 auto" }}>
@@ -25,11 +25,10 @@ export default function Features() {
           {FEATURES.map(({ icon: Icon, badge, title, description }, i) => (
             <Reveal key={title} delay={i % 3 === 0 ? 0 : i % 3 === 1 ? 100 : 200}>
               <div
-                className="feat-card flex flex-col gap-5 group transition-all duration-200"
+                className={`feat-card flex flex-col gap-5 group transition-all duration-200 ${(i % 3 !== 2) ? "lg:[border-right:1px_solid_rgba(255,255,255,0.07)]" : ""}`}
                 style={{
                   padding: "38px 34px",
-                  borderRight:  (i % 3 !== 2) ? "1px solid rgba(255,255,255,0.07)" : "none",
-                  borderBottom: (i < 6)       ? "1px solid rgba(255,255,255,0.07)" : "none",
+                  borderBottom: (i < 6) ? "1px solid rgba(255,255,255,0.07)" : "none",
                 }}>
                 <div className="feat-icon size-12 flex items-center justify-center transition-all duration-200" style={{ borderRadius: 12 }}>
                   <Icon size={20} color="#fff" />
@@ -38,7 +37,7 @@ export default function Features() {
                   <h3 style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 15, color: "#f0eef8" }}>
                     {title}
                   </h3>
-                  <p style={{ fontFamily: "var(--font-sans)", fontWeight: 400, fontSize: 13, lineHeight: "21px", color: "#6b6880" }}>
+                  <p style={{ fontFamily: "var(--font-sans)", fontWeight: 400,minHeight: 65, fontSize: 13, lineHeight: "21px", color: "#6b6880" }}>
                     {description}
                   </p>
                 </div>

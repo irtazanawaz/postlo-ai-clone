@@ -16,7 +16,7 @@ export default function HowItWorksHero() {
         .pulse-dot        { animation: pulse 2s infinite; }
         .live-pulse       { animation: pulse 2s infinite; }
       `}</style>
-      <section style={{ padding: "160px 60px 100px", textAlign: "center", position: "relative", overflow: "hidden" }}>
+      <section className="px-6 sm:px-16 pt-32 sm:pt-40 pb-16 sm:pb-24" style={{ textAlign: "center", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
         <div className="orb-float"       style={{ position: "absolute", width: 500, height: 500, background: "#7B2FFF", borderRadius: "50%", filter: "blur(100px)", opacity: 0.12, top: -150, left: -100 }} />
         <div className="orb-float-delay" style={{ position: "absolute", width: 400, height: 400, background: "#FF6B4A", borderRadius: "50%", filter: "blur(100px)", opacity: 0.12, bottom: -100, right: -50 }} />
@@ -25,7 +25,7 @@ export default function HowItWorksHero() {
             <span className="pulse-dot" style={{ width: 6, height: 6, background: "#7B2FFF", borderRadius: "50%", display: "inline-block" }} />
             Simple. Powerful. Built for Creators.
           </div>
-          <h1 className="hero-h1-anim" style={{ fontFamily: "var(--font-hero)", fontSize: "clamp(48px,7vw,88px)", fontWeight: 500, lineHeight: 0.92, letterSpacing: 0, textTransform: "uppercase", color: "#f0eef8", marginBottom: 24 }}>
+          <h1 className="hero-h1-anim text-[38px] sm:text-[56px] lg:text-[88px]" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, lineHeight: 0.92, letterSpacing: 0, textTransform: "uppercase", color: "#f0eef8", marginBottom: 24 }}>
             How <span style={{ background: "linear-gradient(107.25deg, #FF6B4A 0%, #FFB347 40%, #7B2FFF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Postlo</span><br />Works
           </h1>
           <p className="hero-sub-anim" style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 540, margin: "0 auto 48px" }}>

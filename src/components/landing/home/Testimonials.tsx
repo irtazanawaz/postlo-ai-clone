@@ -3,15 +3,15 @@ import Reveal from "@/components/landing/Reveal";
 
 export default function Testimonials() {
   return (
-    <section style={{ background: "#12121A", padding: "0px 24px 80px 24px" }}>
+    <section className="bg-dark2 px-6 pb-20">
       <div className="max-w-6xl mx-auto">
 
         <Reveal>
           <div className="text-center mb-14">
-            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 20 }}>
+            <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-5">
               Testimonials
             </p>
-            <h2 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: "clamp(2rem,5vw,62px)", lineHeight: "64px", textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0 }}>
+            <h2 className="text-[28px] md:text-[40px] lg:text-[62px] leading-tight lg:leading-16" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0 }}>
               CREATORS LOVE POSTLO
             </h2>
           </div>
@@ -20,8 +20,7 @@ export default function Testimonials() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {TESTIMONIALS.map(({ quote, name, role, avatarBg, avatarColor }, i) => (
             <Reveal key={name} delay={i === 0 ? 0 : i === 1 ? 100 : 200}>
-              <div className="step-card flex flex-col gap-5"
-                style={{ background: "#1c1c28", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 20, padding: "22px" }}>
+              <div className="step-card flex flex-col gap-5 bg-dark3 border border-border rounded-[20px] p-5.5">
                 <div className="flex gap-0.5">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <span key={i} style={{ color: "#ffb347", fontSize: 15 }}>★</span>
