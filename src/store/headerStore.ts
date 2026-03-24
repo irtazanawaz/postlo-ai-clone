@@ -6,6 +6,6 @@ interface HeaderStore {
 }
 
 export const useHeaderStore = create<HeaderStore>((set) => ({
-  title: "Dashboard",
+  title: "Overview",
   setTitle: (title) => set({ title }),
 }));

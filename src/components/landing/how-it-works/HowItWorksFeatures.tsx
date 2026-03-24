@@ -115,7 +115,7 @@ export default function HowItWorksFeatures() {
                 )}
               </div>
               <div style={{ order: reverse ? 1 : 2 }}>
-                <div style={{ fontFamily: "var(--font-hero)", fontSize: 80, fontWeight: 800, letterSpacing: -4, lineHeight: 1, color: "#232330", marginBottom: -10, userSelect: "none" }}>{num}</div>
+                <div style={{ fontFamily: "var(--font-hero)", fontSize: 80, fontWeight: 800, letterSpacing: -4, lineHeight: 1, color: "#232330", marginBottom: 4, userSelect: "none" }}>{num}</div>
                 <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(34,212,107,0.1)", border: "1px solid rgba(34,212,107,0.2)", color: "#22D46B", fontSize: 11, fontWeight: 600, padding: "4px 12px", borderRadius: 100, marginBottom: 12 }}>
                   <span>✓</span> {badge}
                 </div>

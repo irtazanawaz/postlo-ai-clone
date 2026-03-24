@@ -34,7 +34,7 @@ export default function HowItWorksTimeline() {
                 onMouseLeave={() => setHoveredStep(null)}
                 style={{ display: "flex", gap: 32, marginBottom: 64, position: "relative" }}>
                 <div style={{ width: 80, minWidth: 80 }}>
-                  <div style={{ width: 75, height: 75, borderRadius: "50%", border: `1px solid ${hoveredStep === num ? "#7B2FFF" : "rgba(255,255,255,0.12)"}`, background: hoveredStep === num ? "#7B2FFF" : "#1C1C28", display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.3s", zIndex: 1, position: "relative", transform: hoveredStep === num ? "scale(1.05)" : "scale(1)" }}>
+                  <div style={{ width: 75, height: 75, borderRadius: "50%", border: `1px solid ${hoveredStep === num ? "#7B2FFF" : "rgba(255,255,255,0.12)"}`, background: hoveredStep === num ? "#7B2FFF" : "#1C1C28", display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.3s", zIndex: 1, position: "relative" }}>
                     <Image src={icon} alt="" width={30} height={30} />
                   </div>
                 </div>

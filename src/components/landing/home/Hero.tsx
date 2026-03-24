@@ -100,7 +100,7 @@ export default function Hero() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4" style={{ marginBottom: 40 }}>
-          <Link href="/dashboard"
+          <Link href="/overview"
             className="btn-purple-glow text-white font-semibold transition-all hover:-translate-y-0.5 w-full sm:w-auto text-center"
             style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", padding: "15px 36px", borderRadius: 100, fontSize: 15 }}>
             Start Free — No Card Needed →

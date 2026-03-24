@@ -122,11 +122,11 @@ export const PRICING_TESTIMONIALS = [
 ];
 
 export const PRICING_FAQS = [
-  { q: "Can I switch plans at any time?",                         a: "Yes — you can upgrade or downgrade instantly from your account settings. Upgrades are prorated immediately. Downgrades take effect at the end of your current billing cycle so you get full value from your current plan." },
-  { q: "What happens when I hit the 10-post limit on Starter?",   a: "You'll get a notification when you're approaching your limit. Once reached, you can continue drafting posts but won't be able to publish until the next month or until you upgrade to Creator." },
-  { q: "Do you offer refunds?",                                   a: "We offer a full refund within 7 days of your first paid charge if you're not satisfied. After that, we don't offer prorated refunds but you can cancel at any time and retain access until the end of your billing period." },
-  { q: "Is there a discount for non-profits or students?",        a: "Yes — we offer a 50% discount for verified students and registered non-profit organizations. Contact our support team with proof and we'll set it up within 24 hours." },
-  { q: "What payment methods do you accept?",                     a: "We accept all major credit and debit cards (Visa, Mastercard, Amex), PayPal, and Apple Pay. For Agency annual plans, we also accept bank transfers. All payments are processed securely through Stripe." },
+  { question: "Can I switch plans at any time?",                         answer: "Yes — you can upgrade or downgrade instantly from your account settings. Upgrades are prorated immediately. Downgrades take effect at the end of your current billing cycle so you get full value from your current plan." },
+  { question: "What happens when I hit the 10-post limit on Starter?",   answer: "You'll get a notification when you're approaching your limit. Once reached, you can continue drafting posts but won't be able to publish until the next month or until you upgrade to Creator." },
+  { question: "Do you offer refunds?",                                   answer: "We offer a full refund within 7 days of your first paid charge if you're not satisfied. After that, we don't offer prorated refunds but you can cancel at any time and retain access until the end of your billing period." },
+  { question: "Is there a discount for non-profits or students?",        answer: "Yes — we offer a 50% discount for verified students and registered non-profit organizations. Contact our support team with proof and we'll set it up within 24 hours." },
+  { question: "What payment methods do you accept?",                     answer: "We accept all major credit and debit cards (Visa, Mastercard, Amex), PayPal, and Apple Pay. For Agency annual plans, we also accept bank transfers. All payments are processed securely through Stripe." },
 ];
 
 export const PRICING_COMPARE_ROWS: { section?: string; feature?: string; starter?: string | boolean; creator?: string | boolean; agency?: string | boolean }[] = [
@@ -251,11 +251,11 @@ export const HOW_IT_WORKS_FEATURES = [
 ];
 
 export const HOW_IT_WORKS_FAQS = [
-  { q: "Does Postlo support all content types — images, videos, reels?",        a: "Yes — Postlo supports images (JPG, PNG, GIF), videos (MP4, MOV up to 4GB), carousels/slideshows, reels, and short-form video. Each format is automatically formatted to meet each platform's specifications." },
-  { q: "Can I customize the caption per platform, or is it always the same?",   a: "Both! By default, our AI adapts your caption per platform automatically. But you can also manually edit the version for each platform individually — giving you full control when you need it." },
-  { q: "Is my social media login data safe with Postlo?",                        a: "Absolutely. We use OAuth 2.0 for all platform connections — the same system used by major apps worldwide. We never see or store your passwords. You can revoke access from your social platform settings at any time." },
-  { q: "What happens if one platform fails to publish?",                         a: "Postlo automatically retries failed publishes and notifies you immediately if a post couldn't go through. Other platforms will still publish successfully, and you'll see a clear error report with the reason and a one-click retry option." },
-  { q: "Can I connect multiple accounts for the same platform?",                 a: "Yes! On the Creator and Agency plans, you can connect multiple accounts per platform — perfect if you manage both a personal brand and a business page." },
+  { question: "Does Postlo support all content types — images, videos, reels?",        answer: "Yes — Postlo supports images (JPG, PNG, GIF), videos (MP4, MOV up to 4GB), carousels/slideshows, reels, and short-form video. Each format is automatically formatted to meet each platform's specifications." },
+  { question: "Can I customize the caption per platform, or is it always the same?",   answer: "Both! By default, our AI adapts your caption per platform automatically. But you can also manually edit the version for each platform individually — giving you full control when you need it." },
+  { question: "Is my social media login data safe with Postlo?",                       answer: "Absolutely. We use OAuth 2.0 for all platform connections — the same system used by major apps worldwide. We never see or store your passwords. You can revoke access from your social platform settings at any time." },
+  { question: "What happens if one platform fails to publish?",                        answer: "Postlo automatically retries failed publishes and notifies you immediately if a post couldn't go through. Other platforms will still publish successfully, and you'll see a clear error report with the reason and a one-click retry option." },
+  { question: "Can I connect multiple accounts for the same platform?",                answer: "Yes! On the Creator and Agency plans, you can connect multiple accounts per platform — perfect if you manage both a personal brand and a business page." },
 ];
 
 // ─── Support page ────────────────────────────────────────────────────────────
@@ -285,11 +285,11 @@ export const SUPPORT_RESPONSE_TIMES = [
 ];
 
 export const SUPPORT_FAQS = [
-  { q: "Why isn't my post publishing to Instagram?",         a: "This is usually caused by an expired access token. Go to Connected Accounts in your dashboard and click Reconnect on Instagram. You may also need to ensure your Instagram account is a Business or Creator account — personal accounts have limited API access." },
-  { q: "My video failed to upload. What are the file requirements?", a: "Postlo supports MP4 and MOV formats up to 4GB. For best results, use H.264 codec, minimum 720p resolution. If your file is valid but still failing, try a fresh upload or contact support with your ticket ID and file details." },
-  { q: "I was charged but my plan wasn't upgraded. What do I do?",   a: "This sometimes happens due to a brief payment processing delay. Wait a few minutes and refresh your account. If your plan still shows as Starter after 10 minutes, contact us via the form above with your receipt number and we'll fix it immediately." },
-  { q: "How do I cancel my subscription?",                   a: "You can cancel anytime from Settings → Billing → Cancel Subscription. You'll retain full access until the end of your current billing period. No hidden fees or penalties. We'll also send you a confirmation email once cancelled." },
-  { q: "Can I request a feature that isn't in Postlo yet?",  a: "Absolutely — and we take feature requests seriously. Use the support form above and select \"Feature Request\" as the topic. Our product team reviews all requests weekly. Highly upvoted features are prioritized in our roadmap." },
+  { question: "Why isn't my post publishing to Instagram?",          answer: "This is usually caused by an expired access token. Go to Connected Accounts in your dashboard and click Reconnect on Instagram. You may also need to ensure your Instagram account is a Business or Creator account — personal accounts have limited API access." },
+  { question: "My video failed to upload. What are the file requirements?", answer: "Postlo supports MP4 and MOV formats up to 4GB. For best results, use H.264 codec, minimum 720p resolution. If your file is valid but still failing, try a fresh upload or contact support with your ticket ID and file details." },
+  { question: "I was charged but my plan wasn't upgraded. What do I do?",   answer: "This sometimes happens due to a brief payment processing delay. Wait a few minutes and refresh your account. If your plan still shows as Starter after 10 minutes, contact us via the form above with your receipt number and we'll fix it immediately." },
+  { question: "How do I cancel my subscription?",                    answer: "You can cancel anytime from Settings → Billing → Cancel Subscription. You'll retain full access until the end of your current billing period. No hidden fees or penalties. We'll also send you a confirmation email once cancelled." },
+  { question: "Can I request a feature that isn't in Postlo yet?",   answer: "Absolutely — and we take feature requests seriously. Use the support form above and select \"Feature Request\" as the topic. Our product team reviews all requests weekly. Highly upvoted features are prioritized in our roadmap." },
 ];
 
 export const SUPPORT_TOPICS = [
