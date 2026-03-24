@@ -36,7 +36,7 @@ export default function Header() {
 
       <div className="flex items-center gap-2">
         <button
-          className="flex items-center gap-1.5 px-4 py-2 text-slate-300 cursor-pointer transition-colors hover:bg-white/5"
+          className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-slate-300 bg-[#1E1E2E] cursor-pointer transition-colors hover:bg-white/5"
           style={{ border: "1px solid rgba(255,255,255,0.1)", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 500, borderRadius: 10 }}
         >
           <Plus className="size-4" />
@@ -44,16 +44,16 @@ export default function Header() {
         </button>
 
         <button
-          className="flex items-center gap-1.5 px-4 py-2 text-white cursor-pointer transition-opacity hover:opacity-90"
+          className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-white cursor-pointer transition-opacity hover:opacity-90"
           style={{ background: "#7b2fff", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 600, borderRadius: 10 }}
         >
           <Sparkles className="size-4" />
           Generate
         </button>
 
-        <button className="relative p-2 rounded-lg text-slate-400 hover:bg-white/5 transition-colors cursor-pointer">
-          <Bell className="size-5" />
-          <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-orange-400" />
+        <button className="relative flex items-center justify-center cursor-pointer transition-colors hover:bg-white/5 shrink-0" style={{ width: 34, height: 34, background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 9 }}>
+          <Bell className="size-4" style={{ color: "#9A98AA" }} />
+          <span className="absolute top-1 right-1 size-2 rounded-full bg-[#FF6B4A]" />
         </button>
       </div>
     </header>

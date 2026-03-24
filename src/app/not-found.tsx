@@ -107,7 +107,7 @@ export default function NotFound() {
           }}>
             ← Back to Home
           </Link>
-          <Link href="/dashboard" style={{
+          <Link href="/overview" style={{
             background: "transparent",
             color: "#F0EEF8",
             padding: "14px 32px",

@@ -3,13 +3,15 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import Reveal from "@/components/landing/Reveal";
+import FileUpload from "@/components/ui/FileUpload";
 import { SUPPORT_QUICK_LINKS, SUPPORT_RESPONSE_TIMES, SUPPORT_TOPICS, timeBadge } from "@/lib/landing-constants";
 
 export default function SupportContact() {
   const [priority, setPriority] = useState("🟡 Normal");
   const [sending,  setSending]  = useState(false);
   const [sent,     setSent]     = useState(false);
-  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", topic: "", message: "" });
+  const [form, setForm]           = useState({ firstName: "", lastName: "", email: "", topic: "", message: "" });
+  const [attachments, setAttachments] = useState<File[]>([]);
 
   function handleSubmit() {
     if (!form.firstName || !form.email || !form.message) {
@@ -95,13 +97,8 @@ export default function SupportContact() {
                     style={{ width: "100%", background: "#232330", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 12, padding: "13px 16px", color: "#F0EEF8", fontFamily: "var(--font-sans)", fontSize: 14, outline: "none", resize: "vertical", minHeight: 120, lineHeight: 1.6 }} />
                 </div>
 
-                <div style={{ border: "1px dashed rgba(255,255,255,0.12)", borderRadius: 12, padding: 20, textAlign: "center", cursor: "pointer", marginBottom: 24, transition: "all 0.3s" }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "#7B2FFF"; (e.currentTarget as HTMLDivElement).style.background = "rgba(123,47,255,0.04)"; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.12)"; (e.currentTarget as HTMLDivElement).style.background = ""; }}
-                  onClick={() => toast("File picker opened — screenshots and recordings welcome")}>
-                  <div style={{ fontSize: 24, marginBottom: 8 }}>📎</div>
-                  <div style={{ fontSize: 13, color: "#9A98AA" }}>Drop files here or <span style={{ color: "#7B2FFF", fontWeight: 500 }}>click to attach</span></div>
-                  <div style={{ fontSize: 11, color: "#6B6880", marginTop: 4 }}>Screenshots, screen recordings welcome · Max 20MB</div>
+                <div style={{ marginBottom: 24 }}>
+                  <FileUpload onChange={setAttachments} />
                 </div>
 
                 <button onClick={handleSubmit} disabled={sending}

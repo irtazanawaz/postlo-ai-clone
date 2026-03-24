@@ -80,6 +80,9 @@
   }
 
   h1, h2, h3, h4, h5, h6 { @apply font-semibold tracking-tight; }
+
+  * { scrollbar-width: none; -ms-overflow-style: none; }
+  *::-webkit-scrollbar { width: 0; height: 0; display: none; }
 }
 
 /* ── Utilities ────────────────────────────────────────── */
@@ -202,9 +205,4 @@
     transform: translateY(-2px) scale(1.02);
   }
 
-  /* Scrollbar — hidden globally */
-  * { scrollbar-width: none; -ms-overflow-style: none; }
-  *::-webkit-scrollbar { display: none; }
-  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-  .scrollbar-hide::-webkit-scrollbar { display: none; }
 }

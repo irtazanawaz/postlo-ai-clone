@@ -15,6 +15,7 @@ import {
   BarChart2,
   ChevronLeft,
   ChevronRight,
+  Plus,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -26,25 +27,25 @@ const NAV_SECTIONS = [
   {
     label: "WORKSPACE",
     items: [
-      { href: "/dashboard",        label: "Overview",       icon: LayoutDashboard, badge: null     },
-      { href: "/dashboard/create", label: "Create Post",    icon: PenLine,         badge: "new" as Badge },
+      { href: "/overview",     label: "Overview",       icon: LayoutDashboard, badge: null           },
+      { href: "/create-post",  label: "Create Post",    icon: PenLine,         badge: "new" as Badge },
     ],
   },
   {
     label: "AI TOOLS",
     items: [
-      { href: "/dashboard/ai-writer",  label: "AI Post Writer",    icon: Sparkles,   badge: "ai" as Badge },
-      { href: "/dashboard/ai-image",   label: "AI Image Studio",   icon: ImageIcon,  badge: "ai" as Badge },
-      { href: "/dashboard/ai-video",   label: "AI Video Generator",icon: Film,       badge: "ai" as Badge },
-      { href: "/dashboard/ai-gallery", label: "AI Media Gallery",  icon: Images,     badge: null           },
+      { href: "/ai-writer",  label: "AI Post Writer",     icon: Sparkles,  badge: "ai" as Badge },
+      { href: "/ai-image",   label: "AI Image Studio",    icon: ImageIcon, badge: "ai" as Badge },
+      { href: "/ai-video",   label: "AI Video Generator", icon: Film,      badge: "ai" as Badge },
+      { href: "/ai-gallery", label: "AI Media Gallery",   icon: Images,    badge: null          },
     ],
   },
   {
     label: "PUBLISHING",
     items: [
-      { href: "/dashboard/schedule",  label: "Schedule",           icon: CalendarDays, badge: null },
-      { href: "/dashboard/accounts",  label: "Connected Accounts", icon: Link2,        badge: null },
-      { href: "/dashboard/analytics", label: "Analytics",          icon: BarChart2,    badge: null },
+      { href: "/schedule",  label: "Schedule",           icon: CalendarDays, badge: null },
+      { href: "/accounts",  label: "Connected Accounts", icon: Link2,        badge: null },
+      { href: "/analytics", label: "Analytics",          icon: BarChart2,    badge: null },
     ],
   },
 ];
@@ -83,7 +84,7 @@ export default function Sidebar() {
         style={{ background: "#13131f", borderColor: "rgba(255,255,255,0.05)" }}
       >
         {/* Logo */}
-        <div className="h-14 flex items-center justify-between px-4 shrink-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+        <div className="h-16 flex items-center justify-between px-4 shrink-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
           {!isCollapsed && (
             <div className="flex items-center gap-1.5">
               <Image src="/images/Logo.png" alt="Postlo" width={90} height={22} className="object-contain" />
@@ -93,13 +94,13 @@ export default function Sidebar() {
           <button
             onClick={() => { close(); toggleCollapse(); }}
             className={cn(
-              "p-1.5 rounded-lg transition-colors cursor-pointer lg:flex hidden hover:bg-white/5",
+              "p-1.5 rounded-md transition-colors cursor-pointer border border-[#FFFFFF1C] lg:flex hidden hover:bg-white/5",
               isCollapsed && "mx-auto"
             )}
             style={{ color: "#6b6880" }}
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
-            {isCollapsed ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
+            {isCollapsed ? <ChevronRight className="size-5 text-[#F0EEF8]" /> : <ChevronLeft className="size-5 text-[#F0EEF8]" />}
           </button>
           <button
             onClick={close}
@@ -152,6 +153,17 @@ export default function Sidebar() {
             </div>
           ))}
         </nav>
+
+        <div className="sm:hidden px-2.5 flex flex-col gap-2">
+          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] transition-colors hover:bg-white/5 cursor-pointer"
+            style={{ border: "1px solid rgba(255,255,255,0.1)", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 500, color: "#f0eef8" }}>
+            <Plus className="size-4" /> New Post
+          </button>
+          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] cursor-pointer transition-opacity hover:opacity-90"
+            style={{ background: "#7b2fff", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 600, color: "#fff" }}>
+            <Sparkles className="size-4" /> Generate
+          </button>
+        </div>
 
         {/* Credits + User */}
         <div className="shrink-0 p-3 flex flex-col gap-3" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
