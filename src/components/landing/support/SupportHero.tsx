@@ -5,9 +5,28 @@ export default function SupportHero() {
     <>
       <style>{`@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.3); } }`}</style>
       <section className="px-6 sm:px-16 pt-32 sm:pt-40 pb-16 sm:pb-24" style={{ textAlign: "center", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-        <div style={{ position: "absolute", width: 500, height: 500, background: "#7B2FFF", borderRadius: "50%", filter: "blur(100px)", opacity: 0.1, top: -150, left: -100 }} />
-        <div style={{ position: "absolute", width: 400, height: 400, background: "#FF6B4A", borderRadius: "50%", filter: "blur(100px)", opacity: 0.1, bottom: -100, right: -50 }} />
+         <div style={{
+        position: "absolute", width: 650, height: 650,
+        left: -120, top: -150,
+        background: "#7b2fff", opacity: 0.12,
+        filter: "blur(60px)", borderRadius: 325,
+        zIndex: 1, pointerEvents: "none",
+      }} />
+      <div style={{
+        position: "absolute", width: 500, height: 500,
+        right: -80, bottom: -100,
+        background: "#ff6b4a", opacity: 0.11,
+        filter: "blur(60px)", borderRadius: 250,
+        zIndex: 2, pointerEvents: "none",
+      }} />
+      <div style={{
+        position: "absolute",
+        left: "55%", right: "26.77%",
+        top: "40%", bottom: "30.83%",
+        background: "#2fffdc", opacity: 0.05,
+        filter: "blur(60px)", borderRadius: 175,
+        zIndex: 3, pointerEvents: "none",
+      }} />
         <Reveal>
           <div style={{ position: "relative", zIndex: 1 }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(34,212,107,0.1)", border: "1px solid rgba(34,212,107,0.2)", padding: "6px 16px", borderRadius: 100, fontSize: 12, fontWeight: 500, color: "#7AFFB8", letterSpacing: "0.5px", marginBottom: 28 }}>

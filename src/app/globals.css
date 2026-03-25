@@ -195,6 +195,20 @@
     border-color: rgba(123,47,255,0.4) !important;
   }
 
+  /* AI tool pages: col on mobile, row on desktop */
+  .ai-page-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+  @media (min-width: 1025px) {
+    .ai-page-layout {
+      flex-direction: row;
+      height: 100%;
+    }
+  }
+
   /* Platform badge hover */
   .platform-badge {
     transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
