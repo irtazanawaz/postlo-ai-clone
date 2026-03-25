@@ -17,9 +17,28 @@ export default function HowItWorksHero() {
         .live-pulse       { animation: pulse 2s infinite; }
       `}</style>
       <section className="px-6 sm:px-16 pt-32 sm:pt-40 pb-16 sm:pb-24" style={{ textAlign: "center", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-        <div className="orb-float"       style={{ position: "absolute", width: 500, height: 500, background: "#7B2FFF", borderRadius: "50%", filter: "blur(100px)", opacity: 0.12, top: -150, left: -100 }} />
-        <div className="orb-float-delay" style={{ position: "absolute", width: 400, height: 400, background: "#FF6B4A", borderRadius: "50%", filter: "blur(100px)", opacity: 0.12, bottom: -100, right: -50 }} />
+        <div style={{
+        position: "absolute", width: 650, height: 650,
+        left: -120, top: -150,
+        background: "#7b2fff", opacity: 0.12,
+        filter: "blur(60px)", borderRadius: 325,
+        zIndex: 1, pointerEvents: "none",
+      }} />
+      <div style={{
+        position: "absolute", width: 500, height: 500,
+        right: -80, bottom: -100,
+        background: "#ff6b4a", opacity: 0.11,
+        filter: "blur(60px)", borderRadius: 250,
+        zIndex: 2, pointerEvents: "none",
+      }} />
+      <div style={{
+        position: "absolute",
+        left: "55%", right: "26.77%",
+        top: "40%", bottom: "30.83%",
+        background: "#2fffdc", opacity: 0.05,
+        filter: "blur(60px)", borderRadius: 175,
+        zIndex: 3, pointerEvents: "none",
+      }} />
         <div style={{ position: "relative", zIndex: 1 }}>
           <div className="hero-badge-anim" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(123,47,255,0.12)", border: "1px solid rgba(123,47,255,0.25)", padding: "6px 16px", borderRadius: 100, fontSize: 12, fontWeight: 500, color: "#B78FFF", letterSpacing: "0.5px", marginBottom: 28 }}>
             <span className="pulse-dot" style={{ width: 6, height: 6, background: "#7B2FFF", borderRadius: "50%", display: "inline-block" }} />

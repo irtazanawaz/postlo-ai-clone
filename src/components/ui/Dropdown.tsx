@@ -1,0 +1,63 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import { ChevronDown, Check } from "lucide-react";
+
+export interface DropdownOption {
+  value: string;
+  label: string;
+}
+
+export interface DropdownProps {
+  options: DropdownOption[];
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+}
+
+export default function Dropdown({ options, value, onChange, placeholder }: DropdownProps) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  const selected = options.find(o => o.value === value);
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  return (
+    <div ref={ref} className="relative w-full">
+      <button
+        onClick={() => setOpen(p => !p)}
+        className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[11px] font-medium cursor-pointer transition-all"
+        style={{
+          background: "#252538",
+          border: `1px solid ${open ? "rgba(0,212,200,0.4)" : "rgba(255,255,255,0.07)"}`,
+          color: "#F0EEF8",
+          fontFamily: "var(--font-sans)",
+        }}>
+        <span>{selected?.label ?? placeholder ?? "Select…"}</span>
+        <ChevronDown size={14} style={{ color: "#8A88A0", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
+      </button>
+
+      {open && (
+        <div className="absolute top-full mt-1 w-full rounded-xl overflow-hidden z-50"
+          style={{ background: "#2A2A3E", border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 8px 32px rgba(0,0,0,0.45)" }}>
+          {options.map(opt => (
+            <button key={opt.value}
+              onClick={() => { onChange(opt.value); setOpen(false); }}
+              className="w-full flex items-center justify-between px-3 py-2.5 text-[13px] cursor-pointer transition-colors hover:bg-white/5"
+              style={{ fontFamily: "var(--font-sans)", color: opt.value === value ? "#B78FFF" : "#F0EEF8" }}>
+              {opt.label}
+              {opt.value === value && <Check size={13} style={{ color: "#B78FFF" }} />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

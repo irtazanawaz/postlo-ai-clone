@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Bell, Menu, Plus, Sparkles } from "lucide-react";
 import { useSidebarStore } from "@/store/sidebarStore";
 import { useHeaderStore } from "@/store/headerStore";
@@ -25,7 +26,7 @@ export default function Header() {
           <Menu className="size-5" />
         </button>
         <div>
-          <h1 style={{ fontFamily: "var(--font-hero)", fontWeight: 700, fontSize: 20, color: "#f0eef8", lineHeight: 1.2 }}>
+          <h1 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: 18, color: "#F0EEF8", lineHeight: 1.2 }}>
             {pageName}
           </h1>
           <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#6b6880", lineHeight: 1.3 }}>
@@ -35,21 +36,21 @@ export default function Header() {
       </div>
 
       <div className="flex items-center gap-2">
-        <button
+        <Link href="/create-post"
           className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-slate-300 bg-[#1E1E2E] cursor-pointer transition-colors hover:bg-white/5"
           style={{ border: "1px solid rgba(255,255,255,0.1)", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 500, borderRadius: 10 }}
         >
           <Plus className="size-4" />
           New Post
-        </button>
+        </Link>
 
-        <button
+        <Link href="/ai-image"
           className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-white cursor-pointer transition-opacity hover:opacity-90"
           style={{ background: "#7b2fff", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 600, borderRadius: 10 }}
         >
           <Sparkles className="size-4" />
           Generate
-        </button>
+        </Link>
 
         <button className="relative flex items-center justify-center cursor-pointer transition-colors hover:bg-white/5 shrink-0" style={{ width: 34, height: 34, background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 9 }}>
           <Bell className="size-4" style={{ color: "#9A98AA" }} />

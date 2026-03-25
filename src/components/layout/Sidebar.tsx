@@ -45,7 +45,6 @@ const NAV_SECTIONS = [
     items: [
       { href: "/schedule",  label: "Schedule",           icon: CalendarDays, badge: null },
       { href: "/accounts",  label: "Connected Accounts", icon: Link2,        badge: null },
-      { href: "/analytics", label: "Analytics",          icon: BarChart2,    badge: null },
     ],
   },
 ];
