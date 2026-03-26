@@ -106,6 +106,8 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, va
   const router = useRouter();
   const [isSaving, setIsSaving] = useState(false);
   const canSave = Boolean(imageUrl);
+  const isResult = canvasState === "result";
+  const shouldTopAlignResult = isResult && variations === 4;
 
   const handleSave = async () => {
     if (!imageUrl) {
@@ -134,7 +136,7 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, va
   };
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden bg-[#1E1E2E] rounded-xl border border-[#FFFFFF0F] px-4" style={{paddingBottom: '16px'}}>
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#1E1E2E] rounded-xl border border-[#FFFFFF0F] px-4" style={{ paddingBottom: "16px" }}>
       <div className="flex items-center justify-between py-3.5">
         <span style={{ fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600, color: "#f0eef8" }}>
           Canvas
@@ -145,7 +147,12 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, va
         </span>
       </div>
 
-      <div className="flex-1 rounded-xl py-2 border border-[#FFFFFF0F] flex items-center justify-center" style={{ background: "#252538" }}>
+      <div
+        className={`flex-1 min-h-0 rounded-xl py-2 border border-[#FFFFFF0F] flex justify-center overflow-auto ${
+          shouldTopAlignResult ? "items-start pt-4" : "items-center"
+        }`}
+        style={{ background: "#252538" }}
+      >
         {canvasState === "idle"    && <CanvasIdle />}
         {canvasState === "loading" && <CanvasLoading />}
         {canvasState === "result"  && <CanvasResultImage aspectRatio={aspectRatio} variations={variations} />}

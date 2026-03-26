@@ -78,7 +78,7 @@ export default function AIVideoPage() {
   return (
     <div className="ai-page-layout">
 
-      <div className="shrink-0 rounded-xl flex flex-col overflow-y-auto pb-2"
+      <div className="shrink-0 rounded-xl flex flex-col lg:max-w-75 overflow-y-auto pb-2"
         style={{ border: "1px solid #FFFFFF0F", minWidth: 280, background: "#1E1E2E" }}>
         <div className="p-5 flex flex-col gap-5">
 
