@@ -165,7 +165,7 @@ export default function AIWriterPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border overflow-hidden" style={{ background: "#1E1E2E" }}>
+          <div className="rounded-2xl border border-border pb-2" style={{ background: "#1E1E2E" }}>
             <div className="px-4 py-3.5">
               <span style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 13, color: "#F0EEF8" }}>Post Preview</span>
             </div>

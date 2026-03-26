@@ -81,11 +81,12 @@ function CanvasResult({ format, duration, prompt }: { format: VideoFormat; durat
   const title = prompt?.slice(0, 40) || "Generated video";
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full px-4" style={{ maxWidth: w + 80}}>
+    <div className="flex flex-col items-center gap-4 w-full px-4 max-h-full overflow-hidden" style={{ maxWidth: w + 80}}>
       <div className="rounded-xl flex items-center justify-center relative w-full"
         style={{
           aspectRatio: `${w} / ${h}`,
           maxWidth: w,
+          maxHeight: "calc(100% - 80px)",
           background: "linear-gradient(135deg, #0d1b4b 0%, #1e1b69 50%, #0a1832 100%)",
           border: "1px solid rgba(255,255,255,0.09)",
           boxShadow: "0 4px 32px rgba(59,139,255,0.2)",
@@ -146,14 +147,14 @@ export default function VideoCanvas({ canvasState, onRegenerate, format, duratio
         </span>
       </div>
 
-      <div className="flex-1 rounded-xl border border-[#FFFFFF0F] flex items-center justify-center py-2" style={{ background: "#252538", paddingBottom: 16 }}>
+      <div className="flex-1 min-h-0 overflow-hidden rounded-xl border border-[#FFFFFF0F] flex items-center justify-center py-2" style={{ background: "#252538", marginBottom: 16 }}>
         {canvasState === "idle" && <CanvasIdle />}
         {canvasState === "loading" && <CanvasLoading />}
         {canvasState === "result" && <CanvasResult format={format} duration={duration} prompt={prompt} />}
       </div>
 
       {canvasState === "result" && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center justify-center gap-2.5 py-4">
+        <div className="shrink-0 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center justify-center gap-2.5 py-4">
           <button onClick={onRegenerate}
             className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
             style={{ fontFamily: "var(--font-sans)", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "#7A7890" }}>
