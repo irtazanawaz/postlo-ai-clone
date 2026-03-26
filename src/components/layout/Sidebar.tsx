@@ -2,22 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState, useRef, useEffect } from "react";
 import {
-  LayoutDashboard,
-  PenLine,
-  Sparkles,
-  ImageIcon,
-  Film,
-  Images,
-  CalendarDays,
-  Link2,
-  BarChart2,
-  ChevronLeft,
-  ChevronRight,
-  Plus,
-  X,
+  LayoutDashboard, PenLine, Sparkles, ImageIcon, Film, Images,
+  CalendarDays, Link2, ChevronLeft, ChevronRight, ChevronUp,
+  Plus, X, Settings, LogOut,
 } from "lucide-react";
+import { useClerk, useUser } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
 import { useSidebarStore } from "@/store/sidebarStore";
 
@@ -27,8 +19,8 @@ const NAV_SECTIONS = [
   {
     label: "WORKSPACE",
     items: [
-      { href: "/overview",     label: "Overview",       icon: LayoutDashboard, badge: null           },
-      { href: "/create-post",  label: "Create Post",    icon: PenLine,         badge: "new" as Badge },
+      { href: "/overview",    label: "Overview",    icon: LayoutDashboard, badge: null           },
+      { href: "/create-post", label: "Create Post", icon: PenLine,         badge: "new" as Badge },
     ],
   },
   {
@@ -52,15 +44,34 @@ const NAV_SECTIONS = [
 function BadgePill({ type }: { type: Badge }) {
   if (!type) return null;
   if (type === "new")
-    return <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full" style={{ background: "rgba(34,212,107,0.15)", color: "#22D46B" }}>New</span>;
+    return <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#22D46B]/15 text-[#22D46B]">New</span>;
   if (type === "ai")
-    return <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full" style={{ background: "rgba(123,47,255,0.2)", color: "#B78FFF" }}>AI</span>;
+    return <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#7B2FFF]/20 text-[#B78FFF]">AI</span>;
   return null;
 }
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router   = useRouter();
   const { isOpen, isCollapsed, close, toggleCollapse } = useSidebarStore();
+  const { signOut } = useClerk();
+  const { user }    = useUser();
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onOutsideClick(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node))
+        setMenuOpen(false);
+    }
+    document.addEventListener("mousedown", onOutsideClick);
+    return () => document.removeEventListener("mousedown", onOutsideClick);
+  }, []);
+
+  const initials    = user?.firstName?.[0] ?? user?.emailAddresses?.[0]?.emailAddress?.[0]?.toUpperCase() ?? "U";
+  const displayName = user?.fullName ?? user?.emailAddresses?.[0]?.emailAddress ?? "User";
+  const role        = (user?.publicMetadata?.role as string) ?? "Owner";
 
   return (
     <>
@@ -74,38 +85,34 @@ export default function Sidebar() {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-30 flex flex-col border-r",
+          "fixed inset-y-0 left-0 z-30 flex flex-col border-r border-white/5 bg-surface-900",
           "transition-all duration-300 ease-in-out",
           "lg:static lg:z-auto lg:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full",
           isCollapsed ? "lg:w-16" : "w-60 lg:w-60"
         )}
-        style={{ background: "#13131f", borderColor: "rgba(255,255,255,0.05)" }}
       >
         {/* Logo */}
-        <div className="h-16 flex items-center justify-between px-4 shrink-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+        <div className="h-16 flex items-center justify-between px-4 shrink-0 border-b border-white/5">
           {!isCollapsed && (
             <div className="flex items-center gap-1.5">
               <Image src="/images/Logo.png" alt="Postlo" width={90} height={22} className="object-contain" />
-              <span className="size-1.5 rounded-full" style={{ background: "#22D46B", boxShadow: "0 0 6px #22D46B" }} />
+              <span className="size-1.5 rounded-full bg-[#22D46B] shadow-[0_0_6px_#22D46B]" />
             </div>
           )}
           <button
             onClick={() => { close(); toggleCollapse(); }}
             className={cn(
-              "p-1.5 rounded-md transition-colors cursor-pointer border border-[#FFFFFF1C] lg:flex hidden hover:bg-white/5",
+              "p-1.5 rounded-md transition-colors cursor-pointer border border-white/10 lg:flex hidden hover:bg-white/5 text-muted",
               isCollapsed && "mx-auto"
             )}
-            style={{ color: "#6b6880" }}
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
-            {isCollapsed ? <ChevronRight className="size-5 text-[#F0EEF8]" /> : <ChevronLeft className="size-5 text-[#F0EEF8]" />}
+            {isCollapsed
+              ? <ChevronRight className="size-5 text-[#F0EEF8]" />
+              : <ChevronLeft  className="size-5 text-[#F0EEF8]" />}
           </button>
-          <button
-            onClick={close}
-            className="p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer lg:hidden"
-            style={{ color: "#6b6880" }}
-          >
+          <button onClick={close} className="p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer lg:hidden text-muted">
             <X className="size-4" />
           </button>
         </div>
@@ -115,7 +122,7 @@ export default function Sidebar() {
           {NAV_SECTIONS.map(({ label, items }) => (
             <div key={label}>
               {!isCollapsed && (
-                <p className="px-2 mb-1.5 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "#6b6880", fontFamily: "var(--font-sans)" }}>
+                <p className="px-2 mb-1.5 text-[10px] font-semibold tracking-[1.5px] text-muted">
                   {label}
                 </p>
               )}
@@ -129,19 +136,18 @@ export default function Sidebar() {
                       onClick={close}
                       title={isCollapsed ? itemLabel : undefined}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors text-[13px]",
-                        active ? "font-medium" : "font-normal hover:bg-white/5",
+                        "flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors text-[13px] border",
+                        active
+                          ? "bg-[#7B2FFF]/15 border-[#7B2FFF]/20 text-[#F0EEF8] font-medium"
+                          : "border-transparent text-[#8A88A0] font-normal hover:bg-white/5",
                         isCollapsed && "lg:justify-center lg:px-0"
                       )}
-                      style={{
-                        background: active ? "rgba(123,47,255,0.15)" : undefined,
-                        border: active ? "1px solid rgba(123,47,255,0.2)" : "1px solid transparent",
-                        color: active ? "#F0EEF8" : "#8A88A0",
-                        fontFamily: "var(--font-sans)",
-                      }}
                     >
-                      <Icon className="size-4 shrink-0" style={{ color: active ? "#F0EEF8" : "#8A88A0" }} />
-                      <span className={cn("flex-1 flex items-center justify-between whitespace-nowrap overflow-hidden transition-all duration-200", isCollapsed ? "lg:hidden lg:w-0" : "w-auto")}>
+                      <Icon className={cn("size-4 shrink-0", active ? "text-[#F0EEF8]" : "text-[#8A88A0]")} />
+                      <span className={cn(
+                        "flex-1 flex items-center justify-between whitespace-nowrap overflow-hidden transition-all duration-200",
+                        isCollapsed ? "lg:hidden lg:w-0" : "w-auto"
+                      )}>
                         {itemLabel}
                         <BadgePill type={badge} />
                       </span>
@@ -154,40 +160,76 @@ export default function Sidebar() {
         </nav>
 
         <div className="sm:hidden px-2.5 flex flex-col gap-2">
-          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] transition-colors hover:bg-white/5 cursor-pointer"
-            style={{ border: "1px solid rgba(255,255,255,0.1)", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 500, color: "#f0eef8" }}>
+          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] transition-colors hover:bg-white/5 cursor-pointer border border-white/10 text-[13px] font-medium text-off-white">
             <Plus className="size-4" /> New Post
           </button>
-          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] cursor-pointer transition-opacity hover:opacity-90"
-            style={{ background: "#7b2fff", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 600, color: "#fff" }}>
+          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] cursor-pointer transition-opacity hover:opacity-90 bg-purple text-[13px] font-semibold text-white">
             <Sparkles className="size-4" /> Generate
           </button>
         </div>
 
-        {/* Credits + User */}
-        <div className="shrink-0 p-3 flex flex-col gap-3" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+        <div ref={menuRef} className="shrink-0 p-3 flex flex-col gap-3 border-t border-white/5">
+
           {!isCollapsed && (
             <div>
-              <div className="flex items-center justify-between mb-1.5 px-1">
-                <div className="flex items-center gap-1" style={{ color: "#9a98aa", fontSize: 11, fontFamily: "var(--font-sans)" }}>
+              <div className="flex items-center justify-between mb-1.5 px-1 text-[11px] text-muted2">
+                <div className="flex items-center gap-1">
                   <span>🎬</span>
                   <span>Video Credits</span>
                 </div>
-                <span style={{ fontSize: 11, color: "#9a98aa", fontFamily: "var(--font-sans)" }}>31/50</span>
+                <span>31/50</span>
               </div>
-              <div className="h-1 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.06)" }}>
-                <div className="h-full rounded-full" style={{ width: "62%", background: "linear-gradient(90deg,#22D46B,#00C8FF)" }} />
+              <div className="h-1 rounded-full overflow-hidden bg-white/6">
+                <div className="h-full w-[62%] rounded-full bg-linear-to-r from-[#22D46B] to-[#00C8FF]" />
               </div>
             </div>
           )}
+          <div className="bg-[#161622] border border-[#FFFFFF0F] cursor-pointer rounded-lg p-1">
+            <button
+              onClick={() => setMenuOpen(v => !v)}
+              className={cn("flex items-center gap-2.5 px-1 w-full transition-colors py-1", isCollapsed && "lg:justify-center lg:px-0")}
+            >
+              <div className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 bg-linear-to-br from-[#7B2FFF] to-[#FF6B4A]">
+                {initials}
+              </div>
+              <div className={cn("flex-1 min-w-0 text-left transition-all duration-200", isCollapsed ? "lg:hidden" : "block")}>
+                <p className="text-xs font-semibold text-off-white">{displayName}</p>
+                <p className="text-[10px] text-[#00D4C8]">{role}</p>
+              </div>
+              {!isCollapsed && (
+                <ChevronUp
+                  size={14}
+                  style={{
+                    color: "#8A88A0",
+                    transform: menuOpen ? "rotate(0deg)" : "rotate(180deg)",
+                    transition: "transform 0.25s ease",
+                    flexShrink: 0,
+                  }}
+                />
+              )}
+            </button>
 
-          <div className={cn("flex items-center gap-2.5 px-1", isCollapsed && "lg:justify-center lg:px-0")}>
-            <div className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style={{ background: "linear-gradient(135deg,#7B2FFF,#FF6B4A)" }}>
-              S
-            </div>
-            <div className={cn("flex-1 min-w-0 transition-all duration-200", isCollapsed ? "lg:hidden" : "block")}>
-              <p style={{ fontSize: 12, fontWeight: 600, color: "#f0eef8", fontFamily: "var(--font-sans)" }}>Sara Mitchell</p>
-              <p style={{ fontSize: 10, color: "#6b6880", fontFamily: "var(--font-sans)" }}>Creator Plan</p>
+            <div
+              className="flex flex-col gap-2 overflow-hidden"
+              style={{
+                maxHeight: menuOpen ? 120 : 0,
+                opacity: menuOpen ? 1 : 0,
+                transition: "max-height 0.25s ease, opacity 0.2s ease",
+              }}>
+              <button
+                onClick={() => { setMenuOpen(false); router.push("/settings"); }}
+                className="group flex items-center gap-3 px-4 py-3 rounded-lg text-[#8A88A0] hover:text-[#FFFFFF] hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]">
+                <Settings size={20} className="text-[#8A88A0] group-hover:text-[#FFFFFF]" />
+                Settings
+              </button>
+              <button
+                onClick={() => signOut(() => router.push("/sign-in"))}
+                className="group flex items-center gap-3 px-4 py-3 rounded-lg text-[#8A88A0] hover:text-white hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer"
+                style={{ fontFamily: "var(--font-sans)", fontSize: 13 }}
+              >
+                <LogOut size={20} className="text-[#8A88A0] group-hover:text-white" />
+                Logout
+              </button>
             </div>
           </div>
         </div>
