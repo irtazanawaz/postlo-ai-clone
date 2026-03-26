@@ -81,7 +81,7 @@ function CanvasResult({ format, duration, prompt }: { format: VideoFormat; durat
   const title = prompt?.slice(0, 40) || "Generated video";
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full px-4" style={{ maxWidth: w + 80 }}>
+    <div className="flex flex-col items-center gap-4 w-full px-4" style={{ maxWidth: w + 80}}>
       <div className="rounded-xl flex items-center justify-center relative w-full"
         style={{
           aspectRatio: `${w} / ${h}`,
@@ -146,7 +146,7 @@ export default function VideoCanvas({ canvasState, onRegenerate, format, duratio
         </span>
       </div>
 
-      <div className="flex-1 rounded-xl border border-[#FFFFFF0F] flex items-center justify-center py-2" style={{ background: "#252538" }}>
+      <div className="flex-1 rounded-xl border border-[#FFFFFF0F] flex items-center justify-center py-2" style={{ background: "#252538", paddingBottom: 16 }}>
         {canvasState === "idle" && <CanvasIdle />}
         {canvasState === "loading" && <CanvasLoading />}
         {canvasState === "result" && <CanvasResult format={format} duration={duration} prompt={prompt} />}
