@@ -17,7 +17,7 @@ export default function SupportCta() {
           <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", marginBottom: 44 }}>Our support team is real humans who care about making your experience great. No bots, no scripts.</p>
           <div className="flex gap-3.5 justify-center flex-wrap">
             <a onClick={scrollToForm} href="#contact-form" className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-white no-underline cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(123,47,255,0.45)]" style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)" }}>Send a Message →</a>
-            <a href="#pricing" className="inline-block py-4 px-9 rounded-full text-[15px] font-medium text-off-white no-underline border border-border bg-transparent transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/6 hover:border-white/20">View Pricing</a>
+            <a href="/pricing" className="inline-block py-4 px-9 rounded-full text-[15px] font-medium text-off-white no-underline border border-border bg-transparent transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/6 hover:border-white/20">View Pricing</a>
           </div>
         </div>
       </Reveal>
