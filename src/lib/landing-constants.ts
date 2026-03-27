@@ -53,7 +53,7 @@ export const FEATURES = [
   { icon: "/icons/🎬.png",           badge: FEATURE_BADGES.ai,     title: "AI Video Generator",    description: "Describe your video, pick style and duration — Postlo generates it ready for Reels, TikTok or Shorts." },
   { icon: "/icons/🖼️.png",           badge: FEATURE_BADGES.all,    title: "Media Gallery",         description: "A personal library for all your AI-generated and uploaded images & videos. Organise, reuse and post directly." },
   { icon: "/icons/📅.png",           badge: FEATURE_BADGES.agency, title: "Smart Scheduling",      description: "AI picks the optimal posting time per platform based on when your specific audience is most active." },
-  { icon: "/icons/✨.png",           badge: FEATURE_BADGES.ai,     title: "Caption Optimizer",     description: "Your caption auto-adapts tone, length and hashtags per platform so every post feels native and organic." },
+  { icon: "/icons/🤖.png",           badge: FEATURE_BADGES.ai,     title: "Caption Optimizer",     description: "Your caption auto-adapts tone, length and hashtags per platform so every post feels native and organic." },
   { icon: "/icons/📊.png",           badge: FEATURE_BADGES.agency, title: "Unified Analytics",     description: "All your cross-platform performance in one clean dashboard — likes, reach, saves and engagement at a glance." },
   { icon: "/icons/🔗.png",           badge: FEATURE_BADGES.all,    title: "7 Platforms",           description: "Instagram, TikTok, Twitter/X, Facebook, LinkedIn, YouTube, Pinterest — more being added every month." },
 ];
@@ -245,7 +245,7 @@ export const HOW_IT_WORKS_FEATURES = [
     badge: "AI Powered · Creator Plan", badgeColor: "teal",
     title: "Post at the perfect moment, every time",
     desc: "Postlo's Smart Schedule analyzes your audience's activity patterns and automatically posts when they're most likely to engage — separately for each platform.",
-    bullets: ["AI-optimized posting windows per platform", "Visual drag-and-drop calendar", "Bulk schedule weeks in advance", "Timezone-aware per platform", "Best time suggestions based on your data"],
+    bullets: ["Per-platform optimal time detection", "Visual drag-and-drop calendar", "Bulk schedule weeks in advance", "Timezone-aware per platform"],
   },
 ];
 
