@@ -311,10 +311,24 @@ export const timeBadge = (type: string) => {
 
 // ─── Footer ──────────────────────────────────────────────────────────────────
 
-export const FOOTER_NAV: Record<string, string[]> = {
-  Product: ["How It Works", "AI Studio", "Media Gallery", "Changelog"],
-  Pricing: ["Plans", "For Agencies", "AI Add-ons"],
-  Company: ["About", "Support", "Privacy", "Terms"],
+export const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
+  Product: [
+    { label: "How It Works",  href: "/how-it-works" },
+    { label: "AI Studio",     href: "/ai-image"     },
+    { label: "Media Gallery", href: "/ai-gallery"   },
+    { label: "Changelog",     href: "#"             },
+  ],
+  Pricing: [
+    { label: "Plans",        href: "/pricing" },
+    { label: "For Agencies", href: "/pricing" },
+    { label: "AI Add-ons",   href: "/pricing" },
+  ],
+  Company: [
+    { label: "About",   href: "#"        },
+    { label: "Support", href: "/support" },
+    { label: "Privacy", href: "#"        },
+    { label: "Terms",   href: "#"        },
+  ],
 };
 
 export const FOOTER_SOCIALS = [
