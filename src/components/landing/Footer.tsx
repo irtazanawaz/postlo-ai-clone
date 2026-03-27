@@ -26,11 +26,11 @@ export default function Footer() {
                 </p>
                 <ul style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                   {items.map(item => (
-                    <li key={item}>
-                      <a href="#" className="transition-colors hover:text-white"
+                    <li key={item.label}>
+                      <Link href={item.href} className="transition-colors hover:text-white"
                         style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 13, lineHeight: "17px", color: "#9a98aa" }}>
-                        {item}
-                      </a>
+                        {item.label}
+                      </Link>
                     </li>
                   ))}
                 </ul>
