@@ -250,11 +250,11 @@ export const HOW_IT_WORKS_FEATURES = [
 ];
 
 export const HOW_IT_WORKS_FAQS = [
-  { question: "Does Postlo support all content types — images, videos, reels?",        answer: "Yes — Postlo supports images (JPG, PNG, GIF), videos (MP4, MOV up to 4GB), carousels/slideshows, reels, and short-form video. Each format is automatically formatted to meet each platform's specifications." },
-  { question: "Can I customize the caption per platform, or is it always the same?",   answer: "Both! By default, our AI adapts your caption per platform automatically. But you can also manually edit the version for each platform individually — giving you full control when you need it." },
-  { question: "Is my social media login data safe with Postlo?",                       answer: "Absolutely. We use OAuth 2.0 for all platform connections — the same system used by major apps worldwide. We never see or store your passwords. You can revoke access from your social platform settings at any time." },
-  { question: "What happens if one platform fails to publish?",                        answer: "Postlo automatically retries failed publishes and notifies you immediately if a post couldn't go through. Other platforms will still publish successfully, and you'll see a clear error report with the reason and a one-click retry option." },
-  { question: "Can I connect multiple accounts for the same platform?",                answer: "Yes! On the Creator and Agency plans, you can connect multiple accounts per platform — perfect if you manage both a personal brand and a business page." },
+  { question: "What AI models power the Post Writer and Image Generator?",             answer: "The AI Post Writer uses GPT-4 (OpenAI) and Claude (Anthropic) depending on context. The Image Generator uses DALL·E 3 and Stable Diffusion. The Video Generator uses Runway and Sora. We continually update to the latest models as they improve." },
+  { question: "Can I edit AI-generated content before posting?",                       answer: "Absolutely. Every AI-generated caption, image or video can be fully edited before publishing. Think of the AI output as a high-quality starting point — you always have final control over what goes live." },
+  { question: "Where are my AI-generated images and videos stored?",                   answer: "All generated assets are automatically saved to your personal Media Gallery inside Postlo. You can access, reuse, or delete them at any time. Nothing is lost between sessions." },
+  { question: "Does Postlo support all content types — images, videos, reels?",        answer: "Yes — Postlo supports images (JPG, PNG, GIF), videos (MP4, MOV up to 4GB), carousels/slideshows, reels, and short-form video. Each format is automatically sized to meet each platform's specifications." },
+  { question: "Is the AI Studio available on all plans?",                              answer: "The AI Studio (Post Writer, Image Generator, Video Generator) is available on paid plans — Creator and Agency. Starter plan users get access to the manual post composer and basic scheduling. You can upgrade anytime from your account settings." },
 ];
 
 // ─── Support page ────────────────────────────────────────────────────────────
