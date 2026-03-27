@@ -1,6 +1,10 @@
 "use client";
 
+import { useAuth } from "@clerk/nextjs";
+
 export default function HowItWorksCta() {
+  const { isSignedIn } = useAuth();
+  const ctaHref = isSignedIn ? "/overview" : "/sign-in";
   return (
     <section className="px-6 sm:px-16 py-20 sm:py-28 text-center relative overflow-hidden">
       <div className="orb-float absolute w-175 h-175 bg-purple rounded-full blur-[100px] opacity-[0.08] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
@@ -12,7 +16,7 @@ export default function HowItWorksCta() {
           everywhere.</h2>
         <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", marginBottom: 44 }}>Join 2,400+ creators who post smarter with Postlo.ai. Free to start, no credit card needed.</p>
         <div className="flex gap-3.5 justify-center flex-wrap">
-          <a href="/sign-in"
+          <a href={ctaHref}
             className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-white no-underline transition-all duration-300" style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)" }}
             onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)"; (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 20px 60px rgba(123,47,255,0.4)"; }}
             onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.transform = ""; (e.currentTarget as HTMLAnchorElement).style.boxShadow = ""; }}>

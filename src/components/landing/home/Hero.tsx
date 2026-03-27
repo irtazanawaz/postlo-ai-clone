@@ -6,8 +6,11 @@ import toast from "react-hot-toast";
 import { HERO_PLATFORMS, HERO_TABS, HERO_AI_TOOLS } from "@/lib/landing-constants";
 import { TabSwitcher } from "@/components/ui";
 import Reveal from "@/components/landing/Reveal";
+import { useAuth } from "@clerk/nextjs";
 
 export default function Hero() {
+  const { isSignedIn } = useAuth();
+  const ctaHref = isSignedIn ? "/overview" : "/sign-in";
   const [activeTab, setActiveTab]           = useState<"composer" | "studio">("composer");
   const [activeTool, setActiveTool]         = useState(HERO_AI_TOOLS[0].label);
   const [prompt, setPrompt]                 = useState("");
@@ -100,7 +103,7 @@ export default function Hero() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4" style={{ marginBottom: 40 }}>
-          <Link href="/sign-in"
+          <Link href={ctaHref}
             className="btn-purple-glow text-white font-semibold transition-all hover:-translate-y-0.5 w-full sm:w-auto text-center"
             style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", padding: "15px 36px", borderRadius: 100, fontSize: 15 }}>
             Start Free — No Card Needed →

@@ -7,11 +7,15 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS, AI_STUDIO_NAV_STYLE } from "@/lib/landing-constants";
+import { useAuth } from "@clerk/nextjs";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const { isSignedIn } = useAuth();
+
+  const ctaHref = isSignedIn ? "/overview" : "/sign-in";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -58,7 +62,7 @@ export default function Navbar() {
             className={cn("text-[14px] font-medium whitespace-nowrap transition-colors hover:text-white cursor-pointer", pathname === "/support" ? "text-white" : "text-muted2")}>
             Support
           </Link>
-          <Link href="/sign-in"
+          <Link href={ctaHref}
             className="btn-purple-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95 cursor-pointer"
             style={{ background: "#7b2fff" }}>
             Start Free →
@@ -105,7 +109,7 @@ export default function Navbar() {
             className={cn("text-[15px] font-medium py-1 transition-colors hover:text-white cursor-pointer text-center w-full", pathname === "/support" ? "text-white" : "text-muted2")}>
             Support
           </Link>
-          <Link href="/sign-in" onClick={closeMobile}
+          <Link href={ctaHref} onClick={closeMobile}
             className="px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold mt-1 cursor-pointer"
             style={{ background: "#7b2fff" }}>
             Start Free →

@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import Reveal from "@/components/landing/Reveal";
+import { useAuth } from "@clerk/nextjs";
 
 export default function CTA() {
+  const { isSignedIn } = useAuth();
+  const ctaHref = isSignedIn ? "/overview" : "/sign-in";
   return (
     <section className="relative overflow-hidden" style={{ background: "#0f0f0f", padding: "80px 24px" }}>
 
@@ -28,7 +33,7 @@ export default function CTA() {
             Join 2,400+ creators who use Postlo to create more in less time. Start free, no credit card required.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/sign-in"
+            <Link href={ctaHref}
               className="btn-purple-glow text-white font-semibold w-full sm:w-auto text-center"
               style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", padding: "15px 36px", borderRadius: 100, fontFamily: "var(--font-sans)", fontSize: 15 }}>
               Start for Free →
