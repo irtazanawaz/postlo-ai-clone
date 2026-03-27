@@ -28,7 +28,7 @@ export default function CTA() {
             Join 2,400+ creators who use Postlo to create more in less time. Start free, no credit card required.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/overview"
+            <Link href="/sign-in"
               className="btn-purple-glow text-white font-semibold w-full sm:w-auto text-center"
               style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", padding: "15px 36px", borderRadius: 100, fontFamily: "var(--font-sans)", fontSize: 15 }}>
               Start for Free →

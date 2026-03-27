@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Afacad } from "next/font/google";
 import { Toaster } from "react-hot-toast";
+import { ClerkProvider } from "@clerk/nextjs";
 import CustomCursor from "@/components/landing/CustomCursor";
 import "./globals.css";
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
+    <ClerkProvider>
     <html lang="en" suppressHydrationWarning>
       <body className={`${dmSans.variable} ${afacad.variable} antialiased`} suppressHydrationWarning>
         <CustomCursor />
@@ -36,5 +38,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </body>
     </html>
+    </ClerkProvider>
   );
 }

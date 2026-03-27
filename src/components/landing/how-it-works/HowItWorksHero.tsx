@@ -51,7 +51,7 @@ export default function HowItWorksHero() {
             From connecting your first account to reaching millions — here&apos;s exactly how Postlo turns one post into everywhere.
           </p>
           <div className="hero-btns-anim" style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="/overview"
+            <a href="/sign-in"
               style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)", color: "white", padding: "16px 36px", borderRadius: 100, fontSize: 15, fontWeight: 600, textDecoration: "none", display: "inline-block", fontFamily: "var(--font-sans)", transition: "all 0.3s" }}
               onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)"; (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 20px 60px rgba(123,47,255,0.4)"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.transform = ""; (e.currentTarget as HTMLAnchorElement).style.boxShadow = ""; }}>

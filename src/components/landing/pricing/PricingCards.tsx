@@ -35,11 +35,11 @@ export default function PricingCards({ yearly }: PricingCardsProps) {
                 </li>
               ))}
             </ul>
-            <button className="w-full p-3.75 rounded-[14px] font-semibold text-sm cursor-pointer bg-transparent border border-white/12 text-off-white transition-all duration-300"
-              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.06)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "transparent"; }}>
+            <a href="/sign-up" className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer bg-transparent border border-white/12 text-off-white transition-all duration-300 no-underline"
+              onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.06)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
               Get Started Free
-            </button>
+            </a>
           </div></Reveal>
 
           <Reveal delay={100}><div className="lg:scale-[1.03] border border-purple/40 rounded-[28px] py-10 px-9 relative transition-all duration-300" style={{ background: "linear-gradient(160deg,rgba(123,47,255,0.14) 0%,rgba(255,107,74,0.07) 100%)" }}
@@ -69,11 +69,11 @@ export default function PricingCards({ yearly }: PricingCardsProps) {
                 </li>
               ))}
             </ul>
-            <button className="w-full p-3.75 rounded-[14px] font-semibold text-sm cursor-pointer border-0 text-white transition-all duration-300" style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)" }}
-              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 12px 40px rgba(123,47,255,0.45)"; (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-1px)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.boxShadow = ""; (e.currentTarget as HTMLButtonElement).style.transform = ""; }}>
+            <a href="/sign-up" className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer border-0 text-white transition-all duration-300 no-underline" style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 12px 40px rgba(123,47,255,0.45)"; (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-1px)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.boxShadow = ""; (e.currentTarget as HTMLAnchorElement).style.transform = ""; }}>
               Start 14-Day Free Trial →
-            </button>
+            </a>
           </div></Reveal>
 
           <Reveal delay={200}><div className="bg-dark3 border border-border rounded-[28px] py-10 px-9 relative transition-all duration-300"
@@ -99,11 +99,11 @@ export default function PricingCards({ yearly }: PricingCardsProps) {
                 </li>
               ))}
             </ul>
-            <button className="w-full p-3.75 rounded-[14px] font-semibold text-sm cursor-pointer bg-transparent border border-white/12 text-off-white transition-all duration-300"
-              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.06)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "transparent"; }}>
+            <a href="/support" className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer bg-transparent border border-white/12 text-off-white transition-all duration-300 no-underline"
+              onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.06)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
               Contact Sales →
-            </button>
+            </a>
           </div></Reveal>
         </div>
 
