@@ -20,7 +20,7 @@ export default function HowItWorksCta() {
             className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-white no-underline transition-all duration-300" style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)" }}
             onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)"; (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 20px 60px rgba(123,47,255,0.4)"; }}
             onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.transform = ""; (e.currentTarget as HTMLAnchorElement).style.boxShadow = ""; }}>
-            Start Free — No Card Needed →
+            Start Free →
           </a>
           <a href="/pricing"
             className="inline-block py-4 px-9 rounded-full text-[15px] font-medium text-off-white no-underline border border-border bg-transparent transition-all duration-300"

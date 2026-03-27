@@ -5,8 +5,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import {
-  ChevronLeft, ChevronRight, ChevronUp,
-  Plus, X, Settings, LogOut,
+  ChevronLeft, ChevronRight, ChevronUp, X, Settings, LogOut,
 } from "lucide-react";
 import { useClerk, useUser } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
