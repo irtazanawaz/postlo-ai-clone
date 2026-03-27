@@ -15,7 +15,7 @@ export const TitleBar = ({ label, icon, gradient }: TitleBarProps) => (
     <div className="flex items-center justify-between" style={{ padding: "10px 14px", background: "#1e1e2c", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
       <div className="flex items-center gap-2">
         <Image src={icon} alt="" width={16} height={16} />
-        <span style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: 12, color: "#f0eef8" }}>{label}</span>
+        <span style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: 12, color: "#9A98AA" }}>{label}</span>
       </div>
       <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#28C840", display: "inline-block", boxShadow: "0 0 6px #28C840" }} />
     </div>
@@ -25,24 +25,31 @@ export const TitleBar = ({ label, icon, gradient }: TitleBarProps) => (
 export const mockupShell: React.CSSProperties = { background: "#1c1c28", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, overflow: "hidden" };
 
 const CAPTIONS = [
-  "🔥 POV: You're living inside my creative chaos today. New series drops this week — the one I've been scared to make. Drop a 🎬 if you're in!",
+  `🚀 Stop waiting for the "perfect time." My new productivity tutorial shows exactly how I went from 0 to 90K followers — using just 2 hours a day. Watch it before your competitors do. Link in bio 👇`,
   "✨ Behind every great video is 10 hours of chaos you never see. New series incoming — it's raw, it's real, it's everything. 👀",
   "🎬 The series I've been building for months is finally here. Behind-the-scenes, no filter. Tag someone who needs to see this.",
 ];
 
+const PLATFORM_PILLS = [
+  { key: "📸 Instagram", icon: "/icons/📸.png", label: "Instagram" },
+  { key: "🎵 TikTok",    icon: "/icons/🎵.png", label: "TikTok"    },
+  { key: "💼 LinkedIn",  icon: "/icons/💼.png", label: "LinkedIn"  },
+  { key: "𝕏 Twitter",   icon: null,             label: "X Twitter" },
+];
+
 export const PostWriterMockup = () => {
-  const [idea, setIdea]             = useState("Behind-the-scenes day as a creator, launching new video series...");
+  const [idea, setIdea]             = useState(`"Write a post about my new productivity tutorial — make it engaging and motivating for aspiring creators"`);
   const [captionIdx, setCaptionIdx] = useState(0);
-  const [platforms, setPlatforms]   = useState(new Set(["📸 Insta", "🎵 TikTok", "💼 LinkedIn"]));
+  const [platforms, setPlatforms]   = useState(new Set(["📸 Instagram", "🎵 TikTok", "💼 LinkedIn"]));
 
   const togglePlatform = (p: string) => setPlatforms(prev => { const n = new Set(prev); n.has(p) ? n.delete(p) : n.add(p); return n; });
 
   return (
-    <div style={mockupShell}>
+    <div style={{ ...mockupShell, background: "#13131e", border: "1px solid rgba(255,255,255,0.08)" }}>
       <TitleBar label="AI Post Writer" icon="/icons/post-icon.png" gradient="linear-gradient(90deg,#7B2FFF 0%,#B78FFF 100%)" />
       <div className="p-4 space-y-3">
-        <div style={{ background: "#232330", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10, padding: "10px 12px" }}>
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#6b6880", marginBottom: 6, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 600 }}>Your Idea</p>
+        <div style={{ background: "#1c1c2a", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 10, padding: "10px 12px" }}>
+          <p style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#7B2FFF", marginBottom: 6, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 700 }}>Your Prompt</p>
           <textarea
             value={idea}
             onChange={e => setIdea(e.target.value)}
@@ -51,42 +58,47 @@ export const PostWriterMockup = () => {
             style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#9a98aa", lineHeight: 1.6 }}
           />
         </div>
-        <div style={{ background: "rgba(123,47,255,0.1)", border: "1px solid rgba(123,47,255,0.25)", borderRadius: 10, padding: "10px 12px" }}>
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#a78bfa", marginBottom: 6, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 600 }}>✦ Generated Caption</p>
+        <div style={{ background: "#232330", border: "1px solid #7B2FFF40", borderRadius: 10, padding: "10px 12px" }}>
+          <div className="flex items-center gap-1.5 mb-2">
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#22d46b", display: "inline-block", boxShadow: "0 0 5px #22d46b" }} />
+            <p style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#22D46B", letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 700 }}>Generated</p>
+          </div>
           <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#f0eef8", lineHeight: 1.6 }}>{CAPTIONS[captionIdx]}</p>
-          <div className="flex flex-wrap gap-1 mt-2">
-            {["#ContentCreator", "#BTS", "#NewSeries"].map(tag => (
+          <div className="flex flex-wrap gap-1 mt-2 mb-3">
+            {["#CreatorTips", "#ContentCreator"].map(tag => (
               <span key={tag} style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#7b2fff" }}>{tag}</span>
             ))}
           </div>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {["📸 Insta", "🎵 TikTok", "💼 LinkedIn", "𝕏 Twitter"].map(p => {
-            const active = platforms.has(p);
-            return (
-              <span key={p} onClick={() => togglePlatform(p)} className="cursor-pointer transition-all"
-                style={{ padding: "3px 9px", borderRadius: 100, fontSize: 10, fontFamily: "var(--font-sans)", fontWeight: 500,
-                  background: active ? "#7b2fff" : "#1c1c28",
-                  border: `1px solid ${active ? "#7b2fff" : "rgba(255,255,255,0.07)"}`,
-                  color: active ? "#fff" : "#6b6880",
-                }}>
-                {p}
-              </span>
-            );
-          })}
-        </div>
-        <div className="flex gap-2">
-          <button onClick={() => { toast.success("Caption saved! Ready to post."); setIdea(""); }}
-            className="py-2 text-white cursor-pointer transition-opacity hover:opacity-80"
-            style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, borderRadius: 7, maxWidth: 100, width: "100%" }}>
-            Use This →
-          </button>
-          <button onClick={() => { setCaptionIdx(i => (i + 1) % CAPTIONS.length); toast.success("Caption regenerated!"); }}
-            className="py-2 cursor-pointer transition-opacity hover:opacity-80 flex items-center justify-center gap-1.5"
-            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", fontFamily: "var(--font-sans)", fontSize: 11, color: "#9a98aa", borderRadius: 7, maxWidth: 100, width: "100%" }}>
-            <RefreshCw size={11} />
-            Regenerate
-          </button>
+          <div className="flex flex-wrap gap-1.5 mb-3">
+            {PLATFORM_PILLS.map(({ key, icon, label }) => {
+              const active = platforms.has(key);
+              return (
+                <span key={key} onClick={() => togglePlatform(key)} className="flex items-center gap-1 cursor-pointer transition-all"
+                  style={{ padding: "3px 9px", borderRadius: 100, fontSize: 10, fontFamily: "var(--font-sans)", fontWeight: 500,
+                    background: active ? "#7b2fff" : "rgba(255,255,255,0.05)",
+                    border: `1px solid ${active ? "#7b2fff" : "rgba(255,255,255,0.07)"}`,
+                    color: active ? "#fff" : "#6b6880",
+                  }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {icon && <img src={icon} alt={label} width={11} height={11} />}
+                  {label}
+                </span>
+              );
+            })}
+          </div>
+          <div className="flex gap-2">
+            <button onClick={() => { toast.success("Caption saved! Ready to post."); setIdea(""); }}
+              className="py-2 text-white cursor-pointer transition-opacity hover:opacity-80"
+              style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, borderRadius: 7, maxWidth: 100, width: "100%" }}>
+              Use This →
+            </button>
+            <button onClick={() => { setCaptionIdx(i => (i + 1) % CAPTIONS.length); toast.success("Caption regenerated!"); }}
+              className="py-2 cursor-pointer transition-opacity hover:opacity-80 flex items-center justify-center gap-1.5"
+              style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", fontFamily: "var(--font-sans)", fontSize: 11, color: "#9a98aa", borderRadius: 7, maxWidth: 100, width: "100%" }}>
+              <RefreshCw size={11} />
+              Regenerate
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -241,7 +253,7 @@ export default function AIStudio() {
               AI Studio
             </p>
             <h2 className="text-[28px] md:text-[40px] lg:text-[62px] leading-tight lg:leading-16" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 20 }}>
-              THREE AI TOOLS. INFINITE CONTENT.
+              THREE AI TOOLS. INFINITE <br /> CONTENT.
             </h2>
             <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 460, margin: "0 auto" }}>
               Powered by the latest AI models — write, visualise and produce content at a speed that was impossible before.

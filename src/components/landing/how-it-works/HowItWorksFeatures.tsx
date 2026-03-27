@@ -5,7 +5,7 @@ import { FaInstagram, FaTiktok, FaFacebook, FaLinkedin, FaYoutube } from "react-
 import { FaXTwitter } from "react-icons/fa6";
 import Reveal from "@/components/landing/Reveal";
 import { HOW_IT_WORKS_FEATURES } from "@/lib/landing-constants";
-import { ImageGenMockup, VideoGenMockup, TitleBar, mockupShell } from "@/components/landing/home/AIStudio";
+import { PostWriterMockup, ImageGenMockup, VideoGenMockup, TitleBar, mockupShell } from "@/components/landing/home/AIStudio";
 
 function PlatformsVisual() {
   const platforms = [
@@ -24,7 +24,7 @@ function PlatformsVisual() {
           onMouseEnter={() => setHovered(name)}
           onMouseLeave={() => setHovered(null)}
           style={{ background: hovered === name ? "rgba(123,47,255,0.08)" : "#232330", border: `1px solid ${hovered === name ? "rgba(123,47,255,0.3)" : "rgba(255,255,255,0.07)"}`, borderRadius: 16, padding: "20px 12px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, transition: "all 0.3s", cursor: "default", transform: hovered === name ? "translateY(-2px)" : "none" }}>
-          <Icon size={34} color={hovered === name ? "#B78FFF" : "#9A98AA"} style={{ transition: "color 0.3s" }} />
+          <Icon size={34} color={hovered === name ? "#B78FFF" : "#F0EEF8"} style={{ transition: "color 0.3s" }} />
           <span style={{ fontSize: 12, fontWeight: 500, color: "#f0eef8" }}>{name}</span>
           <span style={{ fontSize: 10, fontWeight: 600, padding: "3px 12px", borderRadius: 100, background: on ? "rgba(34,212,107,0.12)" : "rgba(255,255,255,0.06)", color: on ? "#22D46B" : "#6B6880", border: `1px solid ${on ? "rgba(34,212,107,0.2)" : "rgba(255,255,255,0.08)"}` }}>{on ? "Live" : "Connect"}</span>
         </div>
@@ -82,7 +82,7 @@ function ScheduleVisual() {
 export default function HowItWorksFeatures() {
   return (
     <section className="px-6 sm:px-16 py-16 sm:py-24">
-      <div className="max-w-300 mx-auto">
+      <div className="max-w-330 mx-auto">
         <Reveal>
           <div className="flex flex-col justify-center items-center text-center gap-6 lg:gap-0" style={{ marginBottom: 60 }}>
             <div>
@@ -93,12 +93,12 @@ export default function HowItWorksFeatures() {
           </div>
         </Reveal>
 
-        {HOW_IT_WORKS_FEATURES.map(({ num, label, badge, title, desc, bullets, reverse, visual }) => (
+        {HOW_IT_WORKS_FEATURES.map(({ num, label, badge, badgeColor, title, desc, bullets, reverse, visual }) => (
           <Reveal key={num}>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16" style={{ alignItems: "center", marginBottom: 64 }}>
-              <div style={{ order: reverse ? 2 : 1 }}>
-                {(visual === "image-gen" || visual === "video-gen") ? (
-                  visual === "image-gen" ? <ImageGenMockup /> : <VideoGenMockup />
+              <div>
+                {(visual === "post-writer" || visual === "image-gen" || visual === "video-gen") ? (
+                  visual === "post-writer" ? <PostWriterMockup /> : visual === "image-gen" ? <ImageGenMockup /> : <VideoGenMockup />
                 ) : (
                   <div style={mockupShell}>
                     <TitleBar
@@ -114,10 +114,15 @@ export default function HowItWorksFeatures() {
                   </div>
                 )}
               </div>
-              <div style={{ order: reverse ? 1 : 2 }}>
+              <div>
                 <div style={{ fontFamily: "var(--font-hero)", fontSize: 80, fontWeight: 800, letterSpacing: -4, lineHeight: 1, color: "#232330", marginBottom: 4, userSelect: "none" }}>{num}</div>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(34,212,107,0.1)", border: "1px solid rgba(34,212,107,0.2)", color: "#22D46B", fontSize: 11, fontWeight: 600, padding: "4px 12px", borderRadius: 100, marginBottom: 12 }}>
-                  <span>✓</span> {badge}
+                <div style={{
+                  display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 600, padding: "4px 12px", borderRadius: 100, marginBottom: 12,
+                  background: badgeColor === "purple" ? "rgba(123,47,255,0.15)" : badgeColor === "orange" ? "rgba(255,107,74,0.15)" : badgeColor === "blue" ? "rgba(59,139,255,0.15)" : badgeColor === "teal" ? "rgba(0,212,200,0.12)" : "rgba(34,212,107,0.1)",
+                  border: `1px solid ${badgeColor === "purple" ? "rgba(123,47,255,0.3)" : badgeColor === "orange" ? "rgba(255,107,74,0.3)" : badgeColor === "blue" ? "rgba(59,139,255,0.3)" : badgeColor === "teal" ? "rgba(0,212,200,0.25)" : "rgba(34,212,107,0.2)"}`,
+                  color: badgeColor === "purple" ? "#B78FFF" : badgeColor === "orange" ? "#FF9A7A" : badgeColor === "blue" ? "#90BCFF" : badgeColor === "teal" ? "#00D4C8" : "#22D46B",
+                }}>
+                  <span>{badgeColor === "green" ? "✓" : "✦"}</span> {badge}
                 </div>
                 <div style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 14 }}>{label}</div>
                 <div style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, fontSize: 36, lineHeight: 1.1, marginBottom: 16 }}>{title}</div>

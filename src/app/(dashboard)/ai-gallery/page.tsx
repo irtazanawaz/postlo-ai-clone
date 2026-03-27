@@ -66,18 +66,29 @@ export default function AIGalleryPage() {
   return (
     <div className="p-6" style={{ background: "#12121a", minHeight: "100%" }}>
 
-      <div className="mb-5">
-        <h1 style={{ fontFamily: "var(--font-sans)", fontSize: 16, fontWeight: 700, color: "#F0EEF8" }}>
+      <div className="flex items-center justify-between sm:gap-3 gap-2 mb-4 text-sm sm:text-[16px]">
+        <h1 className="whitespace-nowrap" style={{ fontFamily: "var(--font-sans)", fontWeight: 700, color: "#F0EEF8" }}>
           AI Media Gallery
         </h1>
+        <div className="flex gap-2 shrink-0">
+          <button onClick={() => router.push("/ai-image")}
+            className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-90"
+            style={{ fontFamily: "var(--font-sans)", background: "rgba(123,47,255,0.35)", border: "1px solid rgba(123,47,255,0.6)", color: "#B78FFF" }}>
+            + Image
+          </button>
+          <button onClick={() => router.push("/ai-video")}
+            className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:bg-white/5"
+            style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.12)", color: "#F0EEF8" }}>
+            + Video
+          </button>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-3 mb-6">
-
-        <div className="flex items-center gap-1 rounded-[11px] p-1" style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
+        <div className="flex w-full sm:w-auto items-center gap-1 rounded-[11px] p-1" style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
           {TABS.map(tab => (
             <button key={tab.key} onClick={() => setFilter(tab.key)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-md text-[12px] font-semibold cursor-pointer transition-all"
+              className="flex flex-1 sm:flex-none items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-md text-[12px] font-semibold cursor-pointer transition-all whitespace-nowrap"
               style={{
                 fontFamily: "var(--font-sans)",
                 background: filter === tab.key ? "#7B2FFF" : "transparent",
@@ -92,22 +103,9 @@ export default function AIGalleryPage() {
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder="Search by prompt..."
-          className="rounded-[11px] p-3 text-[12px] outline-none flex-1 min-w-65 max-w-70 placeholder:text-[#5A5870]"
+          className="rounded-[11px] p-3 text-[12px] outline-none flex-1 min-w-40 max-w-full sm:max-w-75 placeholder:text-[#5A5870]"
           style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid #FFFFFF0F", color: "#F0EEF8" }}
         />
-
-        <div className="flex gap-2 ml-auto">
-          <button onClick={() => router.push("/ai-image")}
-            className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-90"
-            style={{ fontFamily: "var(--font-sans)", background: "rgba(123,47,255,0.35)", border: "1px solid rgba(123,47,255,0.6)", color: "#B78FFF" }}>
-            + Image
-          </button>
-          <button onClick={() => router.push("/ai-video")}
-            className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:bg-white/5"
-            style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.12)", color: "#F0EEF8" }}>
-            + Video
-          </button>
-        </div>
       </div>
 
       <div>
@@ -117,7 +115,7 @@ export default function AIGalleryPage() {
             No media found
           </div>
         ) : (
-          <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(310px, 1fr))" }}>
+          <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {filtered.map(item => (
               <MediaCard
                 key={item.id}

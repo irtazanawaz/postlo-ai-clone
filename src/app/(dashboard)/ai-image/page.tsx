@@ -10,10 +10,10 @@ const ASPECT_RATIOS: AspectRatio[] = ["1:1", "16:9", "9:16", "4:5"];
 const VARIATION_OPTIONS: Variations[] = [1, 2, 4];
 
 const RECENT_GENERATIONS = [
-  { id: "1", gradient: "linear-gradient(135deg, rgba(123, 47, 255, 0.3) 0%, rgba(0, 212, 200, 0.2) 100%)", icon: "/icons/🖼️.png" },
-  { id: "2", gradient: "linear-gradient(135deg, rgba(255, 107, 74, 0.3) 0%, rgba(255, 180, 70, 0.2) 100%)", icon: "/icons/🌿.png" },
-  { id: "3", gradient: "linear-gradient(135deg, rgba(34, 212, 107, 0.25) 0%, rgba(59, 139, 255, 0.2) 100%)", icon: "/icons/✨.png" },
-  { id: "4", gradient: "linear-gradient(135deg, rgba(0, 212, 200, 0.25) 0%, rgba(123, 47, 255, 0.2) 100%)", icon: "/icons/🖥️.png" },
+  { id: "1", gradient: "linear-gradient(135deg, rgba(123, 47, 255, 0.3) 0%, rgba(0, 212, 200, 0.2) 100%)", icon: "/icons/🌅.png" },
+  { id: "2", gradient: "linear-gradient(135deg, rgba(255, 107, 74, 0.3) 0%, rgba(255, 180, 70, 0.2) 100%)", icon: "/icons/🖥️.png" },
+  { id: "3", gradient: "linear-gradient(135deg, rgba(34, 212, 107, 0.25) 0%, rgba(59, 139, 255, 0.2) 100%)", icon: "/icons/🌿.png" },
+  { id: "4", gradient: "linear-gradient(135deg, rgba(0, 212, 200, 0.25) 0%, rgba(123, 47, 255, 0.2) 100%)", icon: "/icons/✨.png" },
 ];
 
 

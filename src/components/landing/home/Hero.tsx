@@ -11,10 +11,10 @@ import { useAuth } from "@clerk/nextjs";
 export default function Hero() {
   const { isSignedIn } = useAuth();
   const ctaHref = isSignedIn ? "/overview" : "/sign-in";
-  const [activeTab, setActiveTab]           = useState<"composer" | "studio">("composer");
-  const [activeTool, setActiveTool]         = useState(HERO_AI_TOOLS[0].label);
-  const [prompt, setPrompt]                 = useState("");
-  const [postText, setPostText]             = useState("🔥 Just wrapped the most ambitious video yet — a full day in the life of a creator. Drop a 🎬 if you want it!");
+  const [activeTab, setActiveTab] = useState<"composer" | "studio">("composer");
+  const [activeTool, setActiveTool] = useState(HERO_AI_TOOLS[0].label);
+  const [prompt, setPrompt] = useState("");
+  const [postText, setPostText] = useState("🔥 Just wrapped the most ambitious video yet — a full day in the life of a creator. Drop a 🎬 if you want it!");
   const [selectedPlatforms, setSelectedPlatforms] = useState(new Set(["📸 Insta", "🎵 TikTok", "💼 LinkedIn", "📘 Facebook"]));
 
   const togglePlatform = (p: string) => {
@@ -108,9 +108,11 @@ export default function Hero() {
             style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", padding: "15px 36px", borderRadius: 100, fontSize: 15 }}>
             Start Free — No Card Needed →
           </Link>
-          <a href="#how-it-works"
+          <a href="/how-it-works"
             className="font-medium transition-all hover:-translate-y-0.5 hover:text-white w-full sm:w-auto text-center"
-            style={{ border: "1px solid rgba(255,255,255,0.13)", padding: "15px 36px", borderRadius: 100, fontSize: 15, color: "#f0eef8" }}>
+            style={{ border: "1px solid rgba(255,255,255,0.13)", padding: "15px 36px", borderRadius: 100, fontSize: 15, color: "#f0eef8" }}
+            onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.2)"; (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.05)"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.07)"; (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
             See How It Works
           </a>
         </div>
@@ -124,7 +126,7 @@ export default function Hero() {
 
         <div className="relative mx-auto" style={{ maxWidth: 800, minHeight: 290 }}>
           <div style={{ background: "#1c1c28", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, overflow: "hidden" }}>
-            <div style={{ height: 3 }} />
+            <div style={{ height: 3, background: "linear-gradient(90deg, #7B2FFF 0%, #FF6B4A 50%, #2FFFDC 100%)" }} />
             <div className="flex items-center gap-1.75"
               style={{ padding: "13px 20px", background: "#232330", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
               <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#FF5F57", display: "inline-block", flexShrink: 0 }} />
@@ -154,20 +156,29 @@ export default function Hero() {
                       onClick={() => { toast.success("Rewritten with AI!"); setPostText("🔥 Just wrapped the most ambitious video yet — a full day in the life of a creator. Drop a 🎬 if you want it!"); }}
                       className="flex items-center justify-center gap-1.5 cursor-pointer transition-opacity hover:opacity-80"
                       style={{ padding: "8px 13px 7px", background: "rgba(123,47,255,0.15)", border: "1px solid rgba(123,47,255,0.3)", borderRadius: 8, fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", color: "#c4a0ff" }}>
-                      ✨ Rewrite with AI
+                      ✦ Rewrite with AI
                     </button>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {["📸 Insta", "🎵 TikTok", "💼 LinkedIn", "📘 Facebook", "𝕏 Twitter"].map(label => {
-                      const active = selectedPlatforms.has(label);
+                    {[
+                      { key: "📸 Insta",    icon: "/icons/📸.png",  label: "Insta"    },
+                      { key: "🎵 TikTok",   icon: "/icons/🎵.png",  label: "TikTok"   },
+                      { key: "💼 LinkedIn", icon: "/icons/💼.png",  label: "LinkedIn" },
+                      { key: "📘 Facebook", icon: null,              label: "📘 Facebook" },
+                      { key: "𝕏 Twitter",  icon: null,              label: "𝕏 Twitter"  },
+                    ].map(({ key, icon, label }) => {
+                      const active = selectedPlatforms.has(key);
                       return (
-                        <span key={label} onClick={() => togglePlatform(label)}
-                          className="cursor-pointer transition-all"
-                          style={{ padding: "4px 9px 3px", borderRadius: 100, fontSize: 10, fontWeight: 500,
+                        <span key={key} onClick={() => togglePlatform(key)}
+                          className="flex items-center gap-1 cursor-pointer transition-all"
+                          style={{
+                            padding: "4px 9px 3px", borderRadius: 100, fontSize: 10, fontWeight: 500,
                             background: active ? "#7b2fff" : "#1c1c28",
                             border: "1px solid rgba(255,255,255,0.07)",
                             color: active ? "#fff" : "#6b6880",
                           }}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          {icon && <img src={icon} alt={label} width={11} height={11} />}
                           {label}
                         </span>
                       );
@@ -190,7 +201,8 @@ export default function Hero() {
                   </div>
                   <div className="flex items-center justify-center flex-1"
                     style={{ minHeight: 88, background: "linear-gradient(135deg,rgba(123,47,255,0.35),rgba(255,107,74,0.25))" }}>
-                    <span style={{ fontSize: 26 }}>🎬</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/icons/🎬.png" alt="video" width={30} height={30} />
                   </div>
                   <div className="px-3 py-2.5">
                     <p style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#9a98aa", lineHeight: 1.6 }}>
@@ -204,18 +216,19 @@ export default function Hero() {
             ) : (
               <div className="p-5 space-y-4">
                 <div className="grid grid-cols-3 gap-3">
-                  {HERO_AI_TOOLS.map(({ emoji, label, desc, border, bg }) => {
+                  {HERO_AI_TOOLS.map(({ icon, label, desc, border, bg }) => {
                     const isSelected = activeTool === label;
                     return (
                       <div key={label}
                         onClick={() => setActiveTool(label)}
-                        className="rounded-xl p-4 flex flex-col items-center text-center gap-2 cursor-pointer transition-all hover:scale-[1.02]"
+                        className="rounded-xl p-4 min-w-auto lg:min-w-60 flex flex-col items-center text-center gap-2 cursor-pointer transition-all hover:scale-[1.02]"
                         style={{
                           background: isSelected ? bg : "rgba(255,255,255,0.03)",
                           border: `1px solid ${isSelected ? border : "rgba(255,255,255,0.07)"}`,
-                          boxShadow: isSelected ? `0 0 16px ${border}` : "none",
+                          boxShadow: isSelected ? `0 0 3px ${border}` : "none",
                         }}>
-                        <span className="text-2xl">{emoji}</span>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={icon} alt={label} width={28} height={28} />
                         <p style={{ fontSize: 11, color: "#f0eef8", fontWeight: 600 }}>{label}</p>
                         <p style={{ fontSize: 10, color: "#6b6880", lineHeight: 1.5 }}>{desc}</p>
                       </div>
@@ -248,7 +261,7 @@ export default function Hero() {
         </div>
       </div></Reveal>
 
-     <div className="relative z-10 w-full mt-10"
+      <div className="relative z-10 w-full mt-10"
         style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
         <div className="flex flex-row flex-wrap justify-center items-center gap-x-3 gap-y-3 px-4 sm:px-16 py-7">
           <span style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: 12, lineHeight: "16px", letterSpacing: "1px", textTransform: "uppercase", color: "#6b6880", marginRight: 4 }}>

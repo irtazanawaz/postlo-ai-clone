@@ -6,9 +6,9 @@ import Reveal from "@/components/landing/Reveal";
 import { HOW_IT_WORKS_TIMELINE_STEPS } from "@/lib/landing-constants";
 
 const tagStyle = (type: string): React.CSSProperties => {
-  if (type === "coral") return { background: "rgba(255,107,74,0.1)",  border: "1px solid rgba(255,107,74,0.2)",  color: "#FFAA90" };
-  if (type === "green") return { background: "rgba(34,212,107,0.1)",  border: "1px solid rgba(34,212,107,0.2)",  color: "#7AFFB8" };
-  return                       { background: "rgba(123,47,255,0.1)", border: "1px solid rgba(123,47,255,0.2)", color: "#B78FFF" };
+  if (type === "coral") return { background: "rgba(255,107,74,0.1)", border: "1px solid rgba(255,107,74,0.2)", color: "#FFAA90" };
+  if (type === "green") return { background: "rgba(34,212,107,0.1)", border: "1px solid rgba(34,212,107,0.2)", color: "#7AFFB8" };
+  return { background: "rgba(123,47,255,0.1)", border: "1px solid rgba(123,47,255,0.2)", color: "#B78FFF" };
 };
 
 export default function HowItWorksTimeline() {
@@ -20,7 +20,7 @@ export default function HowItWorksTimeline() {
         <Reveal>
           <div className="text-center mb-17.5">
             <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">The Process</p>
-            <h2 className="text-[28px] md:text-[40px] lg:text-[60px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8", marginBottom: 18 }}>Five steps, infinite reach</h2>
+            <h2 className="text-[28px] md:text-[40px] lg:text-[60px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8", marginBottom: 18 }}>Five steps from idea to <br /> everywhere</h2>
             <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 440, margin: "0 auto" }}>No complicated setup. No learning curve. Get from zero to posting on 7 platforms in under 5 minutes.</p>
           </div>
         </Reveal>
