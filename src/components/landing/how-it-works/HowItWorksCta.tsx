@@ -7,7 +7,7 @@ export default function HowItWorksCta() {
   const ctaHref = isSignedIn ? "/overview" : "/sign-in";
   return (
     <section className="px-6 sm:px-16 py-20 sm:py-28 text-center relative overflow-hidden">
-      <div className="orb-float absolute w-175 h-175 bg-purple rounded-full blur-[100px] opacity-[0.08] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+      <div className="orb-float absolute w-175 h-175 bg-purple rounded-full blur-[60px] opacity-[0.1] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
       <div className="relative z-10 max-w-165 mx-auto">
         <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">Ready to start?</p>
         <h2 className="text-[28px] md:text-[40px] lg:text-[60px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8", marginBottom: 22 }}>Create. <br />

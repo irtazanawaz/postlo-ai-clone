@@ -14,7 +14,7 @@ export default function CTA() {
         position: "absolute",
         width: 700, height: 700,
         top: "50%", left: "50%", transform: "translate(-50%,-50%)",
-        background: "#7B2FFF", opacity: 0.08,
+        background: "#7B2FFF", opacity: 0.1,
         filter: "blur(60px)", borderRadius: 400,
         pointerEvents: "none",
       }} />
