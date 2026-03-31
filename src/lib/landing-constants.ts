@@ -314,8 +314,8 @@ export const timeBadge = (type: string) => {
 export const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   Product: [
     { label: "How It Works",  href: "/how-it-works" },
-    { label: "AI Studio",     href: "/ai-image"     },
-    { label: "Media Gallery", href: "/ai-gallery"   },
+    { label: "AI Studio",     href: "/ai-image-studio"     },
+    { label: "Media Gallery", href: "/ai-media-gallery"   },
     { label: "Changelog",     href: "#"             },
   ],
   Pricing: [

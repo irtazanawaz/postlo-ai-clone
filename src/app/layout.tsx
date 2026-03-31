@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Afacad } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import { ClerkProvider } from "@clerk/nextjs";
-import CustomCursor from "@/components/landing/CustomCursor";
+import CustomCursor from "@/components/marketing/CustomCursor";
 import "./globals.css";
 
 const dmSans  = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
