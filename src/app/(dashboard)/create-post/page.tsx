@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import toast from "react-hot-toast";
-import { usePageTitle } from "@/hooks/usePageTitle";
+import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import PostComposer, { type ScheduleMode } from "@/components/dashboard/PostComposer";
 
 // TODO: replace with draft content from GET /api/posts/:id or empty string
@@ -13,8 +13,7 @@ No boring spreadsheets. Real talk on budgeting, investing & building wealth your
 
 #PersonalFinance #GenZMoney #FinancialFreedom`;
 
-export default function CreatePostPage() {
-  usePageTitle("Create Post");
+function CreatePostPage() {
 
   const [caption, setCaption] = useState(SAMPLE_CAPTION);
   const [selectedPlatforms, setSelectedPlatforms] = useState(new Set(["instagram", "tiktok", "twitter", "linkedin"]));
@@ -92,3 +91,5 @@ export default function CreatePostPage() {
     </div>
   );
 }
+
+export default withPageTitle("Create Post", CreatePostPage);

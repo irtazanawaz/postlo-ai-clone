@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import ProgressBar from "@/components/ui/ProgressBar";
-import { usePageTitle } from "@/hooks/usePageTitle";
+import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import {
   Megaphone, Sparkles, Eye, BarChart2,
   PenLine, ImageIcon, Film,
@@ -64,9 +64,9 @@ const STATS: StatItem[] = [
 
 const QUICK_ACTIONS: QuickAction[] = [
   { icon: PenLine, label: "New Post", sub: "Write & publish", href: "/create-post" },
-  { icon: Sparkles, label: "AI Write", sub: "GPT-4 powered", href: "/ai-writer" },
-  { icon: ImageIcon, label: "AI Image", sub: "Generate visuals", href: "/ai-image" },
-  { icon: Film, label: "AI Video", sub: "Prompt to video", href: "/ai-video" },
+  { icon: Sparkles, label: "AI Write", sub: "GPT-4 powered", href: "/ai-post-writer" },
+  { icon: ImageIcon, label: "AI Image", sub: "Generate visuals", href: "/ai-image-studio" },
+  { icon: Film, label: "AI Video", sub: "Prompt to video", href: "/ai-video-generator" },
 ];
 
 const CREDITS: CreditItem[] = [
@@ -87,8 +87,7 @@ const POSTS: RecentPost[] = [
 ];
 
 
-export default function OverviewPage() {
-  usePageTitle("Overview");
+function OverviewPage() {
 
   return (
     <div className="p-5 lg:p-6 flex flex-col gap-5 min-h-full" style={{ background: "#12121a" }}>
@@ -182,3 +181,5 @@ export default function OverviewPage() {
     </div>
   );
 }
+
+export default withPageTitle("Overview", OverviewPage);

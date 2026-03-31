@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useClerk, useUser } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
-import { useSidebarStore } from "@/store/sidebarStore";
+import { useSidebarStore } from "@/lib/stores/sidebarStore";
 
 type Badge = "new" | "ai" | "premium" | null;
 
@@ -24,17 +24,17 @@ const NAV_SECTIONS = [
   {
     label: "AI TOOLS",
     items: [
-      { href: "/ai-writer", label: "AI Post Writer", icon: "/icons/✨.png", badge: "ai" as Badge },
-      { href: "/ai-image", label: "AI Image Studio", icon: "/icons/🎨.png", badge: "ai" as Badge },
-      { href: "/ai-video", label: "AI Video Generator", icon: "/icons/🎬.png", badge: "ai" as Badge },
-      { href: "/ai-gallery", label: "AI Media Gallery", icon: "/icons/🖼️.png", badge: null },
+      { href: "/ai-post-writer", label: "AI Post Writer", icon: "/icons/✨.png", badge: "ai" as Badge },
+      { href: "/ai-image-studio", label: "AI Image Studio", icon: "/icons/🎨.png", badge: "ai" as Badge },
+      { href: "/ai-video-generator", label: "AI Video Generator", icon: "/icons/🎬.png", badge: "ai" as Badge },
+      { href: "/ai-media-gallery", label: "AI Media Gallery", icon: "/icons/🖼️.png", badge: null },
     ],
   },
   {
     label: "PUBLISHING",
     items: [
       { href: "/schedule", label: "Schedule", icon: "/icons/📅.png", badge: null },
-      { href: "/accounts", label: "Connected Accounts", icon: "/icons/🔗.png", badge: null },
+      { href: "/connected-accounts", label: "Connected Accounts", icon: "/icons/🔗.png", badge: null },
     ],
   },
 ];

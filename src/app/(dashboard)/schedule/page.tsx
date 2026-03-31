@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { usePageTitle } from "@/hooks/usePageTitle";
+import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import ScheduleCalendar, { type ScheduledPost } from "@/components/dashboard/ScheduleCalendar";
 import UpcomingSidebar,  { type UpcomingPost   } from "@/components/dashboard/UpcomingSidebar";
 
@@ -43,8 +43,7 @@ const UPCOMING: UpcomingPost[] = [
   { id: "u5", dateLabel: "Mar 21",      platform: "linkedin",  title: "LinkedIn — Finance article",      type: "draft"     },
 ];
 
-export default function SchedulePage() {
-  usePageTitle("Schedule Calendar");
+function SchedulePage() {
   const router = useRouter();
 
   return (
@@ -54,3 +53,5 @@ export default function SchedulePage() {
     </div>
   );
 }
+
+export default withPageTitle("Schedule Calendar", SchedulePage);

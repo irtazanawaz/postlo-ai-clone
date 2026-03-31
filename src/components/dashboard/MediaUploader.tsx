@@ -15,8 +15,8 @@ export interface MediaUploaderProps {
 }
 
 const AI_MEDIA_ITEMS = [
-  { type: "image" as const, route: "/ai-image", src: "/icons/🖼️.png", alt: "Image" },
-  { type: "video" as const, route: "/ai-video", src: "/icons/🎬.png", alt: "Video" },
+  { type: "image" as const, route: "/ai-image-studio", src: "/icons/🖼️.png", alt: "Image" },
+  { type: "video" as const, route: "/ai-video-generator", src: "/icons/🎬.png", alt: "Video" },
 ];
 
 export default function MediaUploader({ onFilesChange }: MediaUploaderProps) {

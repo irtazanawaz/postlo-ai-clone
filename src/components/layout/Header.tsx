@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { Bell, Menu, Plus, Sparkles } from "lucide-react";
-import { useSidebarStore } from "@/store/sidebarStore";
-import { useHeaderStore } from "@/store/headerStore";
+import { useSidebarStore } from "@/lib/stores/sidebarStore";
+import { useHeaderStore } from "@/lib/stores/headerStore";
 
 function getFormattedDate() {
   return new Date().toLocaleDateString("en-US", {
@@ -44,7 +44,7 @@ export default function Header() {
           New Post
         </Link>
 
-        <Link href="/ai-image"
+        <Link href="/ai-image-studio"
           className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-white cursor-pointer transition-opacity hover:opacity-90"
           style={{ background: "#7b2fff", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 600, borderRadius: 10 }}
         >
