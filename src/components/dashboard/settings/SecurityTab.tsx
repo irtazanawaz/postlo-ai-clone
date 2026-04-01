@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import SettingsField from "./SettingsField";
+import CommonInput from "./CommonInput";
 
 interface PasswordForm {
   current: string;
@@ -35,11 +35,11 @@ export default function SecurityTab() {
 
         <div className="flex flex-col gap-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <SettingsField label="Current Password" value={form.current} onChange={set("current")} placeholder="Current Password" type="password" />
+            <CommonInput label="Current Password" value={form.current} onChange={set("current")} placeholder="Current Password" type="password" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <SettingsField label="New Password" value={form.newPass} onChange={set("newPass")} placeholder="New Password" type="password" />
-            <SettingsField label="Confirm New Password" value={form.confirm} onChange={set("confirm")} placeholder="Confirm New Password" type="password" />
+            <CommonInput label="New Password" value={form.newPass} onChange={set("newPass")} placeholder="New Password" type="password" />
+            <CommonInput label="Confirm New Password" value={form.confirm} onChange={set("confirm")} placeholder="Confirm New Password" type="password" />
           </div>
 
           <div>

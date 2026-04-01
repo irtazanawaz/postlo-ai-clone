@@ -71,8 +71,10 @@ export default function PostComposer({
             return (
               <button key={id} onClick={() => onTogglePlatform(id)}
                 className="flex flex-col items-center justify-center gap-2 py-3.5 rounded-[10px] cursor-pointer transition-all duration-200"
-                style={{ background: active ? "rgba(123,47,255,0.12)" : "#252538", border: `1px solid ${active ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.08)"}` }}>
-                <Icon size={17} color="#F0EEF8" />
+                style={{ background: active ? "rgba(123,47,255,0.12)" : "#252538", border: `1px solid ${active ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.08)"}` }}
+                onMouseEnter={e => { if (!active) { const b = e.currentTarget; b.style.background = "rgba(123,47,255,0.08)"; b.style.borderColor = "rgba(123,47,255,0.25)"; } }}
+                onMouseLeave={e => { if (!active) { const b = e.currentTarget; b.style.background = "#252538"; b.style.borderColor = "rgba(255,255,255,0.08)"; } }}>
+                <Icon size={17} color={active ? "#B78FFF" : "#9A98AA"} />
                 <span style={{ fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 500, color: active ? "#f0eef8" : "#9A98AA" }}>{label}</span>
               </button>
             );

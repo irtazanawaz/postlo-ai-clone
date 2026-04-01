@@ -24,26 +24,31 @@ export default function CTA() {
           <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 24 }}>
             Get Started Today
           </p>
-          <h2 className="text-[32px] md:text-[48px] lg:text-[72px] leading-tight lg:leading-19" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 24 }}>
-            WRITE IT.<br />
-            GENERATE IT.<br />
-            POST IT <br /> EVERYWHERE.
-          </h2>
+          <Reveal>
+            <h2 className="text-[32px] md:text-[48px] lg:text-[72px] leading-tight lg:leading-19" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 24 }}>
+              WRITE IT.<br />
+              GENERATE IT.<br />
+              POST IT <br /> EVERYWHERE.
+            </h2>
+          </Reveal>
           <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 17, lineHeight: "27px", color: "#9a98aa", maxWidth: 480, margin: "0 auto 44px" }}>
             Join 2,400+ creators who use Postlo to create more in less time. Start free, no credit card required.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href={ctaHref}
-              className="btn-purple-glow text-white font-semibold w-full sm:w-auto text-center"
-              style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", padding: "15px 36px", borderRadius: 100, fontFamily: "var(--font-sans)", fontSize: 15 }}>
-              Start for Free →
-            </Link>
-            <a href="/pricing"
-              className="transition-all hover:-translate-y-0.5 hover:text-white w-full sm:w-auto text-center"
-              style={{ border: "1px solid rgba(255,255,255,0.13)", padding: "15px 36px", borderRadius: 100, fontFamily: "var(--font-sans)", fontSize: 15, color: "#f0eef8" }}>
-              View Pricing
-            </a>
-          </div>
+          <Reveal>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href={ctaHref}
+                className="btn-purple-glow text-white font-semibold w-full sm:w-auto text-center"
+                style={{ background: "linear-gradient(135deg,#7b2fff,#5b0fdf)", padding: "15px 36px", borderRadius: 100, fontFamily: "var(--font-sans)", fontSize: 15 }}>
+                Start for Free →
+              </Link>
+              <a href="/pricing"
+                style={{ background: "transparent", color: "#F0EEF8", padding: "16px 36px", borderRadius: 100, fontSize: 15, fontWeight: 500, textDecoration: "none", border: "1px solid rgba(255,255,255,0.07)", display: "inline-block", fontFamily: "var(--font-sans)", transition: "all 0.3s" }}
+                onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.2)"; (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.05)"; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.07)"; (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
+                View Pricing
+              </a>
+            </div>
+          </Reveal>
         </div>
       </Reveal>
     </section>

@@ -70,16 +70,18 @@ function AIGalleryPage() {
           AI Media Gallery
         </h1>
         <div className="flex gap-2 shrink-0">
-          <button onClick={() => router.push("/ai-image-studio")}
-            className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-90"
-            style={{ fontFamily: "var(--font-sans)", background: "rgba(123,47,255,0.35)", border: "1px solid rgba(123,47,255,0.6)", color: "#B78FFF" }}>
-            + Image
-          </button>
-          <button onClick={() => router.push("/ai-video-generator")}
-            className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:bg-white/5"
-            style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.12)", color: "#F0EEF8" }}>
-            + Video
-          </button>
+          {[
+            { label: "+ Image", href: "/ai-image-studio" },
+            { label: "+ Video", href: "/ai-video-generator" },
+          ].map(({ label, href }) => (
+            <button key={label} onClick={() => router.push(href)}
+              className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all"
+              style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.12)", color: "#F0EEF8" }}
+              onMouseEnter={e => { const b = e.currentTarget; b.style.background = "rgba(123,47,255,0.35)"; b.style.borderColor = "rgba(123,47,255,0.6)"; b.style.color = "#B78FFF"; }}
+              onMouseLeave={e => { const b = e.currentTarget; b.style.background = "#1E1E2E"; b.style.borderColor = "rgba(255,255,255,0.12)"; b.style.color = "#F0EEF8"; }}>
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 

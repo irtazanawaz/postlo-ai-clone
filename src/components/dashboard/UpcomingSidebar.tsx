@@ -1,6 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
+import { FaInstagram, FaLinkedin } from "react-icons/fa";
 import type { PostType } from "./ScheduleCalendar";
 
 export type { PostType };
@@ -21,14 +22,15 @@ const BADGE_CFG: Record<PostType, { label: string; bg: string; color: string }> 
   "ai-video": { label: "AI Video",  bg: "#00D4C81A", color: "#00D4C8" },
 };
 
-const PLATFORM_ICON: Record<string, string> = {
+const PLATFORM_ICON: Record<string, string | React.ElementType> = {
   tiktok:      "/icons/🎵.png",
   "ai-draft":  "/icons/✨.png",
   ai:          "/icons/✨.png",
-  instagram:   "/icons/📸.png",
+  "ai-video":  "/icons/🎬.png",
+  instagram:   FaInstagram,
   "a-vedio":   "/icons/🎬.png",
   youtube:     "/icons/🎬.png",
-  linkedin:    "/icons/💼.png",
+  linkedin:    FaLinkedin,
   twitter:     "/icons/✍️.png",
   pinterest:   "/icons/🎨.png",
   brand:       "/icons/🏷️.png",
@@ -36,8 +38,9 @@ const PLATFORM_ICON: Record<string, string> = {
 
 
 function UpcomingItem({ item }: { item: UpcomingPost }) {
-  const iconSrc = PLATFORM_ICON[item.platform] ?? "/icons/✨.png";
-  const badge   = BADGE_CFG[item.type];
+  const icon  = PLATFORM_ICON[item.platform] ?? "/icons/✨.png";
+  const badge = BADGE_CFG[item.type];
+  const Icon  = typeof icon !== "string" ? (icon as React.ElementType) : null;
 
   return (
     <div className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors hover:bg-white/5"
@@ -48,8 +51,10 @@ function UpcomingItem({ item }: { item: UpcomingPost }) {
         {item.dateLabel}
       </span>
 
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={iconSrc} alt={item.platform} width={21} height={21} style={{ flexShrink: 0, marginTop: 2, objectFit: "contain" }} />
+      {Icon
+        ? <Icon size={18} />
+        : <img src={icon as string} alt={item.platform} width={18} height={18} style={{ flexShrink: 0, marginTop: 2, objectFit: "contain" }} />
+      }
 
       {/* Title + badge */}
       <div className="flex-1 flex items-start justify-between gap-2 min-w-0">

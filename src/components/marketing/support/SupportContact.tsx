@@ -13,11 +13,10 @@ export default function SupportContact() {
   const [form, setForm]           = useState({ firstName: "", lastName: "", email: "", topic: "", message: "" });
   const [attachments, setAttachments] = useState<File[]>([]);
 
+  const canSubmit = !!(form.firstName.trim() && form.email.trim() && form.message.trim());
+
   function handleSubmit() {
-    if (!form.firstName || !form.email || !form.message) {
-      toast.error("Please fill in the required fields.");
-      return;
-    }
+    if (!canSubmit) return;
     setSending(true);
     setTimeout(() => {
       setSending(false);
@@ -101,8 +100,8 @@ export default function SupportContact() {
                   <FileUpload onChange={setAttachments} />
                 </div>
 
-                <button onClick={handleSubmit} disabled={sending}
-                  style={{ width: "100%", background: sending ? "rgba(123,47,255,0.5)" : "linear-gradient(135deg,#7B2FFF,#5B0FDF)", color: "white", border: "none", padding: 15, borderRadius: 14, fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, cursor: sending ? "default" : "pointer", transition: "all 0.3s" }}>
+                <button onClick={handleSubmit} disabled={!canSubmit || sending}
+                  style={{ width: "100%", background: !canSubmit || sending ? "rgba(123,47,255,0.4)" : "linear-gradient(135deg,#7B2FFF,#5B0FDF)", color: "white", border: "none", padding: 15, borderRadius: 14, fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, cursor: !canSubmit || sending ? "not-allowed" : "pointer", opacity: !canSubmit ? 0.6 : 1, transition: "all 0.3s" }}>
                   {sending ? "Sending…" : "Send Message →"}
                 </button>
               </div>
