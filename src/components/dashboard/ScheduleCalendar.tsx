@@ -136,8 +136,8 @@ export default function ScheduleCalendar({ posts, initialDate }: ScheduleCalenda
                     className="self-start flex items-center justify-center size-6 rounded-full text-[12px] font-medium mb-0.5"
                     style={{
                       fontFamily: "var(--font-sans)",
-                      color: isToday ? "#fff" : cell.isCurrentMonth ? "#F0EEF8" : "#5A5870",
-                      background: isToday ? "#7B2FFF" : "transparent",
+                      color: isToday ? "#5A5870" : cell.isCurrentMonth ? "#F0EEF8" : "#5A5870",
+                      background: "transparent",
                       flexShrink: 0,
                     }}>
                     {cell.day}

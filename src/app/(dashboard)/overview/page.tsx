@@ -95,7 +95,7 @@ function OverviewPage() {
       {/* Stats Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {STATS.map(({ icon: Icon, label, value, sub, up, gradient }) => (
-          <div key={label} className="rounded-xl overflow-hidden border border-border flex flex-col" style={{ background: "#1E1E2E" }}>
+          <div key={label} className="rounded-xl overflow-hidden border border-border flex flex-col transition-all duration-200 hover:border-white/10 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]" style={{ background: "#1E1E2E" }}>
             <div style={{ height: 2, background: gradient, flexShrink: 0 }} />
             <div className="p-5 flex flex-col gap-2.5 flex-1">
               <Icon className="size-4" style={{ color: "#f0eef8" }} />
@@ -111,7 +111,7 @@ function OverviewPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
-        <div className="rounded-xl border border-border p-5 flex flex-col gap-4" style={{ background: "#1c1c28" }}>
+        <div className="rounded-xl border border-border p-5 flex flex-col gap-4 transition-all duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]" style={{ background: "#1c1c28" }}>
           <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>Quick Actions</p>
           <div className="grid grid-cols-2 gap-3">
             {QUICK_ACTIONS.map(({ icon: Icon, label, sub, href }) => (
@@ -131,7 +131,7 @@ function OverviewPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border p-5 flex flex-col gap-4" style={{ background: "#1c1c28" }}>
+        <div className="rounded-xl border border-border p-5 flex flex-col gap-4 transition-all duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]" style={{ background: "#1c1c28" }}>
           <div className="flex items-center justify-between">
             <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>AI Credits Usage</p>
             <button className="text-xs transition-opacity hover:opacity-80 cursor-pointer" style={{ color: "#7B2FFF", fontFamily: "var(--font-sans)", fontWeight: 500 }}>Top up →</button>
@@ -151,13 +151,13 @@ function OverviewPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border p-5 flex flex-col gap-4" style={{ background: "#1c1c28" }}>
+        <div className="rounded-xl border border-border p-5 flex flex-col gap-4 transition-all duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]" style={{ background: "#1c1c28" }}>
           <div className="flex items-center justify-between">
             <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>Recent Posts</p>
           </div>
           <div className="flex flex-col">
             {POSTS.map(({ thumb: Thumb, caption, platforms, tags }, i) => (
-              <div key={i} className="flex items-start gap-3 py-3" style={{ borderBottom: i < POSTS.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
+              <div key={i} className="flex items-start gap-3 py-3 rounded-lg px-2 -mx-2 transition-colors duration-150 hover:bg-white/[0.03] cursor-pointer" style={{ borderBottom: i < POSTS.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
                 <div className="size-10 rounded-md border border-[#FFFFFF0F] shrink-0 flex items-center justify-center" style={{ background: "#252538" }}>
                   <Thumb className="size-4" style={{ color: "#F0EEF8" }} />
                 </div>

@@ -39,7 +39,7 @@ const UPCOMING: UpcomingPost[] = [
   { id: "u1", dateLabel: "Today 6PM",   platform: "tiktok",    title: "TikTok — Finance tips Gen Z",     type: "scheduled" },
   { id: "u2", dateLabel: "Today 8PM",   platform: "ai",        title: "AI Post Draft — Finance launch",  type: "ai-draft"  },
   { id: "u3", dateLabel: "Mar 18 10AM", platform: "instagram", title: "Instagram — Desk setup photo",    type: "scheduled" },
-  { id: "u4", dateLabel: "Mar 19 2PM",  platform: "ai",        title: "AI Video — Morning routine reel", type: "ai-video"  },
+  { id: "u4", dateLabel: "Mar 19 2PM",  platform: "ai-video",  title: "AI Video — Morning routine reel", type: "ai-video"  },
   { id: "u5", dateLabel: "Mar 21",      platform: "linkedin",  title: "LinkedIn — Finance article",      type: "draft"     },
 ];
 

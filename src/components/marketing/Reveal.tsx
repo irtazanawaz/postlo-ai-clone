@@ -9,7 +9,7 @@ export function useReveal() {
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setVisible(true); obs.disconnect(); }
+      setVisible(entry.isIntersecting);
     }, { threshold: 0.1 });
     obs.observe(el);
     return () => obs.disconnect();
@@ -20,7 +20,7 @@ export function useReveal() {
 export default function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const { ref, visible } = useReveal();
   return (
-    <div ref={ref} style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(36px)", transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms` }}>
+    <div ref={ref} style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(36px)", transition: `opacity 2.3s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 1.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms` }}>
       {children}
     </div>
   );

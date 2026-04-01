@@ -27,8 +27,8 @@ export default function Footer() {
                 <ul style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                   {items.map(item => (
                     <li key={item.label}>
-                      <Link href={item.href} className="transition-colors hover:text-white"
-                        style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 13, lineHeight: "17px", color: "#9a98aa" }}>
+                      <Link href={item.href} className="transition-colors text-muted2 hover:text-white"
+                        style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 13, lineHeight: "17px" }}>
                         {item.label}
                       </Link>
                     </li>
@@ -47,8 +47,8 @@ export default function Footer() {
           <div className="flex items-center gap-2">
             {FOOTER_SOCIALS.map(({ Icon, href }, i) => (
               <a key={i} href={href}
-                className="flex items-center justify-center transition-all hover:-translate-y-0.5"
-                style={{ width: 34, height: 34, background: "#1c1c28", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 8, color: "#6b6880" }}>
+                className="flex items-center justify-center transition-all hover:-translate-y-0.5 hover:bg-[rgba(123,47,255,0.15)] hover:border-[rgba(123,47,255,0.3)]"
+                style={{ width: 34, height: 34, background: "#1c1c28", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 8 }}>
                 <Icon color="#FFFFFF" size={14} />
               </a>
             ))}

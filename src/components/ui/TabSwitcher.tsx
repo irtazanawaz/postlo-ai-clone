@@ -24,6 +24,24 @@ export default function TabSwitcher({ tabs, active, onChange, className }: TabSw
               background: isActive ? "#7b2fff" : "transparent",
               border: isActive ? "1px solid #7b2fff" : "1px solid rgba(255,255,255,0.07)",
               color: isActive ? "#ffffff" : "#9a98aa",
+            }}
+            onMouseEnter={e => {
+              if (isActive) {
+                e.currentTarget.style.boxShadow = "0 0 16px rgba(123,47,255,0.5)";
+              } else {
+                e.currentTarget.style.background = "rgba(123,47,255,0.1)";
+                e.currentTarget.style.borderColor = "rgba(123,47,255,0.3)";
+                e.currentTarget.style.color = "#f0eef8";
+              }
+            }}
+            onMouseLeave={e => {
+              if (isActive) {
+                e.currentTarget.style.boxShadow = "none";
+              } else {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)";
+                e.currentTarget.style.color = "#9a98aa";
+              }
             }}>
             {label}
           </button>

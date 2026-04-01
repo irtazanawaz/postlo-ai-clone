@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { NAV_LINKS, AI_STUDIO_NAV_STYLE } from "@/lib/landing-constants";
+import { NAV_LINKS } from "@/lib/landing-constants";
 import { useAuth } from "@clerk/nextjs";
 
 export default function Navbar() {
@@ -53,11 +53,6 @@ export default function Navbar() {
               </a>
             )
           ))}
-          <a href="#ai-studio"
-            className="flex items-center px-3.25 py-1.25 rounded-full text-[11px] font-semibold tracking-[0.5px] whitespace-nowrap transition-opacity hover:opacity-80 cursor-pointer"
-            style={AI_STUDIO_NAV_STYLE}>
-            ✦ AI Studio — New
-          </a>
           <Link href="/support"
             className={cn("text-[14px] font-medium whitespace-nowrap transition-colors hover:text-white cursor-pointer", pathname === "/support" ? "text-white" : "text-muted2")}>
             Support
@@ -100,11 +95,6 @@ export default function Navbar() {
               </a>
             )
           ))}
-          <a href="#ai-studio" onClick={closeMobile}
-            className="inline-flex items-center px-3.25 py-1.25 rounded-full text-[11px] font-semibold tracking-[0.5px] cursor-pointer"
-            style={AI_STUDIO_NAV_STYLE}>
-            ✦ AI Studio — New
-          </a>
           <Link href="/support" onClick={closeMobile}
             className={cn("text-[15px] font-medium py-1 transition-colors hover:text-white cursor-pointer text-center w-full", pathname === "/support" ? "text-white" : "text-muted2")}>
             Support

@@ -7,7 +7,7 @@ import Reveal from "@/components/marketing/Reveal";
 import { HOW_IT_WORKS_FEATURES } from "@/lib/landing-constants";
 import { PostWriterMockup, ImageGenMockup, VideoGenMockup, TitleBar, mockupShell } from "@/components/marketing/home/AIStudio";
 
-function PlatformsVisual() {
+export function PlatformsVisual() {
   const platforms = [
     { Icon: FaInstagram, name: "Instagram", on: true  },
     { Icon: FaTiktok,    name: "TikTok",    on: true  },

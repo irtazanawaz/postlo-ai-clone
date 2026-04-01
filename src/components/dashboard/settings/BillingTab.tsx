@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import SettingsField from "./SettingsField";
+import CommonInput from "./CommonInput";
 import PricingCards from "@/components/marketing/pricing/PricingCards";
 import { PRICING_PLANS } from "@/lib/landing-constants";
 import RadioOption from "@/components/ui/RadioOption";
@@ -139,11 +139,11 @@ function PaymentMethodsPanel() {
           </div>
 
           <>
-            <SettingsField label="Card Number" value={cardForm.number} onChange={set("number")} placeholder="7563 4592 4863 9328" />
+            <CommonInput label="Card Number" value={cardForm.number} onChange={set("number")} placeholder="7563 4592 4863 9328" />
             <div className="grid grid-cols-3 gap-3">
-              <SettingsField label="Name" value={cardForm.name} onChange={set("name")} placeholder="Name" />
-              <SettingsField label="EXP. Date" value={cardForm.exp} onChange={set("exp")} placeholder="MM/YY" />
-              <SettingsField label="CVV" value={cardForm.cvv} onChange={set("cvv")} placeholder="455" />
+              <CommonInput label="Name" value={cardForm.name} onChange={set("name")} placeholder="Name" />
+              <CommonInput label="EXP. Date" value={cardForm.exp} onChange={set("exp")} placeholder="MM/YY" />
+              <CommonInput label="CVV" value={cardForm.cvv} onChange={set("cvv")} placeholder="455" />
             </div>
             <Toggle checked={saveCard} onChange={setSaveCard} label="Save card for future billing?" />
           </>

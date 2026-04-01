@@ -261,21 +261,23 @@ export default function Hero() {
         </div>
       </div></Reveal>
 
-      <div className="relative z-10 w-full mt-10"
-        style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-        <div className="flex flex-row flex-wrap justify-center items-center gap-x-3 gap-y-3 px-4 sm:px-16 py-7">
-          <span style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: 12, lineHeight: "16px", letterSpacing: "1px", textTransform: "uppercase", color: "#6b6880", marginRight: 4 }}>
-            Works With
-          </span>
-          {HERO_PLATFORMS.map(({ label, Icon }) => (
-            <div key={label} className="platform-badge flex flex-row items-center cursor-pointer"
-              style={{ padding: "8px 18px", gap: 8, background: "#1c1c28", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 100 }}>
-              <Icon size={14} color="#f0eef8" />
-              <span style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: 13, lineHeight: "17px", color: "#f0eef8" }}>{label}</span>
-            </div>
-          ))}
+      <Reveal>
+        <div className="relative z-10 w-full mt-10"
+          style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+          <div className="flex flex-row flex-wrap justify-center items-center gap-x-3 gap-y-3 px-4 sm:px-16 py-7">
+            <span style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: 12, lineHeight: "16px", letterSpacing: "1px", textTransform: "uppercase", color: "#6b6880", marginRight: 4 }}>
+              Works With
+            </span>
+            {HERO_PLATFORMS.map(({ label, Icon }) => (
+              <div key={label} className="platform-badge flex flex-row items-center cursor-pointer"
+                style={{ padding: "8px 18px", gap: 8, background: "#1c1c28", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 100 }}>
+                <Icon size={14} color="#f0eef8" />
+                <span style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: 13, lineHeight: "17px", color: "#f0eef8" }}>{label}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

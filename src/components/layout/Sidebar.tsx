@@ -194,21 +194,21 @@ export default function Sidebar() {
                 <p className="text-[10px] text-[#00D4C8]">{role}</p>
               </div>
               {!isCollapsed && (
-                <ChevronUp size={14} className="text-[#8A88A0] shrink-0" style={{ transform: menuOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.25s ease" }} />
+                <ChevronUp size={14} className="text-[#8A88A0] shrink-0" style={{ transform: menuOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.45s cubic-bezier(0.4,0,0.2,1)" }} />
               )}
             </button>
 
-            <div className="flex flex-col gap-2 overflow-hidden" style={{ maxHeight: menuOpen ? 120 : 0, opacity: menuOpen ? 1 : 0, transition: "max-height 0.25s ease, opacity 0.2s ease" }}>
+            <div className="flex flex-col gap-0.5 overflow-hidden" style={{ maxHeight: menuOpen ? 120 : 0, opacity: menuOpen ? 1 : 0, paddingTop: menuOpen ? 4 : 0, transition: "max-height 0.45s cubic-bezier(0.4,0,0.2,1), opacity 0.35s ease, padding-top 0.45s cubic-bezier(0.4,0,0.2,1)" }}>
               <button onClick={() => { setMenuOpen(false); router.push("/settings"); }}
-                className={cn("group flex items-center gap-3 px-4 py-3 rounded-lg text-[#8A88A0] hover:text-[#FFFFFF] hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]", isCollapsed && "lg:justify-center lg:px-2")}
+                className={cn("group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8A88A0] hover:text-[#FFFFFF] hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]", isCollapsed && "lg:justify-center lg:px-2")}
                 title={isCollapsed ? "Settings" : undefined}>
-                <Settings size={20} className="text-[#8A88A0] group-hover:text-[#FFFFFF] shrink-0" />
+                <Settings size={18} className="text-[#8A88A0] group-hover:text-[#FFFFFF] shrink-0" />
                 {!isCollapsed && "Settings"}
               </button>
               <button onClick={() => signOut(() => router.push("/sign-in"))}
-                className={cn("group flex items-center gap-3 px-4 py-3 rounded-lg text-[#8A88A0] hover:text-white hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]", isCollapsed && "lg:justify-center lg:px-2")}
+                className={cn("group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8A88A0] hover:text-white hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]", isCollapsed && "lg:justify-center lg:px-2")}
                 title={isCollapsed ? "Logout" : undefined}>
-                <LogOut size={20} className="text-[#8A88A0] group-hover:text-white shrink-0" />
+                <LogOut size={18} className="text-[#8A88A0] group-hover:text-white shrink-0" />
                 {!isCollapsed && "Logout"}
               </button>
             </div>
