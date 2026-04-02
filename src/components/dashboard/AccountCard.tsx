@@ -18,7 +18,7 @@ function AvatarStack({ accounts, onClick }: { accounts: SubAccount[]; onClick: (
   const extraAvatar = showExtra ? accounts[visible.length] : null;
 
   return (
-    <div onClick={onClick} className="flex items-center justify-end cursor-pointer" style={{ marginLeft: 4 }}>
+    <div onClick={onClick} className="flex items-center justify-end cursor-pointer">
       {visible.map((a, i) => (
         <div
           key={a.id}
