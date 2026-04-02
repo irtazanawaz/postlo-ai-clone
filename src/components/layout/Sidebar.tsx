@@ -10,6 +10,7 @@ import {
 import { useClerk, useUser } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
 import { useSidebarStore } from "@/lib/stores/sidebarStore";
+import ProgressBar from "@/components/ui/ProgressBar";
 
 type Badge = "new" | "ai" | "premium" | null;
 
@@ -176,9 +177,7 @@ export default function Sidebar() {
                 </div>
                 <span>31/50</span>
               </div>
-              <div className="h-1 rounded-full overflow-hidden bg-white/6">
-                <div className="h-full w-[62%] rounded-full bg-linear-to-r from-[#22D46B] to-[#00C8FF]" />
-              </div>
+              <ProgressBar value={31} max={50} gradient="linear-gradient(90deg,#22D46B,#00C8FF)" height={4} />
             </div>
           )}
           <div className="bg-[#161622] border border-[#FFFFFF0F] rounded-lg p-1">

@@ -1,54 +1,10 @@
-"use client";
+import type { Metadata } from "next";
+import Settings from "./Settings";
 
-import { useState } from "react";
-import { UserCheck, Lock, FileText, Users2 } from "lucide-react";
-import { withPageTitle } from "@/lib/hoc/withPageTitle";
-import AccountTab  from "@/components/dashboard/settings/AccountTab";
-import SecurityTab from "@/components/dashboard/settings/SecurityTab";
-import BillingTab  from "@/components/dashboard/settings/BillingTab";
-import TeamsTab    from "@/components/dashboard/settings/TeamsTab";
+export const metadata: Metadata = {
+  title: "Settings",
+};
 
-type Tab = "account" | "security" | "billing" | "teams";
-
-const TABS: { key: Tab; label: string; icon: React.ElementType }[] = [
-  { key: "account",  label: "Account",        icon: UserCheck },
-  { key: "security", label: "Security",        icon: Lock      },
-  { key: "billing",  label: "Billing & Plans", icon: FileText  },
-  { key: "teams",    label: "Teams",           icon: Users2    },
-];
-
-function SettingsPage() {
-  const [tab, setTab] = useState<Tab>("account");
-
-  return (
-    <div className="p-5 lg:p-8 min-h-full" style={{ background: "#12121a" }}>
-      <div>
-        <div className="flex items-center gap-1 mb-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {TABS.map(({ key, label, icon: Icon }) => (
-            <button key={key} onClick={() => setTab(key)}
-              className="shrink-0 flex items-center gap-1.5 px-3 py-2 sm:px-5 sm:py-2.5 rounded-[9px] text-[12px] sm:text-[13px] font-semibold cursor-pointer transition-all whitespace-nowrap hover:text-[#F0EEF8]"
-              style={{
-                fontFamily: "var(--font-sans)",
-                background: tab === key ? "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)" : "transparent",
-                color: tab === key ? "#FFFFFF" : "#8A88A0",
-                boxShadow: tab === key ? "0 4px 18px rgba(123,47,255,0.35)" : "none",
-              }}
-              onMouseEnter={e => { if (tab !== key) e.currentTarget.style.background = "rgba(123,47,255,0.08)"; }}
-              onMouseLeave={e => { if (tab !== key) e.currentTarget.style.background = "transparent"; }}>
-              <Icon size={15} strokeWidth={tab === key ? 2.2 : 1.8} />
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {tab === "account"  && <AccountTab  />}
-        {tab === "security" && <SecurityTab />}
-        {tab === "billing"  && <BillingTab  />}
-        {tab === "teams"    && <TeamsTab    />}
-
-      </div>
-    </div>
-  );
+export default function SettingsPage() {
+  return <Settings />;
 }
-
-export default withPageTitle("Settings", SettingsPage);

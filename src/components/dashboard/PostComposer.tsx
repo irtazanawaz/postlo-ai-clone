@@ -85,26 +85,24 @@ export default function PostComposer({
       <div>
         <p className="mb-3" style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#6B6880" }}>Schedule</p>
         <div className="grid grid-cols-3 gap-2">
-          {SCHEDULE_TABS.map(({ mode, label }) => (
-            <button key={mode} onClick={() => onScheduleModeChange(mode)}
-              className="py-2.5 rounded-[10px] text-[12px] font-semibold cursor-pointer transition-all duration-200"
-              style={{
-                fontFamily: "var(--font-sans)",
-                background: scheduleMode === mode
-                  ? mode === "best"
-                    ? "linear-gradient(135deg,rgba(0,212,200,0.12) 0%,rgba(59,139,255,0.1) 100%)"
-                    : "rgba(123,47,255,0.2)"
-                  : "#252538",
-                color: scheduleMode === mode
-                  ? mode === "best" ? "#00D4C8" : "#f0eef8"
-                  : "#6B6880",
-                border: scheduleMode === mode
-                  ? `1px solid ${mode === "best" ? "rgba(0,212,200,0.3)" : "rgba(123,47,255,0.45)"}`
-                  : "1px solid #FFFFFF0F",
-              }}>
-              {label}
-            </button>
-          ))}
+          {SCHEDULE_TABS.map(({ mode, label }) => {
+            const isActive = scheduleMode === mode;
+            const isBest = mode === "best";
+            return (
+              <button key={mode} onClick={() => onScheduleModeChange(mode)}
+                className={[
+                  "py-2.5 rounded-[10px] text-[12px] font-semibold cursor-pointer transition-all duration-200 border",
+                  isActive
+                    ? isBest
+                      ? "text-[#00D4C8] border-[rgba(0,212,200,0.3)] bg-[linear-gradient(135deg,rgba(0,212,200,0.12)_0%,rgba(59,139,255,0.1)_100%)]"
+                      : "bg-[rgba(123,47,255,0.2)] text-[#f0eef8] border-[rgba(123,47,255,0.45)]"
+                    : "bg-[#252538] text-[#6B6880] border-[#FFFFFF0F] hover:bg-[rgba(123,47,255,0.08)] hover:border-[rgba(123,47,255,0.2)] hover:text-[#9A98AA]",
+                ].join(" ")}
+                style={{ fontFamily: "var(--font-sans)" }}>
+                {label}
+              </button>
+            );
+          })}
         </div>
 
         {scheduleMode === "schedule" && (

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, Menu, Plus, Sparkles } from "lucide-react";
 import { useSidebarStore } from "@/lib/stores/sidebarStore";
 import { useHeaderStore } from "@/lib/stores/headerStore";
 import NotificationDropdown from "./NotificationDropdown";
@@ -15,6 +15,7 @@ function getFormattedDate() {
 export default function Header() {
   const toggle   = useSidebarStore((s) => s.toggle);
   const pageName = useHeaderStore((s) => s.title);
+  const onBack   = useHeaderStore((s) => s.onBack);
 
   return (
     <header className="h-16 flex items-center justify-between px-4 lg:px-6 bg-surface-900 border-b border-white/5 shrink-0">
@@ -26,17 +27,27 @@ export default function Header() {
         >
           <Menu className="size-5" />
         </button>
-        <div>
-          <h1 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: 18, color: "#F0EEF8", lineHeight: 1.2 }}>
-            {pageName}
-          </h1>
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#6b6880", lineHeight: 1.3 }}>
-            {getFormattedDate()}
-          </p>
-        </div>
+        {onBack ? (
+          <button
+            onClick={onBack}
+            className="flex items-center gap-1.5 text-[13px] font-semibold cursor-pointer transition-all hover:opacity-70"
+            style={{ fontFamily: "var(--font-sans)", color: "#F0EEF8" }}>
+            <ArrowLeft size={16} />
+            Back
+          </button>
+        ) : (
+          <div>
+            <h1 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: 18, color: "#F0EEF8", lineHeight: 1.2 }}>
+              {pageName}
+            </h1>
+            <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#6b6880", lineHeight: 1.3 }}>
+              {getFormattedDate()}
+            </p>
+          </div>
+        )}
       </div>
 
-      <div className="flex items-center gap-2">
+      {!onBack && <div className="flex items-center gap-2">
         <Link href="/create-post"
           className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-slate-300 bg-[#1E1E2E] cursor-pointer transition-all duration-200 hover:bg-[rgba(123,47,255,0.1)] hover:text-white hover:border-[rgba(123,47,255,0.35)]"
           style={{ border: "1px solid rgba(255,255,255,0.1)", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 500, borderRadius: 10 }}
@@ -54,7 +65,7 @@ export default function Header() {
         </Link>
 
         <NotificationDropdown />
-      </div>
+      </div>}
     </header>
   );
 }
