@@ -13,9 +13,9 @@ export interface SubAccountCardProps {
 
 
 const ACTION_CFG: Record<AccountStatus, { label: string; next: AccountStatus; className: string }> = {
-  connected:    { label: "Disconnect", next: "disconnected", className: "border border-[#FF3C3C33] text-[#F87171]   bg-[#FF3C3C1A] hover:opacity-80"  },
-  reconnect:    { label: "Reconnect",  next: "connected",    className: "border border-[#7B2FFF40] text-white       bg-[#7B2FFF33] hover:opacity-85"  },
-  disconnected: { label: "Connect",    next: "connected",    className: "border border-[#22D46B33] text-[#22D46B]   bg-[#22D46B1F] hover:opacity-85"  },
+  connected: { label: "Disconnect", next: "disconnected", className: "border border-[#FF3C3C33] text-[#F87171]   bg-[#FF3C3C1A] hover:opacity-80" },
+  reconnect: { label: "Reconnect", next: "connected", className: "border border-[#7B2FFF40] text-white       bg-[#7B2FFF33] hover:opacity-85" },
+  disconnected: { label: "Connect", next: "connected", className: "border border-[#22D46B33] text-[#22D46B]   bg-[#22D46B1F] hover:opacity-85" },
 };
 
 
@@ -67,11 +67,13 @@ export default function SubAccountCard({ sub, accentColor }: SubAccountCardProps
         <Avatar sub={sub} />
 
         <div className="flex-1 min-w-0">
-          <p className="text-[14px] font-bold text-[#F0EEF8] leading-[1.3]">{sub.name}</p>
-          <div className="flex items-center gap-7">
-            <p className="text-[11px] text-[#8A88A0] min-w-0 truncate">{sub.handle}</p>
+          <div className="flex items-center gap-5">
+            <div>
+              <p className="text-[14px] font-bold text-[#F0EEF8] leading-[1.3]">{sub.name}</p>
+              <p className="text-[11px] text-[#8A88A0] shrink truncate">{sub.handle}</p>
+            </div>
             <span
-              className="shrink-0 px-2 py-0.5 -mt-3 rounded-full text-[10px] font-semibold tracking-wide"
+              className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide"
               style={{ background: statusCfg.bg, color: statusCfg.color, border: `1px solid ${statusCfg.border}` }}
             >
               {statusCfg.label}
