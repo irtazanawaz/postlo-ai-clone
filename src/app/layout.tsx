@@ -3,6 +3,7 @@ import { DM_Sans, Afacad } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import { ClerkProvider } from "@clerk/nextjs";
 import CustomCursor from "@/components/marketing/CustomCursor";
+import Providers from "./providers";
 import "./globals.css";
 
 const dmSans  = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body className={`${dmSans.variable} ${afacad.variable} antialiased`} suppressHydrationWarning>
         <CustomCursor />
-        {children}
+        <Providers>{children}</Providers>
         <Toaster
           position="top-right"
           toastOptions={{
