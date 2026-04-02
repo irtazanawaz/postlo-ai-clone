@@ -14,7 +14,7 @@ export default function CommonInput({
 }: CommonInputProps) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 400, lineHeight: "22px", color: "#CFD3EC" }}>
+      <label style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 400, lineHeight: "22px", color: "#CFD3EC" }}>
         {label}
       </label>
       <input

@@ -157,7 +157,7 @@ function OverviewPage() {
           </div>
           <div className="flex flex-col">
             {POSTS.map(({ thumb: Thumb, caption, platforms, tags }, i) => (
-              <div key={i} className="flex items-start gap-3 py-3 rounded-lg px-2 -mx-2 transition-colors duration-150 hover:bg-white/[0.03] cursor-pointer" style={{ borderBottom: i < POSTS.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
+              <div key={i} className="flex items-start gap-3 py-3 rounded-lg px-2 -mx-2 transition-colors duration-150 hover:bg-white/3 cursor-pointer" style={{ borderBottom: i < POSTS.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
                 <div className="size-10 rounded-md border border-[#FFFFFF0F] shrink-0 flex items-center justify-center" style={{ background: "#252538" }}>
                   <Thumb className="size-4" style={{ color: "#F0EEF8" }} />
                 </div>

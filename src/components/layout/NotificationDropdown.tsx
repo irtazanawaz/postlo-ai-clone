@@ -39,7 +39,7 @@ function NotificationItem({ item }: { item: Notification }) {
 
   return (
     <div
-      className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-all hover:bg-white/[0.03]"
+      className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-all hover:bg-white/3"
       style={{ borderBottom: "1px solid #1E1E2E" }}
     >
       <div className="shrink-0 flex items-center justify-center rounded-full mt-0.5" style={{ width: 34, height: 34, background: bg }}>
