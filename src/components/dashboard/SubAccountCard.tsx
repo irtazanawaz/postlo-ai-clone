@@ -63,7 +63,7 @@ export default function SubAccountCard({ sub, accentColor }: SubAccountCardProps
       className="rounded-xl flex flex-col font-[var(--font-sans)]"
       style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
     >
-      <div className="flex items-center gap-3 px-5 py-4">
+      <div className="flex items-center gap-3 px-5 py-5">
         <Avatar sub={sub} />
 
         <div className="flex-1 min-w-0">
@@ -89,7 +89,7 @@ export default function SubAccountCard({ sub, accentColor }: SubAccountCardProps
         </button>
       </div>
 
-      <div className="mx-5 mb-4 grid grid-cols-3 gap-2">
+      <div className="mx-5 grid grid-cols-3 gap-2">
         {sub.stats.map((s, i) => (
           <div
             key={s.label}
