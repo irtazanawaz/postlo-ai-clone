@@ -15,7 +15,7 @@ import {
 } from "@/components/dashboard/accountCards";
 import AddAccountDialog from "./AddAccountDialog";
 
-function PlatformDetailView({ account, onBack }: { account: Account; onBack: () => void }) {
+function PlatformDetailView({ account, onBack, onRefresh }: { account: Account; onBack: () => void; onRefresh: () => void }) {
   const { Icon, platform, subAccounts, accentColor } = account;
   useBackButton(onBack);
 
@@ -29,7 +29,7 @@ function PlatformDetailView({ account, onBack }: { account: Account; onBack: () 
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {subAccounts.map(sub => (
-          <SubAccountCard key={sub.id} sub={sub} accentColor={accentColor} />
+          <SubAccountCard key={sub.id} sub={sub} accentColor={accentColor} onRefresh={onRefresh} />
         ))}
       </div>
     </div>
@@ -46,7 +46,7 @@ const ConnectedAccounts = () => {
   const handleBack = useCallback(() => setSelectedPlatform(null), []);
 
   if (selectedPlatform) {
-    return <PlatformDetailView account={selectedPlatform} onBack={handleBack} />;
+    return <PlatformDetailView account={selectedPlatform} onBack={handleBack} onRefresh={() => mutate()} />;
   }
 
   return (
@@ -75,7 +75,7 @@ const ConnectedAccounts = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {accounts.map(account => (
-            <AccountCard key={account.id} account={account} onViewAll={setSelectedPlatform} />
+            <AccountCard key={account.id} account={account} onViewAll={setSelectedPlatform} onRefresh={() => mutate()} />
           ))}
         </div>
       )}

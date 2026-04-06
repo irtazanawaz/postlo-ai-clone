@@ -3,21 +3,21 @@
 import { useState } from "react";
 import Image from "next/image";
 import toast from "react-hot-toast";
+import { apiRequest, ApiError } from "@/lib/api";
+import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
 import { STATUS_CFG, type AccountStatus, type SubAccount } from "./accountCards";
-
 
 export interface SubAccountCardProps {
   sub: SubAccount;
   accentColor: string;
+  onRefresh?: () => void;
 }
 
-
-const ACTION_CFG: Record<AccountStatus, { label: string; next: AccountStatus; className: string }> = {
-  connected: { label: "Disconnect", next: "disconnected", className: "border border-[#FF3C3C33] text-[#F87171]   bg-[#FF3C3C1A] hover:opacity-80" },
-  reconnect: { label: "Reconnect", next: "connected", className: "border border-[#7B2FFF40] text-white       bg-[#7B2FFF33] hover:opacity-85" },
-  disconnected: { label: "Connect", next: "connected", className: "border border-[#22D46B33] text-[#22D46B]   bg-[#22D46B1F] hover:opacity-85" },
+const ACTION_CFG: Record<AccountStatus, { label: string; className: string }> = {
+  connected:    { label: "Disconnect", className: "border border-[#FF3C3C33] text-[#F87171] bg-[#FF3C3C1A] hover:opacity-80" },
+  reconnect:    { label: "Reconnect",  className: "border border-[#7B2FFF40] text-white     bg-[#7B2FFF33] hover:opacity-85" },
+  disconnected: { label: "Connect",    className: "border border-[#22D46B33] text-[#22D46B] bg-[#22D46B1F] hover:opacity-85" },
 };
-
 
 function Avatar({ sub }: { sub: SubAccount }) {
   const initial = sub.handle.replace("@", "").charAt(0).toUpperCase();
@@ -25,13 +25,7 @@ function Avatar({ sub }: { sub: SubAccount }) {
 
   if (sub.avatarUrl) {
     return (
-      <Image
-        src={sub.avatarUrl}
-        alt={sub.name}
-        width={42}
-        height={42}
-        className={`${shared} object-cover`}
-      />
+      <Image src={sub.avatarUrl} alt={sub.name} width={42} height={42} className={`${shared} object-cover`} />
     );
   }
 
@@ -45,17 +39,34 @@ function Avatar({ sub }: { sub: SubAccount }) {
   );
 }
 
+export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccountCardProps) {
+  const [loading, setLoading] = useState(false);
+  const { startConnect } = useSocialConnect(onRefresh);
 
-export default function SubAccountCard({ sub, accentColor }: SubAccountCardProps) {
-  const [status, setStatus] = useState<AccountStatus>(sub.status);
+  const statusCfg = STATUS_CFG[sub.status];
+  const actionCfg = ACTION_CFG[sub.status];
 
-  const statusCfg = STATUS_CFG[status];
-  const actionCfg = ACTION_CFG[status];
-
-  const handleAction = () => {
-    const { label, next } = actionCfg;
-    setStatus(next);
-    toast.success(`${sub.handle} ${label.toLowerCase()}ed`);
+  const handleAction = async () => {
+    if (sub.status === "connected") {
+      // Disconnect
+      setLoading(true);
+      try {
+        await apiRequest({
+          url: "/integrations",
+          method: "DELETE",
+          data: { id: sub.id },
+        });
+        toast.success(`${sub.name} disconnected`);
+        onRefresh?.();
+      } catch (err) {
+        toast.error(err instanceof ApiError ? err.message : "Failed to disconnect");
+      } finally {
+        setLoading(false);
+      }
+    } else {
+      // Reconnect / Connect — re-run OAuth
+      startConnect(sub.identifier);
+    }
   };
 
   return (
@@ -83,29 +94,32 @@ export default function SubAccountCard({ sub, accentColor }: SubAccountCardProps
 
         <button
           onClick={handleAction}
-          className={`shrink-0 px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all ${actionCfg.className}`}
+          disabled={loading}
+          className={`shrink-0 px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed ${actionCfg.className}`}
         >
-          {actionCfg.label}
+          {loading ? "…" : actionCfg.label}
         </button>
       </div>
 
-      <div className="mx-5 grid grid-cols-3 gap-2">
-        {sub.stats.map((s, i) => (
-          <div
-            key={s.label}
-            className="flex flex-col items-center justify-center py-2 rounded-xl"
-            style={{ background: "#252538" }}
-          >
-            <span
-              className="text-[17px] font-bold"
-              style={{ color: i === 0 && s.value !== null ? accentColor : "#F0EEF8" }}
+      {sub.stats.length > 0 && (
+        <div className="mx-5 grid grid-cols-3 gap-2">
+          {sub.stats.map((s, i) => (
+            <div
+              key={s.label}
+              className="flex flex-col items-center justify-center py-2 rounded-xl"
+              style={{ background: "#252538" }}
             >
-              {s.value ?? "—"}
-            </span>
-            <span className="text-[9px] text-[#8A88A0] mt-0.5">{s.label}</span>
-          </div>
-        ))}
-      </div>
+              <span
+                className="text-[17px] font-bold"
+                style={{ color: i === 0 && s.value !== null ? accentColor : "#F0EEF8" }}
+              >
+                {s.value ?? "—"}
+              </span>
+              <span className="text-[9px] text-[#8A88A0] mt-0.5">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -17,6 +17,7 @@ export interface AccountStat {
 
 export interface SubAccount {
   id: string;
+  identifier: string;
   handle: string;
   name: string;
   avatarBg: string;
@@ -114,6 +115,7 @@ export function mapIntegrationsToAccounts(integrations: Integration[]): Account[
 
     const subAccounts: SubAccount[] = items.map((item) => ({
       id: item.id,
+      identifier: item.identifier,
       name: item.name,
       handle: item.name,
       avatarBg: accentColor,
