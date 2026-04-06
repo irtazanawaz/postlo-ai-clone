@@ -2,14 +2,20 @@
 
 import { useEffect } from "react";
 import { useAuth } from "@clerk/nextjs";
-import { setTokenGetter, publicClient } from "@/lib/api/axios";
+import { setTokenGetter, setBackendJwt, clearBackendJwt, publicClient } from "@/lib/api/axios";
 import { apiRequest } from "@/lib/api";
 
 const REGISTER_KEY = "postlo_auth_registered";
 const LOGIN_KEY = "postlo_auth_logged_in";
+const JWT_STORAGE_KEY = "postlo_backend_jwt";
 
 let registering = false;
 let loggingIn = false;
+
+if (typeof window !== "undefined") {
+  const persisted = localStorage.getItem(JWT_STORAGE_KEY);
+  if (persisted) setBackendJwt(persisted);
+}
 
 export default function AuthSync() {
   const { getToken, isSignedIn } = useAuth();
@@ -17,9 +23,17 @@ export default function AuthSync() {
   setTokenGetter(() => getToken());
 
   useEffect(() => {
-    if (!isSignedIn) return;
+    if (!isSignedIn) {
+      if (isSignedIn === false) {
+        clearBackendJwt();
+        localStorage.removeItem(JWT_STORAGE_KEY);
+        localStorage.removeItem(LOGIN_KEY);
+      }
+      return;
+    }
 
-    if (!sessionStorage.getItem(REGISTER_KEY) && !registering) {
+    // Register
+    if (!localStorage.getItem(REGISTER_KEY) && !registering) {
       registering = true;
       getToken()
         .then((providerToken) => {
@@ -29,15 +43,21 @@ export default function AuthSync() {
           }
           return publicClient
             .post("/auth/register", { provider: "CLERK", providerToken })
-            .then(() => sessionStorage.setItem(REGISTER_KEY, "1"));
+            .then(() => localStorage.setItem(REGISTER_KEY, "1"));
         })
         .catch(() => { registering = false; });
     }
 
-    if (!sessionStorage.getItem(LOGIN_KEY) && !loggingIn) {
+    if (!localStorage.getItem(LOGIN_KEY) && !loggingIn) {
       loggingIn = true;
-      apiRequest({ url: "/auth/clerk-login", method: "POST" })
-        .then(() => sessionStorage.setItem(LOGIN_KEY, "1"))
+      apiRequest<{ login: boolean; jwt: string }>({ url: "/auth/clerk-login", method: "POST" })
+        .then((data) => {
+          if (data?.jwt) {
+            setBackendJwt(data.jwt);
+            localStorage.setItem(JWT_STORAGE_KEY, data.jwt);
+          }
+          localStorage.setItem(LOGIN_KEY, "1");
+        })
         .catch(() => { loggingIn = false; });
     }
   }, [isSignedIn, getToken]);

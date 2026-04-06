@@ -1,14 +1,27 @@
 import axios, { AxiosHeaders, type AxiosInstance } from "axios";
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 export type GetAccessToken = () => Promise<string | null> | string | null;
 
 let _getToken: GetAccessToken | undefined;
 
-/** Called once from AuthSync to wire Clerk's getToken into every request. */
 export function setTokenGetter(fn: GetAccessToken) {
   _getToken = fn;
+}
+
+let _backendJwt: string | null = null;
+
+export function setBackendJwt(jwt: string) {
+  _backendJwt = jwt;
+}
+
+export function getBackendJwt(): string | null {
+  return _backendJwt;
+}
+
+export function clearBackendJwt() {
+  _backendJwt = null;
 }
 
 export function createApiClient(getAccessToken?: GetAccessToken): AxiosInstance {
@@ -19,7 +32,7 @@ export function createApiClient(getAccessToken?: GetAccessToken): AxiosInstance 
   });
 
   client.interceptors.request.use(async (config) => {
-    const token = await (getAccessToken ?? _getToken)?.();
+    const token = _backendJwt ?? (await (getAccessToken ?? _getToken)?.());
     if (token) {
       config.headers = AxiosHeaders.from(config.headers).set("Authorization", `Bearer ${token}`);
     }

@@ -36,7 +36,7 @@ export default function Dropdown({ options, value, onChange, placeholder }: Drop
         className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[11px] font-medium cursor-pointer transition-all"
         style={{
           background: "#252538",
-          border: `1px solid ${open ? "rgba(0,212,200,0.4)" : "rgba(255,255,255,0.07)"}`,
+          border: `1px solid ${open ? "#7B2FFF" : "rgba(255,255,255,0.07)"}`,
           color: "#F0EEF8",
           fontFamily: "var(--font-sans)",
         }}>
