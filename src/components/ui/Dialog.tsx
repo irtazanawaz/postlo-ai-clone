@@ -35,10 +35,10 @@ export default function Dialog({ open, onClose, title, children, maxWidth = 560 
       />
 
       <div
-        className="relative w-full flex flex-col"
+        className="relative w-full flex flex-col py-5 max-h-[95vh]"
         style={{ maxWidth, background: "#161622", borderRadius: 12, padding: "28px 28px 24px", boxShadow: "0px 24px 64px rgba(0,0,0,0.6)" }}
       >
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-5">
           <p style={{ fontFamily: "var(--font-sans)", fontSize: 20, fontWeight: 600, color: "#FFFFFF" }}>
             {title}
           </p>

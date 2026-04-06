@@ -122,7 +122,6 @@ const AIVideoGenerator = () => {
         {/* Recent Videos */}
         <div className="px-5 flex flex-col gap-2">
           <SectionLabel>My AI Videos</SectionLabel>
-          <style>{`@keyframes badge-pulse { 0%,100%{opacity:1} 50%{opacity:.45} }`}</style>
           {RECENT_VIDEOS.map(({ id, title, meta, status, icon, gradient }) => (
             <div key={id}
               className="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all hover:bg-white/4"
@@ -141,7 +140,6 @@ const AIVideoGenerator = () => {
                   color:      status === "Ready" ? "#22C55E"               : "#00D4C8",
                   border:     `1px solid ${status === "Ready" ? "rgba(34,197,94,0.3)" : "rgba(0,212,200,0.25)"}`,
                   fontFamily: "var(--font-sans)",
-                  animation:  status === "Generating" ? "badge-pulse 1.5s ease-in-out infinite" : "none",
                 }}>
                 {status}
               </span>

@@ -104,7 +104,7 @@ export default function MediaUploader({ onFilesChange }: MediaUploaderProps) {
       <div className="relative"
         onMouseEnter={() => setGalleryHovered(true)}
         onMouseLeave={() => setGalleryHovered(false)}>
-        <button onClick={() => router.push("/ai-media")}
+        <button onClick={() => router.push("/ai-media-gallery")}
           className="size-15 rounded-[10px] flex items-center justify-center cursor-pointer hover:bg-white/5"
           style={{ border: "1px dashed #FFFFFF0F", color: "#8A88A0" }}>
           📂
