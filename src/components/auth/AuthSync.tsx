@@ -33,6 +33,9 @@ export default function AuthSync() {
         setReady(false);
         localStorage.removeItem(KEYS.jwt);
         localStorage.removeItem(KEYS.login);
+        localStorage.removeItem(KEYS.register);
+        registering = false;
+        loggingIn   = false;
       }
       return;
     }
