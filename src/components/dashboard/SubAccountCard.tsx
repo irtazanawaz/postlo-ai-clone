@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import toast from "react-hot-toast";
+import { useState } from "react";
 import { useMutation } from "@/lib/api/useApi";
 import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
-import { STATUS_CFG, type SubAccount } from "./accountCards";
+import { STATUS_CFG, type AccountStatus, type SubAccount } from "./accountCards";
 import { Loader } from "../ui";
 
 export interface SubAccountCardProps {
@@ -32,20 +33,21 @@ function Avatar({ sub }: { sub: SubAccount }) {
 }
 
 export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccountCardProps) {
+  const [status, setStatus] = useState<AccountStatus>(sub.status);
   const { startConnect } = useSocialConnect(onRefresh);
 
   const { trigger: disable, isMutating: disabling } = useMutation("/integrations/disable", {
-    onSuccess: () => { toast.success(`${sub.name} disconnected`); onRefresh?.(); },
+    onSuccess: () => { toast.success(`${sub.name} disconnected`); setStatus("disconnected"); onRefresh?.(); },
     onError:   (err) => toast.error(err.message ?? "Failed to disconnect"),
   });
 
   const { trigger: enable, isMutating: enabling } = useMutation("/integrations/enable", {
-    onSuccess: () => { toast.success(`${sub.name} connected`); onRefresh?.(); },
+    onSuccess: () => { toast.success(`${sub.name} connected`); setStatus("connected"); onRefresh?.(); },
     onError:   (err) => toast.error(err.message ?? "Failed to connect"),
   });
 
   const loading   = disabling || enabling;
-  const statusCfg = STATUS_CFG[sub.status];
+  const statusCfg = STATUS_CFG[status];
   const payload   = { data: { id: sub.id } };
 
   return (
@@ -69,7 +71,7 @@ export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccou
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {sub.status === "connected" && (
+          {status === "connected" && (
             <button
               onClick={() => disable(payload)}
               disabled={loading}
@@ -85,7 +87,7 @@ export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccou
             </button>
           )}
 
-          {sub.status === "reconnect" && (
+          {status === "reconnect" && (
             <button
               onClick={() => startConnect(sub.identifier)}
               disabled={loading}
@@ -96,7 +98,7 @@ export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccou
             </button>
           )}
 
-          {sub.status === "disconnected" && (
+          {status === "disconnected" && (
             <button
               onClick={() => enable(payload)}
               disabled={loading}
