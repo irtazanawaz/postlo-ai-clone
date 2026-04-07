@@ -4,19 +4,14 @@ import Image from "next/image";
 import toast from "react-hot-toast";
 import { useMutation } from "@/lib/api/useApi";
 import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
-import { STATUS_CFG, type AccountStatus, type SubAccount } from "./accountCards";
+import { STATUS_CFG, type SubAccount } from "./accountCards";
+import { Loader } from "../ui";
 
 export interface SubAccountCardProps {
   sub: SubAccount;
   accentColor: string;
   onRefresh?: () => void;
 }
-
-const ACTION_CFG: Record<AccountStatus, { label: string; className: string }> = {
-  connected:    { label: "Disconnect", className: "border border-[#FF3C3C33] text-[#F87171] bg-[#FF3C3C1A] hover:opacity-80" },
-  reconnect:    { label: "Reconnect",  className: "border border-[#7B2FFF40] text-white     bg-[#7B2FFF33] hover:opacity-85" },
-  disconnected: { label: "Connect",    className: "border border-[#22D46B33] text-[#22D46B] bg-[#22D46B1F] hover:opacity-85" },
-};
 
 function Avatar({ sub }: { sub: SubAccount }) {
   const initial = sub.handle.replace("@", "").charAt(0).toUpperCase();
@@ -49,27 +44,20 @@ export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccou
     onError:   (err) => toast.error(err.message ?? "Failed to connect"),
   });
 
-  const loading    = disabling || enabling;
-  const statusCfg  = STATUS_CFG[sub.status];
-  const actionCfg  = ACTION_CFG[sub.status];
-  const payload    = { data: { id: sub.id } };
-
-  const handleAction = () => {
-    if (sub.status === "connected")    disable(payload);
-    else if (sub.status === "reconnect") startConnect(sub.identifier);
-    else                               enable(payload);
-  };
+  const loading   = disabling || enabling;
+  const statusCfg = STATUS_CFG[sub.status];
+  const payload   = { data: { id: sub.id } };
 
   return (
-    <div className="rounded-xl flex flex-col font-[--font-sans]" style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
+    <div className="rounded-xl flex flex-col font-(--font-sans)" style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
       <div className="flex items-center gap-3 px-5 py-5">
         <Avatar sub={sub} />
 
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-5">
-            <div>
+          <div className="flex items-center gap-2">
+            <div className="min-w-0">
               <p className="text-[14px] font-bold text-[#F0EEF8] leading-[1.3]">{sub.name}</p>
-              <p className="text-[11px] text-[#8A88A0] shrink truncate">{sub.handle}</p>
+              <p className="text-[11px] text-[#8A88A0] truncate">{sub.handle}</p>
             </div>
             <span
               className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide"
@@ -80,17 +68,54 @@ export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccou
           </div>
         </div>
 
-        <button
-          onClick={handleAction}
-          disabled={loading}
-          className={`shrink-0 px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed ${actionCfg.className}`}
-        >
-          {loading ? "…" : actionCfg.label}
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {sub.status === "connected" && (
+            <button
+              onClick={() => disable(payload)}
+              disabled={loading}
+              className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ fontFamily: "var(--font-sans)", border: "1px solid #FF3C3C33", color: "#F87171", background: "#FF3C3C1A" }}
+            >
+              {disabling ? (
+                <span className="flex items-center gap-1">
+                  <Loader />
+                  Disconnecting…
+                </span>
+              ) : "Disconnect"}
+            </button>
+          )}
+
+          {sub.status === "reconnect" && (
+            <button
+              onClick={() => startConnect(sub.identifier)}
+              disabled={loading}
+              className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ fontFamily: "var(--font-sans)", border: "1px solid #7B2FFF40", color: "#fff", background: "#7B2FFF33" }}
+            >
+              Reconnect
+            </button>
+          )}
+
+          {sub.status === "disconnected" && (
+            <button
+              onClick={() => enable(payload)}
+              disabled={loading}
+              className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ fontFamily: "var(--font-sans)", border: "1px solid #22D46B33", color: "#22D46B", background: "#22D46B1F" }}
+            >
+              {enabling ? (
+                <span className="flex items-center gap-1">
+                  <Loader />
+                  Connecting…
+                </span>
+              ) : "+ Connect"}
+            </button>
+          )}
+        </div>
       </div>
 
       {sub.stats.length > 0 && (
-        <div className="mx-5 grid grid-cols-3 gap-2">
+        <div className="mx-5 mb-5 grid grid-cols-3 gap-2">
           {sub.stats.map((s, i) => (
             <div key={s.label} className="flex flex-col items-center justify-center py-2 rounded-xl" style={{ background: "#252538" }}>
               <span className="text-[17px] font-bold" style={{ color: i === 0 && s.value !== null ? accentColor : "#F0EEF8" }}>
