@@ -79,7 +79,7 @@ const ConnectedAccounts = () => {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-44 rounded-2xl animate-pulse" style={{ background: "#1c1c28" }} />
+            <div key={i} className="h-34 rounded-2xl animate-pulse" style={{ background: "#1c1c28" }} />
           ))}
         </div>
       ) : accounts.length === 0 ? (

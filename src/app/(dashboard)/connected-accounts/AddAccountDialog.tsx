@@ -71,7 +71,7 @@ export default function AddAccountDialog({ open, onClose, onConnected }: AddAcco
     <Dialog open={open} onClose={onClose} title="Add Account" maxWidth={680}>
       {isLoading ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-          {Array.from({ length: 10 }).map((_, i) => (
+          {Array.from({ length: 7 }).map((_, i) => (
             <div key={i} className="h-24 rounded-xl animate-pulse" style={{ background: "#252538" }} />
           ))}
         </div>
