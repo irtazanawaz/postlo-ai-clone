@@ -1,11 +1,12 @@
 import { create } from "zustand";
+import type { SocialProviderIdentifier } from "@/lib/api";
 
 export type ConnectStatus = "idle" | "connecting" | "success" | "error";
 
 interface SocialStore {
-  status: Record<string, ConnectStatus>; // keyed by provider
-  setStatus: (provider: string, status: ConnectStatus) => void;
-  reset: (provider: string) => void;
+  status: Record<SocialProviderIdentifier, ConnectStatus>;
+  setStatus: (provider: SocialProviderIdentifier, status: ConnectStatus) => void;
+  reset: (provider: SocialProviderIdentifier) => void;
 }
 
 export const useSocialStore = create<SocialStore>((set) => ({

@@ -4,18 +4,22 @@ import { useState, useCallback } from "react";
 import { Plus } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { useBackButton } from "@/lib/hooks/useBackButton";
-import { useApiSWR } from "@/lib/api/useApi";
+import { useApiQuery } from "@/lib/api/useApi";
+import { useAuthStore } from "@/lib/stores/authStore";
 import Empty from "@/components/ui/Empty";
 import AccountCard from "@/components/dashboard/AccountCard";
 import SubAccountCard from "@/components/dashboard/SubAccountCard";
-import {
-  mapIntegrationsToAccounts,
-  type Account,
-  type IntegrationsListResponse,
-} from "@/components/dashboard/accountCards";
+import { mapIntegrationsToAccounts } from "@/components/dashboard/accountCards";
+import type { Account, IntegrationsListResponse } from "@/types/integration";
 import AddAccountDialog from "./AddAccountDialog";
 
-function PlatformDetailView({ account, onBack, onRefresh }: { account: Account; onBack: () => void; onRefresh: () => void }) {
+interface PlatformDetailViewProps {
+  account: Account;
+  onBack: () => void;
+  onRefresh: () => void;
+}
+
+function PlatformDetailView({ account, onBack, onRefresh }: PlatformDetailViewProps) {
   const { Icon, platform, subAccounts, accentColor } = account;
   useBackButton(onBack);
 
@@ -28,7 +32,7 @@ function PlatformDetailView({ account, onBack, onRefresh }: { account: Account; 
         </h1>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {subAccounts.map(sub => (
+        {subAccounts.map((sub) => (
           <SubAccountCard key={sub.id} sub={sub} accentColor={accentColor} onRefresh={onRefresh} />
         ))}
       </div>
@@ -38,15 +42,25 @@ function PlatformDetailView({ account, onBack, onRefresh }: { account: Account; 
 
 const ConnectedAccounts = () => {
   const [selectedPlatform, setSelectedPlatform] = useState<Account | null>(null);
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogOpen, setDialogOpen]             = useState(false);
 
-  const { data, isLoading, mutate } = useApiSWR<IntegrationsListResponse>("/integrations/list");
-  const accounts = data ? mapIntegrationsToAccounts(data.integrations) : [];
+  const isReady = useAuthStore((s) => s.isReady);
+  const { data, isLoading, mutate } = useApiQuery<IntegrationsListResponse>(
+    isReady ? "/integrations/list" : null
+  );
 
+  const accounts   = data ? mapIntegrationsToAccounts(data.integrations) : [];
   const handleBack = useCallback(() => setSelectedPlatform(null), []);
+  const refresh    = useCallback(() => { void mutate(); }, [mutate]);
 
   if (selectedPlatform) {
-    return <PlatformDetailView account={selectedPlatform} onBack={handleBack} onRefresh={() => mutate()} />;
+    return (
+      <PlatformDetailView
+        account={selectedPlatform}
+        onBack={handleBack}
+        onRefresh={refresh}
+      />
+    );
   }
 
   return (
@@ -55,7 +69,8 @@ const ConnectedAccounts = () => {
         <button
           onClick={() => setDialogOpen(true)}
           className="flex items-center gap-1 text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90"
-          style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)", borderRadius: 9, color: "#fff" }}>
+          style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)", borderRadius: 9, color: "#fff" }}
+        >
           <Plus size={15} />
           Add Account
         </button>
@@ -74,8 +89,13 @@ const ConnectedAccounts = () => {
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {accounts.map(account => (
-            <AccountCard key={account.id} account={account} onViewAll={setSelectedPlatform} onRefresh={() => mutate()} />
+          {accounts.map((account) => (
+            <AccountCard
+              key={account.id}
+              account={account}
+              onViewAll={setSelectedPlatform}
+              onRefresh={refresh}
+            />
           ))}
         </div>
       )}
@@ -83,7 +103,7 @@ const ConnectedAccounts = () => {
       <AddAccountDialog
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
-        onConnected={() => mutate()}
+        onConnected={refresh}
       />
     </div>
   );
