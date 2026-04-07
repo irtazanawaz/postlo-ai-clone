@@ -14,13 +14,13 @@ import { STATUS_CFG, deriveCardStatus, type Account, type SubAccount } from "./a
 export type { Account, AccountStat, AccountStatus, SubAccount } from "./accountCards";
 
 function AvatarStack({ accounts, onClick }: { accounts: SubAccount[]; onClick: () => void }) {
-  const SIZE        = 30;
-  const OVERLAP     = Math.round(SIZE * 0.68);
+  const SIZE = 30;
+  const OVERLAP = Math.round(SIZE * 0.68);
   const MAX_AVATARS = 3;
 
-  const visible       = accounts.slice(0, accounts.length > MAX_AVATARS ? MAX_AVATARS - 1 : MAX_AVATARS);
+  const visible = accounts.slice(0, accounts.length > MAX_AVATARS ? MAX_AVATARS - 1 : MAX_AVATARS);
   const overflowCount = accounts.length - visible.length;
-  const extraAvatar   = overflowCount > 0 ? accounts[visible.length] : null;
+  const extraAvatar = overflowCount > 0 ? accounts[visible.length] : null;
 
   return (
     <div onClick={onClick} className="flex items-center justify-end cursor-pointer">
@@ -74,8 +74,8 @@ export default function AccountCard({
   const { Icon, platform, subAccounts, accentColor } = account;
   if (subAccounts.length === 0) return null;
 
-  const primary   = subAccounts[0];
-  const status    = deriveCardStatus(subAccounts);
+  const primary = subAccounts[0];
+  const status = deriveCardStatus(subAccounts);
   const activeCfg = STATUS_CFG[status];
 
   const removeDialog = useToggle(false);
@@ -83,21 +83,21 @@ export default function AccountCard({
 
   const { trigger: disable, isMutating: disabling } = useMutation("/integrations/disable", {
     onSuccess: () => { toast.success(`${platform} disconnected`); onRefresh?.(); },
-    onError:   (err) => toast.error(err.message ?? "Failed to disconnect"),
+    onError: (err) => toast.error(err.message ?? "Failed to disconnect"),
   });
 
   const { trigger: enable, isMutating: enabling } = useMutation("/integrations/enable", {
     onSuccess: () => { toast.success(`${platform} connected`); onRefresh?.(); },
-    onError:   (err) => toast.error(err.message ?? "Failed to connect"),
+    onError: (err) => toast.error(err.message ?? "Failed to connect"),
   });
 
   const { trigger: remove, isMutating: removing } = useMutation("/integrations", {
     onSuccess: () => { toast.success(`${platform} removed`); removeDialog.close(); onRefresh?.(); },
-    onError:   (err) => toast.error(err.message ?? "Failed to remove"),
+    onError: (err) => toast.error(err.message ?? "Failed to remove"),
   });
 
-  const loading  = disabling || enabling || removing;
-  const payload  = { data: { id: primary.id } };
+  const loading = disabling || enabling || removing;
+  const payload = { data: { id: primary.id } };
 
   return (
     <div className="rounded-xl flex flex-col" style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
@@ -122,6 +122,7 @@ export default function AccountCard({
           </span>
           <DropdownMenu
             items={[{ label: "Remove", icon: <Trash2 size={16} />, onClick: removeDialog.open, variant: "danger" }]}
+            menuWidth={110}
             menuHeight={56}
           />
         </div>
@@ -156,7 +157,11 @@ export default function AccountCard({
               className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
               style={{ fontFamily: "var(--font-sans)", border: "1px solid #FF3C3C33", color: "#F87171", background: "#FF3C3C1A" }}
             >
-              {disabling ? "…" : "Disconnect"}
+              {disabling ?
+                <span className="flex items-center justify-center gap-1">
+                  <Loader />
+                  Disconnecting...
+                </span> : "Disconnect"}
             </button>
           </div>
         )}
@@ -176,7 +181,14 @@ export default function AccountCard({
             className="w-full py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85"
             style={{ fontFamily: "var(--font-sans)", background: "#22D46B1F", border: "1px solid #22D46B33", color: "#22D46B" }}
           >
-            {enabling ? <Loader /> : `+ Connect ${platform}`}
+            {enabling ? (
+              <span className="flex items-center justify-center gap-1">
+                <Loader />
+                Connecting...
+              </span>
+            ) : (
+              `+ Connect ${platform}`
+            )}
           </button>
         )}
       </div>
