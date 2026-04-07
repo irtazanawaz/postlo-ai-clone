@@ -23,19 +23,19 @@ const NAV_SECTIONS = [
     ],
   },
   {
+    label: "PUBLISHING",
+    items: [
+      { href: "/schedule", label: "Schedule", icon: "/icons/📅.png", badge: null },
+      { href: "/connected-accounts", label: "Connected Accounts", icon: "/icons/🔗.png", badge: null },
+    ],
+  },
+  {
     label: "AI TOOLS",
     items: [
       { href: "/ai-post-writer", label: "AI Post Writer", icon: "/icons/✨.png", badge: "ai" as Badge },
       { href: "/ai-image-studio", label: "AI Image Studio", icon: "/icons/🎨.png", badge: "ai" as Badge },
       { href: "/ai-video-generator", label: "AI Video Generator", icon: "/icons/🎬.png", badge: "ai" as Badge },
       { href: "/ai-media-gallery", label: "AI Media Gallery", icon: "/icons/🖼️.png", badge: null },
-    ],
-  },
-  {
-    label: "PUBLISHING",
-    items: [
-      { href: "/schedule", label: "Schedule", icon: "/icons/📅.png", badge: null },
-      { href: "/connected-accounts", label: "Connected Accounts", icon: "/icons/🔗.png", badge: null },
     ],
   },
 ];

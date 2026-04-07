@@ -1,93 +1,87 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import toast from "react-hot-toast";
-import { apiRequest, ApiError } from "@/lib/api";
+import {
+  ApiError,
+  connectSocial,
+  getSocialOAuthUrl,
+  toSocialProviderSlug,
+  type SocialProviderIdentifier,
+} from "@/lib/api";
 import { useSocialStore } from "@/lib/stores/socialStore";
+import type { OAuthCallbackMessage } from "@/types/auth";
 
-function openOAuthTab(url: string): Window | null {
-  return window.open(url, "_blank");
-}
-
-interface OAuthStartResponse {
-  url: string;
-}
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function useSocialConnect(onConnected?: () => void) {
-  const setStatus = useSocialStore((s) => s.setStatus);
-  const reset = useSocialStore((s) => s.reset);
-
-  const finishConnect = useCallback(
-    async (provider: string, code: string, state: string) => {
-      const timezone = String(new Date().getTimezoneOffset() * -1);
-      try {
-        await apiRequest({
-          url: `/integrations/social/${provider}/connect`,
-          method: "POST",
-          data: { code, state, timezone },
-        });
-        setStatus(provider, "success");
-        toast.success(`${provider.charAt(0).toUpperCase() + provider.slice(1)} connected!`);
-        onConnected?.();
-      } catch (err) {
-        setStatus(provider, "error");
-        toast.error(err instanceof ApiError ? err.message : `Failed to connect ${provider}`);
-      }
-    },
-    [setStatus, onConnected]
-  );
+  const setStatus      = useSocialStore((s) => s.setStatus);
+  const reset          = useSocialStore((s) => s.reset);
+  const onConnectedRef = useRef(onConnected);
+  onConnectedRef.current = onConnected;
 
   const startConnect = useCallback(
-    async (provider: string) => {
+    async (provider: SocialProviderIdentifier) => {
       setStatus(provider, "connecting");
-      try {
-        // 1. Get OAuth URL from backend
-        const { url } = await apiRequest<OAuthStartResponse>({
-          url: `/integrations/social/${provider}`,
-          method: "GET",
-        });
 
-        const popup = openOAuthTab(url);
-        if (!popup) {
-          toast.error("Popup blocked — please allow popups for this site.");
+      try {
+        const { url } = await getSocialOAuthUrl(provider);
+
+        const tab = window.open(url, "_blank");
+        if (!tab) {
+          toast.error("Could not open a new tab — please allow pop-ups for this site.");
           reset(provider);
           return;
         }
 
-        const handleMessage = (event: MessageEvent) => {
+        let closedTimer: ReturnType<typeof setInterval> | undefined;
+
+        const cleanup = () => {
+          window.removeEventListener("message", handleMessage);
+          clearInterval(closedTimer);
+          try { tab.close(); } catch { /* tab may already be closed */ }
+        };
+
+        const handleMessage = (event: MessageEvent<OAuthCallbackMessage>) => {
           if (event.origin !== window.location.origin) return;
           const { type, provider: cbProvider, code, state, error } = event.data ?? {};
           if (type !== "oauth_callback" || cbProvider !== provider) return;
 
-          window.removeEventListener("message", handleMessage);
-          clearInterval(timer);
-          popup.close();
+          cleanup();
 
-          if (error) {
-            toast.error(`OAuth failed: ${error}`);
+          if (error || !code || !state) {
+            toast.error(`OAuth failed: ${error ?? "missing params"}`);
             reset(provider);
             return;
           }
 
-          finishConnect(provider, code, state);
+          const timezone = String(new Date().getTimezoneOffset() * -1);
+          connectSocial(provider, { code, state, timezone })
+            .then(() => {
+              setStatus(provider, "success");
+              toast.success(`${capitalize(toSocialProviderSlug(provider))} connected!`);
+              onConnectedRef.current?.();
+            })
+            .catch((err: unknown) => {
+              setStatus(provider, "error");
+              toast.error(err instanceof ApiError ? err.message : `Failed to connect ${provider}`);
+            });
         };
 
         window.addEventListener("message", handleMessage);
 
-        // 4. Cleanup if user closes popup manually
-        const timer = setInterval(() => {
-          if (popup.closed) {
-            clearInterval(timer);
-            window.removeEventListener("message", handleMessage);
+        closedTimer = setInterval(() => {
+          if (tab.closed) {
+            cleanup();
             reset(provider);
           }
         }, 500);
       } catch (err) {
-        toast.error(err instanceof ApiError ? err.message : `Failed to connect ${provider}`);
+        toast.error(err instanceof ApiError ? err.message : `Failed to start OAuth for ${provider}`);
         reset(provider);
       }
     },
-    [setStatus, reset, finishConnect]
+    [setStatus, reset]
   );
 
   return { startConnect };

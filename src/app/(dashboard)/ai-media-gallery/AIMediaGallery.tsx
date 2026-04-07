@@ -15,51 +15,51 @@ const GRADIENTS = [
 ];
 
 const MEDIA: MediaItem[] = [
-  { id: "1",  title: "Futuristic desk golden hour",  date: "Today",  type: "image", gradient: GRADIENTS[0], icon: "/icons/🖥️.png", prompt: "futuristic desk setup golden hour lighting" },
-  { id: "2",  title: "Morning routine aesthetic",    date: "Today",  type: "video", gradient: GRADIENTS[1], icon: "/icons/🎬.png", prompt: "morning routine aesthetic vlog" },
-  { id: "3",  title: "Eco flat lay bamboo products", date: "Mar 16", type: "image", gradient: GRADIENTS[2], icon: "/icons/🌿.png", prompt: "eco flat lay bamboo sustainable products" },
-  { id: "4",  title: "Minimal office neon blue",     date: "Mar 11", type: "image", gradient: GRADIENTS[3], icon: "/icons/🖥️.png", prompt: "minimal office setup neon blue lighting" },
-  { id: "5",  title: "Golden hour lifestyle coffee", date: "Mar 11", type: "image", gradient: GRADIENTS[0], icon: "/icons/🌅.png", prompt: "golden hour lifestyle coffee aesthetic" },
-  { id: "6",  title: "Finance tips Gen Z video",     date: "Mar 14", type: "video", gradient: GRADIENTS[1], icon: "/icons/🎬.png", prompt: "finance tips gen z short video" },
-  { id: "7",  title: "Abstract light concept art",   date: "Mar 13", type: "image", gradient: GRADIENTS[2], icon: "/icons/✨.png", prompt: "abstract light concept art studio" },
-  { id: "8",  title: "Spring flat lay flowers",      date: "Mar 12", type: "image", gradient: GRADIENTS[3], icon: "/icons/🌿.png", prompt: "spring flat lay flowers pastel" },
-  { id: "9",  title: "Cozy living room minimal",     date: "Mar 11", type: "image", gradient: GRADIENTS[0], icon: "/icons/🖼️.png", prompt: "cozy living room minimal interior" },
-  { id: "10", title: "Eco office timelapse",          date: "Mar 10", type: "video", gradient: GRADIENTS[1], icon: "/icons/🎬.png", prompt: "eco office timelapse sustainable workspace" },
-  { id: "11", title: "Brand identity moodboard",     date: "Mar 10", type: "image", gradient: GRADIENTS[2], icon: "/icons/🎨.png", prompt: "brand identity moodboard design" },
-  { id: "12", title: "AI product showcase reel",     date: "Mar 9",  type: "video", gradient: GRADIENTS[3], icon: "/icons/🤖.png", prompt: "AI product showcase reel animation" },
-  { id: "13", title: "Finance dashboard screenshot", date: "Mar 9",  type: "image", gradient: GRADIENTS[0], icon: "/icons/📊.png", prompt: "finance dashboard data visualization" },
-  { id: "14", title: "Luxury lifestyle portrait",    date: "Mar 8",  type: "image", gradient: GRADIENTS[1], icon: "/icons/👤.png", prompt: "luxury lifestyle portrait photography" },
-  { id: "15", title: "Tech workspace tour video",    date: "Mar 7",  type: "video", gradient: GRADIENTS[2], icon: "/icons/🎬.png", prompt: "tech workspace tour video walkthrough" },
+  { id: "1", title: "Futuristic desk golden hour", date: "Today", type: "image", gradient: GRADIENTS[0], icon: "/icons/🖥️.png", prompt: "futuristic desk setup golden hour lighting" },
+  { id: "2", title: "Morning routine aesthetic", date: "Today", type: "video", gradient: GRADIENTS[1], icon: "/icons/🎬.png", prompt: "morning routine aesthetic vlog" },
+  { id: "3", title: "Eco flat lay bamboo products", date: "Mar 16", type: "image", gradient: GRADIENTS[2], icon: "/icons/🌿.png", prompt: "eco flat lay bamboo sustainable products" },
+  { id: "4", title: "Minimal office neon blue", date: "Mar 11", type: "image", gradient: GRADIENTS[3], icon: "/icons/🖥️.png", prompt: "minimal office setup neon blue lighting" },
+  { id: "5", title: "Golden hour lifestyle coffee", date: "Mar 11", type: "image", gradient: GRADIENTS[0], icon: "/icons/🌅.png", prompt: "golden hour lifestyle coffee aesthetic" },
+  { id: "6", title: "Finance tips Gen Z video", date: "Mar 14", type: "video", gradient: GRADIENTS[1], icon: "/icons/🎬.png", prompt: "finance tips gen z short video" },
+  { id: "7", title: "Abstract light concept art", date: "Mar 13", type: "image", gradient: GRADIENTS[2], icon: "/icons/✨.png", prompt: "abstract light concept art studio" },
+  { id: "8", title: "Spring flat lay flowers", date: "Mar 12", type: "image", gradient: GRADIENTS[3], icon: "/icons/🌿.png", prompt: "spring flat lay flowers pastel" },
+  { id: "9", title: "Cozy living room minimal", date: "Mar 11", type: "image", gradient: GRADIENTS[0], icon: "/icons/🖼️.png", prompt: "cozy living room minimal interior" },
+  { id: "10", title: "Eco office timelapse", date: "Mar 10", type: "video", gradient: GRADIENTS[1], icon: "/icons/🎬.png", prompt: "eco office timelapse sustainable workspace" },
+  { id: "11", title: "Brand identity moodboard", date: "Mar 10", type: "image", gradient: GRADIENTS[2], icon: "/icons/🎨.png", prompt: "brand identity moodboard design" },
+  { id: "12", title: "AI product showcase reel", date: "Mar 9", type: "video", gradient: GRADIENTS[3], icon: "/icons/🤖.png", prompt: "AI product showcase reel animation" },
+  { id: "13", title: "Finance dashboard screenshot", date: "Mar 9", type: "image", gradient: GRADIENTS[0], icon: "/icons/📊.png", prompt: "finance dashboard data visualization" },
+  { id: "14", title: "Luxury lifestyle portrait", date: "Mar 8", type: "image", gradient: GRADIENTS[1], icon: "/icons/👤.png", prompt: "luxury lifestyle portrait photography" },
+  { id: "15", title: "Tech workspace tour video", date: "Mar 7", type: "video", gradient: GRADIENTS[2], icon: "/icons/🎬.png", prompt: "tech workspace tour video walkthrough" },
 ];
 
 const TABS: { key: FilterTab; label: string }[] = [
-  { key: "all",   label: "All"        },
-  { key: "image", label: "🎨 Images"  },
-  { key: "video", label: "🎬 Videos"  },
+  { key: "all", label: "All" },
+  { key: "image", label: "🎨 Images" },
+  { key: "video", label: "🎬 Videos" },
 ];
 
 const AIMediaGallery = () => {
   const router = useRouter();
 
-  const [filter, setFilter]     = useState<FilterTab>("all");
-  const [search, setSearch]     = useState("");
+  const [filter, setFilter] = useState<FilterTab>("all");
+  const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<string | null>("1");
 
   const counts = useMemo(() => ({
-    all:   MEDIA.length,
+    all: MEDIA.length,
     image: MEDIA.filter(m => m.type === "image").length,
     video: MEDIA.filter(m => m.type === "video").length,
   }), []);
 
   const filtered = useMemo(() =>
     MEDIA.filter(m => {
-      const matchesType   = filter === "all" || m.type === filter;
+      const matchesType = filter === "all" || m.type === filter;
       const matchesSearch = !search
         || m.title.toLowerCase().includes(search.toLowerCase())
         || m.prompt?.toLowerCase().includes(search.toLowerCase());
       return matchesType && matchesSearch;
     }),
-  [filter, search]);
+    [filter, search]);
 
   return (
     <div className="p-6" style={{ background: "#12121a", minHeight: "100%" }}>
@@ -70,7 +70,7 @@ const AIMediaGallery = () => {
         </h1>
         <div className="flex gap-2 shrink-0">
           {[
-            { label: "+ Image", href: "/ai-image-studio"   },
+            { label: "+ Image", href: "/ai-image-studio" },
             { label: "+ Video", href: "/ai-video-generator" },
           ].map(({ label, href }) => (
             <button key={label} onClick={() => router.push(href)}

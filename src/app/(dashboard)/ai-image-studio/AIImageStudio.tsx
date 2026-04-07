@@ -10,10 +10,10 @@ const ASPECT_RATIOS: AspectRatio[] = ["1:1", "16:9", "9:16", "4:5"];
 const VARIATION_OPTIONS: Variations[] = [1, 2, 4];
 
 const RECENT_GENERATIONS = [
-  { id: "1", gradient: "linear-gradient(135deg, rgba(123,47,255,0.3) 0%, rgba(0,212,200,0.2) 100%)",   icon: "/icons/🌅.png" },
-  { id: "2", gradient: "linear-gradient(135deg, rgba(255,107,74,0.3) 0%, rgba(255,180,70,0.2) 100%)",  icon: "/icons/🖥️.png" },
+  { id: "1", gradient: "linear-gradient(135deg, rgba(123,47,255,0.3) 0%, rgba(0,212,200,0.2) 100%)", icon: "/icons/🌅.png" },
+  { id: "2", gradient: "linear-gradient(135deg, rgba(255,107,74,0.3) 0%, rgba(255,180,70,0.2) 100%)", icon: "/icons/🖥️.png" },
   { id: "3", gradient: "linear-gradient(135deg, rgba(34,212,107,0.25) 0%, rgba(59,139,255,0.2) 100%)", icon: "/icons/🌿.png" },
-  { id: "4", gradient: "linear-gradient(135deg, rgba(0,212,200,0.25) 0%, rgba(123,47,255,0.2) 100%)",  icon: "/icons/✨.png" },
+  { id: "4", gradient: "linear-gradient(135deg, rgba(0,212,200,0.25) 0%, rgba(123,47,255,0.2) 100%)", icon: "/icons/✨.png" },
 ];
 
 async function generateImage(_params: { prompt: string; aspectRatio: AspectRatio; variations: Variations }): Promise<{ imageUrl: string }> {
@@ -46,13 +46,13 @@ function SelectPill({ active, onClick, children }: { active: boolean; onClick: (
 }
 
 const AIImageStudio = () => {
-  const [prompt, setPrompt]                   = useState("");
-  const [aspectRatio, setAspectRatio]         = useState<AspectRatio>("1:1");
-  const [variations, setVariations]           = useState<Variations>(1);
-  const [canvasState, setCanvasState]         = useState<CanvasState>("idle");
+  const [prompt, setPrompt] = useState("");
+  const [aspectRatio, setAspectRatio] = useState<AspectRatio>("1:1");
+  const [variations, setVariations] = useState<Variations>(1);
+  const [canvasState, setCanvasState] = useState<CanvasState>("idle");
   const [activeAspectRatio, setActiveAspectRatio] = useState<AspectRatio>("1:1");
-  const [activeVariations, setActiveVariations]   = useState<Variations>(1);
-  const [imageUrl, setImageUrl]               = useState<string | undefined>(undefined);
+  const [activeVariations, setActiveVariations] = useState<Variations>(1);
+  const [imageUrl, setImageUrl] = useState<string | undefined>(undefined);
 
   const runGenerate = async () => {
     setActiveAspectRatio(aspectRatio);
@@ -69,9 +69,9 @@ const AIImageStudio = () => {
     }
   };
 
-  const handleGenerate   = () => { if (!prompt.trim()) { toast.error("Please describe your image first"); return; } runGenerate(); };
+  const handleGenerate = () => { if (!prompt.trim()) { toast.error("Please describe your image first"); return; } runGenerate(); };
   const handleRegenerate = () => runGenerate();
-  const isGenerating     = canvasState === "loading";
+  const isGenerating = canvasState === "loading";
 
   return (
     <div className="ai-page-layout">
@@ -100,7 +100,7 @@ const AIImageStudio = () => {
               className="w-full rounded-xl resize-none outline-none transition-all"
               style={{ background: "#252538", border: "1px solid #FFFFFF0F", fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8", lineHeight: 1.65, padding: "10px 14px" }}
               onFocus={e => (e.currentTarget.style.borderColor = "rgba(0,212,200,0.4)")}
-              onBlur={e  => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)")}
+              onBlur={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)")}
             />
           </div>
 

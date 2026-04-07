@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import toast from "react-hot-toast";
-import { apiRequest, ApiError } from "@/lib/api";
+import { useMutation } from "@/lib/api/useApi";
 import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
 import { STATUS_CFG, type AccountStatus, type SubAccount } from "./accountCards";
 
@@ -21,12 +20,10 @@ const ACTION_CFG: Record<AccountStatus, { label: string; className: string }> = 
 
 function Avatar({ sub }: { sub: SubAccount }) {
   const initial = sub.handle.replace("@", "").charAt(0).toUpperCase();
-  const shared = "shrink-0 rounded-full ring-2 ring-[#1E1E2E] shadow-[0_10px_26px_rgba(0,0,0,0.45)]";
+  const shared  = "shrink-0 rounded-full ring-2 ring-[#1E1E2E] shadow-[0_10px_26px_rgba(0,0,0,0.45)]";
 
   if (sub.avatarUrl) {
-    return (
-      <Image src={sub.avatarUrl} alt={sub.name} width={42} height={42} className={`${shared} object-cover`} />
-    );
+    return <Image src={sub.avatarUrl} alt={sub.name} width={42} height={42} className={`${shared} object-cover`} />;
   }
 
   return (
@@ -40,40 +37,31 @@ function Avatar({ sub }: { sub: SubAccount }) {
 }
 
 export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccountCardProps) {
-  const [loading, setLoading] = useState(false);
   const { startConnect } = useSocialConnect(onRefresh);
 
-  const statusCfg = STATUS_CFG[sub.status];
-  const actionCfg = ACTION_CFG[sub.status];
+  const { trigger: disable, isMutating: disabling } = useMutation("/integrations/disable", {
+    onSuccess: () => { toast.success(`${sub.name} disconnected`); onRefresh?.(); },
+    onError:   (err) => toast.error(err.message ?? "Failed to disconnect"),
+  });
 
-  const handleAction = async () => {
-    if (sub.status === "connected") {
-      // Disconnect
-      setLoading(true);
-      try {
-        await apiRequest({
-          url: "/integrations",
-          method: "DELETE",
-          data: { id: sub.id },
-        });
-        toast.success(`${sub.name} disconnected`);
-        onRefresh?.();
-      } catch (err) {
-        toast.error(err instanceof ApiError ? err.message : "Failed to disconnect");
-      } finally {
-        setLoading(false);
-      }
-    } else {
-      // Reconnect / Connect — re-run OAuth
-      startConnect(sub.identifier);
-    }
+  const { trigger: enable, isMutating: enabling } = useMutation("/integrations/enable", {
+    onSuccess: () => { toast.success(`${sub.name} connected`); onRefresh?.(); },
+    onError:   (err) => toast.error(err.message ?? "Failed to connect"),
+  });
+
+  const loading    = disabling || enabling;
+  const statusCfg  = STATUS_CFG[sub.status];
+  const actionCfg  = ACTION_CFG[sub.status];
+  const payload    = { data: { id: sub.id } };
+
+  const handleAction = () => {
+    if (sub.status === "connected")    disable(payload);
+    else if (sub.status === "reconnect") startConnect(sub.identifier);
+    else                               enable(payload);
   };
 
   return (
-    <div
-      className="rounded-xl flex flex-col font-[var(--font-sans)]"
-      style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
-    >
+    <div className="rounded-xl flex flex-col font-[--font-sans]" style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
       <div className="flex items-center gap-3 px-5 py-5">
         <Avatar sub={sub} />
 
@@ -104,15 +92,8 @@ export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccou
       {sub.stats.length > 0 && (
         <div className="mx-5 grid grid-cols-3 gap-2">
           {sub.stats.map((s, i) => (
-            <div
-              key={s.label}
-              className="flex flex-col items-center justify-center py-2 rounded-xl"
-              style={{ background: "#252538" }}
-            >
-              <span
-                className="text-[17px] font-bold"
-                style={{ color: i === 0 && s.value !== null ? accentColor : "#F0EEF8" }}
-              >
+            <div key={s.label} className="flex flex-col items-center justify-center py-2 rounded-xl" style={{ background: "#252538" }}>
+              <span className="text-[17px] font-bold" style={{ color: i === 0 && s.value !== null ? accentColor : "#F0EEF8" }}>
                 {s.value ?? "—"}
               </span>
               <span className="text-[9px] text-[#8A88A0] mt-0.5">{s.label}</span>
