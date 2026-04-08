@@ -63,10 +63,11 @@ export function useSocialConnect(
           const timezone = String(new Date().getTimezoneOffset() * -1);
           connectSocial(provider, { code, state, timezone })
             .then((res) => {
-              if (res.tmpId) {
+              const tmpId = res?.tmpId || (res as any)?.tmp_id || (res as any)?.id;
+              if (tmpId) {
                 // Provider requires further configuration (e.g. page selection)
                 reset(provider);
-                onPageSelectionRef.current?.(res.tmpId, provider);
+                onPageSelectionRef.current?.(tmpId, provider);
               } else {
                 setStatus(provider, "success");
                 toast.success(`${capitalize(toSocialProviderSlug(provider))} connected!`);
