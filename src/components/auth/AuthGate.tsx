@@ -2,13 +2,24 @@
 
 import Image from "next/image";
 import { useAuth } from "@clerk/nextjs";
+import { usePathname } from "next/navigation";
 import { useAuthStore } from "@/lib/stores/authStore";
 import Spinner from "@/components/ui/Spinner";
+
+// Must stay in sync with middleware.ts public routes
+const PUBLIC_PREFIXES = ["/", "/how-it-works", "/pricing", "/support", "/sign-in", "/sign-up"];
+
+function isPublicRoute(pathname: string) {
+  return PUBLIC_PREFIXES.some((p) =>
+    p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(p + "/")
+  );
+}
 
 export default function AuthGate() {
   const { isLoaded, isSignedIn } = useAuth();
   const isReady = useAuthStore((s) => s.isReady);
-  const show = !isLoaded || (isLoaded && isSignedIn && !isReady);
+  const pathname = usePathname();
+  const show = !isPublicRoute(pathname) && !(isLoaded && isSignedIn && isReady);
 
   return (
     <div
@@ -16,7 +27,7 @@ export default function AuthGate() {
       style={{
         background: "#0D0D17",
         opacity: show ? 1 : 0,
-        transition: "opacity 0.35s ease",
+        transition: show ? "none" : "opacity 0.35s ease",
         pointerEvents: show ? "all" : "none",
       }}
     >

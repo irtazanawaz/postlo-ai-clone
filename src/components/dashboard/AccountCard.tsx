@@ -2,10 +2,7 @@
 
 import Image from "next/image";
 import toast from "react-hot-toast";
-import { Trash2 } from "lucide-react";
 import { useMutation } from "@/lib/api/useApi";
-import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
-import DropdownMenu from "@/components/ui/DropdownMenu";
 import RemoveAccountDialog from "@/components/dashboard/RemoveAccountDialog";
 import useToggle from "@/lib/hooks/useToggle";
 import { Loader } from "../ui";
@@ -79,24 +76,12 @@ export default function AccountCard({
   const activeCfg = STATUS_CFG[status];
 
   const removeDialog = useToggle(false);
-  const { startConnect } = useSocialConnect(onRefresh);
-
-  const { trigger: disable, isMutating: disabling } = useMutation("/integrations/disable", {
-    onSuccess: () => { toast.success(`${platform} disconnected`); onRefresh?.(); },
-    onError: (err) => toast.error(err.message ?? "Failed to disconnect"),
-  });
-
-  const { trigger: enable, isMutating: enabling } = useMutation("/integrations/enable", {
-    onSuccess: () => { toast.success(`${platform} connected`); onRefresh?.(); },
-    onError: (err) => toast.error(err.message ?? "Failed to connect"),
-  });
 
   const { trigger: remove, isMutating: removing } = useMutation("/integrations", {
     onSuccess: () => { toast.success(`${platform} removed`); removeDialog.close(); onRefresh?.(); },
     onError: (err) => toast.error(err.message ?? "Failed to remove"),
   });
 
-  const loading = disabling || enabling || removing;
   const payload = { data: { id: primary.id } };
 
   return (
@@ -120,11 +105,6 @@ export default function AccountCard({
           >
             {activeCfg.label}
           </span>
-          <DropdownMenu
-            items={[{ label: "Remove", icon: <Trash2 size={16} />, onClick: removeDialog.open, variant: "danger" }]}
-            menuWidth={110}
-            menuHeight={56}
-          />
         </div>
       </div>
 
@@ -142,55 +122,30 @@ export default function AccountCard({
       )}
 
       <div className="px-5 pb-5 flex flex-col gap-2">
-        {status === "connected" && (
-          <div className="flex gap-2">
-            <button
-              onClick={() => onViewAll(account)}
-              className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
-              style={{ fontFamily: "var(--font-sans)", border: "1px solid #FFFFFF1C", color: "#9A98AA" }}
-            >
-              View
-            </button>
-            <button
-              onClick={() => disable(payload)}
-              disabled={loading}
-              className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ fontFamily: "var(--font-sans)", border: "1px solid #FF3C3C33", color: "#F87171", background: "#FF3C3C1A" }}
-            >
-              {disabling ?
-                <span className="flex items-center justify-center gap-1">
-                  <Loader />
-                  Disconnecting...
-                </span> : "Disconnect"}
-            </button>
-          </div>
-        )}
-        {status === "reconnect" && (
+        <div className="flex gap-2">
           <button
-            onClick={() => startConnect(primary.identifier)}
-            className="w-full py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all border border-[#7B2FFF40] hover:opacity-85"
-            style={{ fontFamily: "var(--font-sans)", background: "#7B2FFF33", color: "#fff" }}
+            onClick={() => onViewAll(account)}
+            className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
+            style={{ fontFamily: "var(--font-sans)", border: "1px solid #FFFFFF1C", color: "#9A98AA" }}
           >
-            Reconnect
+            View
           </button>
-        )}
-        {status === "disconnected" && (
           <button
-            onClick={() => enable(payload)}
-            disabled={loading}
-            className="w-full py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85"
-            style={{ fontFamily: "var(--font-sans)", background: "#22D46B1F", border: "1px solid #22D46B33", color: "#22D46B" }}
+            onClick={removeDialog.open}
+            disabled={removing}
+            className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{ fontFamily: "var(--font-sans)", border: "1px solid #FF3C3C33", color: "#F87171", background: "#FF3C3C1A" }}
           >
-            {enabling ? (
+            {removing ? (
               <span className="flex items-center justify-center gap-1">
                 <Loader />
-                Connecting...
+                Removing...
               </span>
             ) : (
-              `+ Connect ${platform}`
+              "Remove"
             )}
           </button>
-        )}
+        </div>
       </div>
 
       <RemoveAccountDialog
@@ -198,6 +153,7 @@ export default function AccountCard({
         onClose={removeDialog.close}
         onConfirm={() => remove({ ...payload, method: "DELETE" })}
         loading={removing}
+        description="This will remove the all account from Postlo. You can reconnect anytime."
       />
     </div>
   );

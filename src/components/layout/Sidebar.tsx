@@ -93,10 +93,10 @@ export default function Sidebar() {
       >
         <div className="h-16 flex items-center justify-between px-4 shrink-0 border-b border-white/5">
           {!isCollapsed && (
-            <div className="flex items-center gap-1.5">
+            <a href="/" className="flex items-center gap-1.5">
               <Image src="/images/Logo.png" alt="Postlo" width={90} height={22} className="object-contain" />
               <span className="size-1.5 rounded-full bg-[#22D46B] shadow-[0_0_6px_#22D46B]" />
-            </div>
+            </a>
           )}
           <button
             onClick={() => { close(); toggleCollapse(); }}

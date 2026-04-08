@@ -18,7 +18,7 @@ export default function RemoveAccountDialog({
   onConfirm,
   loading = false,
   title = "Remove account?",
-  description = "This will remove the integration from Postlo. You can reconnect anytime.",
+  description = "This will remove the account from Postlo. You can reconnect anytime.",
   confirmLabel = "Remove",
 }: RemoveAccountDialogProps) {
   return (
