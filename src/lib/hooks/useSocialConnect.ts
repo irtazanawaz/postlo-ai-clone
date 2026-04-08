@@ -14,11 +14,16 @@ import type { OAuthCallbackMessage } from "@/types/auth";
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export function useSocialConnect(onConnected?: () => void) {
-  const setStatus      = useSocialStore((s) => s.setStatus);
-  const reset          = useSocialStore((s) => s.reset);
-  const onConnectedRef = useRef(onConnected);
-  onConnectedRef.current = onConnected;
+export function useSocialConnect(
+  onConnected?: () => void,
+  onPageSelection?: (tmpId: string, provider: string) => void
+) {
+  const setStatus          = useSocialStore((s) => s.setStatus);
+  const reset              = useSocialStore((s) => s.reset);
+  const onConnectedRef     = useRef(onConnected);
+  const onPageSelectionRef = useRef(onPageSelection);
+  onConnectedRef.current     = onConnected;
+  onPageSelectionRef.current = onPageSelection;
 
   const startConnect = useCallback(
     async (provider: SocialProviderIdentifier) => {
@@ -57,10 +62,16 @@ export function useSocialConnect(onConnected?: () => void) {
 
           const timezone = String(new Date().getTimezoneOffset() * -1);
           connectSocial(provider, { code, state, timezone })
-            .then(() => {
-              setStatus(provider, "success");
-              toast.success(`${capitalize(toSocialProviderSlug(provider))} connected!`);
-              onConnectedRef.current?.();
+            .then((res) => {
+              if (res.tmpId) {
+                // Provider requires further configuration (e.g. page selection)
+                reset(provider);
+                onPageSelectionRef.current?.(res.tmpId, provider);
+              } else {
+                setStatus(provider, "success");
+                toast.success(`${capitalize(toSocialProviderSlug(provider))} connected!`);
+                onConnectedRef.current?.();
+              }
             })
             .catch((err: unknown) => {
               setStatus(provider, "error");

@@ -75,3 +75,18 @@ export interface AvailableIntegrationsResponse {
   social: AvailableIntegration[];
   article: AvailableIntegration[];
 }
+
+export interface SocialConnectResponse {
+  tmpId?: string;
+}
+
+export interface ProviderPage {
+  id: string;
+  username: string;
+  name: string;
+  picture: { data: { url: string } };
+}
+
+export interface ProviderConnectResponse {
+  success: boolean;
+}

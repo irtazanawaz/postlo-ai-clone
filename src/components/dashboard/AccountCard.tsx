@@ -27,7 +27,7 @@ function AvatarStack({ accounts, onClick }: { accounts: SubAccount[]; onClick: (
           className="relative shrink-0 rounded-full border-2 border-[#373745] overflow-hidden"
           style={{ width: SIZE, height: SIZE, marginLeft: i === 0 ? 0 : -OVERLAP, zIndex: i + 1 }}
         >
-          {a.avatarUrl ? (
+          {a.avatarUrl && !a.avatarUrl.includes("no-picture") ? (
             <Image src={a.avatarUrl} alt={a.name} fill sizes={`${SIZE}px`} className="object-cover" />
           ) : (
             <div
@@ -44,7 +44,7 @@ function AvatarStack({ accounts, onClick }: { accounts: SubAccount[]; onClick: (
           className="relative shrink-0 rounded-full border-2 border-[#373745] overflow-hidden"
           style={{ width: SIZE, height: SIZE, marginLeft: -OVERLAP, zIndex: visible.length + 1 }}
         >
-          {extraAvatar?.avatarUrl ? (
+          {extraAvatar?.avatarUrl && !extraAvatar.avatarUrl.includes("no-picture") ? (
             <Image src={extraAvatar.avatarUrl} alt={extraAvatar.name} fill sizes={`${SIZE}px`} className="object-cover scale-105" style={{ filter: "saturate(0.95) contrast(1.05)" }} />
           ) : (
             <div className="absolute inset-0" style={{ background: "#252538B2" }} />

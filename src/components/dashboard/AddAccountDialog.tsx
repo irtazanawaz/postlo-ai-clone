@@ -13,6 +13,7 @@ interface AddAccountDialogProps {
   open: boolean;
   onClose: () => void;
   onConnected?: () => void;
+  onPageSelection?: (tmpId: string, provider: string) => void;
 }
 
 interface PlatformTileProps {
@@ -53,13 +54,13 @@ function PlatformTile({ platform, isConnecting, disabled, onConnect }: PlatformT
   );
 }
 
-export default function AddAccountDialog({ open, onClose, onConnected }: AddAccountDialogProps) {
+export default function AddAccountDialog({ open, onClose, onConnected, onPageSelection }: AddAccountDialogProps) {
   const isReady       = useAuthStore((s) => s.isReady);
   const connectStatus = useSocialStore((s) => s.status);
-  const { startConnect } = useSocialConnect(() => {
-    onConnected?.();
-    onClose();
-  });
+  const { startConnect } = useSocialConnect(
+    () => { onConnected?.(); onClose(); },
+    (tmpId, provider) => { onClose(); onPageSelection?.(tmpId, provider); }
+  );
 
   const { data, isLoading } = useApiQuery<AvailableIntegrationsResponse>(
     open && isReady ? "/integrations" : null
