@@ -2,11 +2,15 @@
 
 import Image from "next/image";
 import toast from "react-hot-toast";
+import { UserCircle2, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useMutation } from "@/lib/api/useApi";
 import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
 import { STATUS_CFG, type AccountStatus, type SubAccount } from "./accountCards";
 import { Loader } from "../ui";
+import DropdownMenu from "@/components/ui/DropdownMenu";
+import RemoveAccountDialog from "@/components/dashboard/RemoveAccountDialog";
+import useToggle from "@/lib/hooks/useToggle";
 
 export interface SubAccountCardProps {
   sub: SubAccount;
@@ -16,7 +20,15 @@ export interface SubAccountCardProps {
 
 function Avatar({ sub }: { sub: SubAccount }) {
   const initial = sub.handle.replace("@", "").charAt(0).toUpperCase();
-  const shared  = "shrink-0 rounded-full ring-2 ring-[#1E1E2E] shadow-[0_10px_26px_rgba(0,0,0,0.45)]";
+  const shared = "shrink-0 rounded-full ring-2 ring-[#1E1E2E] shadow-[0_10px_26px_rgba(0,0,0,0.45)]";
+
+  if (sub.avatarUrl === "/no-picture.jpg") {
+    return (
+      <div className={`${shared} flex items-center justify-center bg-[#252538] text-[#8A88A0]`} style={{ width: 42, height: 42 }}>
+        <UserCircle2 size={28} />
+      </div>
+    );
+  }
 
   if (sub.avatarUrl) {
     return <Image src={sub.avatarUrl} alt={sub.name} width={42} height={42} className={`${shared} object-cover`} />;
@@ -35,20 +47,26 @@ function Avatar({ sub }: { sub: SubAccount }) {
 export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccountCardProps) {
   const [status, setStatus] = useState<AccountStatus>(sub.status);
   const { startConnect } = useSocialConnect(onRefresh);
+  const removeDialog = useToggle(false);
 
   const { trigger: disable, isMutating: disabling } = useMutation("/integrations/disable", {
     onSuccess: () => { toast.success(`${sub.name} disconnected`); setStatus("disconnected"); onRefresh?.(); },
-    onError:   (err) => toast.error(err.message ?? "Failed to disconnect"),
+    onError: (err) => toast.error(err.message ?? "Failed to disconnect"),
   });
 
   const { trigger: enable, isMutating: enabling } = useMutation("/integrations/enable", {
     onSuccess: () => { toast.success(`${sub.name} connected`); setStatus("connected"); onRefresh?.(); },
-    onError:   (err) => toast.error(err.message ?? "Failed to connect"),
+    onError: (err) => toast.error(err.message ?? "Failed to connect"),
   });
 
-  const loading   = disabling || enabling;
+  const { trigger: remove, isMutating: removing } = useMutation("/integrations", {
+    onSuccess: () => { toast.success(`${sub.name} removed`); removeDialog.close(); onRefresh?.(); },
+    onError: (err) => toast.error(err.message ?? "Failed to remove"),
+  });
+
+  const loading = disabling || enabling || removing;
   const statusCfg = STATUS_CFG[status];
-  const payload   = { data: { id: sub.id } };
+  const payload = { data: { id: sub.id } };
 
   return (
     <div className="rounded-xl flex flex-col font-(--font-sans)" style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
@@ -113,6 +131,12 @@ export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccou
               ) : "+ Connect"}
             </button>
           )}
+
+          <DropdownMenu
+            items={[{ label: "Remove", icon: <Trash2 size={16} />, onClick: removeDialog.open, variant: "danger" }]}
+            menuWidth={110}
+            menuHeight={56}
+          />
         </div>
       </div>
 
@@ -128,6 +152,13 @@ export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccou
           ))}
         </div>
       )}
+
+      <RemoveAccountDialog
+        open={removeDialog.isOpen}
+        onClose={removeDialog.close}
+        onConfirm={() => remove({ ...payload, method: "DELETE" })}
+        loading={removing}
+      />
     </div>
   );
 }

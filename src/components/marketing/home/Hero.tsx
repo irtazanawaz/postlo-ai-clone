@@ -161,11 +161,11 @@ export default function Hero() {
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {[
-                      { key: "📸 Insta",    icon: "/icons/📸.png",  label: "Insta"    },
-                      { key: "🎵 TikTok",   icon: "/icons/🎵.png",  label: "TikTok"   },
-                      { key: "💼 LinkedIn", icon: "/icons/💼.png",  label: "LinkedIn" },
-                      { key: "📘 Facebook", icon: null,              label: "📘 Facebook" },
-                      { key: "𝕏 Twitter",  icon: null,              label: "𝕏 Twitter"  },
+                      { key: "📸 Insta", icon: "/icons/📸.png", label: "Insta" },
+                      { key: "🎵 TikTok", icon: "/icons/🎵.png", label: "TikTok" },
+                      { key: "💼 LinkedIn", icon: "/icons/💼.png", label: "LinkedIn" },
+                      { key: "📘 Facebook", icon: null, label: "📘 Facebook" },
+                      { key: "𝕏 Twitter", icon: null, label: "𝕏 Twitter" },
                     ].map(({ key, icon, label }) => {
                       const active = selectedPlatforms.has(key);
                       return (
@@ -261,9 +261,9 @@ export default function Hero() {
         </div>
       </div></Reveal>
 
-      <Reveal>
-        <div className="relative z-10 w-full mt-10"
-          style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+      <div className="relative z-10 w-full mt-10"
+        style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+        <Reveal>
           <div className="flex flex-row flex-wrap justify-center items-center gap-x-3 gap-y-3 px-4 sm:px-16 py-7">
             <span style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: 12, lineHeight: "16px", letterSpacing: "1px", textTransform: "uppercase", color: "#6b6880", marginRight: 4 }}>
               Works With
@@ -276,8 +276,8 @@ export default function Hero() {
               </div>
             ))}
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </section>
   );
 }

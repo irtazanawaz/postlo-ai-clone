@@ -54,7 +54,7 @@ function PlatformTile({ platform, isConnecting, disabled, onConnect }: PlatformT
 }
 
 export default function AddAccountDialog({ open, onClose, onConnected }: AddAccountDialogProps) {
-  const isReady      = useAuthStore((s) => s.isReady);
+  const isReady       = useAuthStore((s) => s.isReady);
   const connectStatus = useSocialStore((s) => s.status);
   const { startConnect } = useSocialConnect(() => {
     onConnected?.();
@@ -68,9 +68,9 @@ export default function AddAccountDialog({ open, onClose, onConnected }: AddAcco
   const anyConnecting = Object.values(connectStatus).includes("connecting");
 
   return (
-    <Dialog open={open} onClose={onClose} title="Add Account" maxWidth={680}>
+    <Dialog open={open} onClose={onClose} title="Add Account" maxWidth={600}>
       {isLoading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
           {Array.from({ length: 7 }).map((_, i) => (
             <div key={i} className="h-24 rounded-xl animate-pulse" style={{ background: "#252538" }} />
           ))}
@@ -78,10 +78,10 @@ export default function AddAccountDialog({ open, onClose, onConnected }: AddAcco
       ) : platforms.length === 0 ? (
         <Empty
           title="No platforms available"
-          description="There are no integrations available to connect right now."
+          description="There are no platforms available to connect right now."
         />
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-125 overflow-y-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 max-h-125 overflow-y-auto">
           {platforms.map((platform) => (
             <PlatformTile
               key={platform.identifier}

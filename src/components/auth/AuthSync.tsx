@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { setTokenGetter, setBackendJwt, clearBackendJwt, publicClient } from "@/lib/api/axios";
 import { useAuthStore } from "@/lib/stores/authStore";
@@ -23,8 +23,12 @@ if (typeof window !== "undefined") {
 export default function AuthSync() {
   const { getToken, isSignedIn } = useAuth();
   const setReady = useAuthStore((s) => s.setReady);
+  const getTokenRef = useRef(getToken);
+  getTokenRef.current = getToken;
 
-  setTokenGetter(() => getToken());
+  useEffect(() => {
+    setTokenGetter(() => getTokenRef.current());
+  }, []);
 
   useEffect(() => {
     if (!isSignedIn) {
