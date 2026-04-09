@@ -83,6 +83,7 @@ const ConnectedAccounts = () => {
       <FacebookPageDialog
         open={pageSelection !== null}
         tmpId={pageSelection?.tmpId ?? ""}
+        provider={pageSelection?.provider ?? ""}
         onClose={() => setPageSelection(null)}
         onConnected={() => { setPageSelection(null); refresh(); }}
       />
