@@ -14,6 +14,21 @@ import type { OAuthCallbackMessage } from "@/types/auth";
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** Extracts a temporary provider ID from any response shape the backend may return. */
+function extractTmpId(res: unknown): string | undefined {
+  if (!res) return undefined;
+  // Plain string: backend returned the ID directly
+  if (typeof res === "string") return res || undefined;
+  if (typeof res === "object") {
+    const r = res as Record<string, unknown>;
+    const candidate =
+      r.id ?? r.tmpId ?? r.tmp_id ?? r.temporaryId ?? r.tempId ??
+      r.integrationId ?? r.configurationId ?? r.connectionId;
+    return typeof candidate === "string" ? candidate : undefined;
+  }
+  return undefined;
+}
+
 export function useSocialConnect(
   onConnected?: () => void,
   onPageSelection?: (tmpId: string, provider: string) => void
@@ -63,7 +78,8 @@ export function useSocialConnect(
           const timezone = String(new Date().getTimezoneOffset() * -1);
           connectSocial(provider, { code, state, timezone })
             .then((res) => {
-              const tmpId = res?.tmpId || (res as any)?.tmp_id || (res as any)?.id;
+              console.log("[useSocialConnect] connect response:", JSON.stringify(res));
+              const tmpId = extractTmpId(res);
               if (tmpId) {
                 // Provider requires further configuration (e.g. page selection)
                 reset(provider);

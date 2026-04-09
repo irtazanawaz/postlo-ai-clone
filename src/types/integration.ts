@@ -77,7 +77,8 @@ export interface AvailableIntegrationsResponse {
 }
 
 export interface SocialConnectResponse {
-  tmpId?: string;
+  /** Present when the provider requires further configuration (e.g. Facebook page selection). */
+  id?: string;
 }
 
 export interface ProviderPage {
