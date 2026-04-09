@@ -68,12 +68,17 @@ export default function AccountCard({
   onViewAll: (account: Account) => void;
   onRefresh?: () => void;
 }) {
-  const { Icon, platform, subAccounts, accentColor } = account;
+  const { Icon, platform, subAccounts, accentColor, id } = account;
   if (subAccounts.length === 0) return null;
 
   const primary = subAccounts[0];
   const status = deriveCardStatus(subAccounts);
   const activeCfg = STATUS_CFG[status];
+  const removeEntity =
+    id === "facebook"            ? "pages"    :
+    id === "youtube"             ? "channels" :
+    "accounts";
+  const removeDescription = `This will remove all ${removeEntity} from Postlo. You can reconnect anytime.`;
 
   const removeDialog = useToggle(false);
 
@@ -153,7 +158,7 @@ export default function AccountCard({
         onClose={removeDialog.close}
         onConfirm={() => remove({ ...payload, method: "DELETE" })}
         loading={removing}
-        description="This will remove the all account from Postlo. You can reconnect anytime."
+        description={removeDescription}
       />
     </div>
   );

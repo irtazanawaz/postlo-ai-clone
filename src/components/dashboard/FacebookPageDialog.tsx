@@ -9,9 +9,15 @@ import { getProviderPages, connectProvider } from "@/lib/api/social";
 import { ApiError } from "@/lib/api";
 import type { ProviderPage } from "@/types/integration";
 
+const SELECT_LABEL: Record<string, string> = {
+  facebook: "Select Page:",
+  youtube:  "Select Channel:",
+};
+
 interface Props {
   open: boolean;
   tmpId: string;
+  provider: string;
   onClose: () => void;
   onConnected: () => void;
 }
@@ -70,7 +76,7 @@ function PageTile({
   );
 }
 
-export default function FacebookPageDialog({ open, tmpId, onClose, onConnected }: Props) {
+export default function FacebookPageDialog({ open, tmpId, provider, onClose, onConnected }: Props) {
   const [pages,      setPages]      = useState<ProviderPage[]>([]);
   const [loading,    setLoading]    = useState(false);
   const [saving,     setSaving]     = useState(false);
@@ -108,7 +114,7 @@ export default function FacebookPageDialog({ open, tmpId, onClose, onConnected }
     <Dialog open={open} onClose={onClose} title="Configure Channel" maxWidth={520}>
       <div className="flex flex-col gap-5">
         <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0" }}>
-          Select Page:
+          {SELECT_LABEL[provider] ?? "Select Account:"}
         </p>
 
         {loading ? (
