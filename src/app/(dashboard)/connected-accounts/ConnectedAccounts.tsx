@@ -11,9 +11,16 @@ import AccountCard from "@/components/dashboard/AccountCard";
 import { mapIntegrationsToAccounts } from "@/components/dashboard/accountCards";
 import type { Account, IntegrationsListResponse } from "@/types/integration";
 import AddAccountDialog from "@/components/dashboard/AddAccountDialog";
+import FacebookPageDialog from "@/components/dashboard/FacebookPageDialog";
+
+interface PageSelection {
+  tmpId: string;
+  provider: string;
+}
 
 const ConnectedAccounts = () => {
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogOpen,    setDialogOpen]    = useState(false);
+  const [pageSelection, setPageSelection] = useState<PageSelection | null>(null);
   const router = useRouter();
 
   const isReady = useAuthStore((s) => s.isReady);
@@ -70,6 +77,14 @@ const ConnectedAccounts = () => {
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
         onConnected={refresh}
+        onPageSelection={(tmpId, provider) => setPageSelection({ tmpId, provider })}
+      />
+
+      <FacebookPageDialog
+        open={pageSelection !== null}
+        tmpId={pageSelection?.tmpId ?? ""}
+        onClose={() => setPageSelection(null)}
+        onConnected={() => { setPageSelection(null); refresh(); }}
       />
     </div>
   );

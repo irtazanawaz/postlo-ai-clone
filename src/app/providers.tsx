@@ -7,7 +7,7 @@ import AuthSync from "@/components/auth/AuthSync";
 
 const swrConfig: SWRConfiguration = {
   fetcher,
-  revalidateOnFocus: false,
+  revalidateOnFocus: true,
   shouldRetryOnError: false,
 };
 

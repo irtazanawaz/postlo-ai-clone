@@ -75,3 +75,19 @@ export interface AvailableIntegrationsResponse {
   social: AvailableIntegration[];
   article: AvailableIntegration[];
 }
+
+export interface SocialConnectResponse {
+  /** Present when the provider requires further configuration (e.g. Facebook page selection). */
+  id?: string;
+}
+
+export interface ProviderPage {
+  id: string;
+  username: string;
+  name: string;
+  picture: { data: { url: string } };
+}
+
+export interface ProviderConnectResponse {
+  success: boolean;
+}
