@@ -14,24 +14,9 @@ import type { OAuthCallbackMessage } from "@/types/auth";
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Extracts a temporary provider ID from any response shape the backend may return. */
-function extractTmpId(res: unknown): string | undefined {
-  if (!res) return undefined;
-  // Plain string: backend returned the ID directly
-  if (typeof res === "string") return res || undefined;
-  if (typeof res === "object") {
-    const r = res as Record<string, unknown>;
-    const candidate =
-      r.id ?? r.tmpId ?? r.tmp_id ?? r.temporaryId ?? r.tempId ??
-      r.integrationId ?? r.configurationId ?? r.connectionId;
-    return typeof candidate === "string" ? candidate : undefined;
-  }
-  return undefined;
-}
-
 export function useSocialConnect(
   onConnected?: () => void,
-  onPageSelection?: (tmpId: string, provider: string) => void
+  onPageSelection?: (integrationId: string, provider: string) => void
 ) {
   const setStatus          = useSocialStore((s) => s.setStatus);
   const reset              = useSocialStore((s) => s.reset);
@@ -59,7 +44,7 @@ export function useSocialConnect(
         const cleanup = () => {
           window.removeEventListener("message", handleMessage);
           clearInterval(closedTimer);
-          try { tab.close(); } catch { /* tab may already be closed */ }
+          try { tab.close(); } catch {}
         };
 
         const handleMessage = (event: MessageEvent<OAuthCallbackMessage>) => {
@@ -78,12 +63,9 @@ export function useSocialConnect(
           const timezone = String(new Date().getTimezoneOffset() * -1);
           connectSocial(provider, { code, state, timezone })
             .then((res) => {
-              console.log("[useSocialConnect] connect response:", JSON.stringify(res));
-              const tmpId = extractTmpId(res);
-              if (tmpId) {
-                // Provider requires further configuration (e.g. page selection)
+              if (res.inBetweenSteps && res.id) {
                 reset(provider);
-                onPageSelectionRef.current?.(tmpId, provider);
+                onPageSelectionRef.current?.(res.id, provider);
               } else {
                 setStatus(provider, "success");
                 toast.success(`${capitalize(toSocialProviderSlug(provider))} connected!`);
