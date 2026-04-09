@@ -87,7 +87,8 @@ export default function AccountCard({
     onError: (err) => toast.error(err.message ?? "Failed to remove"),
   });
 
-  const payload = { data: { id: primary.id } };
+  const allIds = subAccounts.map((s) => s.id);
+  const removePayload = { data: { ids: allIds }, method: "DELETE" as const };
 
   return (
     <div className="rounded-xl flex flex-col" style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
@@ -156,7 +157,7 @@ export default function AccountCard({
       <RemoveAccountDialog
         open={removeDialog.isOpen}
         onClose={removeDialog.close}
-        onConfirm={() => remove({ ...payload, method: "DELETE" })}
+        onConfirm={() => remove(removePayload)}
         loading={removing}
         description={removeDescription}
       />
