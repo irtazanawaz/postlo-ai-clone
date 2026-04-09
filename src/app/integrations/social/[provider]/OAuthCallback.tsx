@@ -8,9 +8,12 @@ export default function OAuthCallback() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    const code = searchParams.get("code");
-    const state = searchParams.get("state");
+    let code = searchParams.get("code");
+    let state = searchParams.get("state");
     const error = searchParams.get("error");
+
+    if (!code) code = searchParams.get("oauth_verifier");
+    if (!state) state = searchParams.get("oauth_token");
 
     if (!window.opener) return;
 
