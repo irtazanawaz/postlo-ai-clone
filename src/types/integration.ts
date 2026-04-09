@@ -77,8 +77,9 @@ export interface AvailableIntegrationsResponse {
 }
 
 export interface SocialConnectResponse {
-  /** Present when the provider requires further configuration (e.g. Facebook page selection). */
-  id?: string;
+  id: string;
+  /** True when the provider requires an extra configuration step (e.g. Facebook page selection). */
+  inBetweenSteps: boolean;
 }
 
 export interface ProviderPage {
