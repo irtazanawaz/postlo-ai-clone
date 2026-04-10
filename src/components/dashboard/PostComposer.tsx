@@ -89,12 +89,13 @@ export default function PostComposer({
             const isBest = mode === "best";
             return (
               <button key={mode} onClick={() => onScheduleModeChange(mode)}
+                disabled={isBest}
                 className={[
                   "py-2.5 rounded-[10px] text-[12px] font-semibold cursor-pointer transition-all duration-200 border",
                   isActive
                     ? isBest
                       ? "text-[#00D4C8] border-[rgba(0,212,200,0.3)] bg-[linear-gradient(135deg,rgba(0,212,200,0.12)_0%,rgba(59,139,255,0.1)_100%)]"
-                      : "bg-[rgba(123,47,255,0.2)] text-[#f0eef8] border-[rgba(123,47,255,0.45)]"
+                      : "bg-[rgba(123,47,255,0.2)] text-off-white border-[rgba(123,47,255,0.45)]"
                     : "bg-[#252538] text-[#6B6880] border-[#FFFFFF0F] hover:bg-[rgba(123,47,255,0.08)] hover:border-[rgba(123,47,255,0.2)] hover:text-[#9A98AA]",
                 ].join(" ")}
                 style={{ fontFamily: "var(--font-sans)" }}>

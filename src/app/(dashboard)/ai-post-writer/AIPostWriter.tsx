@@ -23,7 +23,7 @@ const AIPostWriter = () => {
   const [idea, setIdea] = useState("");
   const [tone, setTone] = useState("Excited");
   const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
-  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>("best");
+  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>("now");
   const [aiCaption, setAiCaption] = useState("");
   const [captionState, setCaptionState] = useState<CaptionState>("idle");
 

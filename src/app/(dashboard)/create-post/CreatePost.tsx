@@ -14,7 +14,7 @@ interface CreatePostProps {
 const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const [caption, setCaption]               = useState(initialCaption);
   const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
-  const [scheduleMode, setScheduleMode]     = useState<ScheduleMode>("best");
+  const [scheduleMode, setScheduleMode]     = useState<ScheduleMode>("now");
   const [scheduledAt, setScheduledAt]       = useState("");
   const [uploadedMedia, setUploadedMedia]   = useState<MediaItem[]>([]);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
@@ -29,12 +29,11 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   };
 
   const buildSettings = (platformId: string) => {
-    if (platformId === "youtube") {
-      const title = caption.replace(/<[^>]+>/g, "").split("\n")[0].trim().slice(0, 100) || "My Video";
+    const pid = platformId.toLowerCase();
+    if (pid.includes("youtube")) {
+      const firstLine = caption.replace(/<[^>]+>/g, "").split("\n").map(l => l.trim()).find(l => l.length > 0) ?? "";
+      const title = firstLine.slice(0, 100) || "My Video";
       return { title, type: "public" as const };
-    }
-    if (platformId === "x") {
-      return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
     }
     return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
   };
