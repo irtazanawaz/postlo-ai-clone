@@ -5,27 +5,71 @@ import Image from "next/image";
 import toast from "react-hot-toast";
 import PostComposer, { type ScheduleMode } from "@/components/dashboard/PostComposer";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
+import { createPost, ApiError, type MediaItem } from "@/lib/api";
 
 interface CreatePostProps {
   initialCaption: string;
 }
 
 const CreatePost = ({ initialCaption }: CreatePostProps) => {
-  const [caption, setCaption] = useState(initialCaption);
-  const [selectedPlatforms, setSelectedPlatforms] = useState(
-    new Set(["instagram", "tiktok", "twitter", "linkedin"])
-  );
-  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>("best");
+  const [caption, setCaption]               = useState(initialCaption);
+  const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
+  const [scheduleMode, setScheduleMode]     = useState<ScheduleMode>("best");
+  const [scheduledAt, setScheduledAt]       = useState("");
+  const [uploadedMedia, setUploadedMedia]   = useState<MediaItem[]>([]);
+  const [isMediaUploading, setIsMediaUploading] = useState(false);
+  const [isPublishing, setIsPublishing]     = useState(false);
 
-  const togglePlatform = (id: string) =>
-    setSelectedPlatforms(prev => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
+  const toggleAccount = (platformId: string, accountId: string) => {
+    setSelectedAccounts(prev => {
+      const current = new Set(prev[platformId] ?? []);
+      current.has(accountId) ? current.delete(accountId) : current.add(accountId);
+      return { ...prev, [platformId]: current };
     });
+  };
 
-  const handlePublish = () => {
-    toast.success(`Publishing to ${selectedPlatforms.size} platform${selectedPlatforms.size !== 1 ? "s" : ""}…`);
+  const handlePublish = async () => {
+    const accountIds = Object.values(selectedAccounts).flatMap((s) => [...s]);
+    if (accountIds.length === 0) {
+      toast.error("Select at least one account to publish to.");
+      return;
+    }
+    if (!caption.trim()) {
+      toast.error("Write something before publishing.");
+      return;
+    }
+    if (scheduleMode === "schedule" && !scheduledAt) {
+      toast.error("Pick a date and time to schedule.");
+      return;
+    }
+    if (isMediaUploading) {
+      toast.error("Please wait for media to finish uploading.");
+      return;
+    }
+
+    const type = scheduleMode === "schedule" ? "schedule" : "now";
+    const date = scheduleMode === "schedule" ? scheduledAt : new Date().toISOString();
+
+    const posts = accountIds.map((id) => ({
+      integration: { id },
+      settings: { post_type: "post" as const },
+      value: [{ content: caption, delay: 0, image: uploadedMedia }],
+    }));
+
+    try {
+      setIsPublishing(true);
+      await createPost({ type, shortLink: false, date, tags: [], posts });
+      toast.success(scheduleMode === "schedule" ? "Post scheduled!" : "Post published!");
+      setCaption("");
+      setUploadedMedia([]);
+      setSelectedAccounts({});
+      setScheduleMode("best");
+      setScheduledAt("");
+    } catch (err) {
+      toast.error(err instanceof ApiError ? err.message : "Failed to publish. Please try again.");
+    } finally {
+      setIsPublishing(false);
+    }
   };
 
   return (
@@ -64,12 +108,15 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
             </div>
 
             <PostComposer
-              selectedPlatforms={selectedPlatforms}
-              onTogglePlatform={togglePlatform}
+              selectedAccounts={selectedAccounts}
+              onToggleAccount={toggleAccount}
               scheduleMode={scheduleMode}
               onScheduleModeChange={setScheduleMode}
-              platformCount={selectedPlatforms.size}
+              onScheduledAtChange={setScheduledAt}
+              onMediaChange={setUploadedMedia}
+              onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
+              isPublishing={isPublishing}
             />
           </div>
         </div>
@@ -100,11 +147,22 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
                 className="w-full rounded-[10px] flex items-center justify-center mb-3"
                 style={{
                   aspectRatio: "1",
-                  background: "linear-gradient(135deg, rgba(123,47,255,0.2) 0%, rgba(255,107,74,0.15) 100%)",
+                  background: uploadedMedia[0]
+                    ? "none"
+                    : "linear-gradient(135deg, rgba(123,47,255,0.2) 0%, rgba(255,107,74,0.15) 100%)",
                   border: "1px solid rgba(255,255,255,0.07)",
+                  overflow: "hidden",
                 }}
               >
-                <Image src="/icons/💸.png" alt="preview" width={48} height={48} />
+                {uploadedMedia[0] ? (
+                  /\.(mp4|mov|webm|mkv|avi)(\?|$)/i.test(uploadedMedia[0].path) ? (
+                    <video src={uploadedMedia[0].path} className="w-full h-full object-cover" muted playsInline />
+                  ) : (
+                    <img src={uploadedMedia[0].path} alt="preview" className="w-full h-full object-cover" />
+                  )
+                ) : (
+                  <Image src="/icons/💸.png" alt="preview" width={48} height={48} />
+                )}
               </div>
 
               <p
@@ -112,7 +170,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
                 style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#9A98AA", lineHeight: 1.6, whiteSpace: "pre-line" }}
               >
                 <span style={{ color: "#f0eef8", fontWeight: 600 }}>saramitchell</span>{" "}
-                {caption.slice(0, 120)}…
+                {caption.slice(0, 120)}{caption.length > 120 ? "…" : ""}
               </p>
 
               {caption.match(/#\w+/g) && (
@@ -127,6 +185,6 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       </div>
     </div>
   );
-}
+};
 
 export default withPageTitle("Create Post", CreatePost);

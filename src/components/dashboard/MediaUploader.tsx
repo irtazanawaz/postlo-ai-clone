@@ -3,53 +3,94 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Plus, X } from "lucide-react";
+import { Plus, X, Loader } from "lucide-react";
+import toast from "react-hot-toast";
+import { uploadMedia, type MediaItem } from "@/lib/api/media";
 
-interface UploadedFile {
+interface FileEntry {
   file: File;
   previewUrl: string;
+  status: "uploading" | "done" | "error";
+  mediaItem?: MediaItem;
+  progress: number;
 }
 
 export interface MediaUploaderProps {
-  onFilesChange?: (files: File[]) => void;
+  onMediaChange?: (media: MediaItem[]) => void;
+  onUploadStateChange?: (isUploading: boolean) => void;
 }
 
 const AI_MEDIA_ITEMS = [
-  { type: "image" as const, route: "/ai-image-studio", src: "/icons/🖼️.png", alt: "Image" },
+  { type: "image" as const, route: "/ai-image-studio",    src: "/icons/🖼️.png", alt: "Image" },
   { type: "video" as const, route: "/ai-video-generator", src: "/icons/🎬.png", alt: "Video" },
 ];
 
-export default function MediaUploader({ onFilesChange }: MediaUploaderProps) {
-  const router = useRouter();
+export default function MediaUploader({ onMediaChange, onUploadStateChange }: MediaUploaderProps) {
+  const router      = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
+  const [files, setFiles] = useState<FileEntry[]>([]);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [galleryHovered, setGalleryHovered] = useState(false);
+  const filesRef = useRef<FileEntry[]>([]);
 
   useEffect(() => {
-    return () => { uploadedFiles.forEach(f => URL.revokeObjectURL(f.previewUrl)); };
+    return () => { filesRef.current.forEach((f) => URL.revokeObjectURL(f.previewUrl)); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
-    if (!files.length) return;
-    setUploadedFiles(prev => {
-      const next = [...prev, ...files.map(file => ({ file, previewUrl: URL.createObjectURL(file) }))];
-      onFilesChange?.(next.map(f => f.file));
-      return next;
-    });
-    e.target.value = "";
-  };
+  // Notify parent whenever files list changes — outside state updater to avoid StrictMode double-fire
+  const onMediaChangeRef = useRef(onMediaChange);
+  onMediaChangeRef.current = onMediaChange;
+  const onUploadStateChangeRef = useRef(onUploadStateChange);
+  onUploadStateChangeRef.current = onUploadStateChange;
 
-  const removeFile = (index: number) => {
-    setUploadedFiles(prev => {
+  useEffect(() => {
+    filesRef.current = files;
+    onMediaChangeRef.current?.(
+      files
+        .filter((f) => f.status === "done" && Boolean(f.mediaItem))
+        .map((f) => f.mediaItem as MediaItem)
+    );
+    onUploadStateChangeRef.current?.(files.some((f) => f.status === "uploading"));
+  }, [files]);
+
+  function updateEntry(previewUrl: string, patch: Partial<FileEntry>) {
+    setFiles((prev) => prev.map((f) => f.previewUrl === previewUrl ? { ...f, ...patch } as FileEntry : f));
+  }
+
+  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const selected = Array.from(e.target.files ?? []);
+    if (!selected.length) return;
+    e.target.value = "";
+
+    const newEntries: FileEntry[] = selected.map((file) => ({
+      file,
+      previewUrl: URL.createObjectURL(file),
+      status: "uploading" as const,
+      progress: 0,
+    }));
+
+    setFiles((prev) => [...prev, ...newEntries]);
+
+    for (const entry of newEntries) {
+      try {
+        const mediaItem = await uploadMedia(entry.file, (progress) => {
+          updateEntry(entry.previewUrl, { progress });
+        });
+        updateEntry(entry.previewUrl, { status: "done", mediaItem, progress: 100 });
+      } catch {
+        updateEntry(entry.previewUrl, { status: "error", progress: 0 });
+        toast.error(`Failed to upload "${entry.file.name}". Please remove it and try again.`);
+      }
+    }
+  }
+
+  function removeFile(index: number) {
+    setFiles((prev) => {
       URL.revokeObjectURL(prev[index].previewUrl);
-      const next = prev.filter((_, i) => i !== index);
-      onFilesChange?.(next.map(f => f.file));
-      return next;
+      return prev.filter((_, i) => i !== index);
     });
-  };
+  }
 
   return (
     <div className="flex items-center gap-2 flex-wrap">
@@ -71,9 +112,10 @@ export default function MediaUploader({ onFilesChange }: MediaUploaderProps) {
         </div>
       ))}
 
-      {uploadedFiles.map(({ file, previewUrl }, i) => (
-        <div key={`upload-${i}`} className="relative shrink-0 rounded-[10px] overflow-hidden cursor-pointer"
-          style={{ width: 60, height: 60, border: "1px solid rgba(255,255,255,0.1)" }}
+      {files.map(({ file, previewUrl, status, progress }, i) => (
+        <div key={previewUrl}
+          className="relative shrink-0 rounded-[10px] overflow-hidden cursor-pointer"
+          style={{ width: 60, height: 60, border: `1px solid ${status === "error" ? "rgba(220,50,50,0.5)" : "rgba(255,255,255,0.1)"}` }}
           onMouseEnter={() => setHoveredIndex(i)}
           onMouseLeave={() => setHoveredIndex(null)}>
           {file.type.startsWith("video/") ? (
@@ -81,7 +123,23 @@ export default function MediaUploader({ onFilesChange }: MediaUploaderProps) {
           ) : (
             <img src={previewUrl} alt={file.name} className="w-full h-full object-cover" />
           )}
-          {hoveredIndex === i && (
+
+          {status === "uploading" && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1"
+              style={{ background: "rgba(0,0,0,0.6)" }}>
+              <Loader size={14} color="#B78FFF" className="animate-spin" />
+              <span style={{ fontSize: 9, color: "#B78FFF", fontFamily: "var(--font-sans)" }}>{progress}%</span>
+            </div>
+          )}
+
+          {status === "error" && hoveredIndex !== i && (
+            <div className="absolute inset-0 flex items-center justify-center"
+              style={{ background: "rgba(0,0,0,0.6)" }}>
+              <span style={{ fontSize: 9, color: "#FF4C51", fontFamily: "var(--font-sans)" }}>Failed</span>
+            </div>
+          )}
+
+          {status !== "uploading" && hoveredIndex === i && (
             <div className="absolute inset-0 flex items-center justify-center"
               style={{ background: "rgba(0,0,0,0.55)" }}>
               <button onClick={() => removeFile(i)}
@@ -94,7 +152,8 @@ export default function MediaUploader({ onFilesChange }: MediaUploaderProps) {
         </div>
       ))}
 
-      <input ref={fileInputRef} type="file" accept="image/*,video/*" multiple className="hidden" onChange={handleFileChange} />
+      <input ref={fileInputRef} type="file" accept="image/*,video/*" multiple className="hidden"
+        onChange={handleFileChange} />
       <button onClick={() => fileInputRef.current?.click()}
         className="size-15 rounded-[10px] flex items-center justify-center cursor-pointer hover:bg-white/5"
         style={{ border: "1px dashed #FFFFFF0F", color: "#8A88A0" }}>
