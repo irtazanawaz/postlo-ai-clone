@@ -30,6 +30,7 @@ export interface PostValue {
 
 export interface PostSettings {
   post_type: "post" | "story";
+  who_can_reply_post: "everyone" | "following" | "mentionedUsers" | "subscribers" | "verified";
 }
 
 export interface PostItem {

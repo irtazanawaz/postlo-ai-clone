@@ -52,7 +52,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
 
     const posts = accountIds.map((id) => ({
       integration: { id },
-      settings: { post_type: "post" as const },
+      settings: { post_type: "post" as const, who_can_reply_post: "everyone" as const },
       value: [{ content: caption, delay: 0, image: uploadedMedia }],
     }));
 
