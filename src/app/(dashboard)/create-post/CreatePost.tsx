@@ -52,7 +52,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
 
     const posts = accountIds.map((id) => ({
       integration: { id },
-      settings: {},
+      settings: { post_type: "post" as const },
       value: [{ content: caption, delay: 0, image: uploadedMedia }],
     }));
 
@@ -63,6 +63,8 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       setCaption("");
       setUploadedMedia([]);
       setSelectedAccounts({});
+      setScheduleMode("best");
+      setScheduledAt("");
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : "Failed to publish. Please try again.");
     } finally {

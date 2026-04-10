@@ -17,6 +17,8 @@ export interface UpcomingPost {
 
 const BADGE_CFG: Record<PostType, { label: string; bg: string; color: string }> = {
   scheduled:  { label: "Scheduled", bg: "#3B8BFF1F", color: "#3B8BFF" },
+  published:  { label: "Published", bg: "#22D46B1F", color: "#22D46B" },
+  error:      { label: "Failed",    bg: "#EF44441F", color: "#EF4444" },
   "ai-draft": { label: "AI Draft",  bg: "#00D4C81A", color: "#00D4C8" },
   draft:      { label: "Draft",     bg: "#5A587033", color: "#8A88A0" },
   "ai-video": { label: "AI Video",  bg: "#00D4C81A", color: "#00D4C8" },

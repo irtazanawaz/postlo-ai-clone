@@ -64,19 +64,26 @@ function toSidebarPlatform(providerIdentifier: string): string {
 const STATE_TO_TYPE: Record<string, ScheduledPost["type"]> = {
   QUEUE: "scheduled",
   DRAFT: "draft",
-  PUBLISHED: "scheduled",
+  PUBLISHED: "published",
+  ERROR: "error",
+};
+
+const STATE_COLORS: Partial<Record<string, { color: string; dot: string }>> = {
+  PUBLISHED: { color: "rgba(34,212,107,0.18)", dot: "#22D46B" },
+  ERROR:     { color: "rgba(239,68,68,0.18)",  dot: "#EF4444" },
 };
 
 function apiPostToCalendar(post: ApiPost): ScheduledPost {
   const meta = PLATFORM_META[post.integration.providerIdentifier];
   const hex = meta?.color ?? "#7B2FFF";
+  const stateOverride = STATE_COLORS[post.state];
   return {
     id: post.id,
     date: toLocalDateStr(post.publishDate),
     label: meta?.label ?? post.integration.name,
     type: STATE_TO_TYPE[post.state] ?? "scheduled",
-    color: hexToRgba(hex, 0.25),
-    dot: hex,
+    color: stateOverride?.color ?? hexToRgba(hex, 0.25),
+    dot:   stateOverride?.dot   ?? hex,
   };
 }
 

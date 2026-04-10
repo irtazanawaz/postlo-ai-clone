@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 
-export type PostType = "scheduled" | "ai-draft" | "draft" | "ai-video";
+export type PostType = "scheduled" | "published" | "error" | "ai-draft" | "draft" | "ai-video";
 
 export interface ScheduledPost {
   id: string;

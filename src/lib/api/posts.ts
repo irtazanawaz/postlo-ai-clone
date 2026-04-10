@@ -28,9 +28,13 @@ export interface PostValue {
   image: MediaItem[];
 }
 
+export interface PostSettings {
+  post_type: "post" | "story";
+}
+
 export interface PostItem {
   integration: { id: string };
-  settings: Record<string, unknown>;
+  settings: PostSettings;
   value: PostValue[];
 }
 
