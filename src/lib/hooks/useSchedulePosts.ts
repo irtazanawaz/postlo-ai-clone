@@ -62,10 +62,10 @@ function toSidebarPlatform(providerIdentifier: string): string {
 }
 
 const STATE_TO_TYPE: Record<string, ScheduledPost["type"]> = {
-  QUEUE: "scheduled",
-  DRAFT: "draft",
+  QUEUE:     "scheduled",
+  DRAFT:     "draft",
   PUBLISHED: "published",
-  ERROR: "error",
+  ERROR:     "error",
 };
 
 const STATE_COLORS: Partial<Record<string, { color: string; dot: string }>> = {
