@@ -72,11 +72,16 @@ function PostChip({ post }: { post: ScheduledPost }) {
 
 interface ScheduleCalendarProps {
   posts: ScheduledPost[];
+  viewDate?: Date;
+  onViewDateChange?: (date: Date) => void;
   initialDate?: Date;
+  isLoading?: boolean;
 }
 
-export default function ScheduleCalendar({ posts, initialDate }: ScheduleCalendarProps) {
-  const [viewDate, setViewDate] = useState(initialDate ?? new Date());
+export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onViewDateChange, initialDate, isLoading }: ScheduleCalendarProps) {
+  const [internalDate, setInternalDate] = useState(initialDate ?? new Date());
+  const viewDate = viewDateProp ?? internalDate;
+  const setViewDate = onViewDateChange ?? setInternalDate;
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
   const weeks = buildCalendarWeeks(year, month);
@@ -142,11 +147,19 @@ export default function ScheduleCalendar({ posts, initialDate }: ScheduleCalenda
                     }}>
                     {cell.day}
                   </span>
-                  {dayPosts.slice(0, 2).map(p => <PostChip key={p.id} post={p} />)}
-                  {dayPosts.length > 2 && (
-                    <span style={{ fontFamily: "var(--font-sans)", fontSize: 9, color: "#6B6880" }}>
-                      +{dayPosts.length - 2}
-                    </span>
+                  {isLoading ? (
+                    cell.isCurrentMonth && (
+                      <div className="h-3 rounded animate-pulse mt-0.5" style={{ background: "#353550" }} />
+                    )
+                  ) : (
+                    <>
+                      {dayPosts.slice(0, 2).map(p => <PostChip key={p.id} post={p} />)}
+                      {dayPosts.length > 2 && (
+                        <span style={{ fontFamily: "var(--font-sans)", fontSize: 9, color: "#6B6880" }}>
+                          +{dayPosts.length - 2}
+                        </span>
+                      )}
+                    </>
                   )}
                 </div>
               );

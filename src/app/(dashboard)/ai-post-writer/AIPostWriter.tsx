@@ -22,23 +22,27 @@ const AIPostWriter = () => {
   const [caption, setCaption] = useState("");
   const [idea, setIdea] = useState("");
   const [tone, setTone] = useState("Excited");
-  const [selectedPlatforms, setSelectedPlatforms] = useState(new Set(["instagram", "tiktok", "twitter", "linkedin"]));
+  const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>("best");
   const [aiCaption, setAiCaption] = useState("");
   const [captionState, setCaptionState] = useState<CaptionState>("idle");
 
-  const togglePlatform = (id: string) =>
-    setSelectedPlatforms(prev => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
+  const toggleAccount = (platformId: string, accountId: string) => {
+    setSelectedAccounts(prev => {
+      const current = new Set(prev[platformId] ?? []);
+      current.has(accountId) ? current.delete(accountId) : current.add(accountId);
+      return { ...prev, [platformId]: current };
     });
+  };
 
   const handleGenerate = async () => {
     if (!idea.trim()) { toast.error("Please describe your content idea first"); return; }
     setCaptionState("loading");
     try {
-      const result = await generateCaption({ idea, tone, platforms: [...selectedPlatforms] });
+      const activePlatforms = Object.entries(selectedAccounts)
+        .filter(([, set]) => set.size > 0)
+        .map(([id]) => id);
+      const result = await generateCaption({ idea, tone, platforms: activePlatforms });
       setAiCaption(result.caption);
       setCaptionState("done");
       toast.success("Caption generated!");
@@ -48,8 +52,9 @@ const AIPostWriter = () => {
     }
   };
 
+  const totalSelected = Object.values(selectedAccounts).reduce((sum, s) => sum + s.size, 0);
   const handleUseCaption = () => { setCaption(aiCaption); toast.success("Caption applied!"); };
-  const handlePublish    = () => { toast.success(`Publishing to ${selectedPlatforms.size} platform${selectedPlatforms.size !== 1 ? "s" : ""}…`); };
+  const handlePublish    = () => { toast.success(`Publishing to ${totalSelected} account${totalSelected !== 1 ? "s" : ""}…`); };
 
   const generating = captionState === "loading";
 
@@ -112,11 +117,10 @@ const AIPostWriter = () => {
             </div>
 
             <PostComposer
-              selectedPlatforms={selectedPlatforms}
-              onTogglePlatform={togglePlatform}
+              selectedAccounts={selectedAccounts}
+              onToggleAccount={toggleAccount}
               scheduleMode={scheduleMode}
               onScheduleModeChange={setScheduleMode}
-              platformCount={selectedPlatforms.size}
               onPublish={handlePublish}
             />
           </div>

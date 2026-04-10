@@ -1,45 +1,17 @@
 "use client";
 
-import { FaInstagram, FaTiktok, FaFacebook, FaLinkedin, FaYoutube, FaPinterest } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-import toast from "react-hot-toast";
 import DateTimePicker from "@/components/ui/DateTimePicker";
 import MediaUploader from "@/components/dashboard/MediaUploader";
-
+import PublishToAccounts, { type PlatformEntry } from "@/components/dashboard/PublishToAccounts";
+import { usePublishPlatforms } from "@/lib/hooks/usePublishPlatforms";
+import type { MediaItem } from "@/lib/api/media";
 
 export type ScheduleMode = "now" | "schedule" | "best";
-
-interface Platform {
-  id: string;
-  label: string;
-  Icon: React.ElementType;
-}
 
 interface ScheduleTab {
   mode: ScheduleMode;
   label: string;
 }
-
-export interface PostComposerProps {
-  selectedPlatforms: Set<string>;
-  onTogglePlatform: (id: string) => void;
-  scheduleMode: ScheduleMode;
-  onScheduleModeChange: (mode: ScheduleMode) => void;
-  platformCount: number;
-  onPublish: () => void;
-  onScheduledAtChange?: (value: string) => void;
-}
-
-
-const PLATFORMS: Platform[] = [
-  { id: "instagram", label: "Instagram", Icon: FaInstagram },
-  { id: "tiktok",    label: "TikTok",    Icon: FaTiktok    },
-  { id: "twitter",   label: "Twitter",   Icon: FaXTwitter  },
-  { id: "linkedin",  label: "LinkedIn",  Icon: FaLinkedin  },
-  { id: "facebook",  label: "Facebook",  Icon: FaFacebook  },
-  { id: "youtube",   label: "YouTube",   Icon: FaYoutube   },
-  { id: "pinterest", label: "Pinterest", Icon: FaPinterest },
-];
 
 const SCHEDULE_TABS: ScheduleTab[] = [
   { mode: "now",      label: "Post Now"     },
@@ -47,39 +19,66 @@ const SCHEDULE_TABS: ScheduleTab[] = [
   { mode: "best",     label: "🤖 Best Time" },
 ];
 
+export interface PostComposerProps {
+  platforms?: PlatformEntry[];
+  selectedAccounts: Record<string, Set<string>>;
+  onToggleAccount: (platformId: string, accountId: string) => void;
+  scheduleMode: ScheduleMode;
+  onScheduleModeChange: (mode: ScheduleMode) => void;
+  onPublish: () => void;
+  onScheduledAtChange?: (value: string) => void;
+  onMediaChange?: (media: MediaItem[]) => void;
+  onUploadStateChange?: (isUploading: boolean) => void;
+  isPublishing?: boolean;
+}
+
 export default function PostComposer({
-  selectedPlatforms,
-  onTogglePlatform,
+  platforms: platformsProp,
+  selectedAccounts,
+  onToggleAccount,
   scheduleMode,
   onScheduleModeChange,
-  platformCount,
   onPublish,
   onScheduledAtChange,
+  onMediaChange,
+  onUploadStateChange,
+  isPublishing = false,
 }: PostComposerProps) {
+  const { platforms: fetchedPlatforms, isLoading } = usePublishPlatforms();
+  const platforms = platformsProp ?? fetchedPlatforms;
+
+  const selectedAccountCount = Object.values(selectedAccounts).reduce(
+    (sum, set) => sum + set.size,
+    0
+  );
+
   return (
     <>
       <div>
         <p className="mb-2" style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#6B6880" }}>Media</p>
-        <MediaUploader />
+        <MediaUploader onMediaChange={onMediaChange} onUploadStateChange={onUploadStateChange} />
       </div>
 
       <div>
         <p className="mb-3" style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#6B6880" }}>Publish To</p>
-        <div className="grid grid-cols-4 gap-2">
-          {PLATFORMS.map(({ id, label, Icon }) => {
-            const active = selectedPlatforms.has(id);
-            return (
-              <button key={id} onClick={() => onTogglePlatform(id)}
-                className="flex flex-col items-center justify-center gap-2 py-3.5 rounded-[10px] cursor-pointer transition-all duration-200"
-                style={{ background: active ? "rgba(123,47,255,0.12)" : "#252538", border: `1px solid ${active ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.08)"}` }}
-                onMouseEnter={e => { if (!active) { const b = e.currentTarget; b.style.background = "rgba(123,47,255,0.08)"; b.style.borderColor = "rgba(123,47,255,0.25)"; } }}
-                onMouseLeave={e => { if (!active) { const b = e.currentTarget; b.style.background = "#252538"; b.style.borderColor = "rgba(255,255,255,0.08)"; } }}>
-                <Icon size={17} color={active ? "#B78FFF" : "#9A98AA"} />
-                <span style={{ fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 500, color: active ? "#f0eef8" : "#9A98AA" }}>{label}</span>
-              </button>
-            );
-          })}
-        </div>
+
+        {isLoading && !platformsProp ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-11 rounded-[10px] animate-pulse" style={{ background: "#252538" }} />
+            ))}
+          </div>
+        ) : platforms.length === 0 ? (
+          <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#6B6880" }}>
+            No connected accounts. Add one in Connected Accounts.
+          </p>
+        ) : (
+          <PublishToAccounts
+            platforms={platforms}
+            selectedAccounts={selectedAccounts}
+            onToggleAccount={onToggleAccount}
+          />
+        )}
       </div>
 
       <div>
@@ -106,17 +105,16 @@ export default function PostComposer({
         </div>
 
         {scheduleMode === "schedule" && (
-          <div style={{paddingTop:'14px'}}>
+          <div style={{ paddingTop: "14px" }}>
             <DateTimePicker onChange={onScheduledAtChange} />
           </div>
         )}
       </div>
 
-      {/* Publish Button */}
-      <button onClick={onPublish}
-        className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
+      <button onClick={onPublish} disabled={isPublishing}
+        className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
         style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)", fontFamily: "var(--font-sans)" }}>
-        🚀 Publish to {platformCount} Platform{platformCount !== 1 ? "s" : ""}
+        {isPublishing ? "Publishing…" : `🚀 Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}
       </button>
     </>
   );
