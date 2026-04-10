@@ -28,6 +28,17 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     });
   };
 
+  const buildSettings = (platformId: string) => {
+    if (platformId === "youtube") {
+      const title = caption.replace(/<[^>]+>/g, "").split("\n")[0].trim().slice(0, 100) || "My Video";
+      return { title, type: "public" as const };
+    }
+    if (platformId === "x") {
+      return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
+    }
+    return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
+  };
+
   const handlePublish = async () => {
     const accountIds = Object.values(selectedAccounts).flatMap((s) => [...s]);
     if (accountIds.length === 0) {
@@ -50,11 +61,13 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     const type = scheduleMode === "schedule" ? "schedule" : "now";
     const date = scheduleMode === "schedule" ? scheduledAt : new Date().toISOString();
 
-    const posts = accountIds.map((id) => ({
-      integration: { id },
-      settings: { post_type: "post" as const, who_can_reply_post: "everyone" as const },
-      value: [{ content: caption, delay: 0, image: uploadedMedia }],
-    }));
+    const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountSet]) =>
+      [...accountSet].map((id) => ({
+        integration: { id },
+        settings: buildSettings(platformId),
+        value: [{ content: caption, delay: 0, image: uploadedMedia }],
+      }))
+    );
 
     try {
       setIsPublishing(true);
