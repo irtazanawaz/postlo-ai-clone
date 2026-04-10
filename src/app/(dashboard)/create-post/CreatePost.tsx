@@ -14,7 +14,7 @@ interface CreatePostProps {
 const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const [caption, setCaption]               = useState(initialCaption);
   const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
-  const [scheduleMode, setScheduleMode]     = useState<ScheduleMode>("best");
+  const [scheduleMode, setScheduleMode]     = useState<ScheduleMode>("now");
   const [scheduledAt, setScheduledAt]       = useState("");
   const [uploadedMedia, setUploadedMedia]   = useState<MediaItem[]>([]);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
@@ -26,6 +26,16 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       current.has(accountId) ? current.delete(accountId) : current.add(accountId);
       return { ...prev, [platformId]: current };
     });
+  };
+
+  const buildSettings = (platformId: string) => {
+    const pid = platformId.toLowerCase();
+    if (pid.includes("youtube")) {
+      const firstLine = caption.replace(/<[^>]+>/g, "").split("\n").map(l => l.trim()).find(l => l.length > 0) ?? "";
+      const title = firstLine.slice(0, 100) || "My Video";
+      return { title, type: "public" as const };
+    }
+    return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
   };
 
   const handlePublish = async () => {
@@ -50,11 +60,13 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     const type = scheduleMode === "schedule" ? "schedule" : "now";
     const date = scheduleMode === "schedule" ? scheduledAt : new Date().toISOString();
 
-    const posts = accountIds.map((id) => ({
-      integration: { id },
-      settings: { post_type: "post" as const, who_can_reply_post: "everyone" as const },
-      value: [{ content: caption, delay: 0, image: uploadedMedia }],
-    }));
+    const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountSet]) =>
+      [...accountSet].map((id) => ({
+        integration: { id },
+        settings: buildSettings(platformId),
+        value: [{ content: caption, delay: 0, image: uploadedMedia }],
+      }))
+    );
 
     try {
       setIsPublishing(true);

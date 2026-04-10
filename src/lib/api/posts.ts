@@ -29,8 +29,14 @@ export interface PostValue {
 }
 
 export interface PostSettings {
-  post_type: "post" | "story";
-  who_can_reply_post: "everyone" | "following" | "mentionedUsers" | "subscribers" | "verified";
+  post_type?: "post" | "story";
+  who_can_reply_post?: "everyone" | "following" | "mentionedUsers" | "subscribers" | "verified";
+  community?: string;
+  title?: string;
+  type?: "public" | "private" | "unlisted";
+  selfDeclaredMadeForKids?: "yes" | "no";
+  thumbnail?: MediaItem;
+  tags?: { name: string }[];
 }
 
 export interface PostItem {
