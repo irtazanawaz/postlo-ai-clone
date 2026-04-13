@@ -1,12 +1,17 @@
 export { ApiError, apiGet, apiRequest, fetcher, mutationFetcher } from "./request";
-export { uploadMedia, uploadImage, uploadVideo, type MediaItem } from "./media";
-export { createPost, type CreatePostPayload, type CreatePostResponse, type PostItem, type PostValue, type ApiPost, type ScheduledPostsResponse } from "./posts";
-export {
-  connectSocial,
-  connectProvider,
-  getProviderPages,
-  getSocialOAuthUrl,
-  toSocialProviderSlug,
-  type SocialConnectPayload,
-  type SocialProviderIdentifier,
-} from "./social";
+export { uploadMedia, uploadImage, uploadVideo } from "@/services/media";
+export { createPost } from "@/services/posts";
+export { connectSocial, connectProvider, getProviderPages, getSocialOAuthUrl, toSocialProviderSlug, getPinterestBoards } from "@/services/social";
+export type { PinterestBoard } from "@/services/social";
+export type { MediaItem } from "@/types/media";
+export type {
+  ApiPost,
+  ApiPostIntegration,
+  ScheduledPostsResponse,
+  PostValue,
+  PostSettings,
+  PostItem,
+  CreatePostPayload,
+  CreatePostResponse,
+} from "@/types/posts";
+export type { SocialProviderIdentifier, SocialConnectPayload } from "@/types/integration";

@@ -1,8 +1,12 @@
-import { apiRequest } from "./request";
+import { apiRequest } from "@/lib/api/request";
 import type { OAuthStartResponse } from "@/types/auth";
-import type { SocialConnectResponse, ProviderPage, ProviderConnectResponse } from "@/types/integration";
-
-export type SocialProviderIdentifier = string;
+import type {
+  SocialConnectResponse,
+  ProviderPage,
+  ProviderConnectResponse,
+  SocialProviderIdentifier,
+  SocialConnectPayload,
+} from "@/types/integration";
 
 export function toSocialProviderSlug(identifier: SocialProviderIdentifier): string {
   return identifier;
@@ -13,12 +17,6 @@ export async function getSocialOAuthUrl(provider: SocialProviderIdentifier): Pro
     url: `/integrations/social/${toSocialProviderSlug(provider)}`,
     method: "GET",
   });
-}
-
-export interface SocialConnectPayload {
-  code: string;
-  state: string;
-  timezone: string;
 }
 
 export async function connectSocial(
@@ -40,6 +38,19 @@ export async function getProviderPages(tmpId: string): Promise<ProviderPage[]> {
   });
 }
 
+export interface PinterestBoard {
+  id: string;
+  name: string;
+}
+
+export async function getPinterestBoards(integrationId: string): Promise<PinterestBoard[]> {
+  return apiRequest<PinterestBoard[]>({
+    url: "/integrations/function",
+    method: "POST",
+    data: { id: integrationId, name: "boards", data: {} },
+  });
+}
+
 export async function connectProvider(
   tmpId: string,
   pageId: string
@@ -50,4 +61,3 @@ export async function connectProvider(
     data: { page: pageId },
   });
 }
-

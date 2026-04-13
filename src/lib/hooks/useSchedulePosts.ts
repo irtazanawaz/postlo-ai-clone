@@ -3,7 +3,7 @@ import { useAuthStore } from "@/lib/stores/authStore";
 import { PLATFORM_META } from "@/components/dashboard/accountCards";
 import type { ScheduledPost } from "@/components/dashboard/ScheduleCalendar";
 import type { UpcomingPost } from "@/components/dashboard/UpcomingSidebar";
-import type { ApiPost, ScheduledPostsResponse } from "@/lib/api/posts";
+import type { ApiPost, ScheduledPostsResponse } from "@/types/posts";
 
 function hexToRgba(hex: string, alpha: number): string {
   const r = parseInt(hex.slice(1, 3), 16);

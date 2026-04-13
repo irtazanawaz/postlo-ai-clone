@@ -1,4 +1,5 @@
 import { twMerge } from "tailwind-merge";
+import { ApiError } from "@/lib/api";
 
 type ClassValue =
   | string
@@ -30,4 +31,14 @@ function clsx(...args: ClassValue[]): string {
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(...inputs));
+}
+
+export function getErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof ApiError) {
+    return error.message;
+  }
+  if (error instanceof Error) {
+    return error.message;
+  }
+  return fallback;
 }

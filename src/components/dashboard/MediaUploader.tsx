@@ -5,7 +5,8 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Plus, X, Loader } from "lucide-react";
 import toast from "react-hot-toast";
-import { uploadMedia, type MediaItem } from "@/lib/api/media";
+import { uploadMedia } from "@/services/media";
+import type { MediaItem } from "@/types/media";
 
 interface FileEntry {
   file: File;

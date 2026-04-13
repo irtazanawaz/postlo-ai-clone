@@ -59,7 +59,7 @@ function UpcomingItem({ item }: { item: UpcomingPost }) {
       }
 
       {/* Title + badge */}
-      <div className="flex-1 flex items-start justify-between gap-2 min-w-0">
+      <div className="flex-1 flex items-start justify-between gap-2">
         <p className="flex-1 line-clamp-3"
           style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 500, color: "#F0EEF8", lineHeight: 1.45 }}>
           {item.title}
