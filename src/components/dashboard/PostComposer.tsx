@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
+import { Plug } from "lucide-react";
 import DateTimePicker from "@/components/ui/DateTimePicker";
 import MediaUploader from "@/components/dashboard/MediaUploader";
 import PublishToAccounts, { type PlatformEntry } from "@/components/dashboard/PublishToAccounts";
+import Empty from "@/components/ui/Empty";
 import { usePublishPlatforms } from "@/lib/hooks/usePublishPlatforms";
-import type { MediaItem } from "@/lib/api/media";
+import type { MediaItem } from "@/types/media";
 
 export type ScheduleMode = "now" | "schedule" | "best";
 
@@ -30,6 +33,7 @@ export interface PostComposerProps {
   onMediaChange?: (media: MediaItem[]) => void;
   onUploadStateChange?: (isUploading: boolean) => void;
   isPublishing?: boolean;
+  mediaKey?: number;
 }
 
 export default function PostComposer({
@@ -43,6 +47,7 @@ export default function PostComposer({
   onMediaChange,
   onUploadStateChange,
   isPublishing = false,
+  mediaKey,
 }: PostComposerProps) {
   const { platforms: fetchedPlatforms, isLoading } = usePublishPlatforms();
   const platforms = platformsProp ?? fetchedPlatforms;
@@ -56,7 +61,7 @@ export default function PostComposer({
     <>
       <div>
         <p className="mb-2" style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#6B6880" }}>Media</p>
-        <MediaUploader onMediaChange={onMediaChange} onUploadStateChange={onUploadStateChange} />
+        <MediaUploader key={mediaKey} onMediaChange={onMediaChange} onUploadStateChange={onUploadStateChange} />
       </div>
 
       <div>
@@ -69,9 +74,17 @@ export default function PostComposer({
             ))}
           </div>
         ) : platforms.length === 0 ? (
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#6B6880" }}>
-            No connected accounts. Add one in Connected Accounts.
-          </p>
+          <Empty
+            icon={Plug}
+            py="py-3"
+            title="No connected accounts"
+            description="Connect a social account to start publishing."
+            action={
+              <Link href="/connected-accounts" className="px-4 py-2 rounded-lg text-[12px] font-semibold text-[#B78FFF] hover:opacity-80 transition-opacity" style={{ background: "rgba(123,47,255,0.12)", border: "1px solid rgba(123,47,255,0.25)" }}>
+                Connect Account
+              </Link>
+            }
+          />
         ) : (
           <PublishToAccounts
             platforms={platforms}
@@ -91,12 +104,12 @@ export default function PostComposer({
               <button key={mode} onClick={() => onScheduleModeChange(mode)}
                 disabled={isBest}
                 className={[
-                  "py-2.5 rounded-[10px] text-[12px] font-semibold cursor-pointer transition-all duration-200 border",
-                  isActive
-                    ? isBest
-                      ? "text-[#00D4C8] border-[rgba(0,212,200,0.3)] bg-[linear-gradient(135deg,rgba(0,212,200,0.12)_0%,rgba(59,139,255,0.1)_100%)]"
-                      : "bg-[rgba(123,47,255,0.2)] text-off-white border-[rgba(123,47,255,0.45)]"
-                    : "bg-[#252538] text-[#6B6880] border-[#FFFFFF0F] hover:bg-[rgba(123,47,255,0.08)] hover:border-[rgba(123,47,255,0.2)] hover:text-[#9A98AA]",
+                  "py-2.5 rounded-[10px] text-[12px] font-semibold transition-all duration-200 border",
+                  isBest
+                    ? "cursor-not-allowed opacity-50 bg-[#252538] text-[#6B6880] border-[#FFFFFF0F]"
+                    : isActive
+                      ? "cursor-pointer bg-[rgba(123,47,255,0.2)] text-off-white border-[rgba(123,47,255,0.45)]"
+                      : "cursor-pointer bg-[#252538] text-[#6B6880] border-[#FFFFFF0F] hover:bg-[rgba(123,47,255,0.08)] hover:border-[rgba(123,47,255,0.2)] hover:text-[#9A98AA]",
                 ].join(" ")}
                 style={{ fontFamily: "var(--font-sans)" }}>
                 {label}

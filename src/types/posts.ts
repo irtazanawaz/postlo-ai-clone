@@ -1,4 +1,3 @@
-import { apiRequest } from "./request";
 import type { MediaItem } from "./media";
 
 export interface ApiPostIntegration {
@@ -37,6 +36,7 @@ export interface PostSettings {
   selfDeclaredMadeForKids?: "yes" | "no";
   thumbnail?: MediaItem;
   tags?: { name: string }[];
+  board?: string;
 }
 
 export interface PostItem {
@@ -55,8 +55,4 @@ export interface CreatePostPayload {
 
 export interface CreatePostResponse {
   id: string;
-}
-
-export async function createPost(payload: CreatePostPayload): Promise<CreatePostResponse> {
-  return apiRequest<CreatePostResponse>({ url: "/posts", method: "POST", data: payload });
 }

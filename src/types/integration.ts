@@ -92,3 +92,11 @@ export interface ProviderPage {
 export interface ProviderConnectResponse {
   success: boolean;
 }
+
+export type SocialProviderIdentifier = string;
+
+export interface SocialConnectPayload {
+  code: string;
+  state: string;
+  timezone: string;
+}

@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useState, useMemo } from "react";
 import toast from "react-hot-toast";
 import PostComposer, { type ScheduleMode } from "@/components/dashboard/PostComposer";
+import PostPreview from "@/components/dashboard/PostPreview";
+import PinterestBoardDialog from "@/components/dashboard/PinterestBoardDialog";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
-import { createPost, ApiError, type MediaItem } from "@/lib/api";
+import { createPost, ApiError, type MediaItem, type PinterestBoard } from "@/lib/api";
+import { usePostPreview } from "@/lib/hooks/usePostPreview";
 
 interface CreatePostProps {
   initialCaption: string;
@@ -19,21 +21,70 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const [uploadedMedia, setUploadedMedia]   = useState<MediaItem[]>([]);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
   const [isPublishing, setIsPublishing]     = useState(false);
+  const [mediaKey, setMediaKey]             = useState(0);
+
+  const { platforms, firstUsername, extraCount } = usePostPreview(selectedAccounts);
+
+  const [selectedBoards, setSelectedBoards]           = useState<Record<string, string>>({});
+  const [pendingBoardAccountId, setPendingBoardAccountId] = useState<string | null>(null);
+
+  const pinterestAccountIds = useMemo(() =>
+    Object.entries(selectedAccounts)
+      .filter(([pid]) => pid.toLowerCase().includes("pinterest"))
+      .flatMap(([, set]) => [...set]),
+    [selectedAccounts],
+  );
 
   const toggleAccount = (platformId: string, accountId: string) => {
+    const isAdding = !(selectedAccounts[platformId]?.has(accountId) ?? false);
+
     setSelectedAccounts(prev => {
       const current = new Set(prev[platformId] ?? []);
       current.has(accountId) ? current.delete(accountId) : current.add(accountId);
       return { ...prev, [platformId]: current };
     });
+
+    if (isAdding && platformId.toLowerCase().includes("pinterest")) {
+      setPendingBoardAccountId(accountId);
+    } else if (!isAdding) {
+      setSelectedBoards(prev => { const next = { ...prev }; delete next[accountId]; return next; });
+    }
   };
 
-  const buildSettings = (platformId: string) => {
+  const handleBoardConfirm = (board: PinterestBoard) => {
+    if (pendingBoardAccountId) {
+      setSelectedBoards(prev => ({ ...prev, [pendingBoardAccountId]: board.id }));
+    }
+    setPendingBoardAccountId(null);
+  };
+
+  const handleBoardCancel = () => {
+    if (pendingBoardAccountId) {
+      setSelectedAccounts(prev => {
+        const next = { ...prev };
+        for (const [pid, set] of Object.entries(next)) {
+          if (set.has(pendingBoardAccountId)) {
+            const updated = new Set(set);
+            updated.delete(pendingBoardAccountId);
+            next[pid] = updated;
+            break;
+          }
+        }
+        return next;
+      });
+    }
+    setPendingBoardAccountId(null);
+  };
+
+  const buildSettings = (platformId: string, accountId: string) => {
     const pid = platformId.toLowerCase();
     if (pid.includes("youtube")) {
       const firstLine = caption.replace(/<[^>]+>/g, "").split("\n").map(l => l.trim()).find(l => l.length > 0) ?? "";
       const title = firstLine.slice(0, 100) || "My Video";
       return { title, type: "public" as const };
+    }
+    if (pid.includes("pinterest")) {
+      return { post_type: "post" as const, who_can_reply_post: "everyone" as const, board: selectedBoards[accountId] };
     }
     return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
   };
@@ -56,6 +107,11 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       toast.error("Please wait for media to finish uploading.");
       return;
     }
+    const missingBoard = pinterestAccountIds.find(id => !selectedBoards[id]);
+    if (missingBoard) {
+      toast.error("Please select a Pinterest board before publishing.");
+      return;
+    }
 
     const type = scheduleMode === "schedule" ? "schedule" : "now";
     const date = scheduleMode === "schedule" ? scheduledAt : new Date().toISOString();
@@ -63,7 +119,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountSet]) =>
       [...accountSet].map((id) => ({
         integration: { id },
-        settings: buildSettings(platformId),
+        settings: buildSettings(platformId, id),
         value: [{ content: caption, delay: 0, image: uploadedMedia }],
       }))
     );
@@ -77,6 +133,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       setSelectedAccounts({});
       setScheduleMode("best");
       setScheduledAt("");
+      setMediaKey(k => k + 1);
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : "Failed to publish. Please try again.");
     } finally {
@@ -112,7 +169,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
                 {caption.length} / 2,200
               </span>
               <button
-                onClick={() => setCaption("")}
+                onClick={() => { setCaption(""); setUploadedMedia([]); setMediaKey(k => k + 1); }}
                 className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-white/5"
                 style={{ fontFamily: "var(--font-sans)", color: "#8A88A0", border: "1px solid rgba(255,255,255,0.07)" }}
               >
@@ -121,6 +178,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
             </div>
 
             <PostComposer
+              platforms={platforms}
               selectedAccounts={selectedAccounts}
               onToggleAccount={toggleAccount}
               scheduleMode={scheduleMode}
@@ -130,72 +188,27 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               isPublishing={isPublishing}
+              mediaKey={mediaKey}
             />
           </div>
         </div>
-
         <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-border pb-2" style={{ background: "#1E1E2E" }}>
-            <div className="px-4 py-3.5">
-              <span style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 13, color: "#F0EEF8" }}>
-                Post Preview
-              </span>
-            </div>
-            <div className="px-4">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <div
-                    className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
-                    style={{ background: "linear-gradient(135deg,#7B2FFF,#FF6B4A)" }}
-                  >
-                    S
-                  </div>
-                  <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, color: "#f0eef8" }}>
-                    @saramitchell
-                  </span>
-                </div>
-              </div>
-
-              <div
-                className="w-full rounded-[10px] flex items-center justify-center mb-3"
-                style={{
-                  aspectRatio: "1",
-                  background: uploadedMedia[0]
-                    ? "none"
-                    : "linear-gradient(135deg, rgba(123,47,255,0.2) 0%, rgba(255,107,74,0.15) 100%)",
-                  border: "1px solid rgba(255,255,255,0.07)",
-                  overflow: "hidden",
-                }}
-              >
-                {uploadedMedia[0] ? (
-                  /\.(mp4|mov|webm|mkv|avi)(\?|$)/i.test(uploadedMedia[0].path) ? (
-                    <video src={uploadedMedia[0].path} className="w-full h-full object-cover" muted playsInline />
-                  ) : (
-                    <img src={uploadedMedia[0].path} alt="preview" className="w-full h-full object-cover" />
-                  )
-                ) : (
-                  <Image src="/icons/💸.png" alt="preview" width={48} height={48} />
-                )}
-              </div>
-
-              <p
-                className="line-clamp-4"
-                style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#9A98AA", lineHeight: 1.6, whiteSpace: "pre-line" }}
-              >
-                <span style={{ color: "#f0eef8", fontWeight: 600 }}>saramitchell</span>{" "}
-                {caption.slice(0, 120)}{caption.length > 120 ? "…" : ""}
-              </p>
-
-              {caption.match(/#\w+/g) && (
-                <p className="mt-1.5" style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#7B2FFF" }}>
-                  {caption.match(/#\w+/g)?.join(" ")}
-                </p>
-              )}
-            </div>
-          </div>
+          <PostPreview
+            caption={caption}
+            firstUsername={firstUsername}
+            extraCount={extraCount}
+            uploadedMedia={uploadedMedia}
+          />
         </div>
 
       </div>
+
+      <PinterestBoardDialog
+        open={pendingBoardAccountId !== null}
+        integrationId={pendingBoardAccountId ?? ""}
+        onConfirm={handleBoardConfirm}
+        onCancel={handleBoardCancel}
+      />
     </div>
   );
 };

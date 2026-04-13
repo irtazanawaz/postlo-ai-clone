@@ -6,6 +6,7 @@ interface EmptyProps {
   description?: string;
   icon?: ElementType;
   action?: React.ReactNode;
+  py?: string;
 }
 
 export default function Empty({
@@ -13,9 +14,10 @@ export default function Empty({
   description,
   icon: Icon = Inbox,
   action,
+  py = "py-16",
 }: EmptyProps) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-16 px-4 text-center">
+    <div className={`flex flex-col items-center justify-center gap-2.5 ${py} px-4 text-center`}>
       <div
         className="flex items-center justify-center rounded-2xl"
         style={{ width: 56, height: 56, background: "#1c1c28", border: "1px solid #FFFFFF0F" }}

@@ -5,7 +5,7 @@ import Image from "next/image";
 import toast from "react-hot-toast";
 import Dialog from "@/components/ui/Dialog";
 import { Loader } from "@/components/ui";
-import { getProviderPages, connectProvider } from "@/lib/api/social";
+import { getProviderPages, connectProvider } from "@/services/social";
 import { ApiError } from "@/lib/api";
 import type { ProviderPage } from "@/types/integration";
 

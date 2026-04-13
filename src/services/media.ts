@@ -1,14 +1,7 @@
-import { apiRequest } from "./request";
+import { apiRequest } from "@/lib/api/request";
+import type { MediaItem } from "@/types/media";
 
-export interface MediaItem {
-  id: string;
-  path: string;
-  alt: string;
-  thumbnail: string;
-  thumbnailTimestamp: number;
-}
-
-const CHUNK_SIZE = 5 * 1024 * 1024; // 5 MB
+const CHUNK_SIZE = 5 * 1024 * 1024;
 
 type CreateMultipartUploadRequest = {
   file: { name: string; type: string; size: number };
@@ -86,10 +79,7 @@ export async function uploadImage(file: File, onProgress?: (percent: number) => 
   return uploadMultipart(file, onProgress);
 }
 
-export async function uploadVideo(
-  file: File,
-  onProgress?: (percent: number) => void
-): Promise<MediaItem> {
+export async function uploadVideo(file: File, onProgress?: (percent: number) => void): Promise<MediaItem> {
   return uploadMultipart(file, onProgress);
 }
 

@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { usePostPreview } from "@/lib/hooks/usePostPreview";
 import { RefreshCw } from "lucide-react";
 import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import PostComposer, { type ScheduleMode } from "@/components/dashboard/PostComposer";
+import PostPreview from "@/components/dashboard/PostPreview";
+import Image from "next/image";
 
 const TONES: string[] = ["Excited", "Pro", "Casual", "Funny", "Inspire"];
 
@@ -26,6 +28,8 @@ const AIPostWriter = () => {
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>("now");
   const [aiCaption, setAiCaption] = useState("");
   const [captionState, setCaptionState] = useState<CaptionState>("idle");
+
+  const { platforms, firstUsername, extraCount } = usePostPreview(selectedAccounts);
 
   const toggleAccount = (platformId: string, accountId: string) => {
     setSelectedAccounts(prev => {
@@ -117,6 +121,7 @@ const AIPostWriter = () => {
             </div>
 
             <PostComposer
+              platforms={platforms}
               selectedAccounts={selectedAccounts}
               onToggleAccount={toggleAccount}
               scheduleMode={scheduleMode}
@@ -190,35 +195,7 @@ const AIPostWriter = () => {
             </div>
           </div>
 
-          {/* Preview Panel */}
-          <div className="rounded-2xl border border-border pb-2" style={{ background: "#1E1E2E" }}>
-            <div className="px-4 py-3.5">
-              <span style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 13, color: "#F0EEF8" }}>Post Preview</span>
-            </div>
-            <div className="px-4">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
-                    style={{ background: "linear-gradient(135deg,#7B2FFF,#FF6B4A)" }}>
-                    S
-                  </div>
-                  <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, color: "#f0eef8" }}>@saramitchell</span>
-                </div>
-              </div>
-              <div className="w-full rounded-[10px] flex items-center justify-center mb-3"
-                style={{ aspectRatio: "1", background: "linear-gradient(135deg, rgba(123,47,255,0.2) 0%, rgba(255,107,74,0.15) 100%)", border: "1px solid rgba(255,255,255,0.07)" }}>
-                <Image src="/icons/💸.png" alt="preview" width={48} height={48} />
-              </div>
-              <p className="line-clamp-4" style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#9A98AA", lineHeight: 1.6, whiteSpace: "pre-line" }}>
-                <span style={{ color: "#f0eef8", fontWeight: 600 }}>saramitchell</span> {caption.slice(0, 120)}…
-              </p>
-              {caption.match(/#\w+/g) && (
-                <p className="mt-1.5" style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#7B2FFF" }}>
-                  {caption.match(/#\w+/g)?.join(" ")}
-                </p>
-              )}
-            </div>
-          </div>
+          <PostPreview caption={caption} firstUsername={firstUsername} extraCount={extraCount} />
 
         </div>
       </div>
