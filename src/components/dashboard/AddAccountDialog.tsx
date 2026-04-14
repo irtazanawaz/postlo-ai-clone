@@ -1,11 +1,16 @@
 "use client";
 
+import { useState } from "react";
+import toast from "react-hot-toast";
 import Dialog from "@/components/ui/Dialog";
 import Empty from "@/components/ui/Empty";
+import PinterestBoardDialog from "@/components/dashboard/PinterestBoardDialog";
 import { useApiQuery } from "@/lib/api/useApi";
 import { useAuthStore } from "@/lib/stores/authStore";
 import { useSocialStore } from "@/lib/stores/socialStore";
 import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
+import { connectProvider, type PinterestBoard } from "@/lib/api";
+import { getErrorMessage } from "@/lib/utils";
 import { PLATFORM_META } from "@/components/dashboard/accountCards";
 import type { AvailableIntegration, AvailableIntegrationsResponse } from "@/types/integration";
 
@@ -57,10 +62,33 @@ function PlatformTile({ platform, isConnecting, disabled, onConnect }: PlatformT
 export default function AddAccountDialog({ open, onClose, onConnected, onPageSelection }: AddAccountDialogProps) {
   const isReady       = useAuthStore((s) => s.isReady);
   const connectStatus = useSocialStore((s) => s.status);
+  const [pendingPinterestId, setPendingPinterestId] = useState<string | null>(null);
+  const [isSavingBoard, setIsSavingBoard]           = useState(false);
+
   const { startConnect } = useSocialConnect(
     () => { onConnected?.(); onClose(); },
-    (tmpId, provider) => { onClose(); onPageSelection?.(tmpId, provider); }
+    (tmpId, provider) => { onClose(); onPageSelection?.(tmpId, provider); },
+    (integrationId) => { setPendingPinterestId(integrationId); },
   );
+
+  const handleBoardConfirm = async (board: PinterestBoard) => {
+    if (!pendingPinterestId) return;
+    setIsSavingBoard(true);
+    try {
+      await connectProvider(pendingPinterestId, board.id);
+      setPendingPinterestId(null);
+      onConnected?.();
+      onClose();
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to save Pinterest board."));
+    } finally {
+      setIsSavingBoard(false);
+    }
+  };
+
+  const handleBoardCancel = () => {
+    setPendingPinterestId(null);
+  };
 
   const { data, isLoading } = useApiQuery<AvailableIntegrationsResponse>(
     open && isReady ? "/integrations" : null
@@ -69,6 +97,14 @@ export default function AddAccountDialog({ open, onClose, onConnected, onPageSel
   const anyConnecting = Object.values(connectStatus).includes("connecting");
 
   return (
+    <>
+    <PinterestBoardDialog
+      open={pendingPinterestId !== null}
+      integrationId={pendingPinterestId ?? ""}
+      onConfirm={handleBoardConfirm}
+      onCancel={handleBoardCancel}
+      isSaving={isSavingBoard}
+    />
     <Dialog open={open} onClose={onClose} title="Add Account" maxWidth={600}>
       {isLoading ? (
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
@@ -95,5 +131,6 @@ export default function AddAccountDialog({ open, onClose, onConnected, onPageSel
         </div>
       )}
     </Dialog>
+    </>
   );
 }
