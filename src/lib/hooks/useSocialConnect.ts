@@ -66,12 +66,12 @@ export function useSocialConnect(
           const timezone = String(new Date().getTimezoneOffset() * -1);
           connectSocial(provider, { code, state, timezone })
             .then((res) => {
-              if (res.inBetweenSteps && res.id) {
-                reset(provider);
-                onPageSelectionRef.current?.(res.id, provider);
-              } else if (provider.toLowerCase().includes("pinterest") && res.id) {
+              if (provider.toLowerCase().includes("pinterest") && res.id) {
                 reset(provider);
                 onPinterestConnectedRef.current?.(res.id);
+              } else if (res.inBetweenSteps && res.id) {
+                reset(provider);
+                onPageSelectionRef.current?.(res.id, provider);
               } else {
                 setStatus(provider, "success");
                 toast.success(`${capitalize(toSocialProviderSlug(provider))} connected!`);
