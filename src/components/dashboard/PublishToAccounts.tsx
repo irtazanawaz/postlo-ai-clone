@@ -6,6 +6,7 @@ export interface ConnectedAccount {
   id: string;
   username: string;
   avatarUrl?: string;
+  board?: string;
 }
 
 export interface PlatformEntry {

@@ -12,6 +12,16 @@ export function usePostPreview(selectedAccounts: Record<string, Set<string>>) {
     return map;
   }, [platforms]);
 
+  const boardByAccountId = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const p of platforms) {
+      for (const a of p.accounts) {
+        if (a.board) map.set(a.id, a.board);
+      }
+    }
+    return map;
+  }, [platforms]);
+
   const selectedIds = useMemo(
     () => Object.values(selectedAccounts).flatMap(s => [...s]),
     [selectedAccounts],
@@ -24,5 +34,5 @@ export function usePostPreview(selectedAccounts: Record<string, Set<string>>) {
 
   const extraCount = Math.max(0, selectedIds.length - 1);
 
-  return { platforms, firstUsername, extraCount };
+  return { platforms, firstUsername, extraCount, boardByAccountId };
 }

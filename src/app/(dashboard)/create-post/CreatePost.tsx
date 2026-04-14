@@ -25,7 +25,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const [isPublishing, setIsPublishing] = useState(false);
   const [mediaKey, setMediaKey] = useState(0);
 
-  const { platforms, firstUsername, extraCount } = usePostPreview(selectedAccounts);
+  const { platforms, firstUsername, extraCount, boardByAccountId } = usePostPreview(selectedAccounts);
 
   const toggleAccount = (platformId: string, accountId: string) => {
     setSelectedAccounts(prev => {
@@ -35,12 +35,15 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     });
   };
 
-  const buildSettings = (platformId: string) => {
+  const buildSettings = (platformId: string, accountId: string) => {
     const pid = platformId.toLowerCase();
     if (pid.includes("youtube")) {
       const firstLine = caption.replace(/<[^>]+>/g, "").split("\n").map(l => l.trim()).find(l => l.length > 0) ?? "";
       const title = firstLine.slice(0, 100) || "My Video";
       return { title, type: "public" as const };
+    }
+    if (pid.includes("pinterest")) {
+      return { post_type: "post" as const, who_can_reply_post: "everyone" as const, board: boardByAccountId.get(accountId) };
     }
     return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
   };
@@ -75,7 +78,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountSet]) =>
       [...accountSet].map((id) => ({
         integration: { id },
-        settings: buildSettings(platformId),
+        settings: buildSettings(platformId, id),
         value: [{ content: caption, delay: 0, image: uploadedMedia }],
       }))
     );

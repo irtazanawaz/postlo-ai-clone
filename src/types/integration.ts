@@ -47,6 +47,7 @@ export interface Integration {
   disabled: boolean;
   refreshNeeded: boolean;
   type: string;
+  board?: string;
 }
 
 export interface IntegrationsListResponse {

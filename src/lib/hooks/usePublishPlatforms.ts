@@ -32,6 +32,7 @@ export function usePublishPlatforms(): { platforms: PlatformEntry[]; isLoading: 
           id: item.id,
           username: item.name,
           avatarUrl: item.picture,
+          board: item.board,
         })),
       };
     });
