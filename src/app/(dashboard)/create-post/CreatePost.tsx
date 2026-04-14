@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import PostComposer, { type ScheduleMode } from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
@@ -8,24 +9,26 @@ import PinterestBoardDialog from "@/components/dashboard/PinterestBoardDialog";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { createPost, ApiError, type MediaItem, type PinterestBoard } from "@/lib/api";
 import { usePostPreview } from "@/lib/hooks/usePostPreview";
+import Image from "next/image";
 
 interface CreatePostProps {
   initialCaption: string;
 }
 
 const CreatePost = ({ initialCaption }: CreatePostProps) => {
-  const [caption, setCaption]               = useState(initialCaption);
+  const router = useRouter();
+  const [caption, setCaption] = useState(initialCaption);
   const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
-  const [scheduleMode, setScheduleMode]     = useState<ScheduleMode>("now");
-  const [scheduledAt, setScheduledAt]       = useState("");
-  const [uploadedMedia, setUploadedMedia]   = useState<MediaItem[]>([]);
+  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>("now");
+  const [scheduledAt, setScheduledAt] = useState("");
+  const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>([]);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
-  const [isPublishing, setIsPublishing]     = useState(false);
-  const [mediaKey, setMediaKey]             = useState(0);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [mediaKey, setMediaKey] = useState(0);
 
   const { platforms, firstUsername, extraCount } = usePostPreview(selectedAccounts);
 
-  const [selectedBoards, setSelectedBoards]           = useState<Record<string, string>>({});
+  const [selectedBoards, setSelectedBoards] = useState<Record<string, string>>({});
   const [pendingBoardAccountId, setPendingBoardAccountId] = useState<string | null>(null);
 
   const pinterestAccountIds = useMemo(() =>
@@ -146,13 +149,28 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-4 items-start">
 
         <div className="rounded-2xl border border-border overflow-hidden" style={{ background: "#1E1E2E" }}>
-          <div className="flex items-center px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+          <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
             <span style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>
               Compose Post
             </span>
           </div>
 
           <div className="p-5 flex flex-col gap-5">
+            <div className="flex items-center justify-between rounded-lg px-4 py-3.5 gap-3"
+              style={{ background: "linear-gradient(92.46deg,rgba(0,212,200,0.08) 0%,rgba(123,47,255,0.1) 100%)", border: "1px solid #00D4C82E" }}>
+              <div className="flex items-center gap-4">
+                <Image src="/icons/✍️.png" alt="AI Post Writer" width={22} height={22} />
+                <div>
+                  <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 13, color: "#00D4C8" }}>AI Post Writer</p>
+                  <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>Describe your idea — AI writes the full caption</p>
+                </div>
+              </div>
+              <button onClick={() => router.push("/ai-post-writer")}
+                className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
+                style={{ background: "linear-gradient(106.06deg,#00D4C8 0%,#3B8BFF 100%)", fontFamily: "var(--font-sans)" }}>
+                <span style={{ color: "#0A0A0F", fontSize: 11, fontWeight: 700 }}>Generate →</span>
+              </button>
+            </div>
             <div className="rounded-lg p-4" style={{ background: "#232330", border: "1px solid rgba(255,255,255,0.07)" }}>
               <textarea
                 value={caption}

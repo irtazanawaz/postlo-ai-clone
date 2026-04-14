@@ -1,0 +1,59 @@
+import { apiRequest } from "@/lib/api/request";
+
+export type PostFormat = "one_short" | "one_long";
+export type PostTone   = "excited" | "pro" | "casual" | "funny" | "inspire";
+
+export interface GenerateCaptionParams {
+  research: string;
+  tone: PostTone;
+  format: PostFormat;
+  isPicture?: boolean;
+}
+
+type ContentItem = string | { content?: string | { content?: string } };
+
+function extractContentText(item: ContentItem): string {
+  if (typeof item === "string") return item;
+  if (typeof item.content === "string") return item.content;
+  return (item.content as { content?: string })?.content ?? "";
+}
+
+export async function generateAICaption(params: GenerateCaptionParams): Promise<string> {
+  const ndjson = await apiRequest<string>({
+    url: "/posts/generator",
+    method: "POST",
+    data: {
+      research: params.research,
+      tone: params.tone,
+      format: params.format,
+      isPicture: params.isPicture ?? false,
+    },
+    responseType: "text",
+  });
+
+  let finalOutput: { hook?: string; content?: ContentItem[] } | null = null;
+
+  for (const line of ndjson.split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    try {
+      const parsed = JSON.parse(trimmed) as { data?: { output?: { hook?: string; content?: ContentItem[] } } };
+      const output = parsed?.data?.output;
+      if (output?.hook && Array.isArray(output?.content)) {
+        finalOutput = output;
+      }
+    } catch {
+      // skip malformed lines
+    }
+  }
+
+  if (!finalOutput) return "";
+
+  const hook = finalOutput.hook ?? "";
+  const contentText = (finalOutput.content ?? [])
+    .map(extractContentText)
+    .filter(Boolean)
+    .join("\n");
+
+  return hook + (contentText ? "\n" + contentText : "");
+}
