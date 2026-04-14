@@ -1,0 +1,102 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
+
+interface SelectOption {
+  value: string;
+  label: string;
+}
+
+interface SelectProps {
+  label?: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: SelectOption[];
+}
+
+export default function Select({ label, value, onChange, options }: SelectProps) {
+  const [open, setOpen]   = useState(false);
+  const ref               = useRef<HTMLDivElement>(null);
+  const selected          = options.find(o => o.value === value);
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", handler);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", handler);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      {label && (
+        <span style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 400, lineHeight: "22px", color: "#8A88A0" }}>
+          {label}
+        </span>
+      )}
+
+      <div ref={ref} className="relative w-full">
+        <button
+          type="button"
+          onClick={() => setOpen(v => !v)}
+          className="w-full flex items-center justify-between px-4 py-2.5 outline-none cursor-pointer transition-all"
+          style={{
+            fontFamily: "var(--font-sans)", fontSize: 14, color: "#F0EEF8",
+            background: "#252538",
+            border: `1px solid ${open ? "#7B2FFF" : "#434968"}`,
+            borderRadius: open ? "6px 6px 0 0" : 6,
+          }}
+        >
+          <span>{selected?.label ?? "Select…"}</span>
+          <ChevronDown
+            size={15}
+            style={{ color: "#8A88A0", transition: "transform 0.2s ease", transform: open ? "rotate(180deg)" : "rotate(0deg)" }}
+          />
+        </button>
+
+        <div
+          className="absolute left-0 right-0 z-50 overflow-hidden"
+          style={{
+            background: "#252538",
+            borderLeft: `1px solid ${open ? "#7B2FFF" : "transparent"}`,
+            borderRight: `1px solid ${open ? "#7B2FFF" : "transparent"}`,
+            borderBottom: `1px solid ${open ? "#7B2FFF" : "transparent"}`,
+            borderTop: "none",
+            borderRadius: "0 0 6px 6px",
+            maxHeight: open ? `${options.length * 42}px` : 0,
+            opacity: open ? 1 : 0,
+            transition: "max-height 0.22s ease, opacity 0.18s ease",
+            pointerEvents: open ? "auto" : "none",
+          }}
+        >
+          {options.map(opt => {
+            const isActive = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => { onChange(opt.value); setOpen(false); }}
+                className="w-full text-left px-4 py-2.5 text-[14px] cursor-pointer transition-all"
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  color: isActive ? "#fff" : "#CFD3EC",
+                  background: isActive ? "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)" : "transparent",
+                }}
+                onMouseEnter={e => { if (!isActive) e.currentTarget.style.background = "rgba(123,47,255,0.12)"; }}
+                onMouseLeave={e => { if (!isActive) e.currentTarget.style.background = "transparent"; }}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
