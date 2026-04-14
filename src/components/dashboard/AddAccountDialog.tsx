@@ -9,7 +9,7 @@ import { useApiQuery } from "@/lib/api/useApi";
 import { useAuthStore } from "@/lib/stores/authStore";
 import { useSocialStore } from "@/lib/stores/socialStore";
 import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
-import { connectProvider, type PinterestBoard } from "@/lib/api";
+import { connectPinterestBoard, type PinterestBoard } from "@/lib/api";
 import { getErrorMessage } from "@/lib/utils";
 import { PLATFORM_META } from "@/components/dashboard/accountCards";
 import type { AvailableIntegration, AvailableIntegrationsResponse } from "@/types/integration";
@@ -68,14 +68,14 @@ export default function AddAccountDialog({ open, onClose, onConnected, onPageSel
   const { startConnect } = useSocialConnect(
     () => { onConnected?.(); onClose(); },
     (tmpId, provider) => { onClose(); onPageSelection?.(tmpId, provider); },
-    (integrationId) => { setPendingPinterestId(integrationId); },
+    (integrationId) => { onClose(); setPendingPinterestId(integrationId); },
   );
 
   const handleBoardConfirm = async (board: PinterestBoard) => {
     if (!pendingPinterestId) return;
     setIsSavingBoard(true);
     try {
-      await connectProvider(pendingPinterestId, board.id);
+      await connectPinterestBoard(pendingPinterestId, board.id);
       setPendingPinterestId(null);
       onConnected?.();
       onClose();

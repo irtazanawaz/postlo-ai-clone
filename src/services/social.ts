@@ -61,3 +61,14 @@ export async function connectProvider(
     data: { page: pageId },
   });
 }
+
+export async function connectPinterestBoard(
+  integrationId: string,
+  boardId: string
+): Promise<ProviderConnectResponse> {
+  return apiRequest<ProviderConnectResponse>({
+    url: `/integrations/provider/${integrationId}/connect`,
+    method: "POST",
+    data: { board: boardId },
+  });
+}
