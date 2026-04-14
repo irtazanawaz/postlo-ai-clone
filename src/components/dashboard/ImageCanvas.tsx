@@ -1,0 +1,188 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Palette, RefreshCw, ImageDown, ArrowRight } from "lucide-react";
+import toast from "react-hot-toast";
+
+
+export type CanvasState  = "idle" | "loading" | "result";
+export type AspectRatio  = "1:1" | "16:9" | "9:16" | "4:5";
+export type Variations   = 1 | 2 | 4;
+
+export interface ImageCanvasProps {
+  canvasState:  CanvasState;
+  onRegenerate: () => void;
+  aspectRatio:  AspectRatio;
+  variations:   Variations;
+  imageUrl?:    string;
+}
+
+const RATIO_DIMS: Record<AspectRatio, { w: number; h: number }> = {
+  "1:1":  { w: 300, h: 300 },
+  "16:9": { w: 320, h: 180 },
+  "9:16": { w: 180, h: 320 },
+  "4:5":  { w: 240, h: 300 },
+};
+
+
+function CanvasIdle() {
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <div className="size-16 rounded-2xl flex items-center justify-center">
+        <Palette size={40} style={{ color: "#8A88A0" }} />
+      </div>
+      <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0" }}>
+        Describe your image and hit Generate
+      </p>
+    </div>
+  );
+}
+
+function CanvasLoading() {
+  const dotColors = ["#00D4C8", "#7B6FFF", "#7B2FFF"];
+  return (
+    <div className="flex flex-col items-center gap-5 w-full px-8" style={{ maxWidth: 480 }}>
+      <style>{`
+        @keyframes dot-pulse {
+          0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+          40%            { opacity: 1;   transform: scale(1.2); }
+        }
+        @keyframes bar-fill {
+          from { width: 20%; }
+          to   { width: 95%; }
+        }
+      `}</style>
+      <div className="flex gap-1 items-center">
+        {dotColors.map((color, i) => (
+          <div key={i} className="rounded-full"
+            style={{
+              width:      4,
+              height:     4,
+              background: color,
+              animation:  `dot-pulse 1.2s ease-in-out ${i * 0.2}s infinite`,
+            }} />
+        ))}
+      </div>
+      <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500, color: "#6B6880" }}>
+        Generating with DALL·E 3...
+      </p>
+      <div className="rounded-full overflow-hidden" style={{ width: "100%", height: 3, background: "rgba(255,255,255,0.05)" }}>
+        <div className="h-full rounded-full"
+          style={{
+            background: "linear-gradient(90deg, #00D4C8 0%, #7B2FFF 100%)",
+            animation:  "bar-fill 2.5s ease-in-out infinite alternate",
+          }} />
+      </div>
+    </div>
+  );
+}
+
+function CanvasResultImage({ aspectRatio, variations }: { aspectRatio: AspectRatio; variations: Variations }) {
+  const { w, h } = RATIO_DIMS[aspectRatio];
+  const cols   = variations === 1 ? 1 : 2;
+  const maxW   = variations === 1 ? w : w * 2 + 8; // 8px gap between 2 cols
+
+  return (
+    <div className="grid gap-2 px-4"
+      style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, width: "100%", maxWidth: maxW }}>
+      {Array.from({ length: variations }).map((_, i) => (
+        <div key={i} className="rounded-xl overflow-hidden flex items-center justify-center"
+          style={{
+            aspectRatio: `${w} / ${h}`,
+            background: "linear-gradient(135deg, #111836 0%, #1e1b69 55%, #0a1e40 100%)",
+            border:     "1px solid rgba(255,255,255,0.09)",
+            boxShadow:  "0 4px 24px rgba(123,47,255,0.2)",
+          }}>
+          <ImageDown size={22} style={{ color: "rgba(255,255,255,0.3)" }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+
+export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, variations, imageUrl }: ImageCanvasProps) {
+  const router = useRouter();
+  const [isSaving, setIsSaving] = useState(false);
+  const canSave = Boolean(imageUrl);
+  const isResult = canvasState === "result";
+  const shouldTopAlignResult = isResult && variations === 4;
+
+  const handleSave = async () => {
+    if (!imageUrl) {
+      toast.error("No image to save yet");
+      return;
+    }
+    if (isSaving) return;
+
+    setIsSaving(true);
+    try {
+      const response = await fetch("/api/media/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ imageUrl }),
+      });
+      if (!response.ok) {
+        throw new Error("Failed to save image");
+      }
+      toast.success("Saved to gallery");
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to save image");
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  return (
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#1E1E2E] rounded-xl border border-[#FFFFFF0F] px-4" style={{ paddingBottom: "16px" }}>
+      <div className="flex items-center justify-between py-3.5">
+        <span style={{ fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600, color: "#f0eef8" }}>
+          Canvas
+        </span>
+        <span className="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide"
+          style={{ border: "1px solid #00D4C840", color: "#00D4C8", fontFamily: "var(--font-sans)" }}>
+          4K READY
+        </span>
+      </div>
+
+      <div
+        className={`flex-1 min-h-0 rounded-xl py-2 border border-[#FFFFFF0F] flex justify-center overflow-auto ${
+          shouldTopAlignResult ? "items-start pt-4" : "items-center"
+        }`}
+        style={{ background: "#252538" }}
+      >
+        {canvasState === "idle"    && <CanvasIdle />}
+        {canvasState === "loading" && <CanvasLoading />}
+        {canvasState === "result"  && <CanvasResultImage aspectRatio={aspectRatio} variations={variations} />}
+      </div>
+
+      {canvasState === "result" && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center justify-center gap-2.5 pt-4">
+          <button onClick={onRegenerate}
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
+            style={{ fontFamily: "var(--font-sans)", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "#7A7890" }}>
+            <RefreshCw size={13} />
+            Regenerate
+          </button>
+          <button
+            onClick={handleSave}
+            disabled={!canSave || isSaving}
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-60 disabled:cursor-not-allowed"
+            style={{ fontFamily: "var(--font-sans)", background: "rgba(0,212,200,0.1)", border: "1px solid rgba(0,212,200,0.22)", color: "#00D4C8" }}>
+            <ImageDown size={13} />
+            {isSaving ? "Saving..." : "Save to Gallery"}
+          </button>
+          <button
+            onClick={() => router.push("/create-post")}
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85"
+            style={{ fontFamily: "var(--font-sans)", background: "#7B2FFF", color: "#fff", boxShadow: "0 2px 16px rgba(123,47,255,0.4)" }}>
+            Use in Post
+            <ArrowRight size={13} />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
