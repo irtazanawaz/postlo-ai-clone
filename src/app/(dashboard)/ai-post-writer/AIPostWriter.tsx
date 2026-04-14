@@ -1,15 +1,14 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { usePostPreview } from "@/lib/hooks/usePostPreview";
 import { RefreshCw } from "lucide-react";
 import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import PostComposer, { type ScheduleMode } from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
-import PinterestBoardDialog from "@/components/dashboard/PinterestBoardDialog";
 import Image from "next/image";
-import { generateAICaption, createPost, ApiError, type MediaItem, type PinterestBoard, type PostFormat, type PostTone } from "@/lib/api";
+import { generateAICaption, createPost, ApiError, type MediaItem, type PostFormat, type PostTone } from "@/lib/api";
 
 const TONES: { label: string; value: PostTone }[] = [
   { label: "Excited", value: "excited" },
@@ -41,66 +40,20 @@ const AIPostWriter = () => {
 
   const { platforms, firstUsername, extraCount } = usePostPreview(selectedAccounts);
 
-  const [selectedBoards, setSelectedBoards]           = useState<Record<string, string>>({});
-  const [pendingBoardAccountId, setPendingBoardAccountId] = useState<string | null>(null);
-
-  const pinterestAccountIds = useMemo(() =>
-    Object.entries(selectedAccounts)
-      .filter(([pid]) => pid.toLowerCase().includes("pinterest"))
-      .flatMap(([, set]) => [...set]),
-    [selectedAccounts],
-  );
-
   const toggleAccount = (platformId: string, accountId: string) => {
-    const isAdding = !(selectedAccounts[platformId]?.has(accountId) ?? false);
-
     setSelectedAccounts(prev => {
       const current = new Set(prev[platformId] ?? []);
       current.has(accountId) ? current.delete(accountId) : current.add(accountId);
       return { ...prev, [platformId]: current };
     });
-
-    if (isAdding && platformId.toLowerCase().includes("pinterest")) {
-      setPendingBoardAccountId(accountId);
-    } else if (!isAdding) {
-      setSelectedBoards(prev => { const next = { ...prev }; delete next[accountId]; return next; });
-    }
   };
 
-  const handleBoardConfirm = (board: PinterestBoard) => {
-    if (pendingBoardAccountId) {
-      setSelectedBoards(prev => ({ ...prev, [pendingBoardAccountId]: board.id }));
-    }
-    setPendingBoardAccountId(null);
-  };
-
-  const handleBoardCancel = () => {
-    if (pendingBoardAccountId) {
-      setSelectedAccounts(prev => {
-        const next = { ...prev };
-        for (const [pid, set] of Object.entries(next)) {
-          if (set.has(pendingBoardAccountId)) {
-            const updated = new Set(set);
-            updated.delete(pendingBoardAccountId);
-            next[pid] = updated;
-            break;
-          }
-        }
-        return next;
-      });
-    }
-    setPendingBoardAccountId(null);
-  };
-
-  const buildSettings = (platformId: string, accountId: string) => {
+  const buildSettings = (platformId: string) => {
     const pid = platformId.toLowerCase();
     if (pid.includes("youtube")) {
       const firstLine = caption.replace(/<[^>]+>/g, "").split("\n").map(l => l.trim()).find(l => l.length > 0) ?? "";
       const title = firstLine.slice(0, 100) || "My Video";
       return { title, type: "public" as const };
-    }
-    if (pid.includes("pinterest")) {
-      return { post_type: "post" as const, who_can_reply_post: "everyone" as const, board: selectedBoards[accountId] };
     }
     return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
   };
@@ -140,9 +93,9 @@ const AIPostWriter = () => {
       toast.error("Please wait for media to finish uploading.");
       return;
     }
-    const missingBoard = pinterestAccountIds.find(id => !selectedBoards[id]);
-    if (missingBoard) {
-      toast.error("Please select a Pinterest board before publishing.");
+    const hasPinterest = Object.keys(selectedAccounts).some(pid => pid.toLowerCase().includes("pinterest"));
+    if (hasPinterest && uploadedMedia.length === 0) {
+      toast.error("Pinterest requires an image. Please upload one before publishing.");
       return;
     }
 
@@ -152,7 +105,7 @@ const AIPostWriter = () => {
     const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountSet]) =>
       [...accountSet].map((id) => ({
         integration: { id },
-        settings: buildSettings(platformId, id),
+        settings: buildSettings(platformId),
         value: [{ content: caption, delay: 0, image: uploadedMedia }],
       }))
     );
@@ -308,12 +261,6 @@ const AIPostWriter = () => {
         </div>
       </div>
 
-      <PinterestBoardDialog
-        open={pendingBoardAccountId !== null}
-        integrationId={pendingBoardAccountId ?? ""}
-        onConfirm={handleBoardConfirm}
-        onCancel={handleBoardCancel}
-      />
     </div>
   );
 };

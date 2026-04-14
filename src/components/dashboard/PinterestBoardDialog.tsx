@@ -12,6 +12,7 @@ interface Props {
   integrationId: string;
   onConfirm: (board: PinterestBoard) => void;
   onCancel: () => void;
+  isSaving?: boolean;
 }
 
 function BoardTile({
@@ -56,7 +57,7 @@ function BoardTile({
   );
 }
 
-export default function PinterestBoardDialog({ open, integrationId, onConfirm, onCancel }: Props) {
+export default function PinterestBoardDialog({ open, integrationId, onConfirm, onCancel, isSaving = false }: Props) {
   const [boards,     setBoards]     = useState<PinterestBoard[]>([]);
   const [loading,    setLoading]    = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -110,11 +111,11 @@ export default function PinterestBoardDialog({ open, integrationId, onConfirm, o
         <div className="flex items-center gap-2 pt-1">
           <button
             onClick={handleConfirm}
-            disabled={!selectedId || loading}
+            disabled={!selectedId || loading || isSaving}
             className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{ fontFamily: "var(--font-sans)", background: "linear-gradient(106.53deg,#7B2FFF 0%,#5B0FDF 100%)", color: "#fff" }}
           >
-            Confirm Board
+            {isSaving ? "Saving…" : "Confirm Board"}
           </button>
           <button
             onClick={onCancel}

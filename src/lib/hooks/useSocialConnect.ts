@@ -16,14 +16,17 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function useSocialConnect(
   onConnected?: () => void,
-  onPageSelection?: (integrationId: string, provider: string) => void
+  onPageSelection?: (integrationId: string, provider: string) => void,
+  onPinterestConnected?: (integrationId: string) => void,
 ) {
-  const setStatus          = useSocialStore((s) => s.setStatus);
-  const reset              = useSocialStore((s) => s.reset);
-  const onConnectedRef     = useRef(onConnected);
-  const onPageSelectionRef = useRef(onPageSelection);
-  onConnectedRef.current     = onConnected;
-  onPageSelectionRef.current = onPageSelection;
+  const setStatus                = useSocialStore((s) => s.setStatus);
+  const reset                    = useSocialStore((s) => s.reset);
+  const onConnectedRef           = useRef(onConnected);
+  const onPageSelectionRef       = useRef(onPageSelection);
+  const onPinterestConnectedRef  = useRef(onPinterestConnected);
+  onConnectedRef.current           = onConnected;
+  onPageSelectionRef.current       = onPageSelection;
+  onPinterestConnectedRef.current  = onPinterestConnected;
 
   const startConnect = useCallback(
     async (provider: SocialProviderIdentifier) => {
@@ -66,6 +69,9 @@ export function useSocialConnect(
               if (res.inBetweenSteps && res.id) {
                 reset(provider);
                 onPageSelectionRef.current?.(res.id, provider);
+              } else if (provider.toLowerCase().includes("pinterest") && res.id) {
+                reset(provider);
+                onPinterestConnectedRef.current?.(res.id);
               } else {
                 setStatus(provider, "success");
                 toast.success(`${capitalize(toSocialProviderSlug(provider))} connected!`);
