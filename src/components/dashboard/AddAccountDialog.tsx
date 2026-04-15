@@ -76,6 +76,7 @@ export default function AddAccountDialog({ open, onClose, onConnected, onPageSel
     setIsSavingBoard(true);
     try {
       await connectPinterestBoard(pendingPinterestId, board.id);
+      localStorage.setItem(`pinterest_board_${pendingPinterestId}`, board.id);
       setPendingPinterestId(null);
       onConnected?.();
       onClose();
