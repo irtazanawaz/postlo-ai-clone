@@ -19,7 +19,7 @@ export default function SupportStatus() {
           </div>
           <div style={{ fontSize: 12, color: "#6B6880" }}>
             Last checked: 2 min ago ·{" "}
-            <a href="#" style={{ color: "#7B2FFF", textDecoration: "none" }}>View status page →</a>
+            <span style={{ color: "#7B2FFF", textDecoration: "none" }}>View status page →</span>
           </div>
         </div>
       </div>
