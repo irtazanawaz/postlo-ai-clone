@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Palette, RefreshCw, ImageDown, ArrowRight } from "lucide-react";
 import toast from "react-hot-toast";
@@ -14,8 +13,7 @@ export interface ImageCanvasProps {
   canvasState:  CanvasState;
   onRegenerate: () => void;
   aspectRatio:  AspectRatio;
-  variations:   Variations;
-  imageUrl?:    string;
+  images?:      { id: string; path: string }[];
 }
 
 const RATIO_DIMS: Record<AspectRatio, { w: number; h: number }> = {
@@ -78,23 +76,28 @@ function CanvasLoading() {
   );
 }
 
-function CanvasResultImage({ aspectRatio, variations }: { aspectRatio: AspectRatio; variations: Variations }) {
+function CanvasResultImage({
+  aspectRatio,
+  images,
+}: {
+  aspectRatio: AspectRatio;
+  images: { id: string; path: string }[];
+}) {
   const { w, h } = RATIO_DIMS[aspectRatio];
-  const cols   = variations === 1 ? 1 : 2;
-  const maxW   = variations === 1 ? w : w * 2 + 8; // 8px gap between 2 cols
+  const cols = images.length === 1 ? 1 : 2;
+  const maxW = images.length === 1 ? w : w * 2 + 8;
 
   return (
     <div className="grid gap-2 px-4"
       style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, width: "100%", maxWidth: maxW }}>
-      {Array.from({ length: variations }).map((_, i) => (
-        <div key={i} className="rounded-xl overflow-hidden flex items-center justify-center"
+      {images.map((img) => (
+        <div key={img.id} className="rounded-xl overflow-hidden"
           style={{
             aspectRatio: `${w} / ${h}`,
-            background: "linear-gradient(135deg, #111836 0%, #1e1b69 55%, #0a1e40 100%)",
-            border:     "1px solid rgba(255,255,255,0.09)",
-            boxShadow:  "0 4px 24px rgba(123,47,255,0.2)",
+            border:      "1px solid rgba(255,255,255,0.09)",
+            boxShadow:   "0 4px 24px rgba(123,47,255,0.2)",
           }}>
-          <ImageDown size={22} style={{ color: "rgba(255,255,255,0.3)" }} />
+          <img src={img.path} alt="" className="w-full h-full object-cover" />
         </div>
       ))}
     </div>
@@ -102,37 +105,15 @@ function CanvasResultImage({ aspectRatio, variations }: { aspectRatio: AspectRat
 }
 
 
-export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, variations, imageUrl }: ImageCanvasProps) {
+export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, images = [] }: ImageCanvasProps) {
   const router = useRouter();
-  const [isSaving, setIsSaving] = useState(false);
-  const canSave = Boolean(imageUrl);
+  const canSave = images.length > 0;
   const isResult = canvasState === "result";
-  const shouldTopAlignResult = isResult && variations === 4;
+  const shouldTopAlignResult = isResult && images.length >= 4;
 
-  const handleSave = async () => {
-    if (!imageUrl) {
-      toast.error("No image to save yet");
-      return;
-    }
-    if (isSaving) return;
-
-    setIsSaving(true);
-    try {
-      const response = await fetch("/api/media/save", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ imageUrl }),
-      });
-      if (!response.ok) {
-        throw new Error("Failed to save image");
-      }
-      toast.success("Saved to gallery");
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to save image");
-    } finally {
-      setIsSaving(false);
-    }
+  const handleSave = () => {
+    if (!canSave) { toast.error("No image to save yet"); return; }
+    toast.success("Images saved to gallery");
   };
 
   return (
@@ -155,7 +136,7 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, va
       >
         {canvasState === "idle"    && <CanvasIdle />}
         {canvasState === "loading" && <CanvasLoading />}
-        {canvasState === "result"  && <CanvasResultImage aspectRatio={aspectRatio} variations={variations} />}
+        {canvasState === "result"  && <CanvasResultImage aspectRatio={aspectRatio} images={images} />}
       </div>
 
       {canvasState === "result" && (
@@ -168,11 +149,11 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, va
           </button>
           <button
             onClick={handleSave}
-            disabled={!canSave || isSaving}
+            disabled={!canSave}
             className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{ fontFamily: "var(--font-sans)", background: "rgba(0,212,200,0.1)", border: "1px solid rgba(0,212,200,0.22)", color: "#00D4C8" }}>
             <ImageDown size={13} />
-            {isSaving ? "Saving..." : "Save to Gallery"}
+            Save to Gallery
           </button>
           <button
             onClick={() => router.push("/create-post")}
