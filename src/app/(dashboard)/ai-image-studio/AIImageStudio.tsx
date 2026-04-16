@@ -5,6 +5,7 @@ import Image from "next/image";
 import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import ImageCanvas, { type CanvasState, type AspectRatio, type Variations } from "@/components/dashboard/ImageCanvas";
+import { generateImage, type GeneratedImage } from "@/lib/api";
 
 const ASPECT_RATIOS: AspectRatio[] = ["1:1", "16:9", "9:16", "4:5"];
 const VARIATION_OPTIONS: Variations[] = [1, 2, 4];
@@ -15,11 +16,6 @@ const RECENT_GENERATIONS = [
   { id: "3", gradient: "linear-gradient(135deg, rgba(34,212,107,0.25) 0%, rgba(59,139,255,0.2) 100%)", icon: "/icons/🌿.png" },
   { id: "4", gradient: "linear-gradient(135deg, rgba(0,212,200,0.25) 0%, rgba(123,47,255,0.2) 100%)", icon: "/icons/✨.png" },
 ];
-
-async function generateImage(_params: { prompt: string; aspectRatio: AspectRatio; variations: Variations }): Promise<{ imageUrl: string }> {
-  await new Promise(resolve => setTimeout(resolve, 2500));
-  return { imageUrl: "" };
-}
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -50,17 +46,16 @@ const AIImageStudio = () => {
   const [aspectRatio, setAspectRatio] = useState<AspectRatio>("1:1");
   const [variations, setVariations] = useState<Variations>(1);
   const [canvasState, setCanvasState] = useState<CanvasState>("idle");
-  const [activeAspectRatio, setActiveAspectRatio] = useState<AspectRatio>("1:1");
-  const [activeVariations, setActiveVariations] = useState<Variations>(1);
-  const [imageUrl, setImageUrl] = useState<string | undefined>(undefined);
+  const [result, setResult] = useState<{ aspectRatio: AspectRatio; images: GeneratedImage[] }>({
+    aspectRatio: "1:1",
+    images: [],
+  });
 
   const runGenerate = async () => {
-    setActiveAspectRatio(aspectRatio);
-    setActiveVariations(variations);
     setCanvasState("loading");
     try {
-      const result = await generateImage({ prompt, aspectRatio, variations });
-      setImageUrl(result.imageUrl || undefined);
+      const images = await generateImage({ prompt, aspectRatio, variations });
+      setResult({ aspectRatio, images });
       setCanvasState("result");
       toast.success("Image generated!");
     } catch {
@@ -70,7 +65,6 @@ const AIImageStudio = () => {
   };
 
   const handleGenerate = () => { if (!prompt.trim()) { toast.error("Please describe your image first"); return; } runGenerate(); };
-  const handleRegenerate = () => runGenerate();
   const isGenerating = canvasState === "loading";
 
   return (
@@ -148,10 +142,9 @@ const AIImageStudio = () => {
 
       <ImageCanvas
         canvasState={canvasState}
-        onRegenerate={handleRegenerate}
-        aspectRatio={activeAspectRatio}
-        variations={activeVariations}
-        imageUrl={imageUrl}
+        onRegenerate={runGenerate}
+        aspectRatio={result.aspectRatio}
+        images={result.images}
       />
     </div>
   );

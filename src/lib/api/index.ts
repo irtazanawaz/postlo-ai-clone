@@ -1,6 +1,8 @@
 export { ApiError, apiGet, apiRequest, fetcher, mutationFetcher } from "./request";
 export { generateAICaption } from "@/services/aiPost";
 export type { GenerateCaptionParams, PostFormat, PostTone } from "@/services/aiPost";
+export { generateImage } from "@/services/aiImage";
+export type { GenerateImageParams, GeneratedImage, ImageAspectRatio } from "@/services/aiImage";
 export { uploadMedia, uploadImage, uploadVideo } from "@/services/media";
 export { createPost } from "@/services/posts";
 export { connectSocial, connectProvider, connectPinterestBoard, getProviderPages, getSocialOAuthUrl, toSocialProviderSlug, getPinterestBoards } from "@/services/social";
