@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { Palette, RefreshCw, ImageDown, ArrowRight } from "lucide-react";
 import toast from "react-hot-toast";
+import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 
 
 export type CanvasState  = "idle" | "loading" | "result";
@@ -107,6 +108,7 @@ function CanvasResultImage({
 
 export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, images = [] }: ImageCanvasProps) {
   const router = useRouter();
+  const setPendingMedia = useMediaTransferStore((s) => s.setPendingMedia);
   const canSave = images.length > 0;
   const isResult = canvasState === "result";
   const shouldTopAlignResult = isResult && images.length >= 4;
@@ -114,6 +116,11 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, im
   const handleSave = () => {
     if (!canSave) { toast.error("No image to save yet"); return; }
     toast.success("Images saved to gallery");
+  };
+
+  const handleUseInPost = () => {
+    setPendingMedia(images.map((img) => ({ id: img.id, path: img.path, alt: "", thumbnail: "", thumbnailTimestamp: 0 })));
+    router.push("/create-post");
   };
 
   return (
@@ -156,7 +163,7 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, im
             Save to Gallery
           </button>
           <button
-            onClick={() => router.push("/create-post")}
+            onClick={handleUseInPost}
             className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85"
             style={{ fontFamily: "var(--font-sans)", background: "#7B2FFF", color: "#fff", boxShadow: "0 2px 16px rgba(123,47,255,0.4)" }}>
             Use in Post

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import toast from "react-hot-toast";
 import PostComposer, { type ScheduleMode } from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
@@ -20,7 +21,12 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>("now");
   const [scheduledAt, setScheduledAt] = useState("");
-  const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>([]);
+  const setPendingMedia = useMediaTransferStore((s) => s.setPendingMedia);
+  const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>(
+    () => useMediaTransferStore.getState().pendingMedia
+  );
+
+  useEffect(() => { setPendingMedia([]); }, [setPendingMedia]);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   const [mediaKey, setMediaKey] = useState(0);
@@ -163,6 +169,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
               onPublish={handlePublish}
               isPublishing={isPublishing}
               mediaKey={mediaKey}
+              initialMedia={uploadedMedia.length > 0 ? uploadedMedia : undefined}
             />
           </div>
         </div>

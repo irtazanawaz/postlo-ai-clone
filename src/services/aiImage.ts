@@ -6,6 +6,7 @@ export interface GenerateImageParams {
   prompt: string;
   aspectRatio: ImageAspectRatio;
   variations: number;
+  saveToGallery?: boolean;
 }
 
 export interface GeneratedImage {
@@ -20,11 +21,13 @@ export async function generateImage(params: GenerateImageParams): Promise<Genera
   return apiRequest<GeneratedImage[]>({
     url: "/media/replicate/generate-image",
     method: "POST",
+    timeout: 120_000,
     data: {
       prompt: params.prompt,
       model: "black-forest-labs/flux-2-pro",
       aspectRatio: params.aspectRatio,
       variations: params.variations,
+      saveToGallery: params.saveToGallery ?? false,
       extraInputs: {
         resolution: "1 MP",
         input_images: [],

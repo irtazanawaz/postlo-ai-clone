@@ -9,7 +9,7 @@ import { uploadMedia } from "@/services/media";
 import type { MediaItem } from "@/types/media";
 
 interface FileEntry {
-  file: File;
+  file?: File;
   previewUrl: string;
   status: "uploading" | "done" | "error";
   mediaItem?: MediaItem;
@@ -19,6 +19,7 @@ interface FileEntry {
 export interface MediaUploaderProps {
   onMediaChange?: (media: MediaItem[]) => void;
   onUploadStateChange?: (isUploading: boolean) => void;
+  initialMedia?: MediaItem[];
 }
 
 const AI_MEDIA_ITEMS = [
@@ -26,16 +27,18 @@ const AI_MEDIA_ITEMS = [
   { type: "video" as const, route: "/ai-video-generator", src: "/icons/🎬.png", alt: "Video" },
 ];
 
-export default function MediaUploader({ onMediaChange, onUploadStateChange }: MediaUploaderProps) {
+export default function MediaUploader({ onMediaChange, onUploadStateChange, initialMedia }: MediaUploaderProps) {
   const router      = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [files, setFiles] = useState<FileEntry[]>([]);
+  const [files, setFiles] = useState<FileEntry[]>(() =>
+    (initialMedia ?? []).map((item) => ({ previewUrl: item.path, status: "done" as const, mediaItem: item, progress: 100 }))
+  );
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [galleryHovered, setGalleryHovered] = useState(false);
   const filesRef = useRef<FileEntry[]>([]);
 
   useEffect(() => {
-    return () => { filesRef.current.forEach((f) => URL.revokeObjectURL(f.previewUrl)); };
+    return () => { filesRef.current.forEach((f) => { if (f.previewUrl.startsWith("blob:")) URL.revokeObjectURL(f.previewUrl); }); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -74,6 +77,7 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange }: Me
     setFiles((prev) => [...prev, ...newEntries]);
 
     for (const entry of newEntries) {
+      if (!entry.file) continue;
       try {
         const mediaItem = await uploadMedia(entry.file, (progress) => {
           updateEntry(entry.previewUrl, { progress });
@@ -88,7 +92,8 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange }: Me
 
   function removeFile(index: number) {
     setFiles((prev) => {
-      URL.revokeObjectURL(prev[index].previewUrl);
+      const entry = prev[index];
+      if (entry.previewUrl.startsWith("blob:")) URL.revokeObjectURL(entry.previewUrl);
       return prev.filter((_, i) => i !== index);
     });
   }
@@ -119,10 +124,10 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange }: Me
           style={{ width: 60, height: 60, border: `1px solid ${status === "error" ? "rgba(220,50,50,0.5)" : "rgba(255,255,255,0.1)"}` }}
           onMouseEnter={() => setHoveredIndex(i)}
           onMouseLeave={() => setHoveredIndex(null)}>
-          {file.type.startsWith("video/") ? (
+          {file?.type.startsWith("video/") ? (
             <video src={previewUrl} className="w-full h-full object-cover" muted />
           ) : (
-            <img src={previewUrl} alt={file.name} className="w-full h-full object-cover" />
+            <img src={previewUrl} alt={file?.name ?? ""} className="w-full h-full object-cover" />
           )}
 
           {status === "uploading" && (
