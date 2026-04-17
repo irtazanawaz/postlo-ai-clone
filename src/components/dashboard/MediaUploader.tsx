@@ -124,7 +124,7 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
           style={{ width: 60, height: 60, border: `1px solid ${status === "error" ? "rgba(220,50,50,0.5)" : "rgba(255,255,255,0.1)"}` }}
           onMouseEnter={() => setHoveredIndex(i)}
           onMouseLeave={() => setHoveredIndex(null)}>
-          {file?.type.startsWith("video/") ? (
+          {file?.type?.startsWith("video/") ? (
             <video src={previewUrl} className="w-full h-full object-cover" muted />
           ) : (
             <img src={previewUrl} alt={file?.name ?? ""} className="w-full h-full object-cover" />

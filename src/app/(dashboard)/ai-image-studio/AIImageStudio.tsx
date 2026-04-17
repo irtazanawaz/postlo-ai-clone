@@ -1,21 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { useSWRConfig } from "swr";
 import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import ImageCanvas, { type CanvasState, type AspectRatio, type Variations } from "@/components/dashboard/ImageCanvas";
-import { generateImage, type GeneratedImage } from "@/lib/api";
+import { useApiQuery } from "@/lib/api/useApi";
+import { generateImage, galleryUrl, type GeneratedImage, type GalleryResponse } from "@/lib/api";
+import Image from "next/image";
 
 const ASPECT_RATIOS: AspectRatio[] = ["1:1", "16:9", "9:16", "4:5"];
 const VARIATION_OPTIONS: Variations[] = [1, 2, 4];
-
-const RECENT_GENERATIONS = [
-  { id: "1", gradient: "linear-gradient(135deg, rgba(123,47,255,0.3) 0%, rgba(0,212,200,0.2) 100%)", icon: "/icons/🌅.png" },
-  { id: "2", gradient: "linear-gradient(135deg, rgba(255,107,74,0.3) 0%, rgba(255,180,70,0.2) 100%)", icon: "/icons/🖥️.png" },
-  { id: "3", gradient: "linear-gradient(135deg, rgba(34,212,107,0.25) 0%, rgba(59,139,255,0.2) 100%)", icon: "/icons/🌿.png" },
-  { id: "4", gradient: "linear-gradient(135deg, rgba(0,212,200,0.25) 0%, rgba(123,47,255,0.2) 100%)", icon: "/icons/✨.png" },
-];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -42,6 +37,7 @@ function SelectPill({ active, onClick, children }: { active: boolean; onClick: (
 }
 
 const AIImageStudio = () => {
+  const { mutate } = useSWRConfig();
   const [prompt, setPrompt] = useState("");
   const [aspectRatio, setAspectRatio] = useState<AspectRatio>("1:1");
   const [variations, setVariations] = useState<Variations>(1);
@@ -50,6 +46,9 @@ const AIImageStudio = () => {
     aspectRatio: "1:1",
     images: [],
   });
+
+  const { data: galleryData, isLoading: galleryLoading } = useApiQuery<GalleryResponse>(galleryUrl(1));
+  const recentImages = galleryData?.results.slice(0, 4) ?? [];
 
   const runGenerate = async () => {
     setCanvasState("loading");
@@ -62,6 +61,10 @@ const AIImageStudio = () => {
       setCanvasState("idle");
       toast.error("Generation failed. Please try again.");
     }
+  };
+
+  const handleSaveSuccess = () => {
+    mutate(galleryUrl(1));
   };
 
   const handleGenerate = () => { if (!prompt.trim()) { toast.error("Please describe your image first"); return; } runGenerate(); };
@@ -123,20 +126,26 @@ const AIImageStudio = () => {
           </button>
         </div>
 
-        {/* Recent Generations */}
-        <div className="px-5">
+        <div className="px-5 pb-4">
           <SectionLabel>Recent Generations</SectionLabel>
-          <div className="grid grid-cols-2 gap-2 mt-1">
-            {RECENT_GENERATIONS.map(({ id, gradient, icon }) => (
-              <div key={id}
-                className="rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-[1.03]"
-                style={{ aspectRatio: "1 / 1", background: gradient, border: "1px solid rgba(255,255,255,0.07)" }}
-                onMouseEnter={e => (e.currentTarget.style.borderColor = "rgba(123,47,255,0.5)")}
-                onMouseLeave={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)")}>
-                <Image src={icon} alt="" width={20} height={20} />
-              </div>
-            ))}
-          </div>
+          {galleryLoading ? (
+            <div className="grid grid-cols-2 gap-2 mt-1">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <div key={i} className="rounded-xl animate-pulse" style={{ aspectRatio: "1/1", background: "#252538" }} />
+              ))}
+            </div>
+          ) : recentImages.length === 0 ? (
+            <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#4A4860" }}>No generations yet</p>
+          ) : (
+            <div className="grid grid-cols-2 gap-2 mt-1">
+              {recentImages.map((img) => (
+                <div key={img.id} className="rounded-xl overflow-hidden cursor-pointer transition-all duration-200 hover:scale-[1.03]"
+                  style={{ aspectRatio: "1/1", border: "1px solid rgba(255,255,255,0.07)" }}>
+                  <Image src={img.thumbnail ?? img.path} alt={img.name} height={125} width={125} className="w-full h-full object-cover" />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -145,6 +154,7 @@ const AIImageStudio = () => {
         onRegenerate={runGenerate}
         aspectRatio={result.aspectRatio}
         images={result.images}
+        onSaveSuccess={handleSaveSuccess}
       />
     </div>
   );

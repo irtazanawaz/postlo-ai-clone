@@ -96,7 +96,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       setCaption("");
       setUploadedMedia([]);
       setSelectedAccounts({});
-      setScheduleMode("best");
+      setScheduleMode("now");
       setScheduledAt("");
       setMediaKey(k => k + 1);
     } catch (err) {
@@ -107,28 +107,28 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   };
 
   return (
-    <div className="p-4 lg:p-6 min-h-full" style={{ background: "#12121a" }}>
+    <div className="p-3 sm:p-4 lg:p-6 min-h-full" style={{ background: "#12121a" }}>
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-4 items-start">
 
         <div className="rounded-2xl border border-border overflow-hidden" style={{ background: "#1E1E2E" }}>
-          <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+          <div className="flex items-center justify-between px-4 sm:px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
             <span style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>
               Compose Post
             </span>
           </div>
 
-          <div className="p-5 flex flex-col gap-5">
-            <div className="flex items-center justify-between rounded-lg px-4 py-3.5 gap-3"
+          <div className="p-4 sm:p-5 flex flex-col gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between rounded-lg px-4 py-3.5 gap-3"
               style={{ background: "linear-gradient(92.46deg,rgba(0,212,200,0.08) 0%,rgba(123,47,255,0.1) 100%)", border: "1px solid #00D4C82E" }}>
-              <div className="flex items-center gap-4">
-                <Image src="/icons/✍️.png" alt="AI Post Writer" width={22} height={22} />
+              <div className="flex items-center gap-3">
+                <Image src="/icons/✍️.png" alt="AI Post Writer" width={22} height={22} className="shrink-0" />
                 <div>
                   <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 13, color: "#00D4C8" }}>AI Post Writer</p>
                   <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>Describe your idea — AI writes the full caption</p>
                 </div>
               </div>
               <button onClick={() => router.push("/ai-post-writer")}
-                className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
+                className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
                 style={{ background: "linear-gradient(106.06deg,#00D4C8 0%,#3B8BFF 100%)", fontFamily: "var(--font-sans)" }}>
                 <span style={{ color: "#0A0A0F", fontSize: 11, fontWeight: 700 }}>Generate →</span>
               </button>
