@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Palette, RefreshCw, ImageDown, ArrowRight } from "lucide-react";
 import toast from "react-hot-toast";
+import { saveGeneratedImages } from "@/lib/api";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 
 
@@ -11,10 +13,11 @@ export type AspectRatio  = "1:1" | "16:9" | "9:16" | "4:5";
 export type Variations   = 1 | 2 | 4;
 
 export interface ImageCanvasProps {
-  canvasState:  CanvasState;
-  onRegenerate: () => void;
-  aspectRatio:  AspectRatio;
-  images?:      { id: string; path: string }[];
+  canvasState:    CanvasState;
+  onRegenerate:   () => void;
+  aspectRatio:    AspectRatio;
+  images?:        { id: string; url?: string; path: string }[];
+  onSaveSuccess?: () => void;
 }
 
 const RATIO_DIMS: Record<AspectRatio, { w: number; h: number }> = {
@@ -64,7 +67,7 @@ function CanvasLoading() {
         ))}
       </div>
       <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500, color: "#6B6880" }}>
-        Generating with DALL·E 3...
+        Generating your image...
       </p>
       <div className="rounded-full overflow-hidden" style={{ width: "100%", height: 3, background: "rgba(255,255,255,0.05)" }}>
         <div className="h-full rounded-full"
@@ -106,20 +109,31 @@ function CanvasResultImage({
 }
 
 
-export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, images = [] }: ImageCanvasProps) {
+export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, images, onSaveSuccess }: ImageCanvasProps) {
+  const safeImages = Array.isArray(images) ? images : [];
   const router = useRouter();
   const setPendingMedia = useMediaTransferStore((s) => s.setPendingMedia);
-  const canSave = images.length > 0;
+  const [isSaving, setIsSaving] = useState(false);
+  const canSave = safeImages.length > 0;
   const isResult = canvasState === "result";
-  const shouldTopAlignResult = isResult && images.length >= 4;
+  const shouldTopAlignResult = isResult && safeImages.length >= 4;
 
-  const handleSave = () => {
-    if (!canSave) { toast.error("No image to save yet"); return; }
-    toast.success("Images saved to gallery");
+  const handleSave = async () => {
+    if (!canSave || isSaving) return;
+    setIsSaving(true);
+    try {
+      await saveGeneratedImages(safeImages.map((img) => img.url ?? img.path));
+      toast.success("Saved to gallery!");
+      onSaveSuccess?.();
+    } catch {
+      toast.error("Failed to save. Please try again.");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleUseInPost = () => {
-    setPendingMedia(images.map((img) => ({ id: img.id, path: img.path, alt: "", thumbnail: "", thumbnailTimestamp: 0 })));
+    setPendingMedia(safeImages.map((img) => ({ id: img.id, path: img.path, alt: "", thumbnail: "", thumbnailTimestamp: 0 })));
     router.push("/create-post");
   };
 
@@ -143,7 +157,7 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, im
       >
         {canvasState === "idle"    && <CanvasIdle />}
         {canvasState === "loading" && <CanvasLoading />}
-        {canvasState === "result"  && <CanvasResultImage aspectRatio={aspectRatio} images={images} />}
+        {canvasState === "result"  && <CanvasResultImage aspectRatio={aspectRatio} images={safeImages} />}
       </div>
 
       {canvasState === "result" && (
@@ -156,11 +170,11 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, im
           </button>
           <button
             onClick={handleSave}
-            disabled={!canSave}
+            disabled={!canSave || isSaving}
             className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{ fontFamily: "var(--font-sans)", background: "rgba(0,212,200,0.1)", border: "1px solid rgba(0,212,200,0.22)", color: "#00D4C8" }}>
             <ImageDown size={13} />
-            Save to Gallery
+            {isSaving ? "Saving..." : "Save to Gallery"}
           </button>
           <button
             onClick={handleUseInPost}

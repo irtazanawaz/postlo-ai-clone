@@ -70,7 +70,7 @@ export default function PostComposer({
         <p className="mb-3" style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#6B6880" }}>Publish To</p>
 
         {isLoading && !platformsProp ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-5 gap-2">
             {Array.from({ length: 7 }).map((_, i) => (
               <div key={i} className="h-11 rounded-[10px] animate-pulse" style={{ background: "#252538" }} />
             ))}
