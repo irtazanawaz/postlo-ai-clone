@@ -1,34 +1,70 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Images, SearchX } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import MediaCard from "@/components/dashboard/MediaCard";
+import Empty from "@/components/ui/Empty";
 import { useApiQuery } from "@/lib/api/useApi";
 import { galleryUrl, type GalleryResponse } from "@/lib/api";
 
-type FilterKey = "all" | "images" | "videos";
+type FilterKey = "all" | "image" | "video";
 
 const TABS: { key: FilterKey; label: string }[] = [
-  { key: "all",    label: "All" },
-  { key: "images", label: "🎨 Images" },
-  { key: "videos", label: "🎬 Videos" },
+  { key: "all",   label: "All" },
+  { key: "image", label: "🎨 Images" },
+  { key: "video", label: "🎬 Videos" },
 ];
+
+const PAGE_LIMIT = 20;
 
 const AIMediaGallery = () => {
   const router = useRouter();
-  const [page, setPage] = useState(1);
+  const [page, setPage]     = useState(1);
   const [filter, setFilter] = useState<FilterKey>("all");
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
 
-  const { data, isLoading } = useApiQuery<GalleryResponse>(galleryUrl(page));
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(search), 400);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  useEffect(() => { setPage(1); }, [filter, debouncedSearch]);
+
+  const { data, isLoading } = useApiQuery<GalleryResponse>(
+    galleryUrl(page, { limit: PAGE_LIMIT, type: filter, q: debouncedSearch })
+  );
+
   const items = data?.results ?? [];
-  const total = data?.pages ?? 1;
+  const totalPages = data?.pages ?? 1;
+  const TAB_EMPTY: Record<FilterKey, { title: string; description: string; href: string; label: string }> = {
+    all:   { title: "Your gallery is empty",  description: "Generate your first image or video and it will appear here.", href: "/ai-image-studio",    label: "Generate Image" },
+    image: { title: "No images yet",          description: "Head to the Image Studio and generate your first image.",     href: "/ai-image-studio",    label: "Generate Image" },
+    video: { title: "No videos yet",          description: "Head to the Video Generator and create your first video.",    href: "/ai-video-generator", label: "Generate Video" },
+  };
 
-  const totalCount = items.length;
-  const imageCount = items.filter(i => !i.name?.match(/\.(mp4|mov|webm|mkv)$/i)).length;
-  const videoCount = items.filter(i =>  i.name?.match(/\.(mp4|mov|webm|mkv)$/i)).length;
-  const counts: Record<FilterKey, number> = { all: totalCount, images: imageCount, videos: videoCount };
+  const emptyProps = debouncedSearch
+    ? {
+        icon: SearchX,
+        title: "No results found",
+        description: "Try adjusting your search or filter to find what you're looking for.",
+      }
+    : {
+        icon: Images,
+        ...TAB_EMPTY[filter],
+        action: (
+          <button
+            onClick={() => router.push(TAB_EMPTY[filter].href)}
+            className="mt-1 px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-85 active:scale-95"
+            style={{ background: "#7B2FFF", color: "#fff", fontFamily: "var(--font-sans)", boxShadow: "0 2px 16px rgba(123,47,255,0.4)" }}
+            onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 4px 24px rgba(123,47,255,0.6)")}
+            onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 2px 16px rgba(123,47,255,0.4)")}>
+            {TAB_EMPTY[filter].label}
+          </button>
+        ),
+      };
 
   return (
     <div className="p-6 min-h-[calc(100vh-160px)]" style={{ background: "#12121a" }}>
@@ -66,7 +102,7 @@ const AIMediaGallery = () => {
                     : "bg-transparent text-[#8A88A0] hover:bg-[rgba(123,47,255,0.1)] hover:text-[#B78FFF]",
                 ].join(" ")}
                 style={{ fontFamily: "var(--font-sans)" }}>
-                {tab.label} ({counts[tab.key]})
+                {tab.label}
               </button>
             );
           })}
@@ -84,15 +120,12 @@ const AIMediaGallery = () => {
       <div className="flex flex-col justify-between min-h-[calc(100vh-160px)]">
         {isLoading ? (
           <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {Array.from({ length: 10 }).map((_, i) => (
+            {Array.from({ length: PAGE_LIMIT }).map((_, i) => (
               <div key={i} className="rounded-xl animate-pulse" style={{ aspectRatio: "1/1", background: "#1E1E2E" }} />
             ))}
           </div>
         ) : items.length === 0 ? (
-          <div className="flex items-center justify-center h-48"
-            style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#6B6880" }}>
-            No media found. Generate your first image!
-          </div>
+          <Empty {...emptyProps} py="py-24" />
         ) : (
           <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {items.map(item => (
@@ -101,7 +134,7 @@ const AIMediaGallery = () => {
           </div>
         )}
 
-        {total > 1 && (
+        {totalPages > 1 && (
           <div className="flex items-center justify-center gap-2 mt-6">
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
@@ -111,11 +144,11 @@ const AIMediaGallery = () => {
               ← Prev
             </button>
             <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#8A88A0" }}>
-              {page} / {total}
+              {page} / {totalPages}
             </span>
             <button
-              onClick={() => setPage(p => Math.min(total, p + 1))}
-              disabled={page === total}
+              onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+              disabled={page === totalPages}
               className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.1)", color: "#F0EEF8" }}>
               Next →

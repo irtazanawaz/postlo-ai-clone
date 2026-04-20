@@ -33,7 +33,20 @@ export interface GalleryResponse {
   results: GalleryItem[];
 }
 
-export const galleryUrl = (page: number) => `/media?page=${page}`;
+export interface GalleryParams {
+  page?: number;
+  limit?: number;
+  type?: "image" | "video" | "all";
+  q?: string;
+}
+
+export const galleryUrl = (page: number, params?: Omit<GalleryParams, "page">) => {
+  const qs = new URLSearchParams({ page: String(page) });
+  if (params?.limit) qs.set("limit", String(params.limit));
+  if (params?.type && params.type !== "all") qs.set("type", params.type);
+  if (params?.q?.trim()) qs.set("q", params.q.trim());
+  return `/media?${qs.toString()}`;
+};
 
 export async function saveGeneratedImages(paths: string[]): Promise<GeneratedImage[]> {
   const data = paths.length === 1 ? { url: paths[0] } : { urls: paths };
