@@ -7,7 +7,7 @@ import { useAuthStore } from "@/lib/stores/authStore";
 import Spinner from "@/components/ui/Spinner";
 
 // Must stay in sync with middleware.ts public routes
-const PUBLIC_PREFIXES = ["/", "/how-it-works", "/pricing", "/support", "/sign-in", "/sign-up"];
+const PUBLIC_PREFIXES = ["/", "/how-it-works", "/pricing", "/privacy", "/terms", "/support", "/sign-in", "/sign-up"];
 
 function isPublicRoute(pathname: string) {
   return PUBLIC_PREFIXES.some((p) =>
