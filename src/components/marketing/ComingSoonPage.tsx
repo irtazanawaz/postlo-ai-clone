@@ -12,7 +12,7 @@ export default function ComingSoonPage({
 }: ComingSoonPageProps) {
   return (
     <main className="bg-[#0A0A0F] text-off-white font-sans overflow-x-hidden">
-      <section className="relative overflow-hidden px-6 sm:px-16 pt-28 sm:pt-30 pb-20 sm:pb-28 min-h-[calc(100vh-77px)] flex items-center">
+      <section className="relative overflow-hidden px-6 sm:px-16 pt-28 sm:pt-28 pb-20 sm:pb-28 min-h-[calc(100vh-64px)] flex items-center">
         <div className="absolute w-162.5 h-162.5 -left-35 -top-45 bg-purple opacity-12 blur-[60px] rounded-full pointer-events-none z-1" />
         <div className="absolute w-130 h-130 -right-30 -bottom-35 bg-coral opacity-10 blur-[60px] rounded-full pointer-events-none z-2" />
 
