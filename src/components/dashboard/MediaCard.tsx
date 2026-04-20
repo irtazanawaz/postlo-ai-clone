@@ -13,8 +13,7 @@ export default function MediaCard({ item }: { item: GalleryItem }) {
 
   return (
     <div
-      className="rounded-xl overflow-hidden cursor-pointer flex flex-col transition-all duration-200 hover:scale-[1.01] hover:brightness-110"
-      style={{ border: "1px solid rgba(255,255,255,0.1)" }}>
+      className="rounded-xl overflow-hidden cursor-pointer flex flex-col transition-all duration-200 hover:brightness-110 border border-white/10 hover:border-purple-500/50 hover:shadow-[0_0_16px_rgba(123,47,255,0.3)]">
 
       <div className="relative" style={{ aspectRatio: "1 / 1", background: CARD_BG }}>
         <img
