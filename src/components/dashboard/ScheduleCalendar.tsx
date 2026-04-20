@@ -56,16 +56,40 @@ function buildCalendarWeeks(year: number, month: number): CalendarCell[][] {
 }
 
 
-function PostChip({ post }: { post: ScheduledPost }) {
+function PlatformCountChip({ label, count, color, dot }: { label: string; count: number; color: string; dot: string }) {
   return (
     <div className="flex items-center gap-1 px-1.5 rounded-[4px] w-full overflow-hidden shrink-0"
-      style={{ background: post.color, height: 18 }}>
-      <span className="shrink-0 rounded-full" style={{ width: 5, height: 5, background: post.dot }} />
-      <span className="truncate"
+      style={{ background: color, height: 18 }}>
+      <span className="shrink-0 rounded-full" style={{ width: 5, height: 5, background: dot }} />
+      <div className="truncate flex items-center gap-1 w-full"
         style={{ fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 500, color: "#F0EEF8" }}>
-        {post.label}
-      </span>
+        {label} <span>{count > 1 ? `+${count}` : ""}</span>
+      </div>
     </div>
+  );
+}
+
+function groupByPlatform(posts: ScheduledPost[]) {
+  const map = new Map<string, { label: string; count: number; color: string; dot: string }>();
+  for (const p of posts) {
+    const existing = map.get(p.label);
+    if (existing) existing.count++;
+    else map.set(p.label, { label: p.label, count: 1, color: p.color, dot: p.dot });
+  }
+  return [...map.values()];
+}
+
+function DayCellPosts({ posts }: { posts: ScheduledPost[] }) {
+  const groups = groupByPlatform(posts);
+  return (
+    <>
+      {groups.slice(0, 2).map(g => <PlatformCountChip key={g.label} {...g} />)}
+      {groups.length > 2 && (
+        <span style={{ fontFamily: "var(--font-sans)", fontSize: 9, color: "#6B6880" }}>
+          +{groups.length - 2} more
+        </span>
+      )}
+    </>
   );
 }
 
@@ -152,14 +176,7 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
                       <div className="h-3 rounded animate-pulse mt-0.5" style={{ background: "#353550" }} />
                     )
                   ) : (
-                    <>
-                      {dayPosts.slice(0, 2).map(p => <PostChip key={p.id} post={p} />)}
-                      {dayPosts.length > 2 && (
-                        <span style={{ fontFamily: "var(--font-sans)", fontSize: 9, color: "#6B6880" }}>
-                          +{dayPosts.length - 2}
-                        </span>
-                      )}
-                    </>
+                    <DayCellPosts posts={dayPosts} />
                   )}
                 </div>
               );

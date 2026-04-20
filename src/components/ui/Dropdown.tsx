@@ -50,7 +50,7 @@ export default function Dropdown({ options, value, onChange, placeholder }: Drop
           {options.map(opt => (
             <button key={opt.value}
               onClick={() => { onChange(opt.value); setOpen(false); }}
-              className="w-full flex items-center justify-between px-3 py-2.5 text-[13px] cursor-pointer transition-colors hover:bg-white/5"
+              className="w-full whitespace-nowrap flex items-center justify-between p-2.5 text-[12px] cursor-pointer transition-colors hover:bg-white/5"
               style={{ fontFamily: "var(--font-sans)", color: opt.value === value ? "#B78FFF" : "#F0EEF8" }}>
               {opt.label}
               {opt.value === value && <Check size={13} style={{ color: "#B78FFF" }} />}
