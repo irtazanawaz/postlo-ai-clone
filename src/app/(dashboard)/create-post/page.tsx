@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Create Post",
 };
 
-export default function CreatePostPage() {
+const CreatePostPage = () => {
   return <CreatePost initialCaption="" />;
-}
+};
+
+export default CreatePostPage;

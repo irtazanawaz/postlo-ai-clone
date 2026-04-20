@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Settings",
 };
 
-export default function SettingsPage() {
+const SettingsPage = () => {
   return <Settings />;
-}
+};
+
+export default SettingsPage;

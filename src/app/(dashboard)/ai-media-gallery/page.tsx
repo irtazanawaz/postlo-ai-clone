@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "AI Media Gallery",
 };
 
-export default function AIMediaGalleryPage() {
+const AIMediaGalleryPage = () => {
   return <AIMediaGallery />;
-}
+};
+
+export default AIMediaGalleryPage;

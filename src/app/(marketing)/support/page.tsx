@@ -5,7 +5,7 @@ import SupportContact from "@/components/marketing/support/SupportContact";
 import SupportFaq from "@/components/marketing/support/SupportFaq";
 import SupportCta from "@/components/marketing/support/SupportCta";
 
-export default function SupportPage() {
+const SupportPage = () => {
   return (
     <main style={{ background: "#0A0A0F", color: "#F0EEF8", fontFamily: "var(--font-sans)", overflowX: "hidden" }}>
       <SupportHero />
@@ -16,4 +16,6 @@ export default function SupportPage() {
       <SupportCta />
     </main>
   );
-}
+};
+
+export default SupportPage;

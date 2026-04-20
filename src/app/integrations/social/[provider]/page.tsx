@@ -1,5 +1,7 @@
 import OAuthCallback from "./OAuthCallback";
 
-export default function OAuthCallbackPage() {
+const OAuthCallbackPage = () => {
   return <OAuthCallback />;
-}
+};
+
+export default OAuthCallbackPage;

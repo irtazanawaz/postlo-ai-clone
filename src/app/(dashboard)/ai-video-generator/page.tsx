@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "AI Video Generator",
 };
 
-export default function AIVideoGeneratorPage() {
+const AIVideoGeneratorPage = () => {
   return <AIVideoGenerator />;
-}
+};
+
+export default AIVideoGeneratorPage;
