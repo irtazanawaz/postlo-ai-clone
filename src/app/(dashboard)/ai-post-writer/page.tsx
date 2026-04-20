@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "AI Post Writer",
 };
 
-export default function AIPostWriterPage() {
+const AIPostWriterPage = () => {
   return <AIPostWriter />;
-}
+};
+
+export default AIPostWriterPage;

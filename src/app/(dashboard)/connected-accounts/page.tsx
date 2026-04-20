@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Connected Accounts",
 };
 
-export default function ConnectedAccountsPage() {
+const ConnectedAccountsPage = () => {
   return <ConnectedAccounts />;
-}
+};
+
+export default ConnectedAccountsPage;

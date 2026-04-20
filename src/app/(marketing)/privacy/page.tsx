@@ -1,27 +1,27 @@
 import Reveal from "@/components/marketing/Reveal";
 
-export default function PrivacyPage() {
-  const effectiveDate = "April 10, 2026";
+const EFFECTIVE_DATE = "April 10, 2026";
 
+const PrivacyPage = () => {
   return (
-    <main className="bg-[#0A0A0F] text-[#F0EEF8] font-[family-name:var(--font-sans)] overflow-x-hidden">
+    <main className="bg-[#0A0A0F] text-off-white font-sans overflow-x-hidden">
       <section className="relative overflow-hidden px-6 sm:px-16 pt-28 sm:pt-36 pb-10 sm:pb-14">
-        <div className="absolute w-[650px] h-[650px] -left-35 -top-45 bg-purple opacity-12 blur-[60px] rounded-full pointer-events-none z-1" />
+        <div className="absolute w-162.5 h-162.5 -left-35 -top-45 bg-purple opacity-12 blur-[60px] rounded-full pointer-events-none z-1" />
         <div className="absolute w-130 h-130 -right-30 -bottom-35 bg-coral opacity-10 blur-[60px] rounded-full pointer-events-none z-2" />
 
         <div className="relative z-3 max-w-4xl mx-auto py-8">
           <Reveal>
             <div className="text-center">
-              <p className="inline-flex items-center gap-2 bg-[rgba(123,47,255,0.10)] border border-[rgba(123,47,255,0.22)] px-3.5 py-1.5 rounded-full text-xs font-medium text-[#B78FFF] tracking-[0.5px] mb-4.5">
-                Effective: {effectiveDate}
+              <p className="inline-flex items-center gap-2 bg-purple/10 border border-purple/22 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#B78FFF] tracking-[0.5px] mb-4.5">
+                Effective: {EFFECTIVE_DATE}
               </p>
               <h1
-                className="text-[34px] sm:text-[48px] lg:text-[64px] font-[family-name:var(--font-hero)] font-medium uppercase text-[#f0eef8] mb-4"
+                className="text-[34px] sm:text-[48px] lg:text-[64px] font-hero font-medium uppercase text-off-white mb-4"
                 style={{ lineHeight: 0.95 }}
               >
                 Privacy Policy
               </h1>
-              <p className="font-light text-[15px] leading-[26px] text-muted2 max-w-[760px] mx-auto">
+              <p className="font-light text-[15px] leading-6.5 text-muted2 max-w-190 mx-auto">
                 This policy explains what information Postlo.ai collects, how we use it, and the choices you have when you use our website and app.
               </p>
             </div>
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
       <section className="px-6 sm:px-16 pb-20 sm:pb-28">
         <div className="max-w-4xl mx-auto pt-5">
           <div className="rounded-2xl bg-white/3 border border-white/7 px-5 py-5.5 mb-4.5">
-            <p className="text-[13px] leading-[22px] text-muted2">
+            <p className="text-[13px] leading-5.5 text-muted2">
               If you have any questions about this policy, contact us at{" "}
               <a href="mailto:support@postlo.ai" className="text-[#B78FFF] font-medium hover:opacity-90">
                 support@postlo.ai
@@ -41,33 +41,33 @@ export default function PrivacyPage() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-6 text-[#C8C6D6]">
+          <div className="flex flex-col gap-6">
             <Section title="1) Information We Collect">
-              <ul className="list-disc pl-5 flex flex-col gap-2 text-sm leading-6 text-muted2">
-                <li><Strong>Account information</Strong> (name, email, authentication identifiers) when you sign up or log in.</li>
-                <li><Strong>Connected account data</Strong> (social platform identifiers, usernames, profile pictures, and authorization tokens) when you connect third-party accounts.</li>
-                <li><Strong>Content you provide</Strong> (captions, prompts, drafts, scheduled posts) and any files you upload (images/videos).</li>
-                <li><Strong>Usage and device data</Strong> (pages viewed, features used, approximate location from IP, browser/device information) for security and analytics.</li>
-              </ul>
+              <SectionList items={[
+                <><Strong>Account information</Strong> (name, email, authentication identifiers) when you sign up or log in.</>,
+                <><Strong>Connected account data</Strong> (social platform identifiers, usernames, profile pictures, and authorization tokens) when you connect third-party accounts.</>,
+                <><Strong>Content you provide</Strong> (captions, prompts, drafts, scheduled posts) and any files you upload (images/videos).</>,
+                <><Strong>Usage and device data</Strong> (pages viewed, features used, approximate location from IP, browser/device information) for security and analytics.</>,
+              ]} />
             </Section>
 
             <Section title="2) How We Use Information">
-              <ul className="list-disc pl-5 flex flex-col gap-2 text-sm leading-6 text-muted2">
-                <li>Provide, operate, and maintain Postlo.ai (publishing, scheduling, media uploads, and connected accounts).</li>
-                <li>Process your requests, including generating AI-assisted content and enabling cross-platform publishing.</li>
-                <li>Communicate with you about your account, updates, security alerts, and support requests.</li>
-                <li>Detect, prevent, and investigate fraud, abuse, and security incidents.</li>
-                <li>Improve our product, performance, and user experience.</li>
-              </ul>
+              <SectionList items={[
+                "Provide, operate, and maintain Postlo.ai (publishing, scheduling, media uploads, and connected accounts).",
+                "Process your requests, including generating AI-assisted content and enabling cross-platform publishing.",
+                "Communicate with you about your account, updates, security alerts, and support requests.",
+                "Detect, prevent, and investigate fraud, abuse, and security incidents.",
+                "Improve our product, performance, and user experience.",
+              ]} />
             </Section>
 
             <Section title="3) Sharing and Disclosure">
-              <p className="text-sm leading-6 text-muted2">We share information only as needed to run Postlo.ai, including with:</p>
-              <ul className="list-disc pl-5 mt-2 flex flex-col gap-2 text-sm leading-6 text-muted2">
-                <li><Strong>Social platforms you connect</Strong> (to publish content and retrieve basic integration details).</li>
-                <li><Strong>Service providers</Strong> who help us host, store, and deliver the service (e.g., infrastructure, file storage, analytics, and customer support tools).</li>
-                <li><Strong>Legal and safety</Strong> when required by law, or to protect rights, safety, and security.</li>
-              </ul>
+              <p className="text-sm leading-6 text-muted2 mb-2">We share information only as needed to run Postlo.ai, including with:</p>
+              <SectionList items={[
+                <><Strong>Social platforms you connect</Strong> (to publish content and retrieve basic integration details).</>,
+                <><Strong>Service providers</Strong> who help us host, store, and deliver the service (e.g., infrastructure, file storage, analytics, and customer support tools).</>,
+                <><Strong>Legal and safety</Strong> when required by law, or to protect rights, safety, and security.</>,
+              ]} />
             </Section>
 
             <Section title="4) Cookies and Similar Technologies">
@@ -89,11 +89,11 @@ export default function PrivacyPage() {
             </Section>
 
             <Section title="7) Your Choices">
-              <ul className="list-disc pl-5 flex flex-col gap-2 text-sm leading-6 text-muted2">
-                <li>Access and update certain account information through your settings.</li>
-                <li>Disconnect social accounts at any time from Connected Accounts.</li>
-                <li>Opt out of non-essential marketing emails (where provided) by using the unsubscribe link.</li>
-              </ul>
+              <SectionList items={[
+                "Access and update certain account information through your settings.",
+                "Disconnect social accounts at any time from Connected Accounts.",
+                "Opt out of non-essential marketing emails (where provided) by using the unsubscribe link.",
+              ]} />
             </Section>
 
             <Section title="8) Children's Privacy">
@@ -112,19 +112,29 @@ export default function PrivacyPage() {
       </section>
     </main>
   );
-}
+};
+
+export default PrivacyPage;
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="font-[family-name:var(--font-hero)] text-lg tracking-[0.5px] text-[#F0EEF8] mb-2.5">
-        {title}
-      </h2>
+      <h2 className="font-hero text-lg tracking-[0.5px] text-off-white mb-2.5">{title}</h2>
       {children}
     </div>
   );
 }
 
+function SectionList({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ul className="list-disc pl-5 flex flex-col gap-2 text-sm leading-6 text-muted2">
+      {items.map((item, i) => (
+        <li key={i}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
 function Strong({ children }: { children: React.ReactNode }) {
-  return <span className="text-[#F0EEF8] font-semibold">{children}</span>;
+  return <span className="text-off-white font-semibold">{children}</span>;
 }

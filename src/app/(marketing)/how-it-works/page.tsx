@@ -4,7 +4,7 @@ import HowItWorksFeatures from "@/components/marketing/how-it-works/HowItWorksFe
 import HowItWorksFaq from "@/components/marketing/how-it-works/HowItWorksFaq";
 import HowItWorksCta from "@/components/marketing/how-it-works/HowItWorksCta";
 
-export default function HowItWorksPage() {
+const HowItWorksPage = () => {
   return (
     <main style={{ background: "#0A0A0F", color: "#F0EEF8", fontFamily: "var(--font-sans)", overflowX: "hidden" }}>
       <HowItWorksHero />
@@ -14,4 +14,6 @@ export default function HowItWorksPage() {
       <HowItWorksCta />
     </main>
   );
-}
+};
+
+export default HowItWorksPage;

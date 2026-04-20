@@ -1,6 +1,6 @@
 import { Hero, Stats, Features, Testimonials, AIStudio, HowItWorks, CTA } from "@/components/marketing";
 
-export default function Home() {
+const Home = () => {
   return (
     <>
       <Hero />
@@ -12,4 +12,6 @@ export default function Home() {
       <CTA />
     </>
   );
-}
+};
+
+export default Home;

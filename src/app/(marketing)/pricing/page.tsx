@@ -9,7 +9,7 @@ import PricingTestimonials from "@/components/marketing/pricing/PricingTestimoni
 import PricingFaq from "@/components/marketing/pricing/PricingFaq";
 import PricingCta from "@/components/marketing/pricing/PricingCta";
 
-export default function PricingPage() {
+const PricingPage = () => {
   const [yearly, setYearly] = useState(false);
 
   return (
@@ -23,4 +23,6 @@ export default function PricingPage() {
       <PricingCta />
     </main>
   );
-}
+};
+
+export default PricingPage;
