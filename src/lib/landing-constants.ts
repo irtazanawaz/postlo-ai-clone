@@ -324,10 +324,10 @@ export const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: "AI Add-ons",   href: "/pricing" },
   ],
   Company: [
-    { label: "About",   href: "#"        },
+    { label: "About",   href: "/"        },
     { label: "Support", href: "/support" },
     { label: "Privacy", href: "/privacy" },
-    { label: "Terms",   href: "#"        },
+    { label: "Terms",   href: "/terms"   },
   ],
 };
 

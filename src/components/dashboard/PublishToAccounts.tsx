@@ -28,7 +28,7 @@ export default function PublishToAccounts({
   onToggleAccount,
 }: PublishToAccountsProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-2 items-start">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-5 gap-2 items-start">
       {platforms.map(({ id, Icon, accounts }) => {
         const selectedIds = selectedAccounts[id] ?? new Set<string>();
         const displayName =

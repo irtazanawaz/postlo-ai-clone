@@ -34,6 +34,7 @@ export interface PostComposerProps {
   onUploadStateChange?: (isUploading: boolean) => void;
   isPublishing?: boolean;
   mediaKey?: number;
+  initialMedia?: MediaItem[];
 }
 
 export default function PostComposer({
@@ -48,6 +49,7 @@ export default function PostComposer({
   onUploadStateChange,
   isPublishing = false,
   mediaKey,
+  initialMedia,
 }: PostComposerProps) {
   const { platforms: fetchedPlatforms, isLoading } = usePublishPlatforms();
   const platforms = platformsProp ?? fetchedPlatforms;
@@ -61,14 +63,14 @@ export default function PostComposer({
     <>
       <div>
         <p className="mb-2" style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#6B6880" }}>Media</p>
-        <MediaUploader key={mediaKey} onMediaChange={onMediaChange} onUploadStateChange={onUploadStateChange} />
+        <MediaUploader key={mediaKey} onMediaChange={onMediaChange} onUploadStateChange={onUploadStateChange} initialMedia={initialMedia} />
       </div>
 
       <div>
         <p className="mb-3" style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#6B6880" }}>Publish To</p>
 
         {isLoading && !platformsProp ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-5 gap-2">
             {Array.from({ length: 7 }).map((_, i) => (
               <div key={i} className="h-11 rounded-[10px] animate-pulse" style={{ background: "#252538" }} />
             ))}

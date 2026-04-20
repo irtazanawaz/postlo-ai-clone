@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Palette, RefreshCw, ImageDown, ArrowRight } from "lucide-react";
 import toast from "react-hot-toast";
+import { saveGeneratedImages } from "@/lib/api";
+import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 
 
 export type CanvasState  = "idle" | "loading" | "result";
@@ -11,11 +13,11 @@ export type AspectRatio  = "1:1" | "16:9" | "9:16" | "4:5";
 export type Variations   = 1 | 2 | 4;
 
 export interface ImageCanvasProps {
-  canvasState:  CanvasState;
-  onRegenerate: () => void;
-  aspectRatio:  AspectRatio;
-  variations:   Variations;
-  imageUrl?:    string;
+  canvasState:    CanvasState;
+  onRegenerate:   () => void;
+  aspectRatio:    AspectRatio;
+  images?:        { id: string; url?: string; path: string }[];
+  onSaveSuccess?: () => void;
 }
 
 const RATIO_DIMS: Record<AspectRatio, { w: number; h: number }> = {
@@ -65,7 +67,7 @@ function CanvasLoading() {
         ))}
       </div>
       <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500, color: "#6B6880" }}>
-        Generating with DALL·E 3...
+        Generating your image...
       </p>
       <div className="rounded-full overflow-hidden" style={{ width: "100%", height: 3, background: "rgba(255,255,255,0.05)" }}>
         <div className="h-full rounded-full"
@@ -78,23 +80,28 @@ function CanvasLoading() {
   );
 }
 
-function CanvasResultImage({ aspectRatio, variations }: { aspectRatio: AspectRatio; variations: Variations }) {
+function CanvasResultImage({
+  aspectRatio,
+  images,
+}: {
+  aspectRatio: AspectRatio;
+  images: { id: string; path: string }[];
+}) {
   const { w, h } = RATIO_DIMS[aspectRatio];
-  const cols   = variations === 1 ? 1 : 2;
-  const maxW   = variations === 1 ? w : w * 2 + 8; // 8px gap between 2 cols
+  const cols = images.length === 1 ? 1 : 2;
+  const maxW = images.length === 1 ? w : w * 2 + 8;
 
   return (
     <div className="grid gap-2 px-4"
       style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, width: "100%", maxWidth: maxW }}>
-      {Array.from({ length: variations }).map((_, i) => (
-        <div key={i} className="rounded-xl overflow-hidden flex items-center justify-center"
+      {images.map((img) => (
+        <div key={img.id} className="rounded-xl overflow-hidden"
           style={{
             aspectRatio: `${w} / ${h}`,
-            background: "linear-gradient(135deg, #111836 0%, #1e1b69 55%, #0a1e40 100%)",
-            border:     "1px solid rgba(255,255,255,0.09)",
-            boxShadow:  "0 4px 24px rgba(123,47,255,0.2)",
+            border:      "1px solid rgba(255,255,255,0.09)",
+            boxShadow:   "0 4px 24px rgba(123,47,255,0.2)",
           }}>
-          <ImageDown size={22} style={{ color: "rgba(255,255,255,0.3)" }} />
+          <img src={img.path} alt="" className="w-full h-full object-cover" />
         </div>
       ))}
     </div>
@@ -102,37 +109,32 @@ function CanvasResultImage({ aspectRatio, variations }: { aspectRatio: AspectRat
 }
 
 
-export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, variations, imageUrl }: ImageCanvasProps) {
+export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, images, onSaveSuccess }: ImageCanvasProps) {
+  const safeImages = Array.isArray(images) ? images : [];
   const router = useRouter();
+  const setPendingMedia = useMediaTransferStore((s) => s.setPendingMedia);
   const [isSaving, setIsSaving] = useState(false);
-  const canSave = Boolean(imageUrl);
+  const canSave = safeImages.length > 0;
   const isResult = canvasState === "result";
-  const shouldTopAlignResult = isResult && variations === 4;
+  const shouldTopAlignResult = isResult && safeImages.length >= 4;
 
   const handleSave = async () => {
-    if (!imageUrl) {
-      toast.error("No image to save yet");
-      return;
-    }
-    if (isSaving) return;
-
+    if (!canSave || isSaving) return;
     setIsSaving(true);
     try {
-      const response = await fetch("/api/media/save", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ imageUrl }),
-      });
-      if (!response.ok) {
-        throw new Error("Failed to save image");
-      }
-      toast.success("Saved to gallery");
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to save image");
+      await saveGeneratedImages(safeImages.map((img) => img.url ?? img.path));
+      toast.success("Saved to gallery!");
+      onSaveSuccess?.();
+    } catch {
+      toast.error("Failed to save. Please try again.");
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const handleUseInPost = () => {
+    setPendingMedia(safeImages.map((img) => ({ id: img.id, path: img.path, alt: "", thumbnail: "", thumbnailTimestamp: 0 })));
+    router.push("/create-post");
   };
 
   return (
@@ -155,7 +157,7 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, va
       >
         {canvasState === "idle"    && <CanvasIdle />}
         {canvasState === "loading" && <CanvasLoading />}
-        {canvasState === "result"  && <CanvasResultImage aspectRatio={aspectRatio} variations={variations} />}
+        {canvasState === "result"  && <CanvasResultImage aspectRatio={aspectRatio} images={safeImages} />}
       </div>
 
       {canvasState === "result" && (
@@ -175,7 +177,7 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, va
             {isSaving ? "Saving..." : "Save to Gallery"}
           </button>
           <button
-            onClick={() => router.push("/create-post")}
+            onClick={handleUseInPost}
             className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85"
             style={{ fontFamily: "var(--font-sans)", background: "#7B2FFF", color: "#fff", boxShadow: "0 2px 16px rgba(123,47,255,0.4)" }}>
             Use in Post

@@ -1,0 +1,62 @@
+import Link from "next/link";
+import Reveal from "@/components/marketing/Reveal";
+
+type ComingSoonPageProps = {
+  title: string;
+  description: string;
+};
+
+export default function ComingSoonPage({
+  title,
+  description,
+}: ComingSoonPageProps) {
+  return (
+    <main className="bg-[#0A0A0F] text-off-white font-sans overflow-x-hidden">
+      <section className="relative overflow-hidden px-6 sm:px-16 pt-28 sm:pt-30 pb-20 sm:pb-28 min-h-[calc(100vh-77px)] flex items-center">
+        <div className="absolute w-162.5 h-162.5 -left-35 -top-45 bg-purple opacity-12 blur-[60px] rounded-full pointer-events-none z-1" />
+        <div className="absolute w-130 h-130 -right-30 -bottom-35 bg-coral opacity-10 blur-[60px] rounded-full pointer-events-none z-2" />
+
+        <div className="relative z-3 max-w-4xl mx-auto w-full">
+          <Reveal>
+            <div className="text-center">
+              <h1
+                className="text-[34px] sm:text-[48px] lg:text-[64px] font-hero font-medium capitalize text-off-white mb-4"
+                style={{ lineHeight: 0.95 }}
+              >
+                {title}
+              </h1>
+              <p className="font-light text-[15px] leading-6.5 text-muted2 max-w-190 mx-auto mb-8">
+                {description}
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal>
+            <div className="max-w-3xl mx-auto rounded-2xl bg-white/3 border border-white/7 px-5 sm:px-7 py-6 sm:py-7 text-center">
+              <p className="text-sm leading-6 text-muted2 max-w-2xl mx-auto">
+                This page is still in progress. You can keep exploring the live parts of Postlo.ai for now, and come back once this section is ready.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
+                <Link
+                  href="/"
+                  className="btn-purple-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95"
+                  style={{ background: "#7b2fff" }}
+                >
+                  Back to Home
+                </Link>
+                <Link
+                  href="/support"
+                  className="px-5.5 py-2.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all hover:bg-white/8"
+                  style={{ border: "1px solid rgba(255,255,255,0.1)", color: "#f7f3ea" }}
+                >
+                  Contact Support
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </main>
+  );
+}
