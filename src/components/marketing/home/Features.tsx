@@ -9,14 +9,13 @@ export default function Features() {
         <Reveal>
           <div className="text-center mb-16">
             <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-5">
-              Everything You Need
+              Everything You Need to Create and Publish Content in One Place
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-[60px] lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 20 }}>
-              POST SMARTER. CREATE FASTER.
+              CREATE FASTER. <br /> PUBLISH SMARTER. <br /> GROW WITH LESS EFFORT.
             </h2>
-            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 460, margin: "0 auto" }}>
-              From AI-generated content to cross-platform publishing —{" "}
-              Postlo is your complete creator toolkit.
+            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 600, margin: "0 auto" }}>
+              From AI-generated captions to cross-platform scheduling and analytics, Postlo gives creators and marketing teams the tools to streamline content production and manage multiple social media campaigns more efficiently.
             </p>
           </div>
         </Reveal>

@@ -14,8 +14,7 @@ export default function HowItWorksCta() {
           <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">Ready to start?</p>
           <Reveal>
             <h2 className="text-[28px] md:text-[40px] lg:text-[60px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8", marginBottom: 22 }}>Create. <br />
-              Generate. <br />
-              Post <br />
+              Generate Post. <br />
               everywhere.</h2>
           </Reveal>
           <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", marginBottom: 44 }}>Join 2,400+ creators who post smarter with Postlo.ai. Free to start, no credit card needed.</p>
