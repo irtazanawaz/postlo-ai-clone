@@ -13,7 +13,7 @@ export default function HowItWorksCta() {
         <div className="relative z-10 max-w-165 mx-auto">
           <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">Ready to start?</p>
           <Reveal>
-            <h2 className="text-[28px] md:text-[40px] lg:text-[60px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8", marginBottom: 22 }}>Create. <br />
+            <h2 className="text-[24px] md:text-[36px] lg:text-[52px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8", marginBottom: 22 }}>Create. <br />
               Generate Post. <br />
               everywhere.</h2>
           </Reveal>

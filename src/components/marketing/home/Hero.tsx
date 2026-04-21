@@ -57,7 +57,7 @@ export default function Hero() {
           </span>
         </div>
 
-        <h1 className="text-[38px] max-w-275 mx-auto sm:text-[60px] lg:text-[85px]" style={{
+        <h1 className="text-[38px] max-w-275 mx-auto sm:text-[50px] lg:text-[74px]" style={{
           fontFamily: "var(--font-hero)",
           fontWeight: 500,
           lineHeight: 0.99, letterSpacing: 0,
