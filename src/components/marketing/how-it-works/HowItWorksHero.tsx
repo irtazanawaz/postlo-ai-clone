@@ -22,7 +22,7 @@ export default function HowItWorksHero() {
           </Reveal>
 
           <Reveal delay={100}>
-            <h1 className="text-[38px] sm:text-[56px] lg:text-[88px] max-w-275 mx-auto" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, lineHeight: 0.92, letterSpacing: 0, textTransform: "uppercase", color: "#f0eef8", marginBottom: 24 }}>
+            <h1 className="text-[38px] sm:text-[50px] lg:text-[74px] max-w-275 mx-auto" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, lineHeight: 0.92, letterSpacing: 0, textTransform: "uppercase", color: "#f0eef8", marginBottom: 24 }}>
               How <span style={{ background: "linear-gradient(107.25deg, #FF6B4A 0%, #FFB347 40%, #7B2FFF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Postlo</span> Works
             </h1>
           </Reveal>
