@@ -29,7 +29,7 @@ export default function SupportHero() {
       }} />
         <Reveal>
           <div style={{ position: "relative", zIndex: 1 }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(34,212,107,0.1)", border: "1px solid rgba(34,212,107,0.2)", padding: "6px 16px", borderRadius: 100, fontSize: 12, fontWeight: 500, color: "#7AFFB8", letterSpacing: "0.5px", marginBottom: 28 }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(34,212,107,0.1)", border: "1px solid rgba(34,212,107,0.2)", padding: "6px 16px", borderRadius: 100, fontSize: 12, fontWeight: 500, color: "#7AFFB8", letterSpacing: "0.5px", marginBottom: 22 }}>
               <span style={{ width: 6, height: 6, background: "#22D46B", borderRadius: "50%", display: "inline-block", animation: "pulse 2s infinite" }} />
               Average Response Time: Under 2 Hours
             </div>
