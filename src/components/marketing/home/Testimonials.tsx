@@ -11,8 +11,8 @@ export default function Testimonials() {
             <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-5">
               Testimonials
             </p>
-            <h2 className="text-[28px] md:text-[40px] lg:text-[62px] leading-tight lg:leading-16" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0 }}>
-              CREATORS LOVE POSTLO
+            <h2 className="text-[28px] md:text-[40px] lg:text-[62px] max-w-275 mx-auto leading-tight lg:leading-16" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0 }}>
+              SEE WHY CREATORS CHOOSE POSTLO TO MANAGE CONTENT FASTER
             </h2>
           </div>
         </Reveal>

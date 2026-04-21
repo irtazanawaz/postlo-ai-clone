@@ -252,11 +252,11 @@ export default function AIStudio() {
             <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 20 }}>
               AI Studio
             </p>
-            <h2 className="text-[28px] md:text-[40px] lg:text-[62px] leading-tight lg:leading-16" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 20 }}>
-              THREE AI TOOLS. INFINITE <br /> CONTENT.
+            <h2 className="text-[28px] md:text-[40px] lg:text-[62px] leading-tight max-w-275 mx-auto lg:leading-16" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 20 }}>
+              ONE AI STUDIO FOR WRITING, IMAGE GENERATION, AND VIDEO CREATION
             </h2>
-            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 460, margin: "0 auto" }}>
-              Powered by the latest AI models — write, visualise and produce content at a speed that was impossible before.
+            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 600, margin: "0 auto" }}>
+              Powered by advanced AI models, Postlo helps creators generate captions, visuals, and videos faster so they can keep up with content demands without expanding their workload.
             </p>
           </div>
         </Reveal>

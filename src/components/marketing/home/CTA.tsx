@@ -22,17 +22,15 @@ export default function CTA() {
       <Reveal>
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 11, lineHeight: "14px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#ff6b4a", marginBottom: 24 }}>
-            Get Started Today
+            Get Started with Postlo
           </p>
           <Reveal>
-            <h2 className="text-[32px] md:text-[48px] lg:text-[72px] leading-tight lg:leading-19" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 24 }}>
-              WRITE IT.<br />
-              GENERATE IT.<br />
-              POST IT <br /> EVERYWHERE.
+            <h2 className="text-[32px] md:text-[48px] lg:text-[60px] leading-tight lg:leading-19" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 24 }}>
+              WRITE SMARTER. <br />CREATE FASTER. <br /> PUBLISH EVERYWHERE.
             </h2>
           </Reveal>
           <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 17, lineHeight: "27px", color: "#9a98aa", maxWidth: 480, margin: "0 auto 44px" }}>
-            Join 2,400+ creators who use Postlo to create more in less time. Start free, no credit card required.
+            Join 2,400+ creators using Postlo to simplify content creation, generate visuals and videos with AI, and publish across multiple platforms from one place. Start for free with no credit card required.
           </p>
           <Reveal>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
