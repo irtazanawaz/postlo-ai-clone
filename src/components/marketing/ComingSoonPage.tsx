@@ -21,7 +21,11 @@ export default function ComingSoonPage({
             <div className="text-center">
               <h1
                 className="text-[34px] sm:text-[48px] lg:text-[64px] font-hero font-medium capitalize text-off-white mb-4"
-                style={{ lineHeight: 0.95 }}
+                style={{
+                  lineHeight: 0.95,
+                  background: "linear-gradient(99.02deg,#FF6B4A 0%,#FFB347 50%,#7B2FFF 100%)",
+                  WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
+                }}
               >
                 {title}
               </h1>
