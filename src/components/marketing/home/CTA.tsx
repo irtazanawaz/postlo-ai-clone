@@ -25,7 +25,7 @@ export default function CTA() {
             Get Started with Postlo
           </p>
           <Reveal>
-            <h2 className="text-[32px] md:text-[48px] lg:text-[60px] leading-tight lg:leading-19" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 24 }}>
+            <h2 className="text-[24px] md:text-[36px] lg:text-[52px] leading-tight lg:leading-15" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0, marginBottom: 24 }}>
               WRITE SMARTER. <br />CREATE FASTER. <br /> PUBLISH EVERYWHERE.
             </h2>
           </Reveal>
