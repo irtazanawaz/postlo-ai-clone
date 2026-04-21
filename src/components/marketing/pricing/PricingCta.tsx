@@ -8,7 +8,7 @@ export default function PricingCta() {
         <div className="relative z-10 max-w-165 mx-auto">
           <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">Ready to grow?</p>
           <Reveal>
-            <h2 className="text-[28px] md:text-[40px] lg:text-[60px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8", marginBottom: 22 }}>Start free. <br /> Upgrade <br /> when ready.</h2>
+            <h2 className="text-[24px] md:text-[36px] lg:text-[52px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8", marginBottom: 22 }}>Start free. <br /> Upgrade <br /> when ready.</h2>
           </Reveal>
           <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", marginBottom: 44 }}>No credit card, no commitment. Join 2,400+ creators posting smarter with Postlo.ai.</p>
           <Reveal>
