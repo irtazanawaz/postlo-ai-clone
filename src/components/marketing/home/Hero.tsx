@@ -13,7 +13,7 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
-      style={{ background: "#0a0a0f", paddingTop: 130, paddingBottom: 0 }}>
+      style={{ background: "#0a0a0f", paddingTop: 174, paddingBottom: 0 }}>
 
       <div style={{
         position: "absolute", width: 650, height: 650,
@@ -40,7 +40,7 @@ export default function Hero() {
 
       <Reveal><div className="relative z-10 w-full max-w-6xl mx-auto px-5 text-center">
 
-        <div className="inline-flex items-center gap-2 rounded-full mb-10"
+        <div className="inline-flex items-center gap-2 rounded-full mb-6"
           style={{
             padding: "7px 18px",
             background: "rgba(123,47,255,0.12)",
@@ -99,7 +99,7 @@ export default function Hero() {
       </Reveal>
 
       <div className="relative z-10 w-full mt-10"
-        style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+        style={{ background: "#12121a", borderTop: "1px solid rgba(255,255,255,0.07)" }}>
         <Reveal>
           <div className="flex flex-col items-center gap-4 px-4 sm:px-16 py-7">
             <p style={{
