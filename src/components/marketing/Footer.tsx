@@ -14,7 +14,7 @@ export default function Footer() {
               <Image src="/images/Logo.png" alt="Postlo" width={110} height={32} style={{ objectFit: "contain" }} />
             </Link>
             <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 13, lineHeight: "21px", color: "#9a98aa", marginTop: 14 }}>
-              The all-in-one AI creator platform. Write, generate and publish to every platform — in one place.
+              The all-in-one AI creator platform for content creation, media generation, and cross-platform publishing.
             </p>
           </div>
 

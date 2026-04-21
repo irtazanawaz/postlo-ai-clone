@@ -34,10 +34,10 @@ export const AI_STUDIO_NAV_STYLE = {
 } as const;
 
 export const STATS = [
-  { value: "7x",    label: "Faster Posting Workflow"       },
-  { value: "2.4K+", label: "Creators Already Using Postlo" },
-  { value: "7",     label: "Platforms Connected At Once"   },
-  { value: "98%",   label: "Would Recommend To A Friend"   },
+  { value: "7x",    label: "Faster Content Publishing",   description: "Reduce manual work and manage your posting workflow in minutes, not hours."              },
+  { value: "2,400 +", label: "Creators Using Postlo",      description: "Trusted by creators who want to create, schedule, and publish faster."                  },
+  { value: "7",     label: "Social Platforms Connected",  description: "Manage your content across all major channels from one dashboard."                      },
+  { value: "98%",   label: "User Recommendation Rate",    description: "Built to simplify content creation, improve consistency, and save time."                },
 ];
 
 export const FEATURE_BADGES = {
@@ -47,27 +47,27 @@ export const FEATURE_BADGES = {
 } as const;
 
 export const FEATURES = [
-  { icon: "/icons/🚀.png",    badge: FEATURE_BADGES.all,    title: "One-Click Publishing", description: "Write once, publish to all 7 platforms simultaneously. No more logging in and out of every app." },
-  { icon: "/icons/✍️.png",           badge: FEATURE_BADGES.ai,     title: "AI Post Writer",        description: "Describe your idea and AI generates platform-optimised captions — Instagram, LinkedIn, TikTok tone-adapted automatically." },
-  { icon: "/icons/🎨.png",           badge: FEATURE_BADGES.ai,     title: "AI Image Generator",    description: "Generate on-brand visuals from a text prompt. Choose styles, save to gallery and use directly in any post." },
-  { icon: "/icons/🎬.png",           badge: FEATURE_BADGES.ai,     title: "AI Video Generator",    description: "Describe your video, pick style and duration — Postlo generates it ready for Reels, TikTok or Shorts." },
-  { icon: "/icons/🖼️.png",           badge: FEATURE_BADGES.all,    title: "Media Gallery",         description: "A personal library for all your AI-generated and uploaded images & videos. Organise, reuse and post directly." },
-  { icon: "/icons/📅.png",           badge: FEATURE_BADGES.agency, title: "Smart Scheduling",      description: "AI picks the optimal posting time per platform based on when your specific audience is most active." },
-  { icon: "/icons/🤖.png",           badge: FEATURE_BADGES.ai,     title: "Caption Optimizer",     description: "Your caption auto-adapts tone, length and hashtags per platform so every post feels native and organic." },
-  { icon: "/icons/📊.png",           badge: FEATURE_BADGES.agency, title: "Unified Analytics",     description: "All your cross-platform performance in one clean dashboard — likes, reach, saves and engagement at a glance." },
-  { icon: "/icons/🔗.png",           badge: FEATURE_BADGES.all,    title: "7 Platforms",           description: "Instagram, TikTok, Twitter/X, Facebook, LinkedIn, YouTube, Pinterest — more being added every month." },
+  { icon: "/icons/🚀.png",  badge: FEATURE_BADGES.all,    title: "One-Click Social Media Publishing", description: "Create your content once and publish it across 7 social media platforms at the same time. Save time, avoid repetitive work, and manage every channel from one dashboard." },
+  { icon: "/icons/✍️.png",  badge: FEATURE_BADGES.ai,     title: "AI Caption Writer for Every Platform", description: "Turn a simple idea into platform-optimized captions for Instagram, LinkedIn, TikTok, X, and more. Postlo automatically adjusts tone, style, and structure so your content feels native on every channel." },
+  { icon: "/icons/🎨.png",  badge: FEATURE_BADGES.ai,     title: "AI Image Generator for Social Content", description: "Create on-brand images from a simple text prompt. Choose from multiple visual styles, save assets to your media gallery, and use them directly in your social posts without extra design tools." },
+  { icon: "/icons/🎬.png",  badge: FEATURE_BADGES.ai,     title: "AI Video Generator for Short-Form Content", description: "Describe your video idea, select the format and style, and generate short-form videos ready for Reels, TikTok, Shorts, and other vertical content formats." },
+  { icon: "/icons/🖼️.png",  badge: FEATURE_BADGES.all,    title: "Centralized Media Gallery",         description: "Store, organize, and reuse all your AI-generated and uploaded images and videos in one place. Keep your content library easy to manage and ready to publish at any time." },
+  { icon: "/icons/📅.png",  badge: FEATURE_BADGES.agency, title: "Smart Social Media Scheduling",     description: "Schedule content at the best time for each platform based on audience activity. Postlo helps you publish more strategically so your content has a better chance of reaching the right people." },
+  { icon: "/icons/🤖.png",  badge: FEATURE_BADGES.ai,     title: "AI Caption Optimization",           description: "Automatically refine your captions for each platform by adjusting tone, length, and hashtag use. Create posts that feel more natural, platform-native, and better suited to your audience." },
+  { icon: "/icons/📊.png",  badge: FEATURE_BADGES.agency, title: "Unified Social Media Analytics",    description: "Track performance across all connected platforms in one dashboard. Monitor reach, engagement, saves, and post performance without switching between multiple analytics tools." },
+  { icon: "/icons/🔗.png",  badge: FEATURE_BADGES.all,    title: "Multi-Platform Publishing Support", description: "Publish across Instagram, TikTok, X, Facebook, LinkedIn, YouTube, and Pinterest, with more platforms being added as Postlo grows." },
 ];
 
 export const HOW_IT_WORKS_STEPS = [
-  { number: "01", title: "Connect & Create",     description: "Link your social accounts. Use the composer or AI Studio to write, design or generate your content from scratch." },
-  { number: "02", title: "Customise & Schedule", description: "Pick platforms, let AI adapt each caption, and schedule at the optimal time for each platform's algorithm." },
-  { number: "03", title: "Post & Analyse",        description: "Publish to all platforms in one click. Track performance across every channel in a single unified dashboard." },
+  { number: "01", title: "Connect Your Accounts and Create Content",          description: "Connect your social media accounts, then use the Post Composer or AI Studio to write captions, generate visuals, and create content from one place." },
+  { number: "02", title: "Customize for Each Platform and Schedule Smarter",  description: "Select your platforms, let AI adjust each caption for channel-specific tone and format, and schedule posts for the times your audience is most active." },
+  { number: "03", title: "Publish and Track Performance",                     description: "Publish content across all connected platforms in one click, then monitor engagement and performance from a unified analytics dashboard." },
 ];
 
 export const TESTIMONIALS = [
-  { quote: "I used to spend 2 hours a day just reposting the same content. Postlo cut that down to 10 minutes. I genuinely can't imagine my workflow without it.", name: "Sara M.",  role: "Lifestyle Creator · 180K followers", avatarBg: "#7B2FFF33", avatarColor: "#B78FFF" },
-  { quote: "The AI caption optimizer is insane. It rewrites my Instagram caption into a Twitter thread automatically. I've grown 40% faster since switching to Postlo.",    name: "James K.", role: "Tech Creator · 95K followers",      avatarBg: "#FF6B4A33", avatarColor: "#FF8F74" },
-  { quote: "Finally — a tool that understands creators. The analytics dashboard alone is worth it. I now know exactly which platform is driving my growth.",                 name: "Aisha T.", role: "Fashion Creator · 320K followers",   avatarBg: "#4ADE8026", avatarColor: "#4ADE80" },
+  { quote: "I used to spend hours manually reposting content across platforms. With Postlo, that process now takes minutes, and my content workflow feels much more manageable.", name: "Sara M.",  role: "Lifestyle Creator · 180K followers", avatarBg: "#7B2FFF33", avatarColor: "#B78FFF" },
+  { quote: "The AI caption optimization feature makes it much easier to adapt content for different platforms. It saves time, improves consistency, and helps me publish more effectively.",    name: "James K.", role: "Tech Creator · 95K followers",      avatarBg: "#FF6B4A33", avatarColor: "#FF8F74" },
+  { quote: "Postlo gives me a much clearer view of what is working across platforms. The analytics dashboard helps me make better content decisions with less guesswork.",                 name: "Aisha T.", role: "Fashion Creator · 320K followers",   avatarBg: "#4ADE8026", avatarColor: "#4ADE80" },
 ];
 
 export const AI_STUDIO_TOOLS = [
@@ -76,27 +76,27 @@ export const AI_STUDIO_TOOLS = [
     label:       "AI Post Writer",
     badgeText:   "+ Powered by GPT-4 & Claude",
     badge:       { bg: "linear-gradient(97.62deg,rgba(123,47,255,0.18) 0%,rgba(255,107,74,0.1) 100%)", border: "rgba(123,47,255,0.28)", color: "#C4A0FF" },
-    title:       "YOUR IDEA → SCROLL-STOPPING CAPTION",
-    description: "Just describe what you want to say. Postlo's AI writes platform-native captions — the right tone for Instagram, the right format for LinkedIn, the right hook for TikTok.",
-    bullets:     ["Platform-specific tone & formatting", "Auto hashtag research & insertion", "Multiple caption variants to choose from", "Edit & refine with follow-up prompts", "Supports 12+ languages"],
+    title:       "TURN YOUR IDEA INTO PLATFORM-READY CAPTIONS",
+    description: "Describe your topic, offer, or content idea, and Postlo generates captions tailored for each platform. From LinkedIn thought leadership posts to Instagram captions and TikTok hooks, every output is adapted for platform-specific style and format.",
+    bullets:     ["Platform-specific tone and formatting", "AI-generated hashtag suggestions", "Multiple caption variations to choose from", "Refine outputs with follow-up prompts", "Supports 12+ languages"],
   },
   {
     number:      "02",
     label:       "AI Image Generator",
     badgeText:   "+ Powered by DALL-E & Stable Diffusion",
     badge:       { bg: "linear-gradient(96.11deg,rgba(255,107,74,0.18) 0%,rgba(255,179,71,0.1) 100%)", border: "rgba(255,107,74,0.28)", color: "#FFAA90" },
-    title:       "TYPE A PROMPT. GET A POST-READY IMAGE.",
-    description: "Generate on-brand visuals in seconds. Choose from styles like photorealistic, cinematic, illustration and more. All images save directly to your Media Gallery.",
-    bullets:     ["10+ visual styles to choose from", "Auto-sized for each platform format", "Saved permanently to your gallery", "Use directly in posts without downloading", "Batch generate multiple options at once"],
+    title:       "GENERATE SOCIAL MEDIA VISUALS FROM A SIMPLE PROMPT",
+    description: "Create post-ready visuals in seconds with AI. Choose from styles like photorealistic, cinematic, minimal, or illustration, then save every asset directly to your media library for faster publishing.",
+    bullets:     ["10+ visual styles", "Auto-sized for different platform formats", "Saved directly to your media gallery", "Use in posts without extra downloads", "Generate multiple options at once"],
   },
   {
     number:      "03",
     label:       "AI Video Generator",
     badgeText:   "+ Powered by Sora & Runway",
     badge:       { bg: "linear-gradient(97.89deg,rgba(59,139,255,0.18) 0%,rgba(123,47,255,0.1) 100%)", border: "rgba(59,139,255,0.28)", color: "#90BCFF" },
-    title:       "FROM PROMPT TO VIRAL VIDEO — IN MINUTES.",
-    description: "Describe your video idea, pick a style and duration, and Postlo generates it. Perfect for Reels, TikToks and Shorts — zero editing skills needed.",
-    bullets:     ["Supports 5–60 second videos", "9:16, 1:1 and 16:9 formats", "Multiple visual styles (cinematic, anime, minimal)", "Auto-captioned with subtitles", "Saved to gallery, post instantly"],
+    title:       "CREATE SHORT-FORM VIDEOS WITHOUT A COMPLEX EDITING WORKFLOW",
+    description: "Turn a text prompt into ready-to-publish video content for Reels, TikTok, Shorts, and more. Choose the style, format, and duration, and let Postlo generate video assets that fit your content strategy.",
+    bullets:     ["Supports videos from 5 to 60 seconds", "9:16, 1:1, and 16:9 aspect ratios", "Multiple visual styles available", "Auto-captioned with subtitles", "Save to gallery and publish faster"],
   },
 ];
 
@@ -161,52 +161,52 @@ export const PRICING_COMPARE_ROWS: { section?: string; feature?: string; starter
 
 export const HOW_IT_WORKS_TIMELINE_STEPS = [
   {
-    icon: "/icons/🔗.png", num: "Step 01", title: "Connect your accounts",
-    desc: "Link all your social profiles in under 2 minutes via secure OAuth. Postlo never stores your passwords. Connect Instagram, TikTok, LinkedIn, Twitter/X, Facebook, YouTube and Pinterest.",
+    icon: "/icons/🔗.png", num: "Step 01", title: "Connect Your Social Media Accounts",
+    desc: "Connect your social profiles quickly through secure OAuth. Postlo does not store your passwords, making it easier and safer to manage Instagram, TikTok, LinkedIn, X, Facebook, YouTube, and Pinterest from one place.",
     tags: [
-      { label: "📸 Instagram",    type: "purple" },
-      { label: "🎵 TikTok",       type: "purple" },
-      { label: "𝕏 Twitter/X",    type: "purple" },
-      { label: "💼 LinkedIn",     type: "purple" },
-      { label: "🔒 OAuth Secure", type: "green"  },
+      { label: "Instagram",     type: "purple" },
+      { label: "TikTok",        type: "purple" },
+      { label: "X",             type: "purple" },
+      { label: "LinkedIn",      type: "purple" },
+      { label: "Secure OAuth",  type: "green"  },
     ],
   },
   {
-    icon: "/icons/✍️.png", num: "Step 02", title: "Write — or let AI write for you",
-    desc: "Use Postlo's composer to write your caption manually, or activate the AI Post Writer. Just describe your idea in plain language and AI generates platform-optimised captions for every channel — tailored tone, hashtags included.",
+    icon: "/icons/✍️.png", num: "Step 02", title: "Write Captions Manually or Generate Them with AI",
+    desc: "Use Postlo's composer to write your own caption, or let the AI Post Writer create platform-optimized content for you. Simply describe your idea, and Postlo generates tailored captions with platform-specific tone, structure, and hashtag suggestions.",
     tags: [
-      { label: "✏️ Manual Compose",   type: "purple" },
-      { label: "✦ AI Post Writer",    type: "coral"  },
-      { label: "💬 Caption Optimizer", type: "coral"  },
-      { label: "🏷️ Auto Hashtags",    type: "purple" },
+      { label: "Manual Compose",      type: "purple" },
+      { label: "AI Post Writer",       type: "coral"  },
+      { label: "Caption Optimization", type: "coral"  },
+      { label: "Hashtag Suggestions",  type: "purple" },
     ],
   },
   {
-    icon: "/icons/🎨.png", num: "Step 03", title: "Generate visuals with AI Studio",
-    desc: "Head to AI Studio to generate stunning images or short videos from a text prompt. Choose your style, format and platform. All generated assets save to your personal Media Gallery instantly.",
+    icon: "/icons/🎨.png", num: "Step 03", title: "Generate Images and Videos with AI Studio",
+    desc: "Use AI Studio to create social media visuals from a simple text prompt. Generate images or short-form videos, choose the style and format you need, and save everything directly to your Media Gallery for faster publishing.",
     tags: [
-      { label: "🖼️ AI Image Gen",  type: "coral"  },
-      { label: "🎬 AI Video Gen",  type: "coral"  },
-      { label: "🗂️ Media Gallery", type: "purple" },
-      { label: "🎨 10+ Styles",    type: "purple" },
+      { label: "AI Image Generator", type: "coral"  },
+      { label: "AI Video Generator", type: "coral"  },
+      { label: "Media Gallery",      type: "purple" },
+      { label: "10+ Styles",         type: "purple" },
     ],
   },
   {
-    icon: "/icons/📅.png", num: "Step 04", title: "Schedule at the perfect moment",
-    desc: "Post immediately or use Smart Schedule — AI analyses your audience's activity patterns and automatically chooses the optimal posting window per platform to maximise reach and engagement.",
+    icon: "/icons/📅.png", num: "Step 04", title: "Schedule Content at the Best Time for Each Platform",
+    desc: "Publish immediately or use Smart Schedule to post at the times your audience is most active. Postlo helps you schedule content more strategically for each platform to improve visibility and engagement.",
     tags: [
-      { label: "⚡ Post Now",            type: "green" },
-      { label: "📅 Smart Schedule",      type: "coral" },
-      { label: "🌍 Per-Platform Timing", type: "purple" },
+      { label: "Post Now",               type: "green"  },
+      { label: "Smart Schedule",         type: "coral"  },
+      { label: "Platform-Specific Timing", type: "purple" },
     ],
   },
   {
-    icon: "/icons/📊.png", num: "Step 05", title: "Track everything in one place",
-    desc: "After publishing, Postlo tracks performance across every platform in your unified analytics dashboard. See reach, engagement, follower growth and best-performing content — all in one view.",
+    icon: "/icons/📊.png", num: "Step 05", title: "Track Performance from One Unified Dashboard",
+    desc: "After publishing, monitor content performance across every connected platform in one analytics dashboard. Track reach, engagement, follower growth, and top-performing content without switching between tools.",
     tags: [
-      { label: "📈 Unified Analytics", type: "purple" },
-      { label: "📊 Growth Tracking",   type: "green"  },
-      { label: "📄 PDF Export",        type: "purple" },
+      { label: "📈 Unified Analytics",  type: "purple" },
+      { label: "📊 Growth Tracking",    type: "green"  },
+      { label: "📄 Exportable Reports", type: "purple" },
     ],
   },
 ];
@@ -215,37 +215,37 @@ export const HOW_IT_WORKS_FEATURES = [
   {
     num: "01", label: "Connect", reverse: false, visual: "platforms",
     badge: "All Plans · Free", badgeColor: "green",
-    title: "All your platforms, one dashboard",
-    desc: "Stop juggling five different apps. Connect every account with secure OAuth — no passwords stored, full connection health monitoring in real time.",
-    bullets: ["Secure OAuth — no password storage", "Auto-reconnect when tokens expire", "Per-platform permission control", "Multiple accounts per platform (Agency)"],
+    title: "Connect All Your Platforms in One Dashboard",
+    desc: "Stop switching between multiple apps to manage your content. Postlo lets you connect your social media accounts securely through OAuth, monitor account status in real time, and manage publishing from one centralized workspace.",
+    bullets: ["Secure OAuth with no password storage", "Auto-reconnect when access tokens expire", "Platform-level permission controls", "Multiple accounts per platform for agency workflows"],
   },
   {
     num: "02", label: "AI Post Writer", reverse: true, visual: "post-writer",
     badge: "AI Powered · Paid Feature", badgeColor: "purple",
-    title: "Write once, speak every platform's language",
-    desc: "Each platform has its own tone, limits and culture. Postlo's AI rewrites your caption for each — Instagram stays visual, LinkedIn stays professional, TikTok stays punchy.",
-    bullets: ["Powered by GPT-4 and Claude", "Platform-specific tone & formatting", "Trending hashtag research & insertion", "Multiple variants to pick from", "Supports 12+ languages"],
+    title: "Create One Idea and Adapt It for Every Platform",
+    desc: "Every social platform has its own content style, tone, and audience expectations. Postlo's AI Post Writer helps you turn one idea into platform-ready captions for Instagram, LinkedIn, TikTok, X, and more, so your content feels native wherever you publish.",
+    bullets: ["Powered by advanced AI models", "Platform-specific tone and formatting", "Hashtag suggestions and content refinement", "Multiple caption variations to choose from", "Supports 12+ languages"],
   },
   {
     num: "03", label: "AI Image Generator", reverse: false, visual: "image-gen",
     badge: "AI Powered · Paid Feature", badgeColor: "orange",
-    title: "Type a prompt. Get a post-ready image.",
-    desc: "Describe a visual in plain language and Postlo's AI image generator creates stunning, platform-optimised visuals in seconds — no designer, no stock photos needed.",
-    bullets: ["Powered by DALL-E & Stable Diffusion", "10+ visual styles to choose from", "Auto-sized per platform format", "Saved directly to Media Gallery", "Batch generate multiple options at once"],
+    title: "Turn a Simple Prompt into a Social-Ready Visual",
+    desc: "Describe the image you want in plain language, and Postlo generates on-brand visuals for your content in seconds. Create assets for posts, campaigns, and short-form content without relying on separate design tools.",
+    bullets: ["Powered by advanced image generation models", "10+ visual styles to choose from", "Auto-sized for different platform formats", "Saved directly to your Media Gallery", "Generate multiple options in one go"],
   },
   {
     num: "04", label: "AI Video Generator", reverse: true, visual: "video-gen",
     badge: "AI Powered · Paid Feature", badgeColor: "blue",
-    title: "From prompt to viral video — in minutes.",
-    desc: "Describe your video concept and let AI produce short-form content ready to post on TikTok, Reels and YouTube Shorts — motion, pacing and format handled automatically.",
-    bullets: ["Powered by Sora & Runway", "9:16, 1:1 and 16:9 formats", "5–60 second video generation", "Auto-captioned with subtitles", "Saved to gallery, post instantly"],
+    title: "Create Short-Form Video Content from a Simple Prompt",
+    desc: "Turn your video idea into ready-to-publish content for TikTok, Reels, and YouTube Shorts. Postlo helps you generate short-form videos in the right format, with less production work and a faster path to publishing.",
+    bullets: ["Powered by advanced AI video models", "9:16, 1:1, and 16:9 formats", "5 to 60 second video generation", "Auto-captioned with subtitles", "Saved to your gallery for instant publishing"],
   },
   {
     num: "05", label: "Smart Scheduling", reverse: false, visual: "schedule",
     badge: "AI Powered · Creator Plan", badgeColor: "teal",
-    title: "Post at the perfect moment, every time",
-    desc: "Postlo's Smart Schedule analyzes your audience's activity patterns and automatically posts when they're most likely to engage — separately for each platform.",
-    bullets: ["Per-platform optimal time detection", "Visual drag-and-drop calendar", "Bulk schedule weeks in advance", "Timezone-aware per platform"],
+    title: "Schedule Content at the Best Time for Better Engagement",
+    desc: "Postlo's Smart Scheduling helps you publish when your audience is most active on each platform. Plan content in advance, maintain consistency, and manage your publishing calendar more efficiently.",
+    bullets: ["Best-time suggestions for each platform", "Visual drag-and-drop content calendar", "Bulk scheduling weeks in advance", "Time zone-aware scheduling across platforms"],
   },
 ];
 

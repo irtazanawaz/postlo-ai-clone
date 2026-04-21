@@ -28,7 +28,7 @@ export default function HowItWorks() {
                     {number}
                   </span>
                 </div>
-                <h3 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: 20, lineHeight: "27px", color: "#f0eef8" }}>
+                <h3 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: 20, lineHeight: "27px", color: "#f0eef8", minHeight: 52 }}>
                   {title}
                 </h3>
                 <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 13, lineHeight: "22px", color: "#9a98aa" }}>
