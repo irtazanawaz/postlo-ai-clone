@@ -87,9 +87,9 @@ export default function HowItWorksFeatures() {
           <div className="flex flex-col justify-center items-center text-center gap-6 lg:gap-0" style={{ marginBottom: 60 }}>
             <div>
               <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">Features In Depth</p>
-              <h2 className="text-[28px] md:text-[40px] lg:text-[60px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8" }}>Everything under the hood</h2>
+              <h2 className="text-[24px] md:text-[36px] lg:text-[52px] max-w-275 mx-auto leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8" }}>Everything Built for the Modern Content Workflow</h2>
             </div>
-            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 400 }}>Every feature is designed specifically around how real content creators actually work.</p>
+            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 560 }}>Every feature in Postlo is designed to support how creators, personal brands, and teams plan, create, publish, and optimize content.</p>
           </div>
         </Reveal>
 

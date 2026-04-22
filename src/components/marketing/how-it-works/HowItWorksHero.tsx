@@ -15,21 +15,21 @@ export default function HowItWorksHero() {
 
         <div style={{ position: "relative", zIndex: 1 }}>
           <Reveal delay={0}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(123,47,255,0.12)", border: "1px solid rgba(123,47,255,0.25)", padding: "6px 16px", borderRadius: 100, fontSize: 12, fontWeight: 500, color: "#B78FFF", letterSpacing: "0.5px", marginBottom: 28 }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(123,47,255,0.12)", border: "1px solid rgba(123,47,255,0.25)", padding: "6px 16px", borderRadius: 100, fontSize: 12, fontWeight: 500, color: "#B78FFF", letterSpacing: "0.5px", marginBottom: 22 }}>
               <span className="animate-pulse" style={{ width: 6, height: 6, background: "#7B2FFF", borderRadius: "50%", display: "inline-block" }} />
-              Publishing + AI Studio — Now Available
+              Social Media Publishing + AI Studio — Now Available
             </div>
           </Reveal>
 
           <Reveal delay={100}>
-            <h1 className="text-[38px] sm:text-[56px] lg:text-[88px]" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, lineHeight: 0.92, letterSpacing: 0, textTransform: "uppercase", color: "#f0eef8", marginBottom: 24 }}>
-              How <span style={{ background: "linear-gradient(107.25deg, #FF6B4A 0%, #FFB347 40%, #7B2FFF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Postlo</span><br />Works
+            <h1 className="text-[38px] sm:text-[50px] lg:text-[74px] max-w-275 mx-auto" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, lineHeight: 0.92, letterSpacing: 0, textTransform: "uppercase", color: "#f0eef8", marginBottom: 24 }}>
+              How <span style={{ background: "linear-gradient(107.25deg, #FF6B4A 0%, #FFB347 40%, #7B2FFF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Postlo</span> Works
             </h1>
           </Reveal>
 
           <Reveal delay={200}>
             <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 540, margin: "0 auto 48px" }}>
-              From connecting your first account to reaching millions — here&apos;s exactly how Postlo turns one post into everywhere.
+              From connecting your first account to creating content with AI and publishing across every major platform, here is how Postlo helps creators manage the full content workflow in one place.
             </p>
           </Reveal>
 
@@ -45,7 +45,7 @@ export default function HowItWorksHero() {
                 style={{ background: "transparent", color: "#F0EEF8", padding: "16px 36px", borderRadius: 100, fontSize: 15, fontWeight: 500, textDecoration: "none", border: "1px solid rgba(255,255,255,0.07)", display: "inline-block", fontFamily: "var(--font-sans)", transition: "all 0.3s" }}
                 onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.2)"; (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.05)"; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.07)"; (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
-                See the steps
+                See How It Works
               </a>
             </div>
           </Reveal>

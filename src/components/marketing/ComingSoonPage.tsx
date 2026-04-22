@@ -20,12 +20,18 @@ export default function ComingSoonPage({
           <Reveal>
             <div className="text-center">
               <h1
-                className="text-[34px] sm:text-[48px] lg:text-[64px] font-hero font-medium capitalize text-off-white mb-4"
-                style={{ lineHeight: 0.95 }}
+                className="text-[34px] sm:text-[48px] lg:text-[64px] font-medium capitalize mb-4"
+                style={{
+                  fontFamily: "var(--font-hero)",
+                  lineHeight: 1.2,
+                  paddingBottom: "0.15em",
+                  background: "linear-gradient(99.02deg,#FF6B4A 0%,#FFB347 50%,#7B2FFF 100%)",
+                  WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
+                }}
               >
                 {title}
               </h1>
-              <p className="font-light text-[15px] leading-6.5 text-muted2 max-w-190 mx-auto mb-8">
+              <p className="font-light text-[15px] leading-6.5 text-muted2 max-w-xl mx-auto mb-8 px-4">
                 {description}
               </p>
             </div>
