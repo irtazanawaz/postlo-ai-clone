@@ -19,7 +19,7 @@ const NAV_SECTIONS = [
     label: "WORKSPACE",
     items: [
       { href: "/overview", label: "Overview", icon: "/icons/📊.png", badge: null },
-      { href: "/create-post", label: "Create Post", icon: "/icons/✍️.png", badge: "new" as Badge },
+      { href: "/create-post", label: "Create Post", icon: "/icons/✏️.png", badge: "new" as Badge },
     ],
   },
   {
@@ -32,7 +32,7 @@ const NAV_SECTIONS = [
   {
     label: "AI TOOLS",
     items: [
-      { href: "/ai-post-writer", label: "AI Post Writer", icon: "/icons/✨.png", badge: "ai" as Badge },
+      { href: "/ai-post-writer", label: "AI Post Writer", icon: "/icons/✍️.png", badge: "ai" as Badge },
       { href: "/ai-image-studio", label: "AI Image Studio", icon: "/icons/🎨.png", badge: "ai" as Badge },
       { href: "/ai-video-generator", label: "AI Video Generator", icon: "/icons/🎬.png", badge: "ai" as Badge },
       { href: "/ai-media-gallery", label: "AI Media Gallery", icon: "/icons/🖼️.png", badge: null },
