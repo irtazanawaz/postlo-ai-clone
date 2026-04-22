@@ -12,7 +12,7 @@ export default function ComingSoonPage({
 }: ComingSoonPageProps) {
   return (
     <main className="bg-[#0A0A0F] text-off-white font-sans overflow-x-hidden">
-      <section className="relative overflow-hidden px-6 sm:px-16 pt-28 sm:pt-28 pb-20 sm:pb-28 min-h-[calc(100vh-64px)] flex items-center">
+      <section className="relative overflow-hidden px-6 sm:px-16 pt-28 sm:pt-28 pb-20 sm:pb-28 min-h-full flex items-center">
         <div className="absolute w-162.5 h-162.5 -left-35 -top-45 bg-purple opacity-12 blur-[60px] rounded-full pointer-events-none z-1" />
         <div className="absolute w-130 h-130 -right-30 -bottom-35 bg-coral opacity-10 blur-[60px] rounded-full pointer-events-none z-2" />
 
@@ -20,16 +20,18 @@ export default function ComingSoonPage({
           <Reveal>
             <div className="text-center">
               <h1
-                className="text-[34px] sm:text-[48px] lg:text-[64px] font-hero font-medium capitalize text-off-white mb-4"
+                className="text-[34px] sm:text-[48px] lg:text-[64px] font-medium capitalize mb-4"
                 style={{
-                  lineHeight: 0.95,
+                  fontFamily: "var(--font-hero)",
+                  lineHeight: 1.2,
+                  paddingBottom: "0.15em",
                   background: "linear-gradient(99.02deg,#FF6B4A 0%,#FFB347 50%,#7B2FFF 100%)",
                   WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
                 }}
               >
                 {title}
               </h1>
-              <p className="font-light text-[15px] leading-6.5 text-muted2 max-w-190 mx-auto mb-8">
+              <p className="font-light text-[15px] leading-6.5 text-muted2 max-w-xl mx-auto mb-8 px-4">
                 {description}
               </p>
             </div>
