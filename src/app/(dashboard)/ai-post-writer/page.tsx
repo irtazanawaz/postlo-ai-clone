@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import AIPostWriter from "./AIPostWriter";
 
 export const metadata: Metadata = {
@@ -6,7 +7,11 @@ export const metadata: Metadata = {
 };
 
 const AIPostWriterPage = () => {
-  return <AIPostWriter />;
+  return (
+    <Suspense>
+      <AIPostWriter />
+    </Suspense>
+  );
 };
 
 export default AIPostWriterPage;
