@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import toast from "react-hot-toast";
 import PostComposer, { type ScheduleMode } from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
@@ -17,16 +18,19 @@ interface CreatePostProps {
 
 const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const router = useRouter();
-  const [caption, setCaption] = useState(initialCaption);
+  const draft = useDraftPostStore();
+  const [caption, setCaption] = useState(draft.caption || initialCaption);
   const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
   const [scheduleMode, setScheduleMode] = useState<ScheduleMode>("now");
   const [scheduledAt, setScheduledAt] = useState("");
   const setPendingMedia = useMediaTransferStore((s) => s.setPendingMedia);
   const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>(
-    () => useMediaTransferStore.getState().pendingMedia
+    () => draft.uploadedMedia.length > 0 ? draft.uploadedMedia : useMediaTransferStore.getState().pendingMedia
   );
 
   useEffect(() => { setPendingMedia([]); }, [setPendingMedia]);
+  useEffect(() => { draft.setCaption(caption); }, [caption]);
+  useEffect(() => { draft.setUploadedMedia(uploadedMedia); }, [uploadedMedia]);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   const [mediaKey, setMediaKey] = useState(0);
@@ -99,6 +103,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       setScheduleMode("now");
       setScheduledAt("");
       setMediaKey(k => k + 1);
+      draft.clearDraft();
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : "Failed to publish. Please try again.");
     } finally {
@@ -127,6 +132,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
                   <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>Describe your idea — AI writes the full caption</p>
                 </div>
               </div>
+              {/* <button onClick={() => router.push(`/ai-post-writer${caption.trim() ? `?prompt=${encodeURIComponent(caption.trim())}` : ""}`)} */}
               <button onClick={() => router.push("/ai-post-writer")}
                 className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
                 style={{ background: "linear-gradient(106.06deg,#00D4C8 0%,#3B8BFF 100%)", fontFamily: "var(--font-sans)" }}>
@@ -149,7 +155,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
                 {caption.length} / 2,200
               </span>
               <button
-                onClick={() => { setCaption(""); setUploadedMedia([]); setMediaKey(k => k + 1); }}
+                onClick={() => { setCaption(""); setUploadedMedia([]); setMediaKey(k => k + 1); draft.clearDraft(); }}
                 className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-white/5"
                 style={{ fontFamily: "var(--font-sans)", color: "#8A88A0", border: "1px solid rgba(255,255,255,0.07)" }}
               >

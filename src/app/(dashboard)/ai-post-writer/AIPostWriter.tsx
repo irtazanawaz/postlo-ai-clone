@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { usePostPreview } from "@/lib/hooks/usePostPreview";
+import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { RefreshCw } from "lucide-react";
 import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
@@ -24,19 +26,30 @@ const FORMATS: { label: string; value: PostFormat }[] = [
 ];
 
 const AIPostWriter = () => {
-  const [caption, setCaption]               = useState("");
-  const [idea, setIdea]                     = useState("");
-  const [tone, setTone]                     = useState<PostTone>("excited");
-  const [format, setFormat]                 = useState<PostFormat>("one_short");
+  const searchParams = useSearchParams();
+  const draft = useDraftAIPostStore();
+  const incomingPrompt = searchParams.get("prompt");
+
+  const [caption, setCaption]               = useState(draft.caption);
+  const [idea, setIdea]                     = useState(incomingPrompt ?? draft.idea);
+  const [tone, setTone]                     = useState<PostTone>(draft.tone);
+  const [format, setFormat]                 = useState<PostFormat>(draft.format);
   const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
   const [scheduleMode, setScheduleMode]     = useState<ScheduleMode>("now");
   const [scheduledAt, setScheduledAt]       = useState("");
-  const [uploadedMedia, setUploadedMedia]   = useState<MediaItem[]>([]);
+  const [uploadedMedia, setUploadedMedia]   = useState<MediaItem[]>(draft.uploadedMedia);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
   const [isPublishing, setIsPublishing]     = useState(false);
   const [mediaKey, setMediaKey]             = useState(0);
-  const [aiCaption, setAiCaption] = useState("");
-  const [generating, setGenerating] = useState(false);
+  const [aiCaption, setAiCaption]           = useState(draft.aiCaption);
+  const [generating, setGenerating]         = useState(false);
+
+  useEffect(() => { draft.setCaption(caption); }, [caption]);
+  useEffect(() => { draft.setIdea(idea); }, [idea]);
+  useEffect(() => { draft.setTone(tone); }, [tone]);
+  useEffect(() => { draft.setFormat(format); }, [format]);
+  useEffect(() => { draft.setAiCaption(aiCaption); }, [aiCaption]);
+  useEffect(() => { draft.setUploadedMedia(uploadedMedia); }, [uploadedMedia]);
 
   const { platforms, firstUsername, extraCount, boardByAccountId } = usePostPreview(selectedAccounts);
 
@@ -125,6 +138,7 @@ const AIPostWriter = () => {
       setScheduleMode("now");
       setScheduledAt("");
       setMediaKey(k => k + 1);
+      draft.clearDraft();
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : "Failed to publish. Please try again.");
     } finally {
@@ -161,7 +175,7 @@ const AIPostWriter = () => {
               <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#6B6880" }}>{caption.length} / 2,200</span>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => { setCaption(""); setUploadedMedia([]); setMediaKey(k => k + 1); }}
+                  onClick={() => { setCaption(""); setAiCaption(""); setIdea(""); setUploadedMedia([]); setMediaKey(k => k + 1); draft.clearDraft(); }}
                   className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-white/5"
                   style={{ fontFamily: "var(--font-sans)", color: "#8A88A0", border: "1px solid rgba(255,255,255,0.07)" }}>
                   Clear
@@ -186,6 +200,7 @@ const AIPostWriter = () => {
               onPublish={handlePublish}
               isPublishing={isPublishing}
               mediaKey={mediaKey}
+              initialMedia={uploadedMedia.length > 0 ? uploadedMedia : undefined}
             />
           </div>
         </div>
