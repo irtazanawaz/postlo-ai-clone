@@ -1,0 +1,86 @@
+import { useMemo } from "react";
+import { Eye, Megaphone, Sparkles } from "lucide-react";
+import { useApiQuery } from "@/lib/api/useApi";
+import { useAuthStore } from "@/lib/stores/authStore";
+import type { OverviewResponse, StatItem, CreditItem } from "@/types/overview";
+
+const formatReach = (n: number) => {
+  return n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(n);
+};
+
+const toStats = (data: OverviewResponse | undefined): StatItem[] => {
+  const pct = data?.postsThisMonth?.percentFromLastMonth ?? null;
+  return [
+    {
+      Icon: Megaphone, iconSrc: undefined,
+      label: "Posts This Month",
+      value: data?.postsThisMonth?.count != null ? String(data.postsThisMonth.count) : "—",
+      sub:   pct != null ? `${pct}% vs last month` : "No data yet",
+      up:    pct != null ? pct > 0 : null,
+      gradient: "#7B2FFF",
+    },
+    {
+      Icon: Sparkles, iconSrc: undefined,
+      label: "AI Generations",
+      value: data?.aiGenerations?.total != null ? String(data.aiGenerations.total) : "—",
+      sub:   data?.aiGenerations
+        ? (["writing", "images", "videos"] as const)
+            .filter(k => (data.aiGenerations as Record<string, number>)[k] > 0)
+            .map(k => k.charAt(0).toUpperCase() + k.slice(1))
+            .join(" · ") || "Posts · Images · Videos"
+        : "Posts · Images · Videos",
+      up: null,
+      gradient: "#00D4C8",
+    },
+    {
+      Icon: Eye, iconSrc: undefined,
+      label: "Total Reach",
+      value: data?.reach != null ? formatReach(data.reach) : "—",
+      sub:   data?.reach != null ? "Total reach" : "No data yet",
+      up:    null,
+      gradient: "#FF6B4A",
+    },
+    {
+      Icon: undefined, iconSrc: "/icons/📈.png",
+      label: "Avg Engagement",
+      value: data?.engagement != null ? `${data.engagement}%` : "—",
+      sub:   data?.engagement != null ? "Avg engagement" : "No data yet",
+      up:    data?.engagement != null ? true : null,
+      gradient: "#22D46B",
+    },
+  ];
+}
+
+const toCredits = (data: OverviewResponse | undefined): CreditItem[] => {
+  const video = data?.aiCredits?.video;
+  return [
+    {
+      label: "Post Writing",     emoji: "✍️ ",
+      displayValue: data?.aiCredits?.writing != null ? String(data.aiCredits.writing) : "Unlimited",
+      valueColor: "#00D4C8", used: 100, max: 100,
+      gradient: "linear-gradient(90deg,#00D4C8,#3B8BFF)",
+    },
+    {
+      label: "Image Generation", emoji: "🎨",
+      displayValue: data?.aiCredits?.image != null ? String(data.aiCredits.image) : "Unlimited",
+      valueColor: "#00D4C8", used: 100, max: 100,
+      gradient: "linear-gradient(90deg,#FF6B4A,#F5C542)",
+    },
+    {
+      label: "Video Credits",    emoji: "🎬",
+      displayValue: video ? `${video.used} / ${video.max} used` : "—",
+      valueColor: "#8A88A0", used: video?.used ?? 0, max: video?.max ?? 50,
+      gradient: "linear-gradient(90deg,#7B2FFF,#00D4C8)",
+    },
+  ];
+}
+
+export const useOverview = () => {
+  const isReady = useAuthStore((s) => s.isReady);
+  const { data, isLoading } = useApiQuery<OverviewResponse>(isReady ? "/overview" : null);
+
+  const stats   = useMemo(() => toStats(data),   [data]);
+  const credits = useMemo(() => toCredits(data), [data]);
+
+  return { stats, credits, isLoading };
+};
