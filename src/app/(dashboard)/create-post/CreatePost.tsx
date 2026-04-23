@@ -30,20 +30,63 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   );
 
   useEffect(() => { setPendingMedia([]); }, [setPendingMedia]);
+  useEffect(() => {
+    if (!caption && draft.caption) {
+      setCaption(draft.caption);
+    }
+
+    if (uploadedMedia.length === 0 && draft.uploadedMedia.length > 0) {
+      setUploadedMedia(draft.uploadedMedia);
+    }
+  }, [caption, uploadedMedia.length, draft.caption, draft.uploadedMedia]);
   useEffect(() => { draft.setCaption(caption); }, [caption]);
   useEffect(() => { draft.setUploadedMedia(uploadedMedia); }, [uploadedMedia]);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   const [mediaKey, setMediaKey] = useState(0);
   const [validationErrors, setValidationErrors] = useState<{ caption?: string; media?: string }>({});
+  const hasVisibleValidationErrors = Boolean(validationErrors.caption || validationErrors.media);
   const isCaptionLimitReached = caption.length >= MAX_CAPTION_LENGTH;
+
+  useEffect(() => {
+    if (!hasVisibleValidationErrors) return;
+
+    const validation = validatePublishPost({
+      caption,
+      uploadedMedia,
+      selectedAccounts,
+      scheduleMode,
+      scheduledAt,
+      isMediaUploading,
+    });
+
+    setValidationErrors(validation.ok ? {} : validation.errors ?? {});
+  }, [
+    caption,
+    uploadedMedia,
+    selectedAccounts,
+    scheduleMode,
+    scheduledAt,
+    isMediaUploading,
+    hasVisibleValidationErrors,
+  ]);
 
   const { platforms, firstUsername, extraCount, boardByAccountId } = usePostPreview(selectedAccounts);
 
   const toggleAccount = (platformId: string, accountId: string) => {
     setSelectedAccounts(prev => {
       const current = new Set(prev[platformId] ?? []);
-      current.has(accountId) ? current.delete(accountId) : current.add(accountId);
+      if (current.has(accountId)) {
+        current.delete(accountId);
+      } else {
+        current.add(accountId);
+      }
+
+      if (current.size === 0) {
+        const { [platformId]: _removed, ...rest } = prev;
+        return rest;
+      }
+
       return { ...prev, [platformId]: current };
     });
   };
@@ -198,8 +241,6 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
               isPublishing={isPublishing}
               mediaKey={mediaKey}
               initialMedia={uploadedMedia.length > 0 ? uploadedMedia : undefined}
-              mediaInvalid={Boolean(validationErrors.media)}
-              mediaError={validationErrors.media}
             />
           </div>
         </div>

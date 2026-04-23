@@ -33,7 +33,8 @@ export const validatePublishPost = (input: PublishValidationInput): PublishValid
   const hasVideo = uploadedMedia.some((m) => VIDEO_RE.test(m.path));
   const hasImage = uploadedMedia.some((m) => !VIDEO_RE.test(m.path));
 
-  const accountIds = Object.values(selectedAccounts).flatMap((s) => [...s]);
+  const activeSelections = Object.entries(selectedAccounts).filter(([, accountIds]) => accountIds.size > 0);
+  const accountIds = activeSelections.flatMap(([, accountIds]) => [...accountIds]);
   if (accountIds.length === 0) {
     return { ok: false, toastMessage: "Select at least one account to publish to." };
   }
@@ -47,11 +48,21 @@ export const validatePublishPost = (input: PublishValidationInput): PublishValid
     return { ok: false, toastMessage: "Pick a date and time to schedule." };
   }
 
+  if (scheduleMode === "schedule" && scheduledAt) {
+    const scheduledDate = new Date(scheduledAt);
+    if (Number.isNaN(scheduledDate.getTime())) {
+      return { ok: false, toastMessage: "Pick a valid date and time to schedule." };
+    }
+    if (scheduledDate.getTime() < Date.now()) {
+      return { ok: false, toastMessage: "You cannot schedule a post in the past." };
+    }
+  }
+
   if (isMediaUploading) {
     return { ok: false, toastMessage: "Please wait for media to finish uploading." };
   }
 
-  const platformIds = Object.keys(selectedAccounts).map((p) => p.toLowerCase());
+  const platformIds = activeSelections.map(([platformId]) => platformId.toLowerCase());
   const hasTikTok = platformIds.some((p) => p.includes("tiktok"));
   const hasInstagram = platformIds.some((p) => p.includes("instagram"));
   const hasPinterest = platformIds.some((p) => p.includes("pinterest"));
@@ -72,7 +83,7 @@ export const validatePublishPost = (input: PublishValidationInput): PublishValid
   }
 
   if (!trimmedCaption && !hasMedia) {
-    const message = "Add a caption or upload media before publishing.";
+    const message = "Add a caption before publishing.";
     return {
       ok: false,
       toastMessage: message,
