@@ -35,6 +35,8 @@ export interface PostComposerProps {
   isPublishing?: boolean;
   mediaKey?: number;
   initialMedia?: MediaItem[];
+  mediaInvalid?: boolean;
+  mediaError?: string;
 }
 
 export default function PostComposer({
@@ -50,6 +52,8 @@ export default function PostComposer({
   isPublishing = false,
   mediaKey,
   initialMedia,
+  mediaInvalid = false,
+  mediaError,
 }: PostComposerProps) {
   const { platforms: fetchedPlatforms, isLoading } = usePublishPlatforms();
   const platforms = platformsProp ?? fetchedPlatforms;
@@ -63,7 +67,17 @@ export default function PostComposer({
     <>
       <div>
         <p className="mb-2" style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.5px", textTransform: "uppercase", color: "#6B6880" }}>Media</p>
-        <MediaUploader key={mediaKey} onMediaChange={onMediaChange} onUploadStateChange={onUploadStateChange} initialMedia={initialMedia} />
+        <div
+          className="rounded-lg transition-colors"
+          style={{ border: mediaInvalid ? "1px solid #EF4444" : "1px solid transparent" }}
+        >
+          <MediaUploader key={mediaKey} onMediaChange={onMediaChange} onUploadStateChange={onUploadStateChange} initialMedia={initialMedia} />
+        </div>
+        {mediaError && (
+          <p className="mt-2 text-[12px]" style={{ color: "#F87171", fontFamily: "var(--font-sans)" }}>
+            {mediaError}
+          </p>
+        )}
       </div>
 
       <div>

@@ -10,6 +10,7 @@ import PostPreview from "@/components/dashboard/PostPreview";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { createPost, ApiError, type MediaItem } from "@/lib/api";
 import { usePostPreview } from "@/lib/hooks/usePostPreview";
+import { MAX_CAPTION_LENGTH, validatePublishPost } from "@/lib/validation/publishPost";
 import Image from "next/image";
 
 interface CreatePostProps {
@@ -34,6 +35,8 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const [isMediaUploading, setIsMediaUploading] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   const [mediaKey, setMediaKey] = useState(0);
+  const [validationErrors, setValidationErrors] = useState<{ caption?: string; media?: string }>({});
+  const isCaptionLimitReached = caption.length >= MAX_CAPTION_LENGTH;
 
   const { platforms, firstUsername, extraCount, boardByAccountId } = usePostPreview(selectedAccounts);
 
@@ -59,28 +62,20 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   };
 
   const handlePublish = async () => {
-    const accountIds = Object.values(selectedAccounts).flatMap((s) => [...s]);
-    if (accountIds.length === 0) {
-      toast.error("Select at least one account to publish to.");
+    const validation = validatePublishPost({
+      caption,
+      uploadedMedia,
+      selectedAccounts,
+      scheduleMode,
+      scheduledAt,
+      isMediaUploading,
+    });
+    if (!validation.ok) {
+      setValidationErrors(validation.errors ?? {});
+      toast.error(validation.toastMessage);
       return;
     }
-    if (!caption.trim()) {
-      toast.error("Write something before publishing.");
-      return;
-    }
-    if (scheduleMode === "schedule" && !scheduledAt) {
-      toast.error("Pick a date and time to schedule.");
-      return;
-    }
-    if (isMediaUploading) {
-      toast.error("Please wait for media to finish uploading.");
-      return;
-    }
-    const hasPinterest = Object.keys(selectedAccounts).some(pid => pid.toLowerCase().includes("pinterest"));
-    if (hasPinterest && uploadedMedia.length === 0) {
-      toast.error("Pinterest requires an image. Please upload one before publishing.");
-      return;
-    }
+    setValidationErrors({});
 
     const type = scheduleMode === "schedule" ? "schedule" : "now";
     const date = scheduleMode === "schedule" ? scheduledAt : new Date().toISOString();
@@ -139,20 +134,38 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
                 <span style={{ color: "#0A0A0F", fontSize: 11, fontWeight: 700 }}>Generate →</span>
               </button>
             </div>
-            <div className="rounded-lg p-4" style={{ background: "#232330", border: "1px solid rgba(255,255,255,0.07)" }}>
+            <div
+              className="rounded-lg p-4 transition-colors"
+              style={{
+                background: "#232330",
+                border: validationErrors.caption ? "1px solid #EF4444" : "1px solid rgba(255,255,255,0.07)",
+              }}
+            >
               <textarea
                 value={caption}
-                onChange={e => setCaption(e.target.value)}
+                onChange={e => {
+                  const nextCaption = e.target.value;
+                  setCaption(nextCaption);
+                  if (nextCaption.trim().length > 0 || uploadedMedia.length > 0) {
+                    setValidationErrors({});
+                  }
+                }}
                 rows={5}
+                maxLength={MAX_CAPTION_LENGTH}
                 placeholder="What do you want to share today? Write your caption here..."
                 className="w-full bg-transparent outline-none resize-none placeholder:text-[#5A5870]"
                 style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "#f0eef8", lineHeight: 1.7 }}
               />
             </div>
+            {validationErrors.caption && (
+              <p className="text-[12px]" style={{ color: "#F87171", fontFamily: "var(--font-sans)" }}>
+                {validationErrors.caption}
+              </p>
+            )}
 
             <div className="flex items-center justify-between">
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#6B6880" }}>
-                {caption.length} / 2,200
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: isCaptionLimitReached ? "#F59E0B" : "#6B6880" }}>
+                {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
               </span>
               <button
                 onClick={() => { setCaption(""); setUploadedMedia([]); setMediaKey(k => k + 1); draft.clearDraft(); }}
@@ -162,6 +175,11 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
                 Clear
               </button>
             </div>
+            {isCaptionLimitReached && !validationErrors.caption && (
+              <p className="text-[12px] -mt-3" style={{ color: "#F59E0B", fontFamily: "var(--font-sans)" }}>
+                Maximum 2200 characters reached.
+              </p>
+            )}
 
             <PostComposer
               platforms={platforms}
@@ -170,12 +188,19 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
               scheduleMode={scheduleMode}
               onScheduleModeChange={setScheduleMode}
               onScheduledAtChange={setScheduledAt}
-              onMediaChange={setUploadedMedia}
+              onMediaChange={(media) => {
+                setUploadedMedia(media);
+                if (media.length > 0 || caption.trim().length > 0) {
+                  setValidationErrors({});
+                }
+              }}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               isPublishing={isPublishing}
               mediaKey={mediaKey}
               initialMedia={uploadedMedia.length > 0 ? uploadedMedia : undefined}
+              mediaInvalid={Boolean(validationErrors.media)}
+              mediaError={validationErrors.media}
             />
           </div>
         </div>

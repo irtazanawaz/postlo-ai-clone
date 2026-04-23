@@ -37,19 +37,19 @@ const OverviewPage = () => {
         {isLoading
           ? Array.from({ length: 4 }, (_, i) => <StatSkeleton key={i} />)
           : stats.map(({ Icon, iconSrc, label, value, sub, up, gradient }) => (
-          <div key={label} className="rounded-xl overflow-hidden border border-border flex flex-col transition-all duration-200 hover:border-white/10 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]" style={{ background: "#1E1E2E" }}>
-            <div style={{ height: 2, background: gradient }} />
-            <div className="p-5 flex flex-col gap-2.5 flex-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {iconSrc ? <img src={iconSrc} alt={label} width={16} height={16} /> : Icon && <Icon className="size-4" style={{ color: "#f0eef8" }} />}
-              <span style={{ fontSize: 13, fontFamily: "var(--font-sans)", color: "#8A88A0", fontWeight: 500 }}>{label}</span>
-              <p style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: 36, color: "#f0eef8", lineHeight: 1 }}>{value}</p>
-              <p className="text-[13px]" style={{ color: up ? "#22D46B" : "#8A88A0", fontFamily: "var(--font-sans)" }}>
-                {up && "↑ "}{sub}
-              </p>
+            <div key={label} className="rounded-xl overflow-hidden border border-border flex flex-col transition-all duration-200 hover:border-white/10 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]" style={{ background: "#1E1E2E" }}>
+              <div style={{ height: 2, background: gradient }} />
+              <div className="p-5 flex flex-col gap-2.5 flex-1">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {iconSrc ? <img src={iconSrc} alt={label} width={16} height={16} /> : Icon && <Icon className="size-4" style={{ color: "#f0eef8" }} />}
+                <span style={{ fontSize: 13, fontFamily: "var(--font-sans)", color: "#8A88A0", fontWeight: 500 }}>{label}</span>
+                <p style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: 36, color: "#f0eef8", lineHeight: 1 }}>{value}</p>
+                <p className="text-[13px]" style={{ color: up ? "#22D46B" : "#8A88A0", fontFamily: "var(--font-sans)" }}>
+                  {up && "↑ "}{sub}
+                </p>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -96,7 +96,10 @@ const OverviewPage = () => {
         </div>
 
         <div className="rounded-xl border border-border p-5 flex flex-col gap-4 transition-all duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]" style={{ background: "#1c1c28" }}>
-          <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>Recent Posts</p>
+          <div className="flex items-center justify-between">
+            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>Recent Posts</p>
+            <button className="text-xs transition-opacity hover:opacity-80 cursor-pointer" style={{ color: "#7B2FFF", fontFamily: "var(--font-sans)", fontWeight: 500 }}>View All</button>
+          </div>
           <div className="flex flex-col">
             {OVERVIEW_RECENT_POSTS.map(({ thumb, caption, platforms, tags }, i) => (
               <div key={i}
@@ -107,7 +110,7 @@ const OverviewPage = () => {
                   <img src={thumb} alt="" width={18} height={18} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[13px] leading-snug mb-2 line-clamp-1" style={{ color: "#f0eef8", fontFamily: "var(--font-sans)" }}>&ldquo;{caption}&rdquo;</p>
+                  <p className="text-[13px] leading-snug mb-2 line-clamp-2" style={{ color: "#f0eef8", fontFamily: "var(--font-sans)" }}>&ldquo;{caption}&rdquo;</p>
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <div className="flex items-center gap-1 mr-0.5">
                       {platforms.map(p => {
