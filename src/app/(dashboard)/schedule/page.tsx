@@ -28,4 +28,4 @@ function SchedulePage() {
   );
 }
 
-export default withPageTitle("Schedule Calendar", SchedulePage);
+export default withPageTitle("Schedule Calendar", SchedulePage, "Plan & schedule your content");

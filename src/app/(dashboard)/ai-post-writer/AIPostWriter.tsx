@@ -283,4 +283,4 @@ const AIPostWriter = () => {
   );
 };
 
-export default withPageTitle("AI Post Writer", AIPostWriter);
+export default withPageTitle("AI Post Writer", AIPostWriter, "Generate posts with AI assistance");

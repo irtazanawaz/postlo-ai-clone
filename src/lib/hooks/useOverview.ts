@@ -20,7 +20,7 @@ const toStats = (data: OverviewResponse | undefined): StatItem[] => {
       gradient: "#7B2FFF",
     },
     {
-      Icon: Sparkles, iconSrc: undefined,
+      Icon: undefined, iconSrc: "/icons/✨.png",
       label: "AI Generations",
       value: data?.aiGenerations?.total != null ? String(data.aiGenerations.total) : "—",
       sub:   data?.aiGenerations

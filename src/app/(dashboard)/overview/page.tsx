@@ -1,8 +1,9 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
 import ProgressBar from "@/components/ui/ProgressBar";
-import { withPageTitle } from "@/lib/hoc/withPageTitle";
+import { usePageTitle } from "@/lib/hooks/usePageTitle";
 import { useOverview } from "@/lib/hooks/useOverview";
 import { OVERVIEW_QUICK_ACTIONS, OVERVIEW_RECENT_POSTS, PLATFORM_ICON } from "@/lib/constants";
 
@@ -18,7 +19,15 @@ const StatSkeleton = () => (
   </div>
 );
 
+function getFormattedDate() {
+  return new Date().toLocaleDateString("en-US", {
+    weekday: "long", month: "long", day: "numeric", year: "numeric",
+  });
+}
+
 const OverviewPage = () => {
+  const dateStr = useMemo(() => getFormattedDate(), []);
+  usePageTitle("Overview", dateStr);
   const { stats, credits, isLoading } = useOverview();
 
   return (
@@ -121,4 +130,4 @@ const OverviewPage = () => {
   );
 };
 
-export default withPageTitle("Overview", OverviewPage);
+export default OverviewPage;

@@ -160,4 +160,4 @@ const AIMediaGallery = () => {
   );
 };
 
-export default withPageTitle("AI Media Gallery", AIMediaGallery);
+export default withPageTitle("AI Media Gallery", AIMediaGallery, "All your AI-generated media");

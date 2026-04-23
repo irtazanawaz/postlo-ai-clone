@@ -194,4 +194,4 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   );
 };
 
-export default withPageTitle("Create Post", CreatePost);
+export default withPageTitle("Create Post", CreatePost, "Write & generate your post");

@@ -2,7 +2,11 @@
 import { useLayoutEffect } from "react";
 import { useHeaderStore } from "@/lib/stores/headerStore";
 
-export function usePageTitle(title: string) {
+export function usePageTitle(title: string, subtitle?: string) {
   const setTitle = useHeaderStore((s) => s.setTitle);
-  useLayoutEffect(() => { setTitle(title); }, [title, setTitle]);
+  const setSubtitle = useHeaderStore((s) => s.setSubtitle);
+  useLayoutEffect(() => {
+    setTitle(title);
+    setSubtitle(subtitle ?? "");
+  }, [title, subtitle, setTitle, setSubtitle]);
 }
