@@ -3,9 +3,10 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import ProgressBar from "@/components/ui/ProgressBar";
+import Empty from "@/components/ui/Empty";
 import { usePageTitle } from "@/lib/hooks/usePageTitle";
 import { useOverview } from "@/lib/hooks/useOverview";
-import { OVERVIEW_QUICK_ACTIONS, OVERVIEW_RECENT_POSTS, PLATFORM_ICON } from "@/lib/constants";
+import { OVERVIEW_QUICK_ACTIONS, PLATFORM_ICON } from "@/lib/constants";
 
 const StatSkeleton = () => (
   <div className="rounded-xl overflow-hidden border border-border flex flex-col animate-pulse" style={{ background: "#1E1E2E" }}>
@@ -28,7 +29,7 @@ function getFormattedDate() {
 const OverviewPage = () => {
   const dateStr = useMemo(() => getFormattedDate(), []);
   usePageTitle("Overview", dateStr);
-  const { stats, credits, isLoading } = useOverview();
+  const { stats, credits, recentPosts, isLoading, isRecentPostsLoading } = useOverview();
 
   return (
     <div className="p-5 lg:p-6 flex flex-col gap-5 min-h-full" style={{ background: "#12121a" }}>
@@ -101,13 +102,13 @@ const OverviewPage = () => {
             <button className="text-xs transition-opacity hover:opacity-80 cursor-pointer" style={{ color: "#7B2FFF", fontFamily: "var(--font-sans)", fontWeight: 500 }}>View All</button>
           </div>
           <div className="flex flex-col">
-            {OVERVIEW_RECENT_POSTS.map(({ thumb, caption, platforms, tags }, i) => (
-              <div key={i}
+            {(isRecentPostsLoading ? [] : recentPosts).map(({ id, thumb, caption, platforms, tags }, i) => (
+              <div key={id}
                 className="flex items-start gap-3 py-3 rounded-lg px-2 -mx-2 transition-colors duration-150 hover:bg-white/3 cursor-pointer"
-                style={{ borderBottom: i < OVERVIEW_RECENT_POSTS.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
+                style={{ borderBottom: i < recentPosts.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
                 <div className="size-10 rounded-md border border-[#FFFFFF0F] shrink-0 flex items-center justify-center" style={{ background: "#252538" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={thumb} alt="" width={18} height={18} />
+                  <img src={thumb} alt="" width={18} height={18} className="size-full object-cover rounded-md" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-[13px] leading-snug mb-2 line-clamp-2" style={{ color: "#f0eef8", fontFamily: "var(--font-sans)" }}>&ldquo;{caption}&rdquo;</p>
@@ -118,13 +119,26 @@ const OverviewPage = () => {
                         return <Icon key={p} className="size-5" style={{ color: "#F0EEF8", background: "#252538", borderRadius: "4px", padding: "3px" }} />;
                       })}
                     </div>
-                    {tags.map(({ label, color, bg }) => (
-                      <span key={label} className="text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ color, background: bg, fontFamily: "var(--font-sans)" }}>{label}</span>
+                    {tags.map(({ label, color, bg, border }) => (
+                      <span
+                        key={label}
+                        className="text-[10px] font-medium px-2 py-0.5 rounded-full"
+                        style={{ color, background: bg, border, fontFamily: "var(--font-sans)" }}
+                      >
+                        {label}
+                      </span>
                     ))}
                   </div>
                 </div>
               </div>
             ))}
+            {!isRecentPostsLoading && recentPosts.length === 0 && (
+              <Empty
+                title="No recent posts yet."
+                description="Your latest published or scheduled posts will appear here."
+                py="py-8"
+              />
+            )}
           </div>
         </div>
 

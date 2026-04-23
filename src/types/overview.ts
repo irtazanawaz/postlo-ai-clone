@@ -31,3 +31,34 @@ export interface CreditItem {
   max:          number;
   gradient:     string;
 }
+
+export interface RecentPostsResponse {
+  posts: {
+    id: string;
+    title: string;
+    state: string;
+    publishDate: string;
+    releaseURL: string | null;
+    tags?: string[];
+    integration: {
+      providerIdentifier: string;
+      picture: string | null;
+    };
+  }[];
+}
+
+export interface RecentPostTag {
+  label: string;
+  color: string;
+  bg: string;
+  border?: string;
+}
+
+export interface RecentPostItem {
+  id: string;
+  thumb: string;
+  caption: string;
+  platforms: PlatformKey[];
+  tags: RecentPostTag[];
+  href: string | null;
+}

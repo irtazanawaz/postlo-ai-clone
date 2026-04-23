@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import { Eye, Megaphone, Sparkles } from "lucide-react";
+import { Eye, Megaphone } from "lucide-react";
 import { useApiQuery } from "@/lib/api/useApi";
 import { useAuthStore } from "@/lib/stores/authStore";
-import type { OverviewResponse, StatItem, CreditItem } from "@/types/overview";
+import type { OverviewResponse, StatItem, CreditItem, PlatformKey, RecentPostItem, RecentPostsResponse } from "@/types/overview";
 
 const formatReach = (n: number) => {
   return n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(n);
@@ -75,12 +75,63 @@ const toCredits = (data: OverviewResponse | undefined): CreditItem[] => {
   ];
 }
 
+const toPlatform = (providerIdentifier: string): PlatformKey | null => {
+  const p = providerIdentifier.toLowerCase();
+  if (p.includes("instagram")) return "ig";
+  if (p.includes("tiktok")) return "tk";
+  if (p.includes("twitter") || p === "x") return "tw";
+  if (p.includes("linkedin")) return "li";
+  if (p.includes("facebook")) return "fb";
+  if (p.includes("youtube")) return "yt";
+  return null;
+};
+
+const toStateTag = (state: string): RecentPostItem["tags"][number] | null => {
+  const s = state.toUpperCase();
+  if (s === "PUBLISHED") return { label: "Live", color: "#22D46B", bg: "#22D46B1F" };
+  if (s === "QUEUE") return { label: "Scheduled", color: "#3B8BFF", bg: "#3B8BFF1F" };
+  return null;
+};
+
+const toApiTag = (label: string): RecentPostItem["tags"][number] => {
+  const normalized = label.trim().toLowerCase();
+  if (normalized === "ai image" || normalized === "ai written" || normalized === "ai video") {
+    return { label, color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" };
+  }
+  if (normalized === "live") {
+    return { label: "Live", color: "#22D46B", bg: "#22D46B1F" };
+  }
+  if (normalized === "draft") {
+    return { label: "Draft", color: "#8A88A0", bg: "#5A587033" };
+  }
+  return { label, color: "#8A88A0", bg: "#5A587033" };
+};
+
+const toRecentPosts = (data: RecentPostsResponse | undefined): RecentPostItem[] => {
+  if (!data?.posts?.length) return [];
+  return data.posts.map((post) => {
+    const platform = toPlatform(post.integration.providerIdentifier);
+    const stateTag = toStateTag(post.state);
+    return {
+      id: post.id,
+      thumb: post.integration.picture ?? "/icons/💸.png",
+      caption: post.title || "Untitled post",
+      platforms: platform ? [platform] : [],
+      tags: post.tags && post.tags.length > 0 ? post.tags.map(toApiTag) : (stateTag ? [stateTag] : []),
+      href: post.releaseURL,
+    };
+  });
+};
+
 export const useOverview = () => {
   const isReady = useAuthStore((s) => s.isReady);
   const { data, isLoading } = useApiQuery<OverviewResponse>(isReady ? "/overview" : null);
+  const { data: recentPostsData, isLoading: isRecentPostsLoading } =
+    useApiQuery<RecentPostsResponse>(isReady ? "/overview/recent-posts" : null);
 
   const stats   = useMemo(() => toStats(data),   [data]);
   const credits = useMemo(() => toCredits(data), [data]);
+  const recentPosts = useMemo(() => toRecentPosts(recentPostsData), [recentPostsData]);
 
-  return { stats, credits, isLoading };
+  return { stats, credits, recentPosts, isLoading, isRecentPostsLoading };
 };

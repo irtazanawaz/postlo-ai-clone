@@ -127,8 +127,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
                   <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>Describe your idea — AI writes the full caption</p>
                 </div>
               </div>
-              {/* <button onClick={() => router.push(`/ai-post-writer${caption.trim() ? `?prompt=${encodeURIComponent(caption.trim())}` : ""}`)} */}
-              <button onClick={() => router.push("/ai-post-writer")}
+              <button onClick={() => router.push(`/ai-post-writer${caption.trim() ? `?prompt=${encodeURIComponent(caption.trim())}` : ""}`)}
                 className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
                 style={{ background: "linear-gradient(106.06deg,#00D4C8 0%,#3B8BFF 100%)", fontFamily: "var(--font-sans)" }}>
                 <span style={{ color: "#0A0A0F", fontSize: 11, fontWeight: 700 }}>Generate →</span>
