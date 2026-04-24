@@ -108,7 +108,11 @@ const OverviewPage = () => {
                 style={{ borderBottom: i < recentPosts.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
                 <div className="size-10 rounded-md border border-[#FFFFFF0F] shrink-0 flex items-center justify-center" style={{ background: "#252538" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={thumb} alt="" width={18} height={18} className="size-full object-cover rounded-md" />
+                  {/* <img src={thumb} alt="" width={18} height={18} className="size-full object-cover rounded-md" /> */}
+                  {platforms.map(p => {
+                    const Icon = PLATFORM_ICON[p];
+                    return <Icon key={p} className="size-5" style={{ color: "#F0EEF8", background: "#252538", borderRadius: "4px" }} />;
+                  })}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-[13px] leading-snug mb-2 line-clamp-2" style={{ color: "#f0eef8", fontFamily: "var(--font-sans)" }}>&ldquo;{caption}&rdquo;</p>
