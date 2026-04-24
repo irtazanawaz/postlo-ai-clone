@@ -45,7 +45,7 @@ const OverviewPage = () => {
                 {iconSrc ? <img src={iconSrc} alt={label} width={16} height={16} /> : Icon && <Icon className="size-4" style={{ color: "#f0eef8" }} />}
                 <span style={{ fontSize: 13, fontFamily: "var(--font-sans)", color: "#8A88A0", fontWeight: 500 }}>{label}</span>
                 <p style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: 36, color: "#f0eef8", lineHeight: 1 }}>{value}</p>
-                <p className="text-[13px]" style={{ color: up ? "#22D46B" : "#8A88A0", fontFamily: "var(--font-sans)" }}>
+                <p className="text-[13px]" style={{ color: up ? "#22D46B" : "#22D46B", fontFamily: "var(--font-sans)" }}>
                   {up && "↑ "}{sub}
                 </p>
               </div>

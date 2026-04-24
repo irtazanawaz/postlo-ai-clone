@@ -1,5 +1,5 @@
 import { Instagram, Music2, Play } from "lucide-react";
-import { FaFacebook, FaLinkedin } from "react-icons/fa";
+import { FaFacebook, FaLinkedin, FaPinterest } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import type { PlatformKey } from "@/types/overview";
 
@@ -37,5 +37,5 @@ export const PLATFORM_ICON: Record<PlatformKey, React.ElementType> = {
   li: FaLinkedin,
   fb: FaFacebook,
   yt: Play,
+  pt: FaPinterest,
 };
-

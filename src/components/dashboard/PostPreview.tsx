@@ -1,6 +1,11 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
+import "swiper/css";
 import type { MediaItem } from "@/types/media";
 
 export interface PostPreviewProps {
@@ -18,7 +23,17 @@ export default function PostPreview({
   extraCount = 0,
   uploadedMedia = [],
 }: PostPreviewProps) {
-  const firstMedia = uploadedMedia[0];
+  const swiperRef = useRef<SwiperType | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const hasMultiple = uploadedMedia.length > 1;
+  const isFirst = currentIndex === 0;
+  const isLast = currentIndex === uploadedMedia.length - 1;
+
+  const btnStyle = (disabled: boolean) => ({
+    background: disabled ? "#252538" : "#7B2FFF",
+    transition: "background 0.2s ease, transform 0.1s ease, filter 0.15s ease",
+  });
 
   return (
     <div className="rounded-2xl border border-border pb-2" style={{ background: "#1E1E2E" }}>
@@ -50,26 +65,76 @@ export default function PostPreview({
           )}
         </div>
 
-        {/* Media thumbnail */}
-        <div
-          className="w-full rounded-[10px] flex items-center justify-center mb-3"
-          style={{
-            aspectRatio: "1",
-            background: firstMedia
-              ? "none"
-              : "linear-gradient(135deg, rgba(123,47,255,0.2) 0%, rgba(255,107,74,0.15) 100%)",
-            border: "1px solid rgba(255,255,255,0.07)",
-            overflow: "hidden",
-          }}
-        >
-          {firstMedia ? (
-            VIDEO_RE.test(firstMedia.path) ? (
-              <video src={firstMedia.path} className="w-full h-full object-cover" muted playsInline />
+        {/* Media slider */}
+        <div className="relative w-full mb-3" style={{ aspectRatio: "1" }}>
+          <div
+            className="absolute inset-0 rounded-[10px] overflow-hidden"
+            style={{
+              background: uploadedMedia.length === 0
+                ? "linear-gradient(135deg, rgba(123,47,255,0.2) 0%, rgba(255,107,74,0.15) 100%)"
+                : "none",
+              border: "1px solid rgba(255,255,255,0.07)",
+            }}
+          >
+            {uploadedMedia.length > 0 ? (
+              <Swiper
+                onSwiper={s => { swiperRef.current = s; }}
+                onSlideChange={s => setCurrentIndex(s.activeIndex)}
+                style={{ width: "100%", height: "100%" }}
+                speed={320}
+              >
+                {uploadedMedia.map((item, i) => (
+                  <SwiperSlide key={i}>
+                    {VIDEO_RE.test(item.path) ? (
+                      <video src={item.path} className="w-full h-full object-cover" muted playsInline />
+                    ) : (
+                      <img src={item.path} alt="preview" className="w-full h-full object-cover" />
+                    )}
+                  </SwiperSlide>
+                ))}
+              </Swiper>
             ) : (
-              <img src={firstMedia.path} alt="preview" className="w-full h-full object-cover" />
-            )
-          ) : (
-            <Image src="/icons/💸.png" alt="preview" width={48} height={48} />
+              <div className="w-full h-full flex items-center justify-center">
+                <Image src="/icons/💸.png" alt="preview" width={48} height={48} />
+              </div>
+            )}
+          </div>
+
+          {hasMultiple && (
+            <>
+              <button
+                onClick={() => swiperRef.current?.slidePrev()}
+                disabled={isFirst}
+                className="absolute -left-3 top-1/2 -translate-y-1/2 size-8 rounded-full flex items-center justify-center z-10 hover:brightness-110 active:scale-95 disabled:pointer-events-none"
+                style={btnStyle(isFirst)}
+              >
+                <ArrowLeft size={15} strokeWidth={2.5} color={isFirst ? "#5D5D5D" : "#F0EEF8"} />
+              </button>
+              <button
+                onClick={() => swiperRef.current?.slideNext()}
+                disabled={isLast}
+                className="absolute -right-3 top-1/2 -translate-y-1/2 size-8 rounded-full flex items-center justify-center z-10 hover:brightness-110 active:scale-95 disabled:pointer-events-none"
+                style={btnStyle(isLast)}
+              >
+                <ArrowRight size={15} strokeWidth={2.5} color={isLast ? "#5D5D5D" : "#F0EEF8"} />
+              </button>
+
+              <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
+                {uploadedMedia.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => swiperRef.current?.slideTo(i)}
+                    className="rounded-full"
+                    style={{
+                      width:  currentIndex === i ? 8 : 6,
+                      height: currentIndex === i ? 8 : 6,
+                      background: currentIndex === i ? "#7B2FFF" : "#FFFFFF",
+                      transition: "all 0.2s ease",
+                    }}
+                  />
+                ))}
+              </div>
+            </>
           )}
         </div>
 
