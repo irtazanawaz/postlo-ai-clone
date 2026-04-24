@@ -9,10 +9,10 @@ export default function HowItWorks() {
         <Reveal>
           <div className="text-center mb-14">
             <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-5">
-              Workflow
+              How It Works
             </p>
             <h2 className="text-[24px] md:text-[36px] lg:text-[52px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", color: "#f0eef8", letterSpacing: 0 }}>
-              FROM IDEA TO EVERYWHERE
+              FROM CONTENT IDEA TO MULTI-PLATFORM PUBLISHING
               <br />
               IN 3 STEPS
             </h2>

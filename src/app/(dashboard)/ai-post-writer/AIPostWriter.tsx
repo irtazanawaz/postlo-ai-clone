@@ -107,7 +107,7 @@ const AIPostWriter = () => {
                 placeholder="What do you want to share today? Write your caption here..."
                 value={caption}
                 onChange={e => handleCaptionChange(e.target.value)}
-                rows={5}
+                rows={7}
                 maxLength={MAX_CAPTION_LENGTH}
                 className="w-full bg-transparent outline-none resize-none placeholder:text-[#5A5870]"
                 style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "#f0eef8", lineHeight: 1.7 }}

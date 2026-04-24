@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import CalendarDayTooltip from "./CalendarDayTooltip";
+import PostViewDialog, { DUMMY_POST_VIEW } from "./PostViewDialog";
+import type { PostViewPost } from "./PostViewDialog";
 
 
 export type PostType = "scheduled" | "published" | "error" | "ai-draft" | "draft" | "ai-video";
@@ -10,6 +13,7 @@ export interface ScheduledPost {
   id: string;
   date: string; // "YYYY-MM-DD"
   label: string;
+  title: string;
   type: PostType;
   color: string;
   dot: string;
@@ -56,38 +60,50 @@ function buildCalendarWeeks(year: number, month: number): CalendarCell[][] {
 }
 
 
-function PlatformCountChip({ label, count, color, dot }: { label: string; count: number; color: string; dot: string }) {
+function PlatformChip({ label, color, dot, onClick }: { label: string; color: string; dot: string; onClick: () => void }) {
   return (
-    <div className="flex items-center gap-1 px-1.5 rounded-[4px] w-full overflow-hidden shrink-0"
-      style={{ background: color, height: 18 }}>
+    <div
+      onClick={e => { e.stopPropagation(); onClick(); }}
+      className="flex items-center gap-1 px-1.5 rounded-[4px] w-full overflow-hidden shrink-0 cursor-pointer hover:brightness-110 transition-all"
+      style={{ background: color, height: 18 }}
+    >
       <span className="shrink-0 rounded-full" style={{ width: 5, height: 5, background: dot }} />
-      <div className="truncate flex items-center gap-1 w-full"
-        style={{ fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 500, color: "#F0EEF8" }}>
-        {label} <span>{count > 1 ? `+${count}` : ""}</span>
-      </div>
+      <span className="truncate" style={{ fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 500, color: "#F0EEF8" }}>
+        {label}
+      </span>
     </div>
   );
 }
 
 function groupByPlatform(posts: ScheduledPost[]) {
-  const map = new Map<string, { label: string; count: number; color: string; dot: string }>();
+  const map = new Map<string, { label: string; color: string; dot: string; firstPostId: string }>();
   for (const p of posts) {
-    const existing = map.get(p.label);
-    if (existing) existing.count++;
-    else map.set(p.label, { label: p.label, count: 1, color: p.color, dot: p.dot });
+    if (!map.has(p.label)) map.set(p.label, { label: p.label, color: p.color, dot: p.dot, firstPostId: p.id });
   }
   return [...map.values()];
 }
 
-function DayCellPosts({ posts }: { posts: ScheduledPost[] }) {
+function DayCellPosts({ posts, onPostClick }: { posts: ScheduledPost[]; onPostClick: (id: string) => void }) {
+  const [anchor, setAnchor] = useState<DOMRect | null>(null);
   const groups = groupByPlatform(posts);
+  const hiddenCount = Math.max(0, posts.length - 2);
+
   return (
     <>
-      {groups.slice(0, 2).map(g => <PlatformCountChip key={g.label} {...g} />)}
-      {groups.length > 2 && (
-        <span style={{ fontFamily: "var(--font-sans)", fontSize: 9, color: "#6B6880" }}>
-          +{groups.length - 2} more
-        </span>
+      {groups.slice(0, 2).map(g => (
+        <PlatformChip key={g.label} {...g} onClick={() => onPostClick(g.firstPostId)} />
+      ))}
+      {hiddenCount > 0 && (
+        <button
+          onClick={e => { e.stopPropagation(); setAnchor(e.currentTarget.getBoundingClientRect()); }}
+          className="text-left hover:text-[#B78FFF] pt-0.5 transition-colors flex items-center gap-0.5"
+          style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#8a88a0" }}
+        >
+          {hiddenCount} more <ChevronRight size={12} className="pt-px" />
+        </button>
+      )}
+      {anchor && (
+        <CalendarDayTooltip posts={posts} anchor={anchor} onClose={() => setAnchor(null)} onPostClick={onPostClick} />
       )}
     </>
   );
@@ -106,6 +122,13 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
   const [internalDate, setInternalDate] = useState(initialDate ?? new Date());
   const viewDate = viewDateProp ?? internalDate;
   const setViewDate = onViewDateChange ?? setInternalDate;
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
+
+  const handlePostClick = (id: string) => {
+    setSelectedPostId(id);
+    setDialogOpen(true);
+  };
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
   const weeks = buildCalendarWeeks(year, month);
@@ -113,6 +136,25 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const todayStr = toDateStr(today.getFullYear(), today.getMonth(), today.getDate());
+  const toPostView = (p: ScheduledPost): PostViewPost => ({
+    id: p.id,
+    platform: p.label,
+    username: p.title,
+    avatarLetter: p.title?.[0] ?? "?",
+    avatarGradient: undefined,
+    media: [],
+    caption: p.title,
+    hashtags: [],
+    likes: 0,
+    comments: 0,
+    shares: 0,
+    bookmarks: 0,
+    stats: {
+      totalReach: { value: "0", sub: "", up: true },
+      avgEngagement: { value: "0%", sub: "", up: true },
+    },
+  });
+  const selectedPost = selectedPostId ? toPostView(posts.find(p => p.id === selectedPostId)!) : DUMMY_POST_VIEW;
 
   const postsByDate = posts.reduce<Record<string, ScheduledPost[]>>((acc, p) => {
     (acc[p.date] ??= []).push(p);
@@ -165,7 +207,7 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
                     className="self-start flex items-center justify-center size-6 rounded-full text-[12px] font-medium mb-0.5"
                     style={{
                       fontFamily: "var(--font-sans)",
-                      color: isToday ? "#5A5870" : cell.isCurrentMonth ? "#F0EEF8" : "#5A5870",
+                      color: cell.isCurrentMonth ? "#F0EEF8" : "#5A5870",
                       background: "transparent",
                       flexShrink: 0,
                     }}>
@@ -176,7 +218,7 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
                       <div className="h-3 rounded animate-pulse mt-0.5" style={{ background: "#353550" }} />
                     )
                   ) : (
-                    <DayCellPosts posts={dayPosts} />
+                    <DayCellPosts posts={dayPosts} onPostClick={handlePostClick} />
                   )}
                 </div>
               );
@@ -184,6 +226,11 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
           </div>
         ))}
       </div>
+      <PostViewDialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        post={selectedPost}
+      />
 
     </div>
   );
