@@ -2,15 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { usePostPreview } from "@/lib/hooks/usePostPreview";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
+import { usePostForm } from "@/lib/hooks/usePostForm";
 import { RefreshCw } from "lucide-react";
 import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
-import PostComposer, { type ScheduleMode } from "@/components/dashboard/PostComposer";
+import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
-import Image from "next/image";
-import { generateAICaption, createPost, ApiError, type MediaItem, type PostFormat, type PostTone } from "@/lib/api";
+import { generateAICaption, type PostFormat, type PostTone } from "@/lib/api";
+import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 
 const TONES: { label: string; value: PostTone }[] = [
   { label: "Excited", value: "excited" },
@@ -30,57 +30,48 @@ const AIPostWriter = () => {
   const draft = useDraftAIPostStore();
   const incomingPrompt = searchParams.get("prompt");
 
-  const [caption, setCaption]               = useState(draft.caption);
-  const [idea, setIdea]                     = useState(incomingPrompt ?? draft.idea);
-  const [tone, setTone]                     = useState<PostTone>(draft.tone);
-  const [format, setFormat]                 = useState<PostFormat>(draft.format);
-  const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
-  const [scheduleMode, setScheduleMode]     = useState<ScheduleMode>("now");
-  const [scheduledAt, setScheduledAt]       = useState("");
-  const [uploadedMedia, setUploadedMedia]   = useState<MediaItem[]>(draft.uploadedMedia);
-  const [isMediaUploading, setIsMediaUploading] = useState(false);
-  const [isPublishing, setIsPublishing]     = useState(false);
-  const [mediaKey, setMediaKey]             = useState(0);
-  const [aiCaption, setAiCaption]           = useState(draft.aiCaption);
-  const [generating, setGenerating]         = useState(false);
+  const [idea, setIdea]               = useState(incomingPrompt ?? draft.idea);
+  const [tone, setTone]               = useState<PostTone>(draft.tone);
+  const [format, setFormat]           = useState<PostFormat>(draft.format);
+  const [aiCaption, setAiCaption]     = useState(draft.aiCaption);
+  const [generating, setGenerating]   = useState(false);
 
-  useEffect(() => { draft.setCaption(caption); }, [caption]);
+  const {
+    caption, uploadedMedia, selectedAccounts,
+    scheduleMode, setScheduleMode,
+    setScheduledAt,
+    setIsMediaUploading,
+    isPublishing, mediaKey, validationErrors,
+    isCaptionLimitReached,
+    platforms, firstUsername, extraCount,
+    toggleAccount, handlePublish, handleCaptionChange, handleMediaChange, clearForm,
+  } = usePostForm({
+    initialCaption: draft.caption,
+    initialMedia: draft.uploadedMedia,
+    onSyncDraft: (c, m) => {
+      draft.setCaption(c);
+      draft.setUploadedMedia(m);
+    },
+    onSuccess: () => {
+      setAiCaption("");
+      setIdea("");
+      draft.clearDraft();
+    },
+  });
+
+  // Sync AI-specific fields to draft store
   useEffect(() => { draft.setIdea(idea); }, [idea]);
   useEffect(() => { draft.setTone(tone); }, [tone]);
   useEffect(() => { draft.setFormat(format); }, [format]);
   useEffect(() => { draft.setAiCaption(aiCaption); }, [aiCaption]);
-  useEffect(() => { draft.setUploadedMedia(uploadedMedia); }, [uploadedMedia]);
-
-  const { platforms, firstUsername, extraCount, boardByAccountId } = usePostPreview(selectedAccounts);
-
-  const toggleAccount = (platformId: string, accountId: string) => {
-    setSelectedAccounts(prev => {
-      const current = new Set(prev[platformId] ?? []);
-      current.has(accountId) ? current.delete(accountId) : current.add(accountId);
-      return { ...prev, [platformId]: current };
-    });
-  };
-
-  const buildSettings = (platformId: string, accountId: string) => {
-    const pid = platformId.toLowerCase();
-    if (pid.includes("youtube")) {
-      const firstLine = caption.replace(/<[^>]+>/g, "").split("\n").map(l => l.trim()).find(l => l.length > 0) ?? "";
-      const title = firstLine.slice(0, 100) || "My Video";
-      return { title, type: "public" as const };
-    }
-    if (pid.includes("pinterest")) {
-      return { post_type: "post" as const, who_can_reply_post: "everyone" as const, board: boardByAccountId.get(accountId) };
-    }
-    return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
-  };
 
   const handleGenerate = async () => {
     if (!idea.trim()) { toast.error("Please describe your content idea first"); return; }
     setGenerating(true);
     setAiCaption("");
     try {
-      const caption = await generateAICaption({ research: idea, tone, format });
-      setAiCaption(caption);
+      const generated = await generateAICaption({ research: idea, tone, format });
+      setAiCaption(generated);
       toast.success("Caption generated!");
     } catch {
       toast.error("Generation failed. Please try again.");
@@ -89,62 +80,7 @@ const AIPostWriter = () => {
     }
   };
 
-  const handleUseCaption = () => { setCaption(aiCaption); toast.success("Caption applied!"); };
-
-  const handlePublish = async () => {
-    const accountIds = Object.values(selectedAccounts).flatMap((s) => [...s]);
-    if (accountIds.length === 0) {
-      toast.error("Select at least one account to publish to.");
-      return;
-    }
-    if (!caption.trim()) {
-      toast.error("Write something before publishing.");
-      return;
-    }
-    if (scheduleMode === "schedule" && !scheduledAt) {
-      toast.error("Pick a date and time to schedule.");
-      return;
-    }
-    if (isMediaUploading) {
-      toast.error("Please wait for media to finish uploading.");
-      return;
-    }
-    const hasPinterest = Object.keys(selectedAccounts).some(pid => pid.toLowerCase().includes("pinterest"));
-    if (hasPinterest && uploadedMedia.length === 0) {
-      toast.error("Pinterest requires an image. Please upload one before publishing.");
-      return;
-    }
-
-    const type = scheduleMode === "schedule" ? "schedule" : "now";
-    const date = scheduleMode === "schedule" ? scheduledAt : new Date().toISOString();
-
-    const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountSet]) =>
-      [...accountSet].map((id) => ({
-        integration: { id },
-        settings: buildSettings(platformId, id),
-        value: [{ content: caption, delay: 0, image: uploadedMedia }],
-      }))
-    );
-
-    try {
-      setIsPublishing(true);
-      await createPost({ type, shortLink: false, date, tags: [], posts });
-      toast.success(scheduleMode === "schedule" ? "Post scheduled!" : "Post published!");
-      setCaption("");
-      setAiCaption("");
-      setIdea("");
-      setUploadedMedia([]);
-      setSelectedAccounts({});
-      setScheduleMode("now");
-      setScheduledAt("");
-      setMediaKey(k => k + 1);
-      draft.clearDraft();
-    } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : "Failed to publish. Please try again.");
-    } finally {
-      setIsPublishing(false);
-    }
-  };
+  const handleUseCaption = () => { handleCaptionChange(aiCaption); toast.success("Caption applied!"); };
 
   return (
     <div className="p-4 lg:p-6 min-h-full" style={{ background: "#12121a" }}>
@@ -160,22 +96,36 @@ const AIPostWriter = () => {
           </div>
 
           <div className="p-5 flex flex-col gap-5">
-            <div className="rounded-lg p-4" style={{ background: "#232330", border: "1px solid rgba(255,255,255,0.07)" }}>
+            <div
+              className="rounded-lg p-4 transition-colors"
+              style={{
+                background: "#232330",
+                border: validationErrors.caption ? "1px solid #EF4444" : "1px solid rgba(255,255,255,0.07)",
+              }}
+            >
               <textarea
                 placeholder="What do you want to share today? Write your caption here..."
                 value={caption}
-                onChange={e => setCaption(e.target.value)}
+                onChange={e => handleCaptionChange(e.target.value)}
                 rows={5}
+                maxLength={MAX_CAPTION_LENGTH}
                 className="w-full bg-transparent outline-none resize-none placeholder:text-[#5A5870]"
                 style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "#f0eef8", lineHeight: 1.7 }}
               />
             </div>
+            {validationErrors.caption && (
+              <p className="text-[12px]" style={{ color: "#F87171", fontFamily: "var(--font-sans)" }}>
+                {validationErrors.caption}
+              </p>
+            )}
 
             <div className="flex items-center justify-between">
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#6B6880" }}>{caption.length} / 2,200</span>
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: isCaptionLimitReached ? "#F59E0B" : "#6B6880" }}>
+                {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
+              </span>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => { setCaption(""); setAiCaption(""); setIdea(""); setUploadedMedia([]); setMediaKey(k => k + 1); draft.clearDraft(); }}
+                  onClick={() => { clearForm(); setAiCaption(""); setIdea(""); draft.clearDraft(); }}
                   className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-white/5"
                   style={{ fontFamily: "var(--font-sans)", color: "#8A88A0", border: "1px solid rgba(255,255,255,0.07)" }}>
                   Clear
@@ -187,6 +137,11 @@ const AIPostWriter = () => {
                 </button>
               </div>
             </div>
+            {isCaptionLimitReached && !validationErrors.caption && (
+              <p className="text-[12px] -mt-3" style={{ color: "#F59E0B", fontFamily: "var(--font-sans)" }}>
+                Maximum 2200 characters reached.
+              </p>
+            )}
 
             <PostComposer
               platforms={platforms}
@@ -195,7 +150,7 @@ const AIPostWriter = () => {
               scheduleMode={scheduleMode}
               onScheduleModeChange={setScheduleMode}
               onScheduledAtChange={setScheduledAt}
-              onMediaChange={setUploadedMedia}
+              onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               isPublishing={isPublishing}
@@ -278,9 +233,8 @@ const AIPostWriter = () => {
           <PostPreview caption={caption} firstUsername={firstUsername} extraCount={extraCount} uploadedMedia={uploadedMedia} />
         </div>
       </div>
-
     </div>
   );
 };
 
-export default withPageTitle("AI Post Writer", AIPostWriter);
+export default withPageTitle("AI Post Writer", AIPostWriter, "Generate posts with AI assistance");
