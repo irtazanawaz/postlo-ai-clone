@@ -161,4 +161,4 @@ const AIVideoGenerator = () => {
   );
 };
 
-export default withPageTitle("AI Video Generator", AIVideoGenerator);
+export default withPageTitle("AI Video Generator", AIVideoGenerator, "Turn prompts into short-form videos");

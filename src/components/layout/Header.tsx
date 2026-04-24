@@ -6,15 +6,10 @@ import { useSidebarStore } from "@/lib/stores/sidebarStore";
 import { useHeaderStore } from "@/lib/stores/headerStore";
 import NotificationDropdown from "./NotificationDropdown";
 
-function getFormattedDate() {
-  return new Date().toLocaleDateString("en-US", {
-    weekday: "long", month: "long", day: "numeric", year: "numeric",
-  });
-}
-
 export default function Header() {
   const toggle   = useSidebarStore((s) => s.toggle);
   const pageName = useHeaderStore((s) => s.title);
+  const subtitle = useHeaderStore((s) => s.subtitle);
   const onBack   = useHeaderStore((s) => s.onBack);
 
   return (
@@ -40,9 +35,11 @@ export default function Header() {
             <h1 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: 18, color: "#F0EEF8", lineHeight: 1.2 }}>
               {pageName}
             </h1>
-            <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#6b6880", lineHeight: 1.3 }}>
-              {getFormattedDate()}
-            </p>
+            {subtitle && (
+              <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#6b6880", lineHeight: 1.3 }}>
+                {subtitle}
+              </p>
+            )}
           </div>
         )}
       </div>

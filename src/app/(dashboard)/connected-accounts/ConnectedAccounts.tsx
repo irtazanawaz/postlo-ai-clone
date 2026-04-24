@@ -91,4 +91,4 @@ const ConnectedAccounts = () => {
   );
 };
 
-export default withPageTitle("Connected Accounts", ConnectedAccounts);
+export default withPageTitle("Connected Accounts", ConnectedAccounts, "Manage platform connections");

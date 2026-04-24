@@ -50,4 +50,4 @@ const Settings = () => {
   );
 };
 
-export default withPageTitle("Settings", Settings);
+export default withPageTitle("Settings", Settings, "Manage your account preferences");

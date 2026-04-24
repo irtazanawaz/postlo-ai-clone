@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Plus, X, Loader } from "lucide-react";
 import toast from "react-hot-toast";
 import { uploadMedia } from "@/services/media";
+import { ApiError } from "@/lib/api";
 import type { MediaItem } from "@/types/media";
 
 interface FileEntry {
@@ -21,6 +22,9 @@ export interface MediaUploaderProps {
   onUploadStateChange?: (isUploading: boolean) => void;
   initialMedia?: MediaItem[];
 }
+const VIDEO_URL_RE    = /\.(mp4|mov|webm)(\?|$)/i;
+const ALLOWED_EXT_RE  = /\.(jpe?g|png|gif|webp|bmp|mp4|mov|webm)$/i;
+const ALLOWED_FORMATS = "JPG, JPEG, PNG, GIF, WebP, MP4, MOV, WebM";
 
 const AI_MEDIA_ITEMS = [
   { type: "image" as const, route: "/ai-image-studio",    src: "/icons/🖼️.png", alt: "Image" },
@@ -67,6 +71,12 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
     if (!selected.length) return;
     e.target.value = "";
 
+    const invalid = selected.filter(f => !ALLOWED_EXT_RE.test(f.name));
+    if (invalid.length > 0) {
+      toast.error(`Unsupported file type: "${invalid[0].name}". Allowed formats: ${ALLOWED_FORMATS}.`);
+      return;
+    }
+
     const newEntries: FileEntry[] = selected.map((file) => ({
       file,
       previewUrl: URL.createObjectURL(file),
@@ -83,9 +93,14 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
           updateEntry(entry.previewUrl, { progress });
         });
         updateEntry(entry.previewUrl, { status: "done", mediaItem, progress: 100 });
-      } catch {
+      } catch (err) {
         updateEntry(entry.previewUrl, { status: "error", progress: 0 });
-        toast.error(`Failed to upload "${entry.file.name}". Please remove it and try again.`);
+        const isExtensionError = err instanceof ApiError && /extension|file.*(type|format)/i.test(err.message);
+        toast.error(
+          isExtensionError
+            ? `"${entry.file.name}" has an unsupported format. Allowed: ${ALLOWED_FORMATS}.`
+            : `Failed to upload "${entry.file.name}". Please remove it and try again.`
+        );
       }
     }
   }
@@ -118,14 +133,16 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
         </div>
       ))}
 
-      {files.map(({ file, previewUrl, status, progress }, i) => (
+      {files.map(({ file, previewUrl, status, progress }, i) => {
+        const isVideo = file?.type?.startsWith("video/") || VIDEO_URL_RE.test(previewUrl);
+        return (
         <div key={previewUrl}
           className="relative shrink-0 rounded-[10px] overflow-hidden cursor-pointer"
           style={{ width: 60, height: 60, border: `1px solid ${status === "error" ? "rgba(220,50,50,0.5)" : "rgba(255,255,255,0.1)"}` }}
           onMouseEnter={() => setHoveredIndex(i)}
           onMouseLeave={() => setHoveredIndex(null)}>
-          {file?.type?.startsWith("video/") ? (
-            <video src={previewUrl} className="w-full h-full object-cover" muted />
+          {isVideo ? (
+            <video src={previewUrl} className="w-full h-full object-cover" muted preload="metadata" />
           ) : (
             <img src={previewUrl} alt={file?.name ?? ""} className="w-full h-full object-cover" />
           )}
@@ -156,7 +173,8 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
             </div>
           )}
         </div>
-      ))}
+        );
+      })}
 
       <input ref={fileInputRef} type="file" accept="image/*,video/*" multiple className="hidden"
         onChange={handleFileChange} />

@@ -1,15 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { useDraftPostStore } from "@/lib/stores/draftPostStore";
-import toast from "react-hot-toast";
-import PostComposer, { type ScheduleMode } from "@/components/dashboard/PostComposer";
+import { usePostForm } from "@/lib/hooks/usePostForm";
+import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
-import { createPost, ApiError, type MediaItem } from "@/lib/api";
-import { usePostPreview } from "@/lib/hooks/usePostPreview";
+import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 import Image from "next/image";
 
 interface CreatePostProps {
@@ -19,97 +18,29 @@ interface CreatePostProps {
 const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const router = useRouter();
   const draft = useDraftPostStore();
-  const [caption, setCaption] = useState(draft.caption || initialCaption);
-  const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
-  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>("now");
-  const [scheduledAt, setScheduledAt] = useState("");
-  const setPendingMedia = useMediaTransferStore((s) => s.setPendingMedia);
-  const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>(
-    () => draft.uploadedMedia.length > 0 ? draft.uploadedMedia : useMediaTransferStore.getState().pendingMedia
-  );
+  const setPendingMedia = useMediaTransferStore(s => s.setPendingMedia);
 
   useEffect(() => { setPendingMedia([]); }, [setPendingMedia]);
-  useEffect(() => { draft.setCaption(caption); }, [caption]);
-  useEffect(() => { draft.setUploadedMedia(uploadedMedia); }, [uploadedMedia]);
-  const [isMediaUploading, setIsMediaUploading] = useState(false);
-  const [isPublishing, setIsPublishing] = useState(false);
-  const [mediaKey, setMediaKey] = useState(0);
 
-  const { platforms, firstUsername, extraCount, boardByAccountId } = usePostPreview(selectedAccounts);
-
-  const toggleAccount = (platformId: string, accountId: string) => {
-    setSelectedAccounts(prev => {
-      const current = new Set(prev[platformId] ?? []);
-      current.has(accountId) ? current.delete(accountId) : current.add(accountId);
-      return { ...prev, [platformId]: current };
-    });
-  };
-
-  const buildSettings = (platformId: string, accountId: string) => {
-    const pid = platformId.toLowerCase();
-    if (pid.includes("youtube")) {
-      const firstLine = caption.replace(/<[^>]+>/g, "").split("\n").map(l => l.trim()).find(l => l.length > 0) ?? "";
-      const title = firstLine.slice(0, 100) || "My Video";
-      return { title, type: "public" as const };
-    }
-    if (pid.includes("pinterest")) {
-      return { post_type: "post" as const, who_can_reply_post: "everyone" as const, board: boardByAccountId.get(accountId) };
-    }
-    return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
-  };
-
-  const handlePublish = async () => {
-    const accountIds = Object.values(selectedAccounts).flatMap((s) => [...s]);
-    if (accountIds.length === 0) {
-      toast.error("Select at least one account to publish to.");
-      return;
-    }
-    if (!caption.trim()) {
-      toast.error("Write something before publishing.");
-      return;
-    }
-    if (scheduleMode === "schedule" && !scheduledAt) {
-      toast.error("Pick a date and time to schedule.");
-      return;
-    }
-    if (isMediaUploading) {
-      toast.error("Please wait for media to finish uploading.");
-      return;
-    }
-    const hasPinterest = Object.keys(selectedAccounts).some(pid => pid.toLowerCase().includes("pinterest"));
-    if (hasPinterest && uploadedMedia.length === 0) {
-      toast.error("Pinterest requires an image. Please upload one before publishing.");
-      return;
-    }
-
-    const type = scheduleMode === "schedule" ? "schedule" : "now";
-    const date = scheduleMode === "schedule" ? scheduledAt : new Date().toISOString();
-
-    const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountSet]) =>
-      [...accountSet].map((id) => ({
-        integration: { id },
-        settings: buildSettings(platformId, id),
-        value: [{ content: caption, delay: 0, image: uploadedMedia }],
-      }))
-    );
-
-    try {
-      setIsPublishing(true);
-      await createPost({ type, shortLink: false, date, tags: [], posts });
-      toast.success(scheduleMode === "schedule" ? "Post scheduled!" : "Post published!");
-      setCaption("");
-      setUploadedMedia([]);
-      setSelectedAccounts({});
-      setScheduleMode("now");
-      setScheduledAt("");
-      setMediaKey(k => k + 1);
-      draft.clearDraft();
-    } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : "Failed to publish. Please try again.");
-    } finally {
-      setIsPublishing(false);
-    }
-  };
+  const {
+    caption, selectedAccounts,
+    scheduleMode, setScheduleMode,
+    setScheduledAt,
+    uploadedMedia,
+    setIsMediaUploading,
+    isPublishing, mediaKey, validationErrors,
+    isCaptionLimitReached,
+    platforms, firstUsername, extraCount,
+    toggleAccount, handlePublish, handleCaptionChange, handleMediaChange, clearForm,
+  } = usePostForm({
+    initialCaption: draft.caption || initialCaption,
+    initialMedia: draft.uploadedMedia.length > 0 ? draft.uploadedMedia : useMediaTransferStore.getState().pendingMedia,
+    onSyncDraft: (c, m) => {
+      draft.setCaption(c);
+      draft.setUploadedMedia(m);
+    },
+    onSuccess: () => draft.clearDraft(),
+  });
 
   return (
     <div className="p-3 sm:p-4 lg:p-6 min-h-full" style={{ background: "#12121a" }}>
@@ -132,36 +63,53 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
                   <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>Describe your idea — AI writes the full caption</p>
                 </div>
               </div>
-              {/* <button onClick={() => router.push(`/ai-post-writer${caption.trim() ? `?prompt=${encodeURIComponent(caption.trim())}` : ""}`)} */}
-              <button onClick={() => router.push("/ai-post-writer")}
+              <button onClick={() => router.push(`/ai-post-writer${caption.trim() ? `?prompt=${encodeURIComponent(caption.trim())}` : ""}`)}
                 className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
                 style={{ background: "linear-gradient(106.06deg,#00D4C8 0%,#3B8BFF 100%)", fontFamily: "var(--font-sans)" }}>
                 <span style={{ color: "#0A0A0F", fontSize: 11, fontWeight: 700 }}>Generate →</span>
               </button>
             </div>
-            <div className="rounded-lg p-4" style={{ background: "#232330", border: "1px solid rgba(255,255,255,0.07)" }}>
+
+            <div
+              className="rounded-lg p-4 transition-colors"
+              style={{
+                background: "#232330",
+                border: validationErrors.caption ? "1px solid #EF4444" : "1px solid rgba(255,255,255,0.07)",
+              }}
+            >
               <textarea
                 value={caption}
-                onChange={e => setCaption(e.target.value)}
+                onChange={e => handleCaptionChange(e.target.value)}
                 rows={5}
+                maxLength={MAX_CAPTION_LENGTH}
                 placeholder="What do you want to share today? Write your caption here..."
                 className="w-full bg-transparent outline-none resize-none placeholder:text-[#5A5870]"
                 style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "#f0eef8", lineHeight: 1.7 }}
               />
             </div>
+            {validationErrors.caption && (
+              <p className="text-[12px]" style={{ color: "#F87171", fontFamily: "var(--font-sans)" }}>
+                {validationErrors.caption}
+              </p>
+            )}
 
             <div className="flex items-center justify-between">
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#6B6880" }}>
-                {caption.length} / 2,200
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: isCaptionLimitReached ? "#F59E0B" : "#6B6880" }}>
+                {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
               </span>
               <button
-                onClick={() => { setCaption(""); setUploadedMedia([]); setMediaKey(k => k + 1); draft.clearDraft(); }}
+                onClick={() => { clearForm(); draft.clearDraft(); }}
                 className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-white/5"
                 style={{ fontFamily: "var(--font-sans)", color: "#8A88A0", border: "1px solid rgba(255,255,255,0.07)" }}
               >
                 Clear
               </button>
             </div>
+            {isCaptionLimitReached && !validationErrors.caption && (
+              <p className="text-[12px] -mt-3" style={{ color: "#F59E0B", fontFamily: "var(--font-sans)" }}>
+                Maximum 2200 characters reached.
+              </p>
+            )}
 
             <PostComposer
               platforms={platforms}
@@ -170,7 +118,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
               scheduleMode={scheduleMode}
               onScheduleModeChange={setScheduleMode}
               onScheduledAtChange={setScheduledAt}
-              onMediaChange={setUploadedMedia}
+              onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               isPublishing={isPublishing}
@@ -179,6 +127,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
             />
           </div>
         </div>
+
         <div className="flex flex-col gap-4">
           <PostPreview
             caption={caption}
@@ -187,11 +136,9 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
             uploadedMedia={uploadedMedia}
           />
         </div>
-
       </div>
-
     </div>
   );
 };
 
-export default withPageTitle("Create Post", CreatePost);
+export default withPageTitle("Create Post", CreatePost, "Write & generate your post");

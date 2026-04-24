@@ -160,4 +160,4 @@ const AIImageStudio = () => {
   );
 };
 
-export default withPageTitle("AI Image Studio", AIImageStudio);
+export default withPageTitle("AI Image Studio", AIImageStudio, "Generate images with DALL·E 3");
