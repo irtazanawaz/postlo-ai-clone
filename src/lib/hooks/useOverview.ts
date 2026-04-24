@@ -83,6 +83,7 @@ const toPlatform = (providerIdentifier: string): PlatformKey | null => {
   if (p.includes("linkedin")) return "li";
   if (p.includes("facebook")) return "fb";
   if (p.includes("youtube")) return "yt";
+  if (p.includes("pinterest")) return "pt";
   return null;
 };
 

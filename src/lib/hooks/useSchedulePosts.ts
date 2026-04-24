@@ -77,10 +77,13 @@ function apiPostToCalendar(post: ApiPost): ScheduledPost {
   const meta = PLATFORM_META[post.integration.providerIdentifier];
   const hex = meta?.color ?? "#7B2FFF";
   const stateOverride = STATE_COLORS[post.state];
+  const content = stripHtml(post.content);
+  const label = meta?.label ?? post.integration.name;
   return {
     id: post.id,
     date: toLocalDateStr(post.publishDate),
-    label: meta?.label ?? post.integration.name,
+    label,
+    title: `${label} — ${content.slice(0, 55) || "No content"}`,
     type: STATE_TO_TYPE[post.state] ?? "scheduled",
     color: stateOverride?.color ?? hexToRgba(hex, 0.25),
     dot:   stateOverride?.dot   ?? hex,
