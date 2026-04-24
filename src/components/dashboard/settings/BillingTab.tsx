@@ -34,21 +34,23 @@ const btnGhost: React.CSSProperties = {
 };
 
 
-function CurrentPlanPanel() {
+const CurrentPlanPanel = () => {
   const plan = PLAN_META[CURRENT_PLAN];
   const price = PRICING_PLANS[CURRENT_PLAN].m;
 
   return (
-    <div className="overflow-hidden flex flex-col" style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 6 }}>
+    <div
+      className="overflow-hidden flex flex-col"
+      style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 6 }}
+    >
 
-      <div className="px-6 py-5">
+      <div className="px-6 pt-5 pb-10">
         <p style={{ fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 500, lineHeight: "24px", color: "#CFD3EC" }}>
           Current Plan
         </p>
       </div>
 
-      <div className="px-6 grid grid-cols-1 sm:grid-cols-2 gap-5 flex-1">
-
+      <div className="px-6 pb-5 flex flex-col gap-5">
         <div className="flex flex-col gap-3">
           <div>
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, color: "#CFD3EC" }}>
@@ -59,7 +61,7 @@ function CurrentPlanPanel() {
             </p>
           </div>
 
-          <div style={{ paddingBottom: 10 }}>
+          <div>
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 15, color: "#CFD3EC" }}>Active until Dec 09, 2026</p>
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 15, color: "#CFD3EC", marginTop: 3 }}>
               We will send you a notification upon Subscription expiration
@@ -80,16 +82,16 @@ function CurrentPlanPanel() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5 py-8">
           <div className="rounded-md px-3.5 py-2.5 text-[#FF9F43]" style={{ background: "#FF9F4329" }}>
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 15, paddingBottom: 3 }}>We need your attention!</p>
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 15 }}>Your plan requires update</p>
           </div>
 
-            <div className="text-[#CFD3EC]">
-            <div className="flex items-center justify-between mb-2">
+          <div className="text-[#CFD3EC]">
+            <div className="flex items-center justify-between mb-3">
               <p style={{ fontFamily: "var(--font-sans)", fontSize: 15 }}>Days</p>
-              <p style={{ fontFamily: "var(--font-sans)", fontSize: 15}}>24 of 30 Days</p>
+              <p style={{ fontFamily: "var(--font-sans)", fontSize: 15 }}>24 of 30 Days</p>
             </div>
             <div className="h-1.5 overflow-hidden" style={{ background: "rgba(255,255,255,0.08)", borderRadius: 30 }}>
               <div className="h-full" style={{ width: "80%", background: "#7367F0", boxShadow: "0px 2px 4px rgba(15,20,34,0.4)", borderRadius: 30 }} />
@@ -99,22 +101,22 @@ function CurrentPlanPanel() {
             </p>
           </div>
         </div>
-      </div>
 
-      <div className="px-6 pb-5 flex items-center gap-3">
+        <div className="flex items-center gap-3 pt-1">
         <button className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90" style={btnPrimary}>
           Save Changes
         </button>
         <button className="flex items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80" style={btnGhost}>
           Cancel
         </button>
+        </div>
       </div>
     </div>
   );
 }
 
 
-function PaymentMethodsPanel() {
+const PaymentMethodsPanel = () => {
   const [method, setMethod] = useState<"card" | "paypal">("card");
   const [cardForm, setCardForm] = useState({ number: "", name: "", exp: "", cvv: "" });
   const [saveCard, setSaveCard] = useState(false);
@@ -123,41 +125,17 @@ function PaymentMethodsPanel() {
     setCardForm(prev => ({ ...prev, [k]: v }));
 
   return (
-    <div className="overflow-hidden" style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 6 }}>
+    <div
+      className="overflow-hidden border border-[#FFFFFF0F]"
+      style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 12 }}
+    >
 
       <div className="px-6 py-5">
         <p style={{ fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 500, lineHeight: "24px", color: "#CFD3EC" }}>
           Payment Methods
         </p>
       </div>
-      <div className="px-6 pb-5 grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <div className="flex flex-col gap-5">
-          <div className="flex items-center gap-5">
-            <RadioOption label="Credit/Debit/ATM Card" value="card" checked={method === "card"} onChange={v => setMethod(v as "card" | "paypal")} />
-            <RadioOption label="PayPal account" value="paypal" checked={method === "paypal"} onChange={v => setMethod(v as "card" | "paypal")} />
-          </div>
-
-          <>
-            <CommonInput label="Card Number" value={cardForm.number} onChange={set("number")} placeholder="7563 4592 4863 9328" />
-            <div className="grid grid-cols-3 gap-3">
-              <CommonInput label="Name" value={cardForm.name} onChange={set("name")} placeholder="Name" />
-              <CommonInput label="EXP. Date" value={cardForm.exp} onChange={set("exp")} placeholder="MM/YY" />
-              <CommonInput label="CVV" value={cardForm.cvv} onChange={set("cvv")} placeholder="455" />
-            </div>
-            <Toggle checked={saveCard} onChange={setSaveCard} label="Save card for future billing?" />
-          </>
-
-          <div className="flex items-center gap-3">
-            <button className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90" style={btnPrimary}>
-              Save Changes
-            </button>
-            <button className="flex items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80" style={btnGhost}>
-              Cancel
-            </button>
-          </div>
-        </div>
-
+      <div className="px-6 pb-5 grid grid-cols-1 gap-6">
         <div>
           <p style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 500, color: "#CFD3EC", marginBottom: 12 }}>
             My Card
@@ -176,6 +154,32 @@ function PaymentMethodsPanel() {
           </div>
         </div>
       </div>
+      <div className="px-6 pb-5 flex flex-col gap-5">
+        <div className="flex items-center gap-5">
+          <RadioOption label="Credit/Debit/ATM Card" value="card" checked={method === "card"} onChange={v => setMethod(v as "card" | "paypal")} />
+          <RadioOption label="PayPal account" value="paypal" checked={method === "paypal"} onChange={v => setMethod(v as "card" | "paypal")} />
+        </div>
+
+        <>
+          <CommonInput label="Card Number" value={cardForm.number} onChange={set("number")} placeholder="7563 4592 4863 9328" />
+          <div className="grid grid-cols-3 gap-3">
+            <CommonInput label="Name" value={cardForm.name} onChange={set("name")} placeholder="Name" />
+            <CommonInput label="EXP. Date" value={cardForm.exp} onChange={set("exp")} placeholder="MM/YY" />
+            <CommonInput label="CVV" value={cardForm.cvv} onChange={set("cvv")} placeholder="455" />
+          </div>
+          <Toggle checked={saveCard} onChange={setSaveCard} label="Save card for future billing?" />
+        </>
+
+        <div className="flex items-center gap-3 pt-3">
+          <button className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90" style={btnPrimary}>
+            Save Changes
+          </button>
+          <button className="flex items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80" style={btnGhost}>
+            Cancel
+          </button>
+        </div>
+      </div>
+
     </div>
   );
 }
@@ -186,7 +190,7 @@ export default function BillingTab() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
         <CurrentPlanPanel />
         <PaymentMethodsPanel />
       </div>
