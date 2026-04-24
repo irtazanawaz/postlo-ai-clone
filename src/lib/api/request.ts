@@ -27,8 +27,18 @@ export class ApiError<TData = unknown> extends Error {
 }
 
 function pickErrorMessage(data: unknown): string | undefined {
+  if (typeof data === "string" && data.trim()) return data.trim();
   if (!data || typeof data !== "object") return undefined;
   const d = data as Record<string, unknown>;
+
+  if (Array.isArray(d.message)) {
+    const messages = d.message
+      .filter((entry): entry is string => typeof entry === "string" && entry.trim().length > 0)
+      .map(entry => entry.trim());
+
+    if (messages.length > 0) return messages.join(" ");
+  }
+
   if (typeof d.message === "string" && d.message.trim()) return d.message.trim();
   if (typeof d.error   === "string" && d.error.trim())   return d.error.trim();
   return undefined;

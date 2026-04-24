@@ -1,4 +1,4 @@
-export type PlatformKey = "ig" | "tk" | "tw" | "li" | "fb" | "yt";
+export type PlatformKey = "ig" | "tk" | "tw" | "li" | "fb" | "yt" | "pt";
 
 export interface OverviewResponse {
   postsThisMonth: { count: number; percentFromLastMonth: number } | null;

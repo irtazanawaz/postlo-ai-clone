@@ -1,7 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaInstagram, FaLinkedin, FaTwitter, FaFacebook } from "react-icons/fa";
 import type { PostType } from "./ScheduleCalendar";
 
 export type { PostType };
@@ -30,16 +30,16 @@ const PLATFORM_ICON: Record<string, string | React.ElementType> = {
   ai:          "/icons/✨.png",
   "ai-video":  "/icons/🎬.png",
   instagram:   FaInstagram,
-  "a-vedio":   "/icons/🎬.png",
   youtube:     "/icons/🎬.png",
   linkedin:    FaLinkedin,
-  twitter:     "/icons/✍️.png",
+  twitter:     FaTwitter,
+  facebook:    FaFacebook,
   pinterest:   "/icons/🎨.png",
   brand:       "/icons/🏷️.png",
 };
 
 
-function UpcomingItem({ item }: { item: UpcomingPost }) {
+const UpcomingItem = ({ item }: { item: UpcomingPost }) => {
   const icon  = PLATFORM_ICON[item.platform] ?? "/icons/✨.png";
   const badge = BADGE_CFG[item.type];
   const Icon  = typeof icon !== "string" ? (icon as React.ElementType) : null;
