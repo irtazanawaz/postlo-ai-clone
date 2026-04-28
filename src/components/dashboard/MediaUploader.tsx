@@ -23,6 +23,7 @@ export interface MediaUploaderProps {
   initialMedia?: MediaItem[];
 }
 
+const MAX_MEDIA = 8;
 const MAX_VISIBLE = 5;
 const VIDEO_URL_RE = /\.(mp4|mov|webm)(\?|$)/i;
 const ALLOWED_EXT_RE = /\.(jpe?g|png|gif|webp|bmp|mp4|mov|webm)$/i;
@@ -92,6 +93,11 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
     const selected = Array.from(e.target.files ?? []);
     if (!selected.length) return;
     e.target.value = "";
+    const currentCount = filesRef.current.length;
+    if (currentCount >= MAX_MEDIA) {
+      toast.error(`You can upload a maximum of ${MAX_MEDIA} media files.`);
+      return;
+    }
 
     const invalid = selected.filter(f => !ALLOWED_EXT_RE.test(f.name));
     if (invalid.length > 0) {
@@ -99,7 +105,13 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
       return;
     }
 
-    const newEntries: FileEntry[] = selected.map(file => ({
+    const remaining = MAX_MEDIA - currentCount;
+    const accepted = selected.slice(0, remaining);
+    if (accepted.length < selected.length) {
+      toast.error(`Only ${remaining} more file${remaining === 1 ? "" : "s"} can be added (max ${MAX_MEDIA}).`);
+    }
+
+    const newEntries: FileEntry[] = accepted.map(file => ({
       file,
       previewUrl: URL.createObjectURL(file),
       status: "uploading" as const,
@@ -244,6 +256,7 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
       >
         <Plus size={18} />
       </button>
+
 
     </div>
   );
