@@ -42,7 +42,9 @@ function formatUpcomingDate(iso: string): string {
   const diffDays = Math.round((targetStart.getTime() - todayStart.getTime()) / 86400000);
 
   const h = d.getHours();
-  const timeStr = h === 0 ? "12AM" : h < 12 ? `${h}AM` : h === 12 ? "12PM" : `${h - 12}PM`;
+  const m = d.getMinutes();
+  const minStr = m > 0 ? `:${String(m).padStart(2, "0")}` : "";
+  const timeStr = h === 0 ? `12${minStr}AM` : h < 12 ? `${h}${minStr}AM` : h === 12 ? `12${minStr}PM` : `${h - 12}${minStr}PM`;
 
   if (diffDays === 0) return `Today ${timeStr}`;
   if (diffDays === 1) return `Tomorrow ${timeStr}`;
