@@ -1,16 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
+import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, X } from "lucide-react";
 import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
+import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
 import { generateAICaption, type PostFormat, type PostTone } from "@/lib/api";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
+import Image from "next/image";
 
 const TONES: { label: string; value: PostTone }[] = [
   { label: "Excited", value: "excited" },
@@ -35,6 +38,21 @@ const AIPostWriter = () => {
   const [format, setFormat]           = useState<PostFormat>(draft.format);
   const [aiCaption, setAiCaption]     = useState(draft.aiCaption);
   const [generating, setGenerating]   = useState(false);
+  const [contextImages, setContextImages] = useState<typeof draft.uploadedMedia>([]);
+  const [hoveredImageIndex, setHoveredImageIndex] = useState<number | null>(null);
+  const captionRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const transferred = useMediaTransferStore.getState().consumePendingMedia();
+    if (transferred.length > 0) {
+      setContextImages(transferred);
+    }
+  }, []);
+
+  const removeContextImage = (index: number) => {
+    setContextImages(prev => prev.filter((_, i) => i !== index));
+  };
+
 
   const {
     caption, uploadedMedia, selectedAccounts,
@@ -104,6 +122,7 @@ const AIPostWriter = () => {
               }}
             >
               <textarea
+                ref={captionRef}
                 placeholder="What do you want to share today? Write your caption here..."
                 value={caption}
                 onChange={e => handleCaptionChange(e.target.value)}
@@ -120,9 +139,12 @@ const AIPostWriter = () => {
             )}
 
             <div className="flex items-center justify-between">
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: isCaptionLimitReached ? "#F59E0B" : "#6B6880" }}>
-                {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
-              </span>
+              <div className="flex items-center gap-3">
+                <EmojiPickerButton textareaRef={captionRef} value={caption} onChange={handleCaptionChange} />
+                <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: isCaptionLimitReached ? "#F59E0B" : "#6B6880" }}>
+                  {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
+                </span>
+              </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => { clearForm(); setAiCaption(""); setIdea(""); draft.clearDraft(); }}
@@ -171,14 +193,50 @@ const AIPostWriter = () => {
             </div>
             <div className="px-4 flex flex-col gap-3">
               <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>Describe your content idea below</p>
-              <textarea
-                value={idea}
-                onChange={e => setIdea(e.target.value)}
-                rows={3}
-                placeholder="e.g. Launching my personal finance course for Gen Z — excited, relatable, with a CTA"
-                className="w-full outline-none resize-none rounded-[10px] px-3 py-2.5"
-                style={{ background: "#252538", border: "1px solid #FFFFFF0F", fontFamily: "var(--font-sans)", fontSize: 12, color: "#F0EEF8", lineHeight: 1.6 }}
-              />
+              
+              <div className="w-full rounded-[10px] px-3 py-2.5 flex flex-col gap-2.5" style={{ background: "#252538", border: "1px solid #FFFFFF0F" }}>
+                <textarea
+                  value={idea}
+                  onChange={e => setIdea(e.target.value)}
+                  rows={3}
+                  placeholder={contextImages.length > 0 && contextImages.some(img => img.thumbnail || img.path)
+                    ? "Ask AI about these images or describe your content idea..." 
+                    : "e.g. Launching my personal finance course for Gen Z — excited, relatable, with a CTA"}
+                  className="w-full outline-none resize-none bg-transparent placeholder:text-[#5A5870]"
+                  style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#F0EEF8", lineHeight: 1.6 }}
+                />
+                 {contextImages.length > 0 && contextImages.some(img => img.thumbnail || img.path) && (
+                  <div className="flex flex-wrap justify-start gap-2">
+                    {contextImages.filter(img => img.thumbnail || img.path).map((img, index) => (
+                      <div 
+                        key={img.id} 
+                        className="relative rounded-md overflow-hidden shrink-0" 
+                        style={{ width: 50, height: 50, border: "1px solid rgba(255,255,255,0.1)" }}
+                        onMouseEnter={() => setHoveredImageIndex(index)}
+                        onMouseLeave={() => setHoveredImageIndex(null)}
+                      >
+                        <Image
+                          src={img.thumbnail || img.path}
+                          alt={img.alt || 'Context image'}
+                          fill
+                          sizes="50px"
+                          className="object-cover"
+                          unoptimized
+                        />
+                        {hoveredImageIndex === index && (
+                          <button
+                            onClick={(e) => { e.stopPropagation(); removeContextImage(index); }}
+                            className="absolute z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-5 rounded-full flex items-center justify-center cursor-pointer"
+                            style={{ background: "rgba(220,50,50,0.9)" }}
+                          >
+                           <X size={14} color="white" />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
               <div className="flex flex-wrap gap-1.5">
                 {TONES.map(t => (
                   <button key={t.value} onClick={() => setTone(t.value)}

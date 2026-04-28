@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
+import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 import Image from "next/image";
@@ -19,6 +20,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const router = useRouter();
   const draft = useDraftPostStore();
   const setPendingMedia = useMediaTransferStore(s => s.setPendingMedia);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => { setPendingMedia([]); }, [setPendingMedia]);
 
@@ -63,7 +65,11 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
                   <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>Describe your idea — AI writes the full caption</p>
                 </div>
               </div>
-              <button onClick={() => router.push(`/ai-post-writer${caption.trim() ? `?prompt=${encodeURIComponent(caption.trim())}` : ""}`)}
+              <button
+                onClick={() => {
+                  setPendingMedia(uploadedMedia.slice(0, 3));
+                  router.push(`/ai-post-writer${caption.trim() ? `?prompt=${encodeURIComponent(caption.trim())}` : ""}`);
+                }}
                 className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
                 style={{ background: "linear-gradient(106.06deg,#00D4C8 0%,#3B8BFF 100%)", fontFamily: "var(--font-sans)" }}>
                 <span style={{ color: "#0A0A0F", fontSize: 11, fontWeight: 700 }}>Generate →</span>
@@ -78,6 +84,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
               }}
             >
               <textarea
+                ref={textareaRef}
                 value={caption}
                 onChange={e => handleCaptionChange(e.target.value)}
                 rows={7}
@@ -94,9 +101,16 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
             )}
 
             <div className="flex items-center justify-between">
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: isCaptionLimitReached ? "#F59E0B" : "#6B6880" }}>
-                {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
-              </span>
+              <div className="flex items-center gap-3">
+                <EmojiPickerButton
+                  textareaRef={textareaRef}
+                  value={caption}
+                  onChange={handleCaptionChange}
+                />
+                <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: isCaptionLimitReached ? "#F59E0B" : "#6B6880" }}>
+                  {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
+                </span>
+              </div>
               <button
                 onClick={() => { clearForm(); draft.clearDraft(); }}
                 className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-white/5"
