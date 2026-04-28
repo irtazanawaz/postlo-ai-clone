@@ -29,7 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               style: {
                 background: "#1c1c28",
                 color: "#f0eef8",
-                padding: "0.75rem 1rem",
+                padding: "0.75rem",
                 marginTop: "-0.5rem",
                 border: "1px solid rgba(123,47,255,0.3)",
                 borderRadius: "0.75rem",

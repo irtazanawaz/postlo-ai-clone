@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import type { ScheduledPost } from "./ScheduleCalendar";
 
 interface Props {
@@ -12,8 +13,34 @@ interface Props {
   onPostClick?: (id: string) => void;
 }
 
+interface GroupedPosts {
+  platform: string;
+  color: string;
+  dot: string;
+  posts: ScheduledPost[];
+}
+
+function groupPostsByPlatform(posts: ScheduledPost[]): GroupedPosts[] {
+  const map = new Map<string, GroupedPosts>();
+  
+  for (const post of posts) {
+    if (!map.has(post.label)) {
+      map.set(post.label, {
+        platform: post.label,
+        color: post.color,
+        dot: post.dot,
+        posts: [],
+      });
+    }
+    map.get(post.label)!.posts.push(post);
+  }
+  
+  return Array.from(map.values());
+}
+
 export default function CalendarDayTooltip({ posts, anchor, onClose, onPostClick }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const [expandedPlatforms, setExpandedPlatforms] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     const onMouseDown = (e: MouseEvent) => {
@@ -28,6 +55,20 @@ export default function CalendarDayTooltip({ posts, anchor, onClose, onPostClick
     };
   }, [onClose]);
 
+  const togglePlatform = (platform: string) => {
+    setExpandedPlatforms(prev => {
+      const next = new Set(prev);
+      if (next.has(platform)) {
+        next.delete(platform);
+      } else {
+        next.add(platform);
+      }
+      return next;
+    });
+  };
+
+  const groupedPosts = groupPostsByPlatform(posts);
+
   const TOOLTIP_H = 240;
   const spaceBelow = window.innerHeight - anchor.bottom;
   const above = spaceBelow < TOOLTIP_H;
@@ -37,7 +78,7 @@ export default function CalendarDayTooltip({ posts, anchor, onClose, onPostClick
   return createPortal(
     <div
       ref={ref}
-      className="fixed rounded-xl min-w-[200px] max-w-[220px]"
+      className="fixed rounded-xl min-w-[200px] max-w-[200px]"
       style={{
         top,
         left,
@@ -56,22 +97,69 @@ export default function CalendarDayTooltip({ posts, anchor, onClose, onPostClick
         <Image src="/images/tooltip-icon.png" alt="" width={20} height={10} />
       </div>
 
-      <div className="p-2 flex flex-col gap-1.5 max-h-50 overflow-y-auto">
-        {posts.map(post => (
-          <div
-            key={post.id}
-            className="flex items-center gap-1.5 px-2 py-1 rounded-[6px]"
-            style={{ background: post.color }}
-            onClick={() => onPostClick?.(post.id)}
-          >
-            <span className="rounded-full shrink-0" style={{ width: 5, height: 5, background: post.dot }} />
-            <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: "#F0EEF8" }}>
-              {post.label}
-            </span>
-          </div>
-        ))}
+      <div className="p-2 flex flex-col gap-1.5 max-h-60 overflow-y-auto">
+        {groupedPosts.map(group => {
+          const isExpanded = expandedPlatforms.has(group.platform);
+          const hasMultiple = group.posts.length > 1;
+
+          return (
+            <div key={group.platform} className="flex flex-col gap-1">
+              {/* Platform Header */}
+              <div
+                className="flex items-center gap-1.5 px-2 py-1.5 rounded-[6px] cursor-pointer hover:brightness-110 transition-all"
+                style={{ background: group.color }}
+                onClick={() => {
+                  if (hasMultiple) {
+                    togglePlatform(group.platform);
+                  } else {
+                    onPostClick?.(group.posts[0].id);
+                  }
+                }}
+              >
+                <span className="rounded-full shrink-0" style={{ width: 5, height: 5, background: group.dot }} />
+                <span className="flex-1" style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: "#F0EEF8" }}>
+                  {group.platform}
+                </span>
+                {hasMultiple && (
+                  <>
+                    <span style={{ fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 600, color: "#F0EEF8", opacity: 0.7 }}>
+                      {group.posts.length}
+                    </span>
+                    {isExpanded ? (
+                      <ChevronDown size={14} style={{ color: "#F0EEF8" }} />
+                    ) : (
+                      <ChevronRight size={14} style={{ color: "#F0EEF8" }} />
+                    )}
+                  </>
+                )}
+              </div>
+
+              {/* Expanded Posts */}
+              {isExpanded && hasMultiple && (
+                <div className="flex flex-col gap-1">
+                  {group.posts.map((post, index) => (
+                    <div
+                      key={post.id}
+                      className="flex items-center gap-1.5 px-2 py-1 rounded-[6px] cursor-pointer hover:brightness-110 transition-all"
+                      style={{ background: "rgba(255,255,255,0.05)" }}
+                      onClick={() => onPostClick?.(post.id)}
+                    >
+                      <span className="rounded-full shrink-0" style={{ width: 4, height: 4, background: group.dot }} />
+                      <span className="truncate capitalize " style={{ fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 500, color: "#B8B6C8" }}>
+                        {(post.title.startsWith(`${group.platform} — `)
+                          ? post.title.slice(group.platform.length + 3)
+                          : post.title) || `Post ${index + 1}`}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>,
     document.body
   );
 }
+
