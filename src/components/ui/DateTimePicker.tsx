@@ -80,8 +80,8 @@ export default function DateTimePicker({ onChange }: DateTimePickerProps) {
           weekdays: "flex mb-2",
           weekday: "flex-1 text-center text-[11px] font-semibold py-1",
           week: "flex",
-          day: "flex-1 flex items-center justify-center py-0.5",
-          day_button: "size-9 min-w-9 min-h-9 flex items-center justify-center rounded-full text-[13px] font-medium cursor-pointer transition-all duration-150 hover:bg-white/8",
+          day: "flex-1 flex items-center justify-center px-1 py-0.5",
+          day_button: "size-[1.875rem] min-w-[1.875rem] min-h-[1.875rem] flex items-center justify-center rounded-full text-[13px] font-medium cursor-pointer transition-all duration-150 hover:bg-white/8",
           selected: "rdp-selected",
           today: "rdp-today",
           disabled: "rdp-disabled",
@@ -91,13 +91,13 @@ export default function DateTimePicker({ onChange }: DateTimePickerProps) {
           root: { fontFamily: "var(--font-sans)", color: "#f0eef8" },
           caption_label: { color: "#f0eef8" },
           weekday: { color: "#8A88A0" },
-          day_button: { minHeight: "2.25rem", minWidth: "2.25rem" },
+          day_button: { minHeight: "1.875rem", minWidth: "1.875rem" },
         }}
       />
       <style>{`
         .rdp-month { width: 85vw !important; max-width: 100% !important; }
-        .rdp-selected button { background: #7B2FFF !important; color: #fff !important; box-shadow: 0 2px 16px rgba(123,47,255,0.45); width: 2.25rem !important; height: 2.25rem !important; min-width: 2.25rem !important; min-height: 2.25rem !important; border-radius: 9999px !important; padding: 0 !important; }
-        .rdp-today button { outline: 2px solid #7B2FFF; outline-offset: 2px; font-weight: 700; width: 2.25rem !important; height: 2.25rem !important; min-width: 2.25rem !important; min-height: 2.25rem !important; border-radius: 9999px !important; padding: 0 !important; }
+        .rdp-selected button { background: #7B2FFF !important; color: #fff !important; box-shadow: 0 2px 16px rgba(123,47,255,0.45); width: 1.875rem !important; height: 1.875rem !important; min-width: 1.875rem !important; min-height: 1.875rem !important; border-radius: 9999px !important; padding: 0 !important; }
+        .rdp-today button { outline: 2px solid #7B2FFF; outline-offset: 1px; font-weight: 700; width: 1.875rem !important; height: 1.875rem !important; min-width: 1.875rem !important; min-height: 1.875rem !important; border-radius: 9999px !important; padding: 0 !important; }
         .rdp-disabled button { opacity: 0.2; cursor: not-allowed; pointer-events: none; }
       `}</style>
 

@@ -26,14 +26,13 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
 
   const {
     caption, selectedAccounts,
-    scheduleMode, setScheduleMode,
-    setScheduledAt,
+    accountScheduleSettings,
     uploadedMedia,
     setIsMediaUploading,
     isPublishing, mediaKey, validationErrors,
     isCaptionLimitReached,
     platforms, firstUsername, extraCount,
-    toggleAccount, handlePublish, handleCaptionChange, handleMediaChange, clearForm,
+    toggleAccount, setAccountScheduleMode, setAccountScheduledAt, handlePublish, handleCaptionChange, handleMediaChange, clearForm,
   } = usePostForm({
     initialCaption: draft.caption || initialCaption,
     initialMedia: draft.uploadedMedia.length > 0 ? draft.uploadedMedia : useMediaTransferStore.getState().pendingMedia,
@@ -48,7 +47,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     <div className="p-3 sm:p-4 lg:p-6 min-h-full" style={{ background: "#12121a" }}>
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-4 items-start">
 
-        <div className="rounded-2xl border border-border overflow-hidden" style={{ background: "#1E1E2E" }}>
+        <div className="rounded-2xl border border-border overflow-visible" style={{ background: "#1E1E2E" }}>
           <div className="flex items-center justify-between px-4 sm:px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
             <span style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>
               Compose Post
@@ -67,7 +66,6 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
               </div>
               <button
                 onClick={() => {
-                  setPendingMedia(uploadedMedia.slice(0, 3));
                   router.push(`/ai-post-writer${caption.trim() ? `?prompt=${encodeURIComponent(caption.trim())}` : ""}`);
                 }}
                 className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
@@ -128,10 +126,10 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
             <PostComposer
               platforms={platforms}
               selectedAccounts={selectedAccounts}
+              accountScheduleSettings={accountScheduleSettings}
               onToggleAccount={toggleAccount}
-              scheduleMode={scheduleMode}
-              onScheduleModeChange={setScheduleMode}
-              onScheduledAtChange={setScheduledAt}
+              onAccountScheduleModeChange={setAccountScheduleMode}
+              onAccountScheduledAtChange={setAccountScheduledAt}
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
