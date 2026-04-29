@@ -41,7 +41,7 @@ export function deriveCardStatus(subAccounts: SubAccount[]): AccountStatus {
 }
 
 export const PLATFORM_META: Record<string, PlatformMeta> = {
-  x:                      { Icon: FaXTwitter,  color: "#E7E9EA", label: "X / Twitter"    },
+  x:                      { Icon: FaXTwitter,  color: "#aa31a2", label: "X / Twitter"    },
   linkedin:               { Icon: FaLinkedin,  color: "#0A66C2", label: "LinkedIn"        },
   "linkedin-page":        { Icon: FaLinkedin,  color: "#0A66C2", label: "LinkedIn Page"   },
   reddit:                 { Icon: FaReddit,    color: "#FF4500", label: "Reddit"          },

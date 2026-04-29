@@ -1,9 +1,21 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import toast from "react-hot-toast";
 import { usePostPreview } from "./usePostPreview";
-import { createPost, ApiError, type MediaItem } from "@/lib/api";
+import {
+  createPost,
+  ApiError,
+  type CreatePostPayload,
+  type MediaItem,
+  type PostItem,
+  type PostSettings,
+} from "@/lib/api";
 import { validatePublishPost, MAX_CAPTION_LENGTH, type ValidationErrors } from "@/lib/validation/publishPost";
-import type { ScheduleMode } from "@/components/dashboard/PostComposer";
+import {
+  EMPTY_ACCOUNT_SCHEDULE,
+  getDefaultScheduledAt,
+  type AccountScheduleSettings,
+  type ScheduleMode,
+} from "@/types/publish";
 
 interface UsePostFormOptions {
   initialCaption?: string;
@@ -12,28 +24,72 @@ interface UsePostFormOptions {
   onSuccess?: () => void;
 }
 
+type PostTimingType = "now" | "schedule";
+
+interface PreparedPost {
+  type: PostTimingType;
+  date: string;
+  post: PostItem;
+}
+
+function buildPostValue(caption: string, uploadedMedia: MediaItem[]) {
+  return [{ content: caption, image: uploadedMedia }];
+}
+
+function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: string): CreatePostPayload[] {
+  const payloads: CreatePostPayload[] = [];
+
+  const nowPosts = preparedPosts.filter(({ type }) => type === "now");
+  if (nowPosts.length > 0) {
+    payloads.push({
+      type: "now",
+      shortLink: false,
+      date: publishNowDate,
+      tags: [],
+      posts: nowPosts.map(({ post }) => post),
+    });
+  }
+
+  const scheduledByDate = new Map<string, PostItem[]>();
+  for (const { date, post } of preparedPosts.filter(({ type }) => type === "schedule")) {
+    const group = scheduledByDate.get(date) ?? [];
+    group.push(post);
+    scheduledByDate.set(date, group);
+  }
+
+  for (const [date, posts] of scheduledByDate) {
+    payloads.push({
+      type: "schedule",
+      shortLink: false,
+      date,
+      tags: [],
+      posts,
+    });
+  }
+
+  return payloads;
+}
+
 export function usePostForm({
   initialCaption = "",
   initialMedia = [],
   onSyncDraft,
   onSuccess,
 }: UsePostFormOptions = {}) {
-  const [caption, setCaption]                   = useState(initialCaption);
+  const [caption, setCaption] = useState(initialCaption);
   const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
-  const [scheduleMode, setScheduleMode]         = useState<ScheduleMode>("now");
-  const [scheduledAt, setScheduledAt]           = useState("");
-  const [uploadedMedia, setUploadedMedia]       = useState<MediaItem[]>(initialMedia);
+  const [accountScheduleSettings, setAccountScheduleSettings] = useState<AccountScheduleSettings>({});
+  const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>(initialMedia);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
-  const [isPublishing, setIsPublishing]         = useState(false);
-  const [mediaKey, setMediaKey]                 = useState(0);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [mediaKey, setMediaKey] = useState(0);
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
 
   const hasVisibleValidationErrors = Boolean(validationErrors.caption || validationErrors.media);
-  const isCaptionLimitReached      = caption.length >= MAX_CAPTION_LENGTH;
+  const isCaptionLimitReached = caption.length >= MAX_CAPTION_LENGTH;
 
   const { platforms, firstUsername, extraCount, boardByAccountId } = usePostPreview(selectedAccounts);
 
-  // Stable ref so the sync callback never causes the effect to re-run
   const syncDraftRef = useRef(onSyncDraft);
   syncDraftRef.current = onSyncDraft;
 
@@ -41,74 +97,184 @@ export function usePostForm({
     syncDraftRef.current?.(caption, uploadedMedia);
   }, [caption, uploadedMedia]);
 
-  // Live re-validation — only runs after the first failed submit
   useEffect(() => {
     if (!hasVisibleValidationErrors) return;
-    const result = validatePublishPost({ caption, uploadedMedia, selectedAccounts, scheduleMode, scheduledAt, isMediaUploading });
+
+    const result = validatePublishPost({
+      caption,
+      uploadedMedia,
+      selectedAccounts,
+      accountScheduleSettings,
+      isMediaUploading,
+    });
+
     setValidationErrors(result.ok ? {} : result.errors ?? {});
-  }, [caption, uploadedMedia, selectedAccounts, scheduleMode, scheduledAt, isMediaUploading, hasVisibleValidationErrors]);
+  }, [
+    caption,
+    uploadedMedia,
+    selectedAccounts,
+    accountScheduleSettings,
+    isMediaUploading,
+    hasVisibleValidationErrors,
+  ]);
 
   const toggleAccount = useCallback((platformId: string, accountId: string) => {
-    setSelectedAccounts(prev => {
+    setAccountScheduleSettings((prev) => (
+      prev[accountId]
+        ? prev
+        : { ...prev, [accountId]: EMPTY_ACCOUNT_SCHEDULE }
+    ));
+
+    setSelectedAccounts((prev) => {
       const current = new Set(prev[platformId] ?? []);
       current.has(accountId) ? current.delete(accountId) : current.add(accountId);
+
       if (current.size === 0) {
         const { [platformId]: _removed, ...rest } = prev;
         return rest;
       }
+
       return { ...prev, [platformId]: current };
     });
   }, []);
 
-  const buildSettings = (platformId: string, accountId: string) => {
-    const pid = platformId.toLowerCase();
-    if (pid.includes("youtube")) {
-      const firstLine = caption.replace(/<[^>]+>/g, "").split("\n").map(l => l.trim()).find(l => l.length > 0) ?? "";
-      return { title: firstLine.slice(0, 100) || "My Video", type: "public" as const };
+  const setAccountScheduleMode = useCallback((_platformId: string, accountId: string, mode: ScheduleMode) => {
+    setAccountScheduleSettings((prev) => {
+      const current = prev[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
+
+      if (mode === "schedule") {
+        return {
+          ...prev,
+          [accountId]: {
+            mode,
+            scheduledAt: current.scheduledAt || getDefaultScheduledAt(),
+          },
+        };
+      }
+
+      return {
+        ...prev,
+        [accountId]: {
+          mode: "now",
+          scheduledAt: "",
+        },
+      };
+    });
+  }, []);
+
+  const setAccountScheduledAt = useCallback((_platformId: string, accountId: string, value: string) => {
+    setAccountScheduleSettings((prev) => ({
+      ...prev,
+      [accountId]: {
+        mode: "schedule",
+        scheduledAt: value,
+      },
+    }));
+  }, []);
+
+  const buildSettings = (platformId: string, accountId: string): PostSettings => {
+    const platformKey = platformId.toLowerCase();
+    const settingsType = platformKey.split("-")[0];
+
+    if (platformKey.includes("youtube")) {
+      const firstLine = caption
+        .replace(/<[^>]+>/g, "")
+        .split("\n")
+        .map((line) => line.trim())
+        .find((line) => line.length > 0) ?? "";
+
+      return {
+        __type: settingsType,
+        title: firstLine.slice(0, 100) || "My Video",
+        type: "public" as const,
+      };
     }
-    if (pid.includes("pinterest")) {
-      return { post_type: "post" as const, who_can_reply_post: "everyone" as const, board: boardByAccountId.get(accountId) };
+
+    if (platformKey.includes("pinterest")) {
+      return {
+        __type: settingsType,
+        post_type: "post" as const,
+        who_can_reply_post: "everyone" as const,
+        board: boardByAccountId.get(accountId),
+      };
     }
-    return { post_type: "post" as const, who_can_reply_post: "everyone" as const };
+
+    return {
+      __type: settingsType,
+      post_type: "post" as const,
+      who_can_reply_post: "everyone" as const,
+    };
   };
 
   const handlePublish = async () => {
-    const validation = validatePublishPost({ caption, uploadedMedia, selectedAccounts, scheduleMode, scheduledAt, isMediaUploading });
+    const validation = validatePublishPost({
+      caption,
+      uploadedMedia,
+      selectedAccounts,
+      accountScheduleSettings,
+      isMediaUploading,
+    });
+
     if (!validation.ok) {
       setValidationErrors(validation.errors ?? {});
       toast.error(validation.toastMessage);
       return;
     }
+
     setValidationErrors({});
 
-    const type  = scheduleMode === "schedule" ? "schedule" : "now";
-    const date  = scheduleMode === "schedule" ? scheduledAt : new Date().toISOString();
-    const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountSet]) =>
-      [...accountSet].map(id => ({
-        integration: { id },
-        settings: buildSettings(platformId, id),
-        value: [{ content: caption, delay: 0, image: uploadedMedia }],
-      }))
-    );
+    const publishNowDate = new Date().toISOString();
+    const preparedPosts: PreparedPost[] = [];
+
+    for (const [platformId, accountIds] of Object.entries(selectedAccounts)) {
+      for (const accountId of accountIds) {
+        const scheduleSetting = accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
+        const type = scheduleSetting.mode === "schedule" ? "schedule" : "now";
+        const date = type === "schedule" ? scheduleSetting.scheduledAt : publishNowDate;
+
+        preparedPosts.push({
+          type,
+          date,
+          post: {
+            integration: { id: accountId },
+            settings: buildSettings(platformId, accountId),
+            value: buildPostValue(caption, uploadedMedia),
+          },
+        });
+      }
+    }
+
+    const payloads = buildCreatePostPayloads(preparedPosts, publishNowDate);
 
     try {
       setIsPublishing(true);
-      await createPost({ type, shortLink: false, date, tags: [], posts });
-      toast.success(scheduleMode === "schedule" ? "Post scheduled!" : "Post published!");
+      await Promise.all(payloads.map(createPost));
+
+      const selectedCount = Object.values(selectedAccounts).reduce((sum, ids) => sum + ids.size, 0);
+      const scheduledCount = Object.values(selectedAccounts).reduce(
+        (sum, ids) => sum + [...ids].filter((id) => accountScheduleSettings[id]?.mode === "schedule").length,
+        0
+      );
+
+      if (scheduledCount > 0 && scheduledCount < selectedCount) {
+        toast.success("Posts published and scheduled!");
+      } else if (scheduledCount === selectedCount) {
+        toast.success("Posts scheduled!");
+      } else {
+        toast.success("Posts published!");
+      }
+
       setCaption("");
       setUploadedMedia([]);
       setSelectedAccounts({});
-      setScheduleMode("now");
-      setScheduledAt("");
-      setMediaKey(k => k + 1);
+      setAccountScheduleSettings({});
+      setMediaKey((value) => value + 1);
       onSuccess?.();
     } catch (err) {
       if (err instanceof ApiError) {
-        const msg = err.message;
-        // Backend sends path-prefixed messages like "posts.0.value.0.image.0.File must have a valid extension:"
-        // Strip the JSON-path prefix (stops before the first uppercase word)
-        const clean = msg.replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "").replace(/:$/, "").trim();
-        toast.error(clean || "Failed to publish. Please try again.");
+        const message = err.message;
+        const cleanMessage = message.replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "").replace(/:$/, "").trim();
+        toast.error(cleanMessage || "Failed to publish. Please try again.");
       } else {
         toast.error("Failed to publish. Please try again.");
       }
@@ -120,7 +286,7 @@ export function usePostForm({
   const clearForm = useCallback(() => {
     setCaption("");
     setUploadedMedia([]);
-    setMediaKey(k => k + 1);
+    setMediaKey((value) => value + 1);
     setValidationErrors({});
   }, []);
 
@@ -137,10 +303,10 @@ export function usePostForm({
   return {
     caption,
     selectedAccounts,
-    scheduleMode,   setScheduleMode,
-    scheduledAt,    setScheduledAt,
+    accountScheduleSettings,
     uploadedMedia,
-    isMediaUploading, setIsMediaUploading,
+    isMediaUploading,
+    setIsMediaUploading,
     isPublishing,
     mediaKey,
     validationErrors,
@@ -150,6 +316,8 @@ export function usePostForm({
     firstUsername,
     extraCount,
     toggleAccount,
+    setAccountScheduleMode,
+    setAccountScheduledAt,
     handlePublish,
     handleCaptionChange,
     handleMediaChange,

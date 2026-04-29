@@ -61,21 +61,6 @@ function buildCalendarWeeks(year: number, month: number): CalendarCell[][] {
 }
 
 
-function PlatformChip({ label, color, dot, onClick }: { label: string; color: string; dot: string; onClick: () => void }) {
-  return (
-    <div
-      onClick={e => { e.stopPropagation(); onClick(); }}
-      className="flex items-center gap-1 px-1.5 rounded-[4px] w-full overflow-hidden shrink-0 cursor-pointer hover:brightness-110 transition-all"
-      style={{ background: color, height: 18 }}
-    >
-      <span className="shrink-0 rounded-full" style={{ width: 5, height: 5, background: dot }} />
-      <span className="truncate" style={{ fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 500, color: "#F0EEF8" }}>
-        {label}
-      </span>
-    </div>
-  );
-}
-
 function groupByPlatform(posts: ScheduledPost[]) {
   const map = new Map<string, { label: string; color: string; dot: string; posts: ScheduledPost[] }>();
   for (const p of posts) {

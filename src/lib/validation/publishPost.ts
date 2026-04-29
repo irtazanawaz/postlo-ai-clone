@@ -1,4 +1,5 @@
 import type { MediaItem } from "@/types/media";
+import type { AccountScheduleSettings } from "@/types/publish";
 
 export type ValidationErrors = { caption?: string; media?: string };
 
@@ -6,8 +7,7 @@ export type PublishValidationInput = {
   caption: string;
   uploadedMedia: MediaItem[];
   selectedAccounts: Record<string, Set<string>>;
-  scheduleMode: "now" | "schedule" | "best";
-  scheduledAt: string;
+  accountScheduleSettings: AccountScheduleSettings;
   isMediaUploading: boolean;
 };
 
@@ -23,18 +23,18 @@ export const validatePublishPost = (input: PublishValidationInput): PublishValid
     caption,
     uploadedMedia,
     selectedAccounts,
-    scheduleMode,
-    scheduledAt,
+    accountScheduleSettings,
     isMediaUploading,
   } = input;
 
   const trimmedCaption = caption.trim();
   const hasMedia = uploadedMedia.length > 0;
-  const hasVideo = uploadedMedia.some((m) => VIDEO_RE.test(m.path));
-  const hasImage = uploadedMedia.some((m) => !VIDEO_RE.test(m.path));
+  const hasVideo = uploadedMedia.some((media) => VIDEO_RE.test(media.path));
+  const hasImage = uploadedMedia.some((media) => !VIDEO_RE.test(media.path));
 
   const activeSelections = Object.entries(selectedAccounts).filter(([, accountIds]) => accountIds.size > 0);
   const accountIds = activeSelections.flatMap(([, accountIds]) => [...accountIds]);
+
   if (accountIds.length === 0) {
     return { ok: false, toastMessage: "Select at least one account to publish to." };
   }
@@ -44,15 +44,19 @@ export const validatePublishPost = (input: PublishValidationInput): PublishValid
     return { ok: false, toastMessage: message, errors: { caption: message } };
   }
 
-  if (scheduleMode === "schedule" && !scheduledAt) {
-    return { ok: false, toastMessage: "Pick a date and time to schedule." };
-  }
+  for (const accountId of accountIds) {
+    const scheduleSetting = accountScheduleSettings[accountId];
+    if (scheduleSetting?.mode !== "schedule") continue;
 
-  if (scheduleMode === "schedule" && scheduledAt) {
-    const scheduledDate = new Date(scheduledAt);
-    if (Number.isNaN(scheduledDate.getTime())) {
-      return { ok: false, toastMessage: "Pick a valid date and time to schedule." };
+    if (!scheduleSetting.scheduledAt) {
+      return { ok: false, toastMessage: "Pick a date and time for each scheduled account." };
     }
+
+    const scheduledDate = new Date(scheduleSetting.scheduledAt);
+    if (Number.isNaN(scheduledDate.getTime())) {
+      return { ok: false, toastMessage: "Pick a valid date and time for each scheduled account." };
+    }
+
     if (scheduledDate.getTime() < Date.now()) {
       return { ok: false, toastMessage: "You cannot schedule a post in the past." };
     }
@@ -63,9 +67,9 @@ export const validatePublishPost = (input: PublishValidationInput): PublishValid
   }
 
   const platformIds = activeSelections.map(([platformId]) => platformId.toLowerCase());
-  const hasTikTok = platformIds.some((p) => p.includes("tiktok"));
-  const hasInstagram = platformIds.some((p) => p.includes("instagram"));
-  const hasPinterest = platformIds.some((p) => p.includes("pinterest"));
+  const hasTikTok = platformIds.some((platformId) => platformId.includes("tiktok"));
+  const hasInstagram = platformIds.some((platformId) => platformId.includes("instagram"));
+  const hasPinterest = platformIds.some((platformId) => platformId.includes("pinterest"));
 
   if (hasTikTok && !hasVideo) {
     const message = "TikTok requires at least one video before publishing.";
@@ -92,5 +96,4 @@ export const validatePublishPost = (input: PublishValidationInput): PublishValid
   }
 
   return { ok: true };
-}
-
+};
