@@ -15,6 +15,10 @@ export type {
   PostValue,
   PostSettings,
   PostItem,
+  BatchPostItem,
+  CreateNowPostPayload,
+  CreateScheduledPostPayload,
+  CreateBatchPostPayload,
   CreatePostPayload,
   CreatePostResponse,
 } from "@/types/posts";

@@ -1,7 +1,14 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import toast from "react-hot-toast";
 import { usePostPreview } from "./usePostPreview";
-import { createPost, ApiError, type MediaItem } from "@/lib/api";
+import {
+  createPost,
+  ApiError,
+  type CreatePostPayload,
+  type MediaItem,
+  type PostItem,
+  type PostSettings,
+} from "@/lib/api";
 import { validatePublishPost, MAX_CAPTION_LENGTH, type ValidationErrors } from "@/lib/validation/publishPost";
 import {
   EMPTY_ACCOUNT_SCHEDULE,
@@ -15,6 +22,52 @@ interface UsePostFormOptions {
   initialMedia?: MediaItem[];
   onSyncDraft?: (caption: string, uploadedMedia: MediaItem[]) => void;
   onSuccess?: () => void;
+}
+
+type PostTimingType = "now" | "schedule";
+
+interface PreparedPost {
+  type: PostTimingType;
+  date: string;
+  post: PostItem;
+}
+
+function buildPostValue(caption: string, uploadedMedia: MediaItem[]) {
+  return [{ content: caption, image: uploadedMedia }];
+}
+
+function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: string): CreatePostPayload[] {
+  const payloads: CreatePostPayload[] = [];
+
+  const nowPosts = preparedPosts.filter(({ type }) => type === "now");
+  if (nowPosts.length > 0) {
+    payloads.push({
+      type: "now",
+      shortLink: false,
+      date: publishNowDate,
+      tags: [],
+      posts: nowPosts.map(({ post }) => post),
+    });
+  }
+
+  const scheduledByDate = new Map<string, PostItem[]>();
+  for (const { date, post } of preparedPosts.filter(({ type }) => type === "schedule")) {
+    const group = scheduledByDate.get(date) ?? [];
+    group.push(post);
+    scheduledByDate.set(date, group);
+  }
+
+  for (const [date, posts] of scheduledByDate) {
+    payloads.push({
+      type: "schedule",
+      shortLink: false,
+      date,
+      tags: [],
+      posts,
+    });
+  }
+
+  return payloads;
 }
 
 export function usePostForm({
@@ -119,8 +172,9 @@ export function usePostForm({
     }));
   }, []);
 
-  const buildSettings = (platformId: string, accountId: string) => {
+  const buildSettings = (platformId: string, accountId: string): PostSettings => {
     const platformKey = platformId.toLowerCase();
+    const settingsType = platformKey.split("-")[0];
 
     if (platformKey.includes("youtube")) {
       const firstLine = caption
@@ -130,6 +184,7 @@ export function usePostForm({
         .find((line) => line.length > 0) ?? "";
 
       return {
+        __type: settingsType,
         title: firstLine.slice(0, 100) || "My Video",
         type: "public" as const,
       };
@@ -137,6 +192,7 @@ export function usePostForm({
 
     if (platformKey.includes("pinterest")) {
       return {
+        __type: settingsType,
         post_type: "post" as const,
         who_can_reply_post: "everyone" as const,
         board: boardByAccountId.get(accountId),
@@ -144,6 +200,7 @@ export function usePostForm({
     }
 
     return {
+      __type: settingsType,
       post_type: "post" as const,
       who_can_reply_post: "everyone" as const,
     };
@@ -166,56 +223,32 @@ export function usePostForm({
 
     setValidationErrors({});
 
-    const groupedRequests = new Map<
-      string,
-      {
-        type: "now" | "schedule";
-        date: string;
-        posts: Array<{
-          integration: { id: string };
-          settings: ReturnType<typeof buildSettings>;
-          value: [{ content: string; delay: number; image: MediaItem[] }];
-        }>;
-      }
-    >();
-
     const publishNowDate = new Date().toISOString();
+    const preparedPosts: PreparedPost[] = [];
 
     for (const [platformId, accountIds] of Object.entries(selectedAccounts)) {
       for (const accountId of accountIds) {
         const scheduleSetting = accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
         const type = scheduleSetting.mode === "schedule" ? "schedule" : "now";
         const date = type === "schedule" ? scheduleSetting.scheduledAt : publishNowDate;
-        const key = `${type}:${type === "schedule" ? date : "now"}`;
-        const post = {
-          integration: { id: accountId },
-          settings: buildSettings(platformId, accountId),
-          value: [{ content: caption, delay: 0, image: uploadedMedia }] as [{ content: string; delay: number; image: MediaItem[] }],
-        };
 
-        const existingGroup = groupedRequests.get(key);
-        if (existingGroup) {
-          existingGroup.posts.push(post);
-        } else {
-          groupedRequests.set(key, { type, date, posts: [post] });
-        }
+        preparedPosts.push({
+          type,
+          date,
+          post: {
+            integration: { id: accountId },
+            settings: buildSettings(platformId, accountId),
+            value: buildPostValue(caption, uploadedMedia),
+          },
+        });
       }
     }
 
+    const payloads = buildCreatePostPayloads(preparedPosts, publishNowDate);
+
     try {
       setIsPublishing(true);
-
-      await Promise.all(
-        [...groupedRequests.values()].map((group) =>
-          createPost({
-            type: group.type,
-            shortLink: false,
-            date: group.date,
-            tags: [],
-            posts: group.posts,
-          })
-        )
-      );
+      await Promise.all(payloads.map(createPost));
 
       const selectedCount = Object.values(selectedAccounts).reduce((sum, ids) => sum + ids.size, 0);
       const scheduledCount = Object.values(selectedAccounts).reduce(

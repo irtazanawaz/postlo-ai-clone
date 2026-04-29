@@ -5,27 +5,27 @@ import { useSearchParams } from "next/navigation";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
-import { RefreshCw, X } from "lucide-react";
+import { RefreshCw, X, ImagePlus, Loader } from "lucide-react";
 import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
-import { generateAICaption, type PostFormat, type PostTone } from "@/lib/api";
+import { generateAICaption, uploadImage, type PostFormat, type PostTone } from "@/lib/api";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 import Image from "next/image";
 
 const TONES: { label: string; value: PostTone }[] = [
   { label: "Excited", value: "excited" },
-  { label: "Pro",     value: "pro"     },
-  { label: "Casual",  value: "casual"  },
-  { label: "Funny",   value: "funny"   },
+  { label: "Pro", value: "pro" },
+  { label: "Casual", value: "casual" },
+  { label: "Funny", value: "funny" },
   { label: "Inspire", value: "inspire" },
 ];
 
 const FORMATS: { label: string; value: PostFormat }[] = [
   { label: "Short Post", value: "one_short" },
-  { label: "Long Post",  value: "one_long"  },
+  { label: "Long Post", value: "one_long" },
 ];
 
 const AIPostWriter = () => {
@@ -33,14 +33,18 @@ const AIPostWriter = () => {
   const draft = useDraftAIPostStore();
   const incomingPrompt = searchParams.get("prompt");
 
-  const [idea, setIdea]               = useState(incomingPrompt ?? draft.idea);
-  const [tone, setTone]               = useState<PostTone>(draft.tone);
-  const [format, setFormat]           = useState<PostFormat>(draft.format);
-  const [aiCaption, setAiCaption]     = useState(draft.aiCaption);
-  const [generating, setGenerating]   = useState(false);
+  const [idea, setIdea] = useState(incomingPrompt ?? draft.idea);
+  const [tone, setTone] = useState<PostTone>(draft.tone);
+  const [format, setFormat] = useState<PostFormat>(draft.format);
+  const [aiCaption, setAiCaption] = useState(draft.aiCaption);
+  const [generating, setGenerating] = useState(false);
   const [contextImages, setContextImages] = useState<typeof draft.uploadedMedia>([]);
   const [hoveredImageIndex, setHoveredImageIndex] = useState<number | null>(null);
+  const [imageUploading, setImageUploading] = useState(false);
   const captionRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const MAX_CONTEXT_IMAGES = 3;
 
   useEffect(() => {
     const transferred = useMediaTransferStore.getState().consumePendingMedia();
@@ -51,6 +55,22 @@ const AIPostWriter = () => {
 
   const removeContextImage = (index: number) => {
     setContextImages(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    const toUpload = files.slice(0, MAX_CONTEXT_IMAGES - contextImages.length);
+    if (!toUpload.length) return;
+    setImageUploading(true);
+    try {
+      const uploaded = await Promise.all(toUpload.map((f) => uploadImage(f)));
+      setContextImages((prev) => [...prev, ...uploaded].slice(0, MAX_CONTEXT_IMAGES));
+    } catch {
+      toast.error("Failed to upload image. Please try again.");
+    } finally {
+      setImageUploading(false);
+    }
   };
 
 
@@ -83,11 +103,15 @@ const AIPostWriter = () => {
   useEffect(() => { draft.setAiCaption(aiCaption); }, [aiCaption]);
 
   const handleGenerate = async () => {
-    if (!idea.trim()) { toast.error("Please describe your content idea first"); return; }
+    if (idea.trim().length < 10) { toast.error("Please describe your idea in at least 10 characters"); return; }
     setGenerating(true);
     setAiCaption("");
     try {
-      const generated = await generateAICaption({ research: idea, tone, format });
+      const validImages = contextImages.filter(img => img.path);
+      const research = validImages.length > 0
+        ? `${idea.trim()}\n\nContext images:\n${validImages.map(img => img.path).join("\n")}`
+        : idea.trim();
+      const generated = await generateAICaption({ research, tone, format, isPicture: validImages.length > 0 });
       setAiCaption(generated);
       toast.success("Caption generated!");
     } catch {
@@ -192,33 +216,54 @@ const AIPostWriter = () => {
             </div>
             <div className="px-4 flex flex-col gap-3">
               <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>Describe your content idea below</p>
-              
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={handleImageUpload}
+              />
               <div className="w-full rounded-[10px] px-3 py-2.5 flex flex-col gap-2.5" style={{ background: "#252538", border: "1px solid #FFFFFF0F" }}>
                 <textarea
                   value={idea}
                   onChange={e => setIdea(e.target.value)}
                   rows={3}
                   placeholder={contextImages.length > 0 && contextImages.some(img => img.thumbnail || img.path)
-                    ? "Ask AI about these images or describe your content idea..." 
+                    ? "Ask AI about these images or describe your content idea..."
                     : "e.g. Launching my personal finance course for Gen Z — excited, relatable, with a CTA"}
                   className="w-full outline-none resize-none bg-transparent placeholder:text-[#5A5870]"
                   style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#F0EEF8", lineHeight: 1.6 }}
                 />
-                 {contextImages.length > 0 && contextImages.some(img => img.thumbnail || img.path) && (
-                  <div className="flex flex-wrap justify-start gap-2">
+                <div className="flex items-center gap-2">
+                  {contextImages.length < MAX_CONTEXT_IMAGES && (
+                    <button
+                      type="button"
+                      disabled={imageUploading}
+                      onClick={() => fileInputRef.current?.click()}
+                      className="flex items-center gap-1.5 px-2.5 py-1.5 -ml-1.5 rounded-md shrink-0 cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
+                      style={{ background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.08)" }}
+                    >
+                      {imageUploading
+                        ? <Loader size={11} color="#8A88A0" className="animate-spin" />
+                        : <ImagePlus size={14} color="#8A88A0" />}
+                    </button>
+                  )}
+                  <div className="flex flex-wrap gap-2">
                     {contextImages.filter(img => img.thumbnail || img.path).map((img, index) => (
-                      <div 
-                        key={img.id} 
-                        className="relative rounded-md overflow-hidden shrink-0" 
-                        style={{ width: 50, height: 50, border: "1px solid rgba(255,255,255,0.1)" }}
+                      <div
+                        key={img.id}
+                        className="relative rounded-md overflow-hidden shrink-0"
+                        style={{ width: 46, height: 46, border: "1px solid rgba(255,255,255,0.1)" }}
                         onMouseEnter={() => setHoveredImageIndex(index)}
                         onMouseLeave={() => setHoveredImageIndex(null)}
                       >
                         <Image
                           src={img.thumbnail || img.path}
-                          alt={img.alt || 'Context image'}
+                          alt={img.alt || "Context image"}
                           fill
-                          sizes="50px"
+                          sizes="46px"
                           className="object-cover"
                           unoptimized
                         />
@@ -228,13 +273,13 @@ const AIPostWriter = () => {
                             className="absolute z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-5 rounded-full flex items-center justify-center cursor-pointer"
                             style={{ background: "rgba(220,50,50,0.9)" }}
                           >
-                           <X size={14} color="white" />
+                            <X size={12} color="white" />
                           </button>
                         )}
                       </div>
                     ))}
                   </div>
-                )}
+                </div>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {TONES.map(t => (

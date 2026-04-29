@@ -66,7 +66,6 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
               </div>
               <button
                 onClick={() => {
-                  setPendingMedia(uploadedMedia.slice(0, 3));
                   router.push(`/ai-post-writer${caption.trim() ? `?prompt=${encodeURIComponent(caption.trim())}` : ""}`);
                 }}
                 className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
