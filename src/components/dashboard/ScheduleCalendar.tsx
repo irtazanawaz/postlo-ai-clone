@@ -173,11 +173,12 @@ function DayCellPosts({ posts, onPostClick }: { posts: ScheduledPost[]; onPostCl
       )}
       {expandedAnchor && expandedGroup && createPortal(
         <div
-          className="fixed flex flex-col gap-0.5 rounded-lg p-1.5"
+          className="fixed flex flex-col gap-0.5 rounded-lg p-1.5 overflow-y-auto"
           style={{
             top: expandedAnchor.rect.bottom + 2,
             left: expandedAnchor.rect.left,
             width: expandedAnchor.rect.width,
+            maxHeight: 155,
             background: "#1E1E2E",
             border: "1px solid rgba(255,255,255,0.08)",
             boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
