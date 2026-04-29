@@ -23,11 +23,12 @@ export interface ScheduledPostsResponse {
 
 export interface PostValue {
   content: string;
-  delay: number;
+  delay?: number;
   image: MediaItem[];
 }
 
 export interface PostSettings {
+  __type?: string;
   post_type?: "post" | "story";
   who_can_reply_post?: "everyone" | "following" | "mentionedUsers" | "subscribers" | "verified";
   community?: string;
@@ -37,6 +38,8 @@ export interface PostSettings {
   thumbnail?: MediaItem;
   tags?: { name: string }[];
   board?: string;
+  link?: string;
+  dominant_color?: string;
 }
 
 export interface PostItem {
@@ -45,13 +48,47 @@ export interface PostItem {
   value: PostValue[];
 }
 
-export interface CreatePostPayload {
-  type: "now" | "schedule" | "draft";
+export interface BatchPostItem extends PostItem {
+  type: "now" | "schedule";
+  date?: string;
+}
+
+export interface CreateNowPostPayload {
+  type: "now";
   shortLink: boolean;
   date: string;
   tags: string[];
   posts: PostItem[];
 }
+
+export interface CreateScheduledPostPayload {
+  type: "schedule";
+  shortLink: boolean;
+  date: string;
+  tags: string[];
+  posts: PostItem[];
+}
+
+export interface CreateBatchPostPayload {
+  type: "batch";
+  shortLink: boolean;
+  tags: string[];
+  posts: BatchPostItem[];
+}
+
+export interface CreateDraftPostPayload {
+  type: "draft";
+  shortLink: boolean;
+  date: string;
+  tags: string[];
+  posts: PostItem[];
+}
+
+export type CreatePostPayload =
+  | CreateNowPostPayload
+  | CreateScheduledPostPayload
+  | CreateBatchPostPayload
+  | CreateDraftPostPayload;
 
 export interface CreatePostResponse {
   id: string;

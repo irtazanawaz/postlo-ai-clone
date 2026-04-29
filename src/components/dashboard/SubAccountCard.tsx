@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import toast from "react-hot-toast";
-import { UserCircle2, Trash2 } from "lucide-react";
+import { UserCircle2, Trash2, BarChart3 } from "lucide-react";
 import { useState } from "react";
 import { useMutation } from "@/lib/api/useApi";
 import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
+import { useAccountAnalytics } from "@/lib/hooks/useAccountAnalytics";
 import { STATUS_CFG, type AccountStatus, type SubAccount } from "./accountCards";
 import { Loader } from "../ui";
 import DropdownMenu from "@/components/ui/DropdownMenu";
@@ -47,7 +48,10 @@ function Avatar({ sub }: { sub: SubAccount }) {
 export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccountCardProps) {
   const [status, setStatus] = useState<AccountStatus>(sub.status);
   const { startConnect } = useSocialConnect(onRefresh);
+  const { stats, isLoading: statsLoading, data: analyticsData } = useAccountAnalytics(sub.id, sub.identifier);
+  const displayStats = sub.stats.length > 0 ? sub.stats : stats;
   const removeDialog = useToggle(false);
+  const analyticsDialog = useToggle(false);
 
   const { trigger: disable, isMutating: disabling } = useMutation("/integrations/disable", {
     onSuccess: () => { toast.success(`${sub.name} disconnected`); setStatus("disconnected"); onRefresh?.(); },
@@ -140,17 +144,26 @@ export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccou
         </div>
       </div>
 
-      {sub.stats.length > 0 && (
+      {statsLoading && (
         <div className="mx-5 mb-5 grid grid-cols-3 gap-2">
-          {sub.stats.map((s, i) => (
-            <div key={s.label} className="flex flex-col items-center justify-center py-2 rounded-xl" style={{ background: "#252538" }}>
-              <span className="text-[17px] font-bold" style={{ color: i === 0 && s.value !== null ? accentColor : "#F0EEF8" }}>
-                {s.value ?? "—"}
-              </span>
-              <span className="text-[9px] text-[#8A88A0] mt-0.5">{s.label}</span>
-            </div>
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="h-12 rounded-xl animate-pulse" style={{ background: "#252538" }} />
           ))}
         </div>
+      )}
+      {!statsLoading && displayStats.length > 0 && (
+        <>
+          <div className="mx-5 mb-3 grid grid-cols-3 gap-2">
+            {displayStats.map((s, i) => (
+              <div key={s.label} className="flex flex-col items-center justify-center py-2 rounded-xl" style={{ background: "#252538" }}>
+                <span className="text-[17px] font-bold" style={{ color: i === 0 && s.value !== null ? accentColor : "#F0EEF8" }}>
+                  {s.value ?? "—"}
+                </span>
+                <span className="text-[9px] text-[#8A88A0] mt-0.5">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </>
       )}
 
       <RemoveAccountDialog

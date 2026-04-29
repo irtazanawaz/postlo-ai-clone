@@ -10,7 +10,7 @@ export interface StatusConfig {
 }
 
 export interface AccountStat {
-  value: number | null;
+  value: number | string | null;
   label: string;
 }
 
@@ -100,4 +100,42 @@ export interface SocialConnectPayload {
   code: string;
   state: string;
   timezone: string;
+}
+
+export interface AnalyticsPostMetrics {
+  likes: number;
+  comments: number;
+  reach: number;
+  impressions: number;
+  engagement: number;
+  saves: number;
+  videoViews: number;
+}
+
+export interface AnalyticsPost {
+  id: string;
+  caption: string;
+  createdAt: string;
+  permalinkUrl: string;
+  mediaType: string;
+  mediaUrl: string;
+  metrics: AnalyticsPostMetrics;
+}
+
+export interface AccountAnalyticsResponse {
+  provider: string;
+  account: {
+    id: string;
+    username: string;
+    name: string;
+    pictureUrl: string;
+    biography?: string;
+    followers: number;
+    mediaCount: number;
+  };
+  metrics: {
+    followers: number;
+    mediaCount: number;
+  };
+  posts: AnalyticsPost[];
 }
