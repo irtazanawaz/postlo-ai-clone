@@ -49,7 +49,7 @@ const UpcomingItem = ({ item }: { item: UpcomingPost }) => {
       style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
 
       <span className="shrink-0 pt-0.5"
-        style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#8A88A0", minWidth: 52, lineHeight: 1.4 }}>
+        style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#8A88A0", minWidth: 85, lineHeight: 1.4 }}>
         {item.dateLabel}
       </span>
 
@@ -82,14 +82,11 @@ interface UpcomingSidebarProps {
 
 export default function UpcomingSidebar({ posts, onAdd }: UpcomingSidebarProps) {
   return (
-    <div className="shrink-0 lg:w-65 w-full flex flex-col rounded-xl h-fit overflow-hidden"
-      style={{background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
+    <div className="shrink-0 w-full flex flex-col rounded-xl h-full overflow-y-auto"
+      style={{background: "#1E1E2E"}}>
 
-      <div className="flex items-center justify-between px-4 py-4 shrink-0"
+      <div className="flex items-center justify-end px-4 py-3 shrink-0"
         style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-        <span style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 700, color: "#F0EEF8" }}>
-          Upcoming
-        </span>
         <button
           onClick={onAdd}
           className="flex items-center gap-1 px-2 py-1 rounded-lg cursor-pointer hover:bg-white/5 transition-colors text-[11px] font-semibold"
