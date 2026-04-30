@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { createPortal } from "react-dom";
 import CalendarDayTooltip from "./CalendarDayTooltip";
@@ -160,9 +160,12 @@ function DayCellPosts({ posts, onPostClick }: { posts: ScheduledPost[]; onPostCl
         <div
           className="fixed flex flex-col gap-0.5 rounded-lg p-1.5 overflow-y-auto"
           style={{
-            top: expandedAnchor.rect.bottom + 2,
+            top: Math.min(
+              expandedAnchor.rect.bottom + 2,
+              window.innerHeight - 155
+            ),
             left: expandedAnchor.rect.left,
-            width: expandedAnchor.rect.width,
+            minWidth: Math.max(expandedAnchor.rect.width, 180),
             maxHeight: 155,
             background: "#1E1E2E",
             border: "1px solid rgba(255,255,255,0.08)",
@@ -216,28 +219,32 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
   const month = viewDate.getMonth();
   const weeks = buildCalendarWeeks(year, month);
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const todayStr = toDateStr(today.getFullYear(), today.getMonth(), today.getDate());
-  const toPostView = (p: ScheduledPost): PostViewPost => ({
-    id: p.id,
-    platform: p.label,
-    username: p.title,
-    avatarLetter: p.title?.[0] ?? "?",
-    avatarGradient: undefined,
-    media: [],
-    caption: p.title,
-    hashtags: [],
-    likes: 0,
-    comments: 0,
-    shares: 0,
-    bookmarks: 0,
-    stats: {
-      totalReach: { value: "0", sub: "", up: true },
-      avgEngagement: { value: "0%", sub: "", up: true },
-    },
-  });
-  const selectedPost = selectedPostId ? toPostView(posts.find(p => p.id === selectedPostId)!) : DUMMY_POST_VIEW;
+  const toPostView = (p: ScheduledPost | undefined): PostViewPost => {
+    if (!p) return DUMMY_POST_VIEW;
+    
+    return {
+      id: p.id,
+      platform: p.label,
+      username: p.title,
+      avatarLetter: p.title?.[0] ?? "?",
+      avatarGradient: undefined,
+      media: [],
+      caption: p.title,
+      hashtags: [],
+      likes: 0,
+      comments: 0,
+      shares: 0,
+      bookmarks: 0,
+      stats: {
+        totalReach: { value: "0", sub: "", up: true },
+        avgEngagement: { value: "0%", sub: "", up: true },
+      },
+    };
+  };
+  
+  const selectedPost = selectedPostId 
+    ? toPostView(posts.find(p => p.id === selectedPostId)) 
+    : DUMMY_POST_VIEW;
 
   const postsByDate = posts.reduce<Record<string, ScheduledPost[]>>((acc, p) => {
     (acc[p.date] ??= []).push(p);
@@ -282,7 +289,6 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
             {week.map((cell, di) => {
               const dateStr = toDateStr(cell.year, cell.month, cell.day);
               const dayPosts = postsByDate[dateStr] ?? [];
-              const isToday = dateStr === todayStr;
 
               return (
                 <div key={di} className="flex flex-col gap-0.5 p-1.5 overflow-hidden rounded-lg cursor-pointer transition-all hover:brightness-90" style={{ background: cell.isCurrentMonth ? "#252538" : "#1A1A2A", border: "1px solid #00000000" }}>
@@ -301,7 +307,7 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
                       <div className="h-3 rounded animate-pulse mt-0.5" style={{ background: "#353550" }} />
                     )
                   ) : (
-                    <DayCellPosts posts={dayPosts} onPostClick={handlePostClick} />
+                    <DayCellPosts posts={cell.isCurrentMonth ? dayPosts : []} onPostClick={handlePostClick} />
                   )}
                 </div>
               );

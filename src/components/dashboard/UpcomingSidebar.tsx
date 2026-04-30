@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { FaInstagram, FaLinkedin, FaTwitter, FaFacebook } from "react-icons/fa";
+import Empty from "@/components/ui/Empty";
 import type { PostType } from "./ScheduleCalendar";
 
 export type { PostType };
@@ -96,7 +97,15 @@ export default function UpcomingSidebar({ posts, onAdd }: UpcomingSidebarProps) 
       </div>
 
       <div className="flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {posts.map(item => <UpcomingItem key={item.id} item={item} />)}
+        {posts.length == 0 ? (
+          <Empty
+            title="No upcoming posts"
+            description="Click + Add to schedule your first post."
+            py="py-8"
+          />
+        ) : (
+          posts.map(item => <UpcomingItem key={item.id} item={item} />)
+        )}
       </div>
 
     </div>
