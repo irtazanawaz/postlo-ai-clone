@@ -1,7 +1,7 @@
 import { useApiQuery } from "@/lib/api/useApi";
 import type { AccountAnalyticsResponse, AccountStat } from "@/types/integration";
 
-const SUPPORTED = ["facebook", "instagram"];
+const SUPPORTED = ["facebook", "instagram", "pinterest"];
 
 function isAnalyticsSupported(identifier: string) {
   const key = identifier.toLowerCase();
