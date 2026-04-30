@@ -108,18 +108,38 @@ const toApiTag = (label: string): RecentPostItem["tags"][number] => {
   return { label, color: "#8A88A0", bg: "#5A587033" };
 };
 
+const toAiKindTags = (aiKinds: Array<'ai_writing' | 'ai_image' | 'ai_video'> | undefined): RecentPostItem["tags"] => {
+  if (!aiKinds || aiKinds.length === 0) return [];
+  
+  const tagMap: Record<string, RecentPostItem["tags"][number]> = {
+    ai_writing: { label: "AI Written", color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
+    ai_image: { label: "AI Image", color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
+    ai_video: { label: "AI Video", color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
+  };
+  
+  return aiKinds.map(kind => tagMap[kind]).filter(Boolean);
+};
+
 const toRecentPosts = (data: RecentPostsResponse | undefined): RecentPostItem[] => {
   if (!data?.posts?.length) return [];
   return data.posts.map((post) => {
     const platform = toPlatform(post.integration.providerIdentifier);
     const stateTag = toStateTag(post.state);
+    const aiTags = toAiKindTags(post.aiKinds);
+        const allTags = [
+      ...aiTags,
+      ...(stateTag ? [stateTag] : []),
+      ...(post.tags && post.tags.length > 0 ? post.tags.map(toApiTag) : []),
+    ];
+    
     return {
       id: post.id,
       thumb: post.integration.picture ?? "/icons/💸.png",
       caption: post.title || "Untitled post",
       platforms: platform ? [platform] : [],
-      tags: post.tags && post.tags.length > 0 ? post.tags.map(toApiTag) : (stateTag ? [stateTag] : []),
+      tags: allTags,
       href: post.releaseURL,
+      aiKinds: post.aiKinds, 
     };
   });
 };
