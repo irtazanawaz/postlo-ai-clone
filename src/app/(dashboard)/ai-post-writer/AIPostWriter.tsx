@@ -36,7 +36,7 @@ const AIPostWriter = () => {
   const [idea, setIdea] = useState(incomingPrompt ?? draft.idea);
   const [tone, setTone] = useState<PostTone>(draft.tone);
   const [format, setFormat] = useState<PostFormat>(draft.format);
-  const [aiCaption, setAiCaption] = useState(draft.aiCaption);
+  const [aiCaption, setAiCaption] = useState(incomingPrompt ? "" : draft.aiCaption);
   const [generating, setGenerating] = useState(false);
   const [contextImages, setContextImages] = useState<typeof draft.uploadedMedia>([]);
   const [hoveredImageIndex, setHoveredImageIndex] = useState<number | null>(null);

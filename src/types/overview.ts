@@ -39,6 +39,8 @@ export interface RecentPostsResponse {
     state: string;
     publishDate: string;
     releaseURL: string | null;
+    kind?: 'post' | 'ai_writing' | 'ai_image' | 'ai_video';
+    aiKinds?: Array<'ai_writing' | 'ai_image' | 'ai_video'>;
     tags?: string[];
     integration: {
       providerIdentifier: string;
@@ -61,4 +63,5 @@ export interface RecentPostItem {
   platforms: PlatformKey[];
   tags: RecentPostTag[];
   href: string | null;
+  aiKinds?: Array<'ai_writing' | 'ai_image' | 'ai_video'>;
 }

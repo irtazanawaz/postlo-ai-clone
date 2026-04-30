@@ -5,7 +5,6 @@ export { generateImage, saveGeneratedImages, galleryUrl } from "@/services/aiIma
 export type { GenerateImageParams, GeneratedImage, ImageAspectRatio, GalleryItem, GalleryResponse, GalleryParams } from "@/services/aiImage";
 export { uploadMedia, uploadImage, uploadVideo } from "@/services/media";
 export { createPost } from "@/services/posts";
-export { getAccountAnalytics } from "@/services/analytics";
 export { connectSocial, connectProvider, connectPinterestBoard, getProviderPages, getSocialOAuthUrl, toSocialProviderSlug, getPinterestBoards } from "@/services/social";
 export type { PinterestBoard } from "@/services/social";
 export type { MediaItem } from "@/types/media";

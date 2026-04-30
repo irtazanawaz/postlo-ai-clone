@@ -2,5 +2,5 @@ import { apiGet } from "@/lib/api/request";
 import type { AccountAnalyticsResponse } from "@/types/integration";
 
 export async function getAccountAnalytics(integrationId: string): Promise<AccountAnalyticsResponse> {
-  return apiGet<AccountAnalyticsResponse>(`/analytics/${integrationId}/details`);
+  return apiGet<AccountAnalyticsResponse>(`/analytics/${integrationId}/summary`);
 }
