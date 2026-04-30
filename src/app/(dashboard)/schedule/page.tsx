@@ -4,26 +4,57 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import ScheduleCalendar from "@/components/dashboard/ScheduleCalendar";
-import UpcomingSidebar from "@/components/dashboard/UpcomingSidebar";
+import UpcomingDialog from "@/components/dashboard/UpcomingDialog";
 import { useSchedulePosts } from "@/lib/hooks/useSchedulePosts";
 
 function SchedulePage() {
   const router = useRouter();
   const [viewDate, setViewDate] = useState(new Date());
+  const [upcomingOpen, setUpcomingOpen] = useState(false);
   const { calendarPosts, upcomingPosts, isLoading } = useSchedulePosts(
     viewDate.getFullYear(),
     viewDate.getMonth()
   );
 
   return (
-    <div className="flex lg:flex-row flex-col gap-4 p-5" style={{ background: "#12121a" }}>
+    <div className="flex flex-col gap-4 p-5" style={{ background: "#12121a" }}>
+      <div className="flex justify-end">
+        <button
+          onClick={() => setUpcomingOpen(true)}
+          className="flex items-center gap-2 px-4 py-2 rounded-[9px] cursor-pointer transition-opacity hover:opacity-90"
+          style={{ 
+            background: "linear-gradient(106.06deg, #7B2FFF 0%, #5B0FDF 100%)", 
+            fontFamily: "var(--font-sans)", 
+            fontSize: 13, 
+            fontWeight: 600, 
+            color: "#FFFFFF" 
+          }}
+        >
+          Upcoming Post
+          {upcomingPosts.length > 0 && (
+            <span 
+              className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold" 
+              style={{ background: "rgba(255,255,255,0.2)", color: "#FFFFFF" }}
+            >
+              {upcomingPosts.length}
+            </span>
+          )}
+        </button>
+      </div>
+
       <ScheduleCalendar
         posts={calendarPosts}
         viewDate={viewDate}
         onViewDateChange={setViewDate}
         isLoading={isLoading}
       />
-      <UpcomingSidebar posts={upcomingPosts} onAdd={() => router.push("/create-post")} />
+
+      <UpcomingDialog
+        open={upcomingOpen}
+        onClose={() => setUpcomingOpen(false)}
+        posts={upcomingPosts}
+        onAdd={() => { setUpcomingOpen(false); router.push("/create-post"); }}
+      />
     </div>
   );
 }
