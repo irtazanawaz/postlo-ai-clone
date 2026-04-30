@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import toast from "react-hot-toast";
-import { UserCircle2, Trash2, BarChart3 } from "lucide-react";
+import { UserCircle2, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useMutation } from "@/lib/api/useApi";
 import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
@@ -48,10 +48,9 @@ function Avatar({ sub }: { sub: SubAccount }) {
 export default function SubAccountCard({ sub, accentColor, onRefresh }: SubAccountCardProps) {
   const [status, setStatus] = useState<AccountStatus>(sub.status);
   const { startConnect } = useSocialConnect(onRefresh);
-  const { stats, isLoading: statsLoading, data: analyticsData } = useAccountAnalytics(sub.id, sub.identifier);
+  const { stats, isLoading: statsLoading } = useAccountAnalytics(sub.id, sub.identifier);
   const displayStats = sub.stats.length > 0 ? sub.stats : stats;
   const removeDialog = useToggle(false);
-  const analyticsDialog = useToggle(false);
 
   const { trigger: disable, isMutating: disabling } = useMutation("/integrations/disable", {
     onSuccess: () => { toast.success(`${sub.name} disconnected`); setStatus("disconnected"); onRefresh?.(); },
