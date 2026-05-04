@@ -93,6 +93,11 @@ export function usePostForm({
   const syncDraftRef = useRef(onSyncDraft);
   syncDraftRef.current = onSyncDraft;
 
+  const captionRef = useRef(caption);
+  captionRef.current = caption;
+  const uploadedMediaRef = useRef(uploadedMedia);
+  uploadedMediaRef.current = uploadedMedia;
+
   useEffect(() => {
     syncDraftRef.current?.(caption, uploadedMedia);
   }, [caption, uploadedMedia]);
@@ -248,20 +253,35 @@ export function usePostForm({
 
     try {
       setIsPublishing(true);
-      await Promise.all(payloads.map(createPost));
+      const results = await Promise.allSettled(payloads.map(createPost));
 
-      const selectedCount = Object.values(selectedAccounts).reduce((sum, ids) => sum + ids.size, 0);
-      const scheduledCount = Object.values(selectedAccounts).reduce(
-        (sum, ids) => sum + [...ids].filter((id) => accountScheduleSettings[id]?.mode === "schedule").length,
-        0
-      );
+      const failed = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
+      const succeeded = results.length - failed.length;
 
-      if (scheduledCount > 0 && scheduledCount < selectedCount) {
-        toast.success("Posts published and scheduled!");
-      } else if (scheduledCount === selectedCount) {
-        toast.success("Posts scheduled!");
+      if (failed.length > 0 && succeeded === 0) {
+        const err = failed[0].reason;
+        const message = err instanceof ApiError ? err.message : "";
+        const cleanMessage = message.replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "").replace(/:$/, "").trim();
+        toast.error(cleanMessage || "Failed to publish. Please try again.");
+        return;
+      }
+
+      if (failed.length > 0) {
+        toast.error(`${succeeded} post${succeeded > 1 ? "s" : ""} sent, ${failed.length} failed. Please retry the others.`);
       } else {
-        toast.success("Posts published!");
+        const selectedCount = Object.values(selectedAccounts).reduce((sum, ids) => sum + ids.size, 0);
+        const scheduledCount = Object.values(selectedAccounts).reduce(
+          (sum, ids) => sum + [...ids].filter((id) => accountScheduleSettings[id]?.mode === "schedule").length,
+          0
+        );
+
+        if (scheduledCount > 0 && scheduledCount < selectedCount) {
+          toast.success("Posts published and scheduled!");
+        } else if (scheduledCount === selectedCount) {
+          toast.success("Posts scheduled!");
+        } else {
+          toast.success("Posts published!");
+        }
       }
 
       setCaption("");
@@ -270,14 +290,6 @@ export function usePostForm({
       setAccountScheduleSettings({});
       setMediaKey((value) => value + 1);
       onSuccess?.();
-    } catch (err) {
-      if (err instanceof ApiError) {
-        const message = err.message;
-        const cleanMessage = message.replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "").replace(/:$/, "").trim();
-        toast.error(cleanMessage || "Failed to publish. Please try again.");
-      } else {
-        toast.error("Failed to publish. Please try again.");
-      }
     } finally {
       setIsPublishing(false);
     }
@@ -292,13 +304,13 @@ export function usePostForm({
 
   const handleCaptionChange = useCallback((value: string) => {
     setCaption(value);
-    if (value.trim() || uploadedMedia.length > 0) setValidationErrors({});
-  }, [uploadedMedia.length]);
+    if (value.trim() || uploadedMediaRef.current.length > 0) setValidationErrors({});
+  }, []);
 
   const handleMediaChange = useCallback((media: MediaItem[]) => {
     setUploadedMedia(media);
-    if (media.length > 0 || caption.trim()) setValidationErrors({});
-  }, [caption]);
+    if (media.length > 0 || captionRef.current.trim()) setValidationErrors({});
+  }, []);
 
   return {
     caption,

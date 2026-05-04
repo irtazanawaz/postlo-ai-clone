@@ -134,7 +134,6 @@ const toRecentPosts = (data: RecentPostsResponse | undefined): RecentPostItem[] 
     
     return {
       id: post.id,
-      thumb: post.integration.picture ?? "/icons/💸.png",
       caption: post.title || "Untitled post",
       platforms: platform ? [platform] : [],
       tags: allTags,

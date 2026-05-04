@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
@@ -42,17 +42,18 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 const AIVideoGenerator = () => {
-  const [prompt, setPrompt]               = useState("");
-  const [duration, setDuration]           = useState<VideoDuration>("30s");
-  const [format, setFormat]               = useState<VideoFormat>("9:16");
-  const [canvasState, setCanvasState]     = useState<CanvasState>("idle");
-  const [activeFormat, setActiveFormat]   = useState<VideoFormat>("9:16");
-  const [activeDuration, setActiveDuration] = useState<VideoDuration>("30s");
-  const [videoUrl, setVideoUrl]           = useState<string | undefined>(undefined);
+  const [prompt, setPrompt]           = useState("");
+  const [duration, setDuration]       = useState<VideoDuration>("30s");
+  const [format, setFormat]           = useState<VideoFormat>("9:16");
+  const [canvasState, setCanvasState] = useState<CanvasState>("idle");
+  const [videoUrl, setVideoUrl]       = useState<string | undefined>(undefined);
+  // Snapshot format/duration at generation time so canvas stays stable if user changes selections mid-flight
+  const committedFormatRef   = useRef<VideoFormat>("9:16");
+  const committedDurationRef = useRef<VideoDuration>("30s");
 
   const runGenerate = async () => {
-    setActiveFormat(format);
-    setActiveDuration(duration);
+    committedFormatRef.current   = format;
+    committedDurationRef.current = duration;
     setCanvasState("loading");
     try {
       const result = await generateVideo({ prompt, duration, format });
@@ -152,8 +153,8 @@ const AIVideoGenerator = () => {
       <VideoCanvas
         canvasState={canvasState}
         onRegenerate={handleRegenerate}
-        format={activeFormat}
-        duration={activeDuration}
+        format={committedFormatRef.current}
+        duration={committedDurationRef.current}
         prompt={prompt}
         videoUrl={videoUrl}
       />
