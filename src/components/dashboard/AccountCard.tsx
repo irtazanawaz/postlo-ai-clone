@@ -64,11 +64,13 @@ export default function AccountCard({
   onViewAll,
   onRefresh,
   platformStats,
+  statsLoading,
 }: {
   account: Account;
   onViewAll: (account: Account) => void;
   onRefresh?: () => void;
   platformStats?: AccountStat[];
+  statsLoading?: boolean;
 }) {
   const { Icon, platform, subAccounts, accentColor, id } = account;
   if (subAccounts.length === 0) return null;
@@ -117,7 +119,13 @@ export default function AccountCard({
         </div>
       </div>
 
-      {displayStats.length > 0 && (
+      {statsLoading ? (
+        <div className="mx-5 mb-4 grid grid-cols-3 gap-2">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="h-14 rounded-xl animate-pulse" style={{ background: "#252538" }} />
+          ))}
+        </div>
+      ) : displayStats.length > 0 ? (
         <div className="mx-5 mb-4 grid grid-cols-3 gap-2">
           {displayStats.map((s, i) => (
             <div key={s.label} className="flex flex-col items-center justify-center py-2 rounded-xl" style={{ background: "#252538" }}>
@@ -128,7 +136,7 @@ export default function AccountCard({
             </div>
           ))}
         </div>
-      )}
+      ) : null}
 
       <div className="px-5 pb-5 flex flex-col gap-2">
         <div className="flex gap-2">

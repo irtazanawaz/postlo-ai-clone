@@ -32,7 +32,7 @@ const ConnectedAccounts = () => {
   const accounts = data ? mapIntegrationsToAccounts(data.integrations) : [];
   const refresh  = useCallback(() => { void mutate(); }, [mutate]);
 
-  const { getStatsForPlatform } = usePlatformAnalytics(isReady);
+  const { isLoading: analyticsLoading, getStatsForPlatform } = usePlatformAnalytics(isReady);
 
   const handleViewAll = useCallback(
     (account: Account) => router.push(`/connected-accounts/${account.id}`),
@@ -72,6 +72,7 @@ const ConnectedAccounts = () => {
               onViewAll={handleViewAll}
               onRefresh={refresh}
               platformStats={getStatsForPlatform(account.id)}
+              statsLoading={analyticsLoading}
             />
           ))}
         </div>
