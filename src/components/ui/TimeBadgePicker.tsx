@@ -28,6 +28,7 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
   const [minuteError, setMinuteError] = useState("");
 
   useEffect(() => {
+    if (open) return; 
     const [hourString, minuteString] = value.split(":");
     const hour24 = Number(hourString);
     const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
@@ -36,7 +37,7 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
     setPeriod(hour24 >= 12 ? "PM" : "AM");
     setHourError("");
     setMinuteError("");
-  }, [value]);
+  }, [value, open]);
 
   const commitTime = (nextHour12: number, nextMinute: number, nextPeriod: "AM" | "PM") => {
     onChange(build24HourTime(nextHour12, nextMinute, nextPeriod));
@@ -122,6 +123,7 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
                 }
                 const nextHour = Number(cleaned);
                 setHourError(nextHour < 1 || nextHour > 12 ? "Hour must be 1-12" : "");
+                if (nextHour >= 1 && nextHour <= 12) commitTime(nextHour, parsedMinute, period);
               }}
               onFocus={(event) => event.target.select()}
               onBlur={handleHourBlur}
@@ -178,6 +180,7 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
                 }
                 const nextMinute = Number(cleaned);
                 setMinuteError(nextMinute > 59 ? "Minute must be 0-59" : "");
+                if (nextMinute <= 59) commitTime(parsedHour, nextMinute, period);
               }}
               onFocus={(event) => event.target.select()}
               onBlur={handleMinuteBlur}

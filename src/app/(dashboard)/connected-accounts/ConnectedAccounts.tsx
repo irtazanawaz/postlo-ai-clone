@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { useApiQuery } from "@/lib/api/useApi";
 import { useAuthStore } from "@/lib/stores/authStore";
+import { usePlatformAnalytics } from "@/lib/hooks/usePlatformAnalytics";
 import Empty from "@/components/ui/Empty";
 import AccountCard from "@/components/dashboard/AccountCard";
 import { mapIntegrationsToAccounts } from "@/components/dashboard/accountCards";
@@ -30,6 +31,8 @@ const ConnectedAccounts = () => {
 
   const accounts = data ? mapIntegrationsToAccounts(data.integrations) : [];
   const refresh  = useCallback(() => { void mutate(); }, [mutate]);
+
+  const { getStatsForPlatform } = usePlatformAnalytics(isReady);
 
   const handleViewAll = useCallback(
     (account: Account) => router.push(`/connected-accounts/${account.id}`),
@@ -68,6 +71,7 @@ const ConnectedAccounts = () => {
               account={account}
               onViewAll={handleViewAll}
               onRefresh={refresh}
+              platformStats={getStatsForPlatform(account.id)}
             />
           ))}
         </div>
