@@ -109,3 +109,29 @@ export interface AccountAnalyticsResponse {
   impressions: number;
   totalViews: number;
 }
+
+export interface PlatformAccountSummary {
+  integrationId: string;
+  provider: string;
+  name: string;
+  username: string | null;
+  picture: string;
+  followers: number;
+  engagementRate: number;
+  postsPerMonth: number;
+  impressions: number;
+  totalViews: number;
+}
+
+export interface PlatformSummary {
+  provider: string;
+  totalAccounts: number;
+  accounts: PlatformAccountSummary[];
+  followers: number;
+  engagementRate: number;
+  postsPerMonth: number;
+  impressions: number;
+  totalViews: number;
+}
+
+export type PlatformsSummaryResponse = Record<string, PlatformSummary>;
