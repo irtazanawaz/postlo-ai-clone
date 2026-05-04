@@ -1,79 +1,53 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
-import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
+import { useAIWriter } from "@/lib/hooks/useAIWriter";
 import { RefreshCw, X, ImagePlus, Loader } from "lucide-react";
-import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
-import { generateAICaption, uploadImage, ApiError, type PostFormat, type PostTone } from "@/lib/api";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 import Image from "next/image";
 
-const TONES: { label: string; value: PostTone }[] = [
+const TONES = [
   { label: "Excited", value: "excited" },
-  { label: "Pro", value: "pro" },
-  { label: "Casual", value: "casual" },
-  { label: "Funny", value: "funny" },
+  { label: "Pro",     value: "pro"     },
+  { label: "Casual",  value: "casual"  },
+  { label: "Funny",   value: "funny"   },
   { label: "Inspire", value: "inspire" },
-];
+] as const;
 
-const FORMATS: { label: string; value: PostFormat }[] = [
+const FORMATS = [
   { label: "Short Post", value: "one_short" },
-  { label: "Long Post", value: "one_long" },
-];
+  { label: "Long Post",  value: "one_long"  },
+] as const;
 
 const AIPostWriter = () => {
   const searchParams = useSearchParams();
   const draft = useDraftAIPostStore();
   const incomingPrompt = searchParams.get("prompt");
-
-  const [idea, setIdea] = useState(incomingPrompt ?? draft.idea);
-  const [tone, setTone] = useState<PostTone>(draft.tone);
-  const [format, setFormat] = useState<PostFormat>(draft.format);
-  const [aiCaption, setAiCaption] = useState(incomingPrompt ? "" : draft.aiCaption);
-  const [generating, setGenerating] = useState(false);
-  const [contextImages, setContextImages] = useState<typeof draft.uploadedMedia>([]);
-  const [hoveredImageIndex, setHoveredImageIndex] = useState<number | null>(null);
-  const [imageUploading, setImageUploading] = useState(false);
   const captionRef = useRef<HTMLTextAreaElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const MAX_CONTEXT_IMAGES = 3;
-
-  useEffect(() => {
-    const transferred = useMediaTransferStore.getState().consumePendingMedia();
-    if (transferred.length > 0) {
-      setContextImages(transferred);
-    }
-  }, []);
-
-  const removeContextImage = (index: number) => {
-    setContextImages(prev => prev.filter((_, i) => i !== index));
-  };
-
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
-    if (fileInputRef.current) fileInputRef.current.value = "";
-    const toUpload = files.slice(0, MAX_CONTEXT_IMAGES - contextImages.length);
-    if (!toUpload.length) return;
-    setImageUploading(true);
-    try {
-      const uploaded = await Promise.all(toUpload.map((f) => uploadImage(f)));
-      setContextImages((prev) => [...prev, ...uploaded].slice(0, MAX_CONTEXT_IMAGES));
-    } catch (err) {
-      const msg = err instanceof ApiError ? err.message : "";
-      toast.error(msg || "Failed to upload image. Please try again.");
-    } finally {
-      setImageUploading(false);
-    }
-  };
-
+  const {
+    idea, setIdea,
+    tone, setTone,
+    format, setFormat,
+    aiCaption, setAiCaption,
+    generating,
+    contextImages,
+    hoveredImageIndex, setHoveredImageIndex,
+    imageUploading,
+    fileInputRef,
+    MAX_CONTEXT_IMAGES,
+    removeContextImage,
+    handleImageUpload,
+    handleGenerate,
+    clearAI,
+  } = useAIWriter(incomingPrompt);
 
   const {
     caption, uploadedMedia, selectedAccounts,
@@ -82,7 +56,8 @@ const AIPostWriter = () => {
     isPublishing, mediaKey, validationErrors,
     isCaptionLimitReached,
     platforms, firstUsername, extraCount,
-    toggleAccount, setAccountScheduleMode, setAccountScheduledAt, handlePublish, handleCaptionChange, handleMediaChange, clearForm,
+    toggleAccount, setAccountScheduleMode, setAccountScheduledAt,
+    handlePublish, handleCaptionChange, handleMediaChange, clearForm,
   } = usePostForm({
     initialCaption: draft.caption,
     initialMedia: draft.uploadedMedia,
@@ -91,39 +66,14 @@ const AIPostWriter = () => {
       draft.setUploadedMedia(m);
     },
     onSuccess: () => {
-      setAiCaption("");
-      setIdea("");
+      clearAI();
       draft.clearDraft();
     },
   });
 
-  // Sync AI-specific fields to draft store
-  useEffect(() => { draft.setIdea(idea); }, [idea]);
-  useEffect(() => { draft.setTone(tone); }, [tone]);
-  useEffect(() => { draft.setFormat(format); }, [format]);
-  useEffect(() => { draft.setAiCaption(aiCaption); }, [aiCaption]);
-
-  const handleGenerate = async () => {
-    if (idea.trim().length < 10) { toast.error("Please describe your idea in at least 10 characters"); return; }
-    setGenerating(true);
-    setAiCaption("");
-    try {
-      const validImages = contextImages.filter(img => img.path);
-      const research = validImages.length > 0
-        ? `${idea.trim()}\n\nContext images:\n${validImages.map(img => img.path).join("\n")}`
-        : idea.trim();
-      const generated = await generateAICaption({ research, tone, format, isPicture: validImages.length > 0 });
-      setAiCaption(generated);
-      toast.success("Caption generated!");
-    } catch (err) {
-      const msg = err instanceof ApiError ? err.message : "";
-      toast.error(msg || "Generation failed. Please try again.");
-    } finally {
-      setGenerating(false);
-    }
+  const handleUseCaption = () => {
+    handleCaptionChange(aiCaption);
   };
-
-  const handleUseCaption = () => { handleCaptionChange(aiCaption); toast.success("Caption applied!"); };
 
   return (
     <div className="p-4 lg:p-6 min-h-full" style={{ background: "#12121a" }}>
@@ -172,7 +122,7 @@ const AIPostWriter = () => {
               </div>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => { clearForm(); setAiCaption(""); setIdea(""); draft.clearDraft(); }}
+                  onClick={() => { clearForm(); clearAI(); draft.clearDraft(); }}
                   className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-white/5"
                   style={{ fontFamily: "var(--font-sans)", color: "#8A88A0", border: "1px solid rgba(255,255,255,0.07)" }}>
                   Clear
@@ -271,7 +221,7 @@ const AIPostWriter = () => {
                         />
                         {hoveredImageIndex === index && (
                           <button
-                            onClick={(e) => { e.stopPropagation(); removeContextImage(index); }}
+                            onClick={e => { e.stopPropagation(); removeContextImage(index); }}
                             className="absolute z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-5 rounded-full flex items-center justify-center cursor-pointer"
                             style={{ background: "rgba(220,50,50,0.9)" }}
                           >
