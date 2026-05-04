@@ -6,13 +6,13 @@ import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { uploadImage, generateAICaption, ApiError, type PostFormat, type PostTone } from "@/lib/api";
 import toast from "react-hot-toast";
 
-export function useAIWriter(incomingPrompt: string | null) {
+export function useAIWriter() {
   const draft = useDraftAIPostStore();
 
-  const [idea, setIdeaState] = useState(incomingPrompt ?? draft.idea);
+  const [idea, setIdeaState] = useState(draft.idea);
   const [tone, setTone] = useState<PostTone>(draft.tone);
   const [format, setFormat] = useState<PostFormat>(draft.format);
-  const [aiCaption, setAiCaption] = useState(incomingPrompt ? "" : draft.aiCaption);
+  const [aiCaption, setAiCaption] = useState(draft.aiCaption);
   const [generating, setGenerating] = useState(false);
   const [contextImages, setContextImages] = useState<typeof draft.uploadedMedia>([]);
   const [hoveredImageIndex, setHoveredImageIndex] = useState<number | null>(null);
@@ -70,10 +70,13 @@ export function useAIWriter(incomingPrompt: string | null) {
     setAiCaption("");
     try {
       const validImages = contextImages.filter(img => img.path);
-      const research = validImages.length > 0
-        ? `${idea.trim()}\n\nContext images:\n${validImages.map(img => img.path).join("\n")}`
-        : idea.trim();
-      const generated = await generateAICaption({ research, tone, format, isPicture: validImages.length > 0 });
+      const generated = await generateAICaption({ 
+        research: idea.trim(),
+        tone, 
+        format, 
+        isPicture: validImages.length > 0,
+        images: validImages.map(img => img.path)
+      });
       setAiCaption(generated);
       toast.success("Caption generated!");
     } catch (err) {

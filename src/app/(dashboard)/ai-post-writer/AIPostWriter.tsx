@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { useSearchParams } from "next/navigation";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
 import { useAIWriter } from "@/lib/hooks/useAIWriter";
@@ -27,9 +26,7 @@ const FORMATS = [
 ] as const;
 
 const AIPostWriter = () => {
-  const searchParams = useSearchParams();
   const draft = useDraftAIPostStore();
-  const incomingPrompt = searchParams.get("prompt");
   const captionRef = useRef<HTMLTextAreaElement>(null);
 
   const {
@@ -47,7 +44,7 @@ const AIPostWriter = () => {
     handleImageUpload,
     handleGenerate,
     clearAI,
-  } = useAIWriter(incomingPrompt);
+  } = useAIWriter();
 
   const {
     caption, uploadedMedia, selectedAccounts,

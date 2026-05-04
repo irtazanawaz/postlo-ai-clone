@@ -8,6 +8,7 @@ export interface GenerateCaptionParams {
   tone: PostTone;
   format: PostFormat;
   isPicture?: boolean;
+  images?: string[];
 }
 
 type ContentItem = string | { content?: string | { content?: string } };
@@ -27,6 +28,7 @@ export async function generateAICaption(params: GenerateCaptionParams): Promise<
       tone: params.tone,
       format: params.format,
       isPicture: params.isPicture ?? false,
+      ...(params.images && params.images.length > 0 && { images: params.images }),
     },
     responseType: "text",
   });
