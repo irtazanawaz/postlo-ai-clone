@@ -105,7 +105,11 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
               type="button"
               className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8"
               style={{ color: "#6B6880" }}
-              onClick={() => commitTime(parsedHour === 1 ? 12 : parsedHour - 1, parsedMinute, period)}
+              onClick={() => {
+                const next = parsedHour === 1 ? 12 : parsedHour - 1;
+                setHourInput(String(next).padStart(2, "0"));
+                commitTime(next, parsedMinute, period);
+              }}
             >
               <ChevronLeft size={18} />
             </button>
@@ -141,7 +145,11 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
               type="button"
               className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8"
               style={{ color: "#6B6880" }}
-              onClick={() => commitTime(parsedHour === 12 ? 1 : parsedHour + 1, parsedMinute, period)}
+              onClick={() => {
+                const next = parsedHour === 12 ? 1 : parsedHour + 1;
+                setHourInput(String(next).padStart(2, "0"));
+                commitTime(next, parsedMinute, period);
+              }}
             >
               <ChevronRight size={18} />
             </button>
@@ -162,7 +170,11 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
               type="button"
               className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8"
               style={{ color: "#6B6880" }}
-              onClick={() => commitTime(parsedHour, parsedMinute === 0 ? 59 : parsedMinute - 1, period)}
+              onClick={() => {
+                const next = parsedMinute === 0 ? 59 : parsedMinute - 1;
+                setMinuteInput(String(next).padStart(2, "0"));
+                commitTime(parsedHour, next, period);
+              }}
             >
               <ChevronLeft size={18} />
             </button>
@@ -198,7 +210,11 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
               type="button"
               className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8"
               style={{ color: "#6B6880" }}
-              onClick={() => commitTime(parsedHour, parsedMinute === 59 ? 0 : parsedMinute + 1, period)}
+              onClick={() => {
+                const next = parsedMinute === 59 ? 0 : parsedMinute + 1;
+                setMinuteInput(String(next).padStart(2, "0"));
+                commitTime(parsedHour, next, period);
+              }}
             >
               <ChevronRight size={18} />
             </button>
