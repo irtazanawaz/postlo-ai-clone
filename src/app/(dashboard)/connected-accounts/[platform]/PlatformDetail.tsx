@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useApiQuery } from "@/lib/api/useApi";

@@ -6,7 +6,7 @@ import { useMutation } from "@/lib/api/useApi";
 import RemoveAccountDialog from "@/components/dashboard/RemoveAccountDialog";
 import useToggle from "@/lib/hooks/useToggle";
 import { Loader } from "../ui";
-import { STATUS_CFG, deriveCardStatus, type Account, type SubAccount } from "./accountCards";
+import { STATUS_CFG, deriveCardStatus, type Account, type AccountStat, type SubAccount } from "./accountCards";
 
 export type { Account, AccountStat, AccountStatus, SubAccount } from "./accountCards";
 
@@ -63,15 +63,18 @@ export default function AccountCard({
   account,
   onViewAll,
   onRefresh,
+  platformStats,
 }: {
   account: Account;
   onViewAll: (account: Account) => void;
   onRefresh?: () => void;
+  platformStats?: AccountStat[];
 }) {
   const { Icon, platform, subAccounts, accentColor, id } = account;
   if (subAccounts.length === 0) return null;
 
   const primary = subAccounts[0];
+  const displayStats = platformStats ?? primary.stats;
   const status = deriveCardStatus(subAccounts);
   const activeCfg = STATUS_CFG[status];
   const removeEntity =
@@ -114,9 +117,9 @@ export default function AccountCard({
         </div>
       </div>
 
-      {primary.stats.length > 0 && (
+      {displayStats.length > 0 && (
         <div className="mx-5 mb-4 grid grid-cols-3 gap-2">
-          {primary.stats.map((s, i) => (
+          {displayStats.map((s, i) => (
             <div key={s.label} className="flex flex-col items-center justify-center py-2 rounded-xl" style={{ background: "#252538" }}>
               <span style={{ fontFamily: "var(--font-sans)", fontSize: 17, fontWeight: 700, color: i === 0 && s.value !== null ? accentColor : "#F0EEF8" }}>
                 {s.value ?? "—"}

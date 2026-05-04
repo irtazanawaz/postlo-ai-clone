@@ -72,7 +72,7 @@ function groupByPlatform(posts: ScheduledPost[]) {
   return [...map.values()];
 }
 
-function DayCellPosts({ posts, onPostClick }: { posts: ScheduledPost[]; onPostClick: (id: string) => void }) {
+function DayCellPosts({ posts, onPostClick, disabled }: { posts: ScheduledPost[]; onPostClick: (id: string) => void; disabled?: boolean }) {
   const [anchor, setAnchor] = useState<DOMRect | null>(null);
   const [expandedPlatforms, setExpandedPlatforms] = useState<Set<string>>(new Set());
   const [expandedAnchor, setExpandedAnchor] = useState<{ rect: DOMRect; label: string } | null>(null);
@@ -115,14 +115,14 @@ function DayCellPosts({ posts, onPostClick }: { posts: ScheduledPost[]; onPostCl
   const expandedGroup = expandedAnchor ? groups.find(g => g.label === expandedAnchor.label) : null;
 
   return (
-    <>
+    <div className="flex flex-col gap-1" style={{ opacity: disabled ? 0.4 : 1, pointerEvents: disabled ? "none" : undefined }}>
       {visibleGroups.map(g => {
         const hasMultiple = g.posts.length > 1;
         const isExpanded = expandedPlatforms.has(g.label);
         return (
           <div key={g.label} className="relative flex flex-col gap-0.5">
             <div
-              onClick={e => { e.stopPropagation(); hasMultiple ? togglePlatform(g.label, e) : onPostClick(g.posts[0].id); }}
+              onClick={e => { e.stopPropagation(); if (hasMultiple) { togglePlatform(g.label, e); } else { setExpandedPlatforms(new Set()); setExpandedAnchor(null); onPostClick(g.posts[0].id); } }}
               className="flex items-center gap-1 px-1.5 rounded-[4px] w-full overflow-hidden shrink-0 cursor-pointer hover:brightness-110 transition-all"
               style={{ background: g.color, height: 18 }}
             >
@@ -176,7 +176,7 @@ function DayCellPosts({ posts, onPostClick }: { posts: ScheduledPost[]; onPostCl
           {expandedGroup.posts.map((post) => (
             <div
               key={post.id}
-              onClick={e => { e.stopPropagation(); onPostClick(post.id); }}
+              onClick={e => { e.stopPropagation(); setExpandedPlatforms(new Set()); setExpandedAnchor(null); onPostClick(post.id); }}
               className="flex items-center gap-1 px-1.5 rounded-[4px] cursor-pointer hover:brightness-125 transition-all"
               style={{ background: "rgba(255,255,255,0.05)", height: 16 }}
             >
@@ -191,7 +191,7 @@ function DayCellPosts({ posts, onPostClick }: { posts: ScheduledPost[]; onPostCl
         </div>,
         document.body
       )}
-    </>
+    </div>
   );
 }
 
@@ -307,7 +307,7 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
                       <div className="h-3 rounded animate-pulse mt-0.5" style={{ background: "#353550" }} />
                     )
                   ) : (
-                    <DayCellPosts posts={cell.isCurrentMonth ? dayPosts : []} onPostClick={handlePostClick} />
+                    <DayCellPosts posts={dayPosts} disabled={!cell.isCurrentMonth} onPostClick={handlePostClick} />
                   )}
                 </div>
               );
