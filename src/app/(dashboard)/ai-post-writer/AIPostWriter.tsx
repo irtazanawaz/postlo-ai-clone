@@ -11,7 +11,7 @@ import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
-import { generateAICaption, uploadImage, type PostFormat, type PostTone } from "@/lib/api";
+import { generateAICaption, uploadImage, ApiError, type PostFormat, type PostTone } from "@/lib/api";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 import Image from "next/image";
 
@@ -66,8 +66,9 @@ const AIPostWriter = () => {
     try {
       const uploaded = await Promise.all(toUpload.map((f) => uploadImage(f)));
       setContextImages((prev) => [...prev, ...uploaded].slice(0, MAX_CONTEXT_IMAGES));
-    } catch {
-      toast.error("Failed to upload image. Please try again.");
+    } catch (err) {
+      const msg = err instanceof ApiError ? err.message : "";
+      toast.error(msg || "Failed to upload image. Please try again.");
     } finally {
       setImageUploading(false);
     }
@@ -114,8 +115,9 @@ const AIPostWriter = () => {
       const generated = await generateAICaption({ research, tone, format, isPicture: validImages.length > 0 });
       setAiCaption(generated);
       toast.success("Caption generated!");
-    } catch {
-      toast.error("Generation failed. Please try again.");
+    } catch (err) {
+      const msg = err instanceof ApiError ? err.message : "";
+      toast.error(msg || "Generation failed. Please try again.");
     } finally {
       setGenerating(false);
     }

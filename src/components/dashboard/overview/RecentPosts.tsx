@@ -4,8 +4,8 @@ import type { RecentPostItem } from "@/types/overview";
 
 const AI_TAG_ICONS: Record<string, string> = {
   "AI Written": "/icons/✍️.png",
-  "AI Image":   "/icons/🖼️.png",
-  "AI Video":   "/icons/🎬.png",
+  "AI Image": "/icons/🖼️.png",
+  "AI Video": "/icons/🎬.png",
 };
 
 interface Props {
@@ -28,7 +28,7 @@ export default function RecentPosts({ posts, isLoading }: Props) {
             className="flex items-start gap-3 py-3 rounded-lg px-2 -mx-2 transition-colors duration-150 hover:bg-white/3 cursor-pointer"
             style={{ borderBottom: i < posts.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none" }}
           >
-            <div className="size-10 rounded-md border border-[#FFFFFF0F] shrink-0 flex items-center justify-center" style={{ background: "#252538" }}>
+            <div className="size-10 rounded-md border border-[#FFFFFF0F] shrink-0 flex items-center justify-center overflow-hidden" style={{ background: "#252538" }}>
               {platforms.map(p => {
                 const Icon = PLATFORM_ICON[p];
                 return <Icon key={p} className="size-5" style={{ color: "#F0EEF8", background: "#252538", borderRadius: "4px" }} />;

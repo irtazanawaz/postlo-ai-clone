@@ -58,7 +58,6 @@ export interface RecentPostTag {
 
 export interface RecentPostItem {
   id: string;
-  thumb: string;
   caption: string;
   platforms: PlatformKey[];
   tags: RecentPostTag[];
