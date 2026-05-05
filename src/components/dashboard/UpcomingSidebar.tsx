@@ -17,33 +17,33 @@ export interface UpcomingPost {
 
 
 const BADGE_CFG: Record<PostType, { label: string; bg: string; color: string }> = {
-  scheduled:  { label: "Scheduled", bg: "#3B8BFF1F", color: "#3B8BFF" },
-  published:  { label: "Published", bg: "#22D46B1F", color: "#22D46B" },
-  error:      { label: "Failed",    bg: "#EF44441F", color: "#EF4444" },
-  "ai-draft": { label: "AI Draft",  bg: "#00D4C81A", color: "#00D4C8" },
-  draft:      { label: "Draft",     bg: "#5A587033", color: "#8A88A0" },
-  "ai-video": { label: "AI Video",  bg: "#00D4C81A", color: "#00D4C8" },
+  scheduled: { label: "Scheduled", bg: "#3B8BFF1F", color: "#3B8BFF" },
+  published: { label: "Published", bg: "#22D46B1F", color: "#22D46B" },
+  error: { label: "Failed", bg: "#EF44441F", color: "#EF4444" },
+  "ai-draft": { label: "AI Draft", bg: "#00D4C81A", color: "#00D4C8" },
+  draft: { label: "Draft", bg: "#5A587033", color: "#8A88A0" },
+  "ai-video": { label: "AI Video", bg: "#00D4C81A", color: "#00D4C8" },
 };
 
 const PLATFORM_ICON: Record<string, string | React.ElementType> = {
-  tiktok:      "/icons/🎵.png",
-  "ai-draft":  "/icons/✨.png",
-  ai:          "/icons/✨.png",
-  "ai-video":  "/icons/🎬.png",
-  instagram:   FaInstagram,
-  youtube:     "/icons/🎬.png",
-  linkedin:    FaLinkedin,
-  twitter:     FaTwitter,
-  facebook:    FaFacebook,
-  pinterest:   "/icons/🎨.png",
-  brand:       "/icons/🏷️.png",
+  tiktok: "/icons/🎵.png",
+  "ai-draft": "/icons/✨.png",
+  ai: "/icons/✨.png",
+  "ai-video": "/icons/🎬.png",
+  instagram: FaInstagram,
+  youtube: "/icons/🎬.png",
+  linkedin: FaLinkedin,
+  twitter: FaTwitter,
+  facebook: FaFacebook,
+  pinterest: "/icons/🎨.png",
+  brand: "/icons/🏷️.png",
 };
 
 
 const UpcomingItem = ({ item }: { item: UpcomingPost }) => {
-  const icon  = PLATFORM_ICON[item.platform] ?? "/icons/✨.png";
+  const icon = PLATFORM_ICON[item.platform] ?? "/icons/✨.png";
   const badge = BADGE_CFG[item.type];
-  const Icon  = typeof icon !== "string" ? (icon as React.ElementType) : null;
+  const Icon = typeof icon !== "string" ? (icon as React.ElementType) : null;
 
   return (
     <div className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors hover:bg-white/5"
@@ -84,7 +84,7 @@ interface UpcomingSidebarProps {
 export default function UpcomingSidebar({ posts, onAdd }: UpcomingSidebarProps) {
   return (
     <div className="shrink-0 w-full flex flex-col rounded-xl h-full overflow-y-auto"
-      style={{background: "#1E1E2E"}}>
+      style={{ background: "#1E1E2E" }}>
 
       <div className="flex items-center justify-end px-4 py-3 shrink-0"
         style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>

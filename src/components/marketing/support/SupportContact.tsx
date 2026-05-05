@@ -8,9 +8,9 @@ import { SUPPORT_QUICK_LINKS, SUPPORT_RESPONSE_TIMES, SUPPORT_TOPICS, timeBadge 
 
 export default function SupportContact() {
   const [priority, setPriority] = useState("🟡 Normal");
-  const [sending,  setSending]  = useState(false);
-  const [sent,     setSent]     = useState(false);
-  const [form, setForm]           = useState({ firstName: "", lastName: "", email: "", topic: "", message: "" });
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", topic: "", message: "" });
   const [attachments, setAttachments] = useState<File[]>([]);
 
   const canSubmit = !!(form.firstName.trim() && form.email.trim() && form.message.trim());
@@ -51,7 +51,7 @@ export default function SupportContact() {
             ) : (
               <div style={{ padding: 32 }}>
                 <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 16, marginBottom: 16 }}>
-                  {[["First Name","firstName","Ayesha"],["Last Name","lastName","Khan"]].map(([label, key, ph]) => (
+                  {[["First Name", "firstName", "Ayesha"], ["Last Name", "lastName", "Khan"]].map(([label, key, ph]) => (
                     <div key={key}>
                       <label style={{ fontSize: 12, fontWeight: 600, letterSpacing: 0.5, color: "#9A98AA", textTransform: "uppercase", marginBottom: 8, display: "block" }}>{label}</label>
                       <input type="text" placeholder={ph} value={form[key as keyof typeof form]}
@@ -80,7 +80,7 @@ export default function SupportContact() {
                 <div style={{ marginBottom: 16 }}>
                   <label style={{ fontSize: 12, fontWeight: 600, letterSpacing: 0.5, color: "#9A98AA", textTransform: "uppercase", marginBottom: 8, display: "block" }}>Priority</label>
                   <div style={{ display: "flex", gap: 8 }}>
-                    {["🟢 Low","🟡 Normal","🔴 Urgent"].map(p => (
+                    {["🟢 Low", "🟡 Normal", "🔴 Urgent"].map(p => (
                       <div key={p} onClick={() => setPriority(p)}
                         style={{ flex: 1, padding: 10, background: priority === p ? "rgba(123,47,255,0.12)" : "#232330", border: `1px solid ${priority === p ? "#7B2FFF" : "rgba(255,255,255,0.07)"}`, borderRadius: 10, textAlign: "center", cursor: "pointer", fontSize: 12, fontWeight: 500, color: priority === p ? "#B78FFF" : "#9A98AA", transition: "all 0.2s" }}>
                         {p}

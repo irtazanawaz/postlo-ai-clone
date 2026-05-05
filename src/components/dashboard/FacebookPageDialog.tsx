@@ -11,7 +11,7 @@ import type { ProviderPage } from "@/types/integration";
 
 const SELECT_LABEL: Record<string, string> = {
   facebook: "Select Page:",
-  youtube:  "Select Channel:",
+  youtube: "Select Channel:",
 };
 
 interface Props {
@@ -33,7 +33,7 @@ function PageTile({
 }) {
   const imageUrl = page.picture?.data?.url;
   const hasImage = Boolean(imageUrl && !imageUrl.includes("no-picture"));
-  const initial  = page.name.charAt(0).toUpperCase();
+  const initial = page.name.charAt(0).toUpperCase();
 
   return (
     <button
@@ -77,9 +77,9 @@ function PageTile({
 }
 
 export default function FacebookPageDialog({ open, tmpId, provider, onClose, onConnected }: Props) {
-  const [pages,      setPages]      = useState<ProviderPage[]>([]);
-  const [loading,    setLoading]    = useState(false);
-  const [saving,     setSaving]     = useState(false);
+  const [pages, setPages] = useState<ProviderPage[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   useEffect(() => {

@@ -77,7 +77,7 @@ function DayCellPosts({ posts, onPostClick, disabled }: { posts: ScheduledPost[]
   const [expandedPlatforms, setExpandedPlatforms] = useState<Set<string>>(new Set());
   const [expandedAnchor, setExpandedAnchor] = useState<{ rect: DOMRect; label: string } | null>(null);
   const groups = groupByPlatform(posts);
-  
+
   // Show "+X more" only if more than 2 PLATFORMS
   const hasMoreThanTwoPlatforms = groups.length > 2;
   const visibleGroups = hasMoreThanTwoPlatforms ? groups.slice(0, 2) : groups;
@@ -103,7 +103,7 @@ function DayCellPosts({ posts, onPostClick, disabled }: { posts: ScheduledPost[]
   // Close expanded dropdowns when clicking outside
   useEffect(() => {
     if (expandedPlatforms.size === 0) return;
-    
+
     const handleClick = () => {
       setExpandedPlatforms(new Set());
       setExpandedAnchor(null);
@@ -221,7 +221,7 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
 
   const toPostView = (p: ScheduledPost | undefined): PostViewPost => {
     if (!p) return DUMMY_POST_VIEW;
-    
+
     return {
       id: p.id,
       platform: p.label,
@@ -241,9 +241,9 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
       },
     };
   };
-  
-  const selectedPost = selectedPostId 
-    ? toPostView(posts.find(p => p.id === selectedPostId)) 
+
+  const selectedPost = selectedPostId
+    ? toPostView(posts.find(p => p.id === selectedPostId))
     : DUMMY_POST_VIEW;
 
   const postsByDate = posts.reduce<Record<string, ScheduledPost[]>>((acc, p) => {

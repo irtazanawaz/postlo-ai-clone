@@ -58,8 +58,8 @@ function BoardTile({
 }
 
 export default function PinterestBoardDialog({ open, integrationId, onConfirm, onCancel, isSaving = false }: Props) {
-  const [boards,     setBoards]     = useState<PinterestBoard[]>([]);
-  const [loading,    setLoading]    = useState(false);
+  const [boards, setBoards] = useState<PinterestBoard[]>([]);
+  const [loading, setLoading] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   useEffect(() => {

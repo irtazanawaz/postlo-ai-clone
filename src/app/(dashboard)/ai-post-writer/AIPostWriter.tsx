@@ -14,15 +14,15 @@ import Image from "next/image";
 
 const TONES = [
   { label: "Excited", value: "excited" },
-  { label: "Pro",     value: "pro"     },
-  { label: "Casual",  value: "casual"  },
-  { label: "Funny",   value: "funny"   },
+  { label: "Pro", value: "pro" },
+  { label: "Casual", value: "casual" },
+  { label: "Funny", value: "funny" },
   { label: "Inspire", value: "inspire" },
 ] as const;
 
 const FORMATS = [
   { label: "Short Post", value: "one_short" },
-  { label: "Long Post",  value: "one_long"  },
+  { label: "Long Post", value: "one_long" },
 ] as const;
 
 const AIPostWriter = () => {

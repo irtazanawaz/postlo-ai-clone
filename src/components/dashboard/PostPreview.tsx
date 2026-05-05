@@ -126,7 +126,7 @@ export default function PostPreview({
                     onClick={() => swiperRef.current?.slideTo(i)}
                     className="rounded-full"
                     style={{
-                      width:  currentIndex === i ? 8 : 6,
+                      width: currentIndex === i ? 8 : 6,
                       height: currentIndex === i ? 8 : 6,
                       background: currentIndex === i ? "#7B2FFF" : "#FFFFFF",
                       transition: "all 0.2s ease",
