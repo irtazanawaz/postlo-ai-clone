@@ -71,6 +71,7 @@ export default function Sidebar() {
   const initials = user?.firstName?.[0] ?? user?.emailAddresses?.[0]?.emailAddress?.[0]?.toUpperCase() ?? "U";
   const displayName = user?.fullName ?? user?.emailAddresses?.[0]?.emailAddress ?? "User";
   const role = (user?.publicMetadata?.role as string) ?? "Owner";
+  const profileImage = (user?.hasImage && user?.imageUrl && !user.imageUrl.includes('gravatar')) ? user.imageUrl : null;
 
   return (
     <>
@@ -185,8 +186,12 @@ export default function Sidebar() {
               onClick={() => setMenuOpen(v => !v)}
               className={cn("flex items-center gap-2.5 px-1 w-full transition-colors py-1", isCollapsed && "lg:justify-center lg:px-0")}
             >
-              <div className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 bg-linear-to-br from-[#7B2FFF] to-[#FF6B4A]">
-                {initials}
+              <div className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 overflow-hidden capitalize" style={{ background: profileImage ? "transparent" : "linear-gradient(to bottom right, #7B2FFF, #FF6B4A)" }}>
+                {profileImage ? (
+                  <Image src={profileImage} alt={displayName} width={28} height={28} className="w-full h-full object-cover" unoptimized />
+                ) : (
+                  initials
+                )}
               </div>
               <div className={cn("flex-1 min-w-0 text-left transition-all duration-200", isCollapsed ? "lg:hidden" : "block")}>
                 <p className="text-xs font-semibold text-off-white">{displayName}</p>

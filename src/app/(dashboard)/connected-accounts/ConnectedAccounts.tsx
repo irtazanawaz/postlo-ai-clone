@@ -20,7 +20,7 @@ interface PageSelection {
 }
 
 const ConnectedAccounts = () => {
-  const [dialogOpen,    setDialogOpen]    = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
   const [pageSelection, setPageSelection] = useState<PageSelection | null>(null);
   const router = useRouter();
 
@@ -30,7 +30,7 @@ const ConnectedAccounts = () => {
   );
 
   const accounts = data ? mapIntegrationsToAccounts(data.integrations) : [];
-  const refresh  = useCallback(() => { void mutate(); }, [mutate]);
+  const refresh = useCallback(() => { void mutate(); }, [mutate]);
 
   const { isLoading: analyticsLoading, getStatsForPlatform } = usePlatformAnalytics(isReady);
 

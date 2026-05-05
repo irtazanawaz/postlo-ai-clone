@@ -81,7 +81,7 @@ function CanvasResult({ format, duration, prompt }: { format: VideoFormat; durat
   const title = prompt?.slice(0, 40) || "Generated video";
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full px-4 max-h-full overflow-hidden" style={{ maxWidth: w + 80}}>
+    <div className="flex flex-col items-center gap-4 w-full px-4 max-h-full overflow-hidden" style={{ maxWidth: w + 80 }}>
       <div className="rounded-xl flex items-center justify-center relative w-full"
         style={{
           aspectRatio: `${w} / ${h}`,

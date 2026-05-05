@@ -3,7 +3,7 @@
 import type { GalleryItem } from "@/services/aiImage";
 
 const VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
-const CARD_BG  = "background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%)";
+const CARD_BG = "background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%)";
 
 export default function MediaCard({ item }: { item: GalleryItem }) {
   const isVideo = VIDEO_RE.test(item.path);

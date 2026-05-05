@@ -7,10 +7,10 @@ import { useHeaderStore } from "@/lib/stores/headerStore";
 import NotificationDropdown from "./NotificationDropdown";
 
 export default function Header() {
-  const toggle   = useSidebarStore((s) => s.toggle);
+  const toggle = useSidebarStore((s) => s.toggle);
   const pageName = useHeaderStore((s) => s.title);
   const subtitle = useHeaderStore((s) => s.subtitle);
-  const onBack   = useHeaderStore((s) => s.onBack);
+  const onBack = useHeaderStore((s) => s.onBack);
 
   return (
     <header className="h-16 flex items-center justify-between px-4 lg:px-6 bg-surface-900 border-b border-white/5 shrink-0">

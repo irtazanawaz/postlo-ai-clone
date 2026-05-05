@@ -103,12 +103,12 @@ const CurrentPlanPanel = () => {
         </div>
 
         <div className="flex items-center gap-3 pt-1">
-        <button className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90" style={btnPrimary}>
-          Save Changes
-        </button>
-        <button className="flex items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80" style={btnGhost}>
-          Cancel
-        </button>
+          <button className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90" style={btnPrimary}>
+            Save Changes
+          </button>
+          <button className="flex items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80" style={btnGhost}>
+            Cancel
+          </button>
         </div>
       </div>
     </div>

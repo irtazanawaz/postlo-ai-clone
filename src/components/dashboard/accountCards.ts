@@ -1,10 +1,28 @@
 import {
-  FaInstagram, FaTiktok, FaLinkedin, FaYoutube, FaPinterest,
-  FaFacebook, FaReddit, FaGoogle, FaDribbble, FaDiscord,
-  FaSlack, FaTelegram, FaVk, FaMedium, FaWordpress,
+  FaInstagram,
+  FaTiktok,
+  FaLinkedin,
+  FaYoutube,
+  FaPinterest,
+  FaFacebook,
+  FaReddit,
+  FaGoogle,
+  FaDribbble,
+  FaDiscord,
+  FaSlack,
+  FaTelegram,
+  FaVk,
+  FaMedium,
+  FaWordpress,
 } from "react-icons/fa";
 import { FaXTwitter, FaThreads, FaBluesky } from "react-icons/fa6";
-import { SiMastodon, SiLemmy, SiHashnode, SiDevdotto, SiFarcaster } from "react-icons/si";
+import {
+  SiMastodon,
+  SiLemmy,
+  SiHashnode,
+  SiDevdotto,
+  SiFarcaster,
+} from "react-icons/si";
 
 import type {
   Account,
@@ -29,9 +47,24 @@ export type {
 } from "@/types/integration";
 
 export const STATUS_CFG: Record<AccountStatus, StatusConfig> = {
-  connected:    { label: "● Connected",   bg: "#22D46B1F", color: "#22D46B", border: "#22D46B33" },
-  reconnect:    { label: "⚠ Reconnect",   bg: "#F5C5421A", color: "#F5C542", border: "#F5C54233" },
-  disconnected: { label: "Not Connected", bg: "#252538",   color: "#8A88A0", border: "#FFFFFF0F" },
+  connected: {
+    label: "● Connected",
+    bg: "#22D46B1F",
+    color: "#22D46B",
+    border: "#22D46B33",
+  },
+  reconnect: {
+    label: "⚠ Reconnect",
+    bg: "#F5C5421A",
+    color: "#F5C542",
+    border: "#F5C54233",
+  },
+  disconnected: {
+    label: "Not Connected",
+    bg: "#252538",
+    color: "#8A88A0",
+    border: "#FFFFFF0F",
+  },
 };
 
 export function deriveCardStatus(subAccounts: SubAccount[]): AccountStatus {
@@ -41,34 +74,44 @@ export function deriveCardStatus(subAccounts: SubAccount[]): AccountStatus {
 }
 
 export const PLATFORM_META: Record<string, PlatformMeta> = {
-  x:                      { Icon: FaXTwitter,  color: "#aa31a2", label: "X / Twitter"    },
-  linkedin:               { Icon: FaLinkedin,  color: "#0A66C2", label: "LinkedIn"        },
-  "linkedin-page":        { Icon: FaLinkedin,  color: "#0A66C2", label: "LinkedIn Page"   },
-  reddit:                 { Icon: FaReddit,    color: "#FF4500", label: "Reddit"          },
-  instagram:              { Icon: FaInstagram, color: "#E4405F", label: "Instagram"       },
-  "instagram-standalone": { Icon: FaInstagram, color: "#E4405F", label: "Instagram"       },
-  facebook:               { Icon: FaFacebook,  color: "#1877F2", label: "Facebook"        },
-  threads:                { Icon: FaThreads,   color: "#AAAAAA", label: "Threads"         },
-  youtube:                { Icon: FaYoutube,   color: "#FF0000", label: "YouTube"         },
-  gmb:                    { Icon: FaGoogle,    color: "#4285F4", label: "Google Business" },
-  tiktok:                 { Icon: FaTiktok,    color: "#EE1D52", label: "TikTok"          },
-  pinterest:              { Icon: FaPinterest, color: "#BD081C", label: "Pinterest"       },
-  dribbble:               { Icon: FaDribbble,  color: "#EA4C89", label: "Dribbble"        },
-  discord:                { Icon: FaDiscord,   color: "#5865F2", label: "Discord"         },
-  slack:                  { Icon: FaSlack,     color: "#E01E5A", label: "Slack"           },
-  mastodon:               { Icon: SiMastodon,  color: "#6364FF", label: "Mastodon"        },
-  bluesky:                { Icon: FaBluesky,   color: "#0085FF", label: "Bluesky"         },
-  lemmy:                  { Icon: SiLemmy,     color: "#00BC8C", label: "Lemmy"           },
-  wrapcast:               { Icon: SiFarcaster, color: "#855DCD", label: "Farcaster"       },
-  telegram:               { Icon: FaTelegram,  color: "#26A5E4", label: "Telegram"        },
-  vk:                     { Icon: FaVk,        color: "#0077FF", label: "VK"              },
-  medium:                 { Icon: FaMedium,    color: "#00AB6C", label: "Medium"          },
-  devto:                  { Icon: SiDevdotto,  color: "#7759F4", label: "Dev.to"          },
-  hashnode:               { Icon: SiHashnode,  color: "#2962FF", label: "Hashnode"        },
-  wordpress:              { Icon: FaWordpress, color: "#21759B", label: "WordPress"       },
+  x: { Icon: FaXTwitter, color: "#aa31a2", label: "X / Twitter" },
+  linkedin: { Icon: FaLinkedin, color: "#0A66C2", label: "LinkedIn" },
+  "linkedin-page": {
+    Icon: FaLinkedin,
+    color: "#0A66C2",
+    label: "LinkedIn Page",
+  },
+  reddit: { Icon: FaReddit, color: "#FF4500", label: "Reddit" },
+  instagram: { Icon: FaInstagram, color: "#E4405F", label: "Instagram" },
+  "instagram-standalone": {
+    Icon: FaInstagram,
+    color: "#E4405F",
+    label: "Instagram",
+  },
+  facebook: { Icon: FaFacebook, color: "#1877F2", label: "Facebook" },
+  threads: { Icon: FaThreads, color: "#AAAAAA", label: "Threads" },
+  youtube: { Icon: FaYoutube, color: "#FF0000", label: "YouTube" },
+  gmb: { Icon: FaGoogle, color: "#4285F4", label: "Google Business" },
+  tiktok: { Icon: FaTiktok, color: "#EE1D52", label: "TikTok" },
+  pinterest: { Icon: FaPinterest, color: "#BD081C", label: "Pinterest" },
+  dribbble: { Icon: FaDribbble, color: "#EA4C89", label: "Dribbble" },
+  discord: { Icon: FaDiscord, color: "#5865F2", label: "Discord" },
+  slack: { Icon: FaSlack, color: "#E01E5A", label: "Slack" },
+  mastodon: { Icon: SiMastodon, color: "#6364FF", label: "Mastodon" },
+  bluesky: { Icon: FaBluesky, color: "#0085FF", label: "Bluesky" },
+  lemmy: { Icon: SiLemmy, color: "#00BC8C", label: "Lemmy" },
+  wrapcast: { Icon: SiFarcaster, color: "#855DCD", label: "Farcaster" },
+  telegram: { Icon: FaTelegram, color: "#26A5E4", label: "Telegram" },
+  vk: { Icon: FaVk, color: "#0077FF", label: "VK" },
+  medium: { Icon: FaMedium, color: "#00AB6C", label: "Medium" },
+  devto: { Icon: SiDevdotto, color: "#7759F4", label: "Dev.to" },
+  hashnode: { Icon: SiHashnode, color: "#2962FF", label: "Hashnode" },
+  wordpress: { Icon: FaWordpress, color: "#21759B", label: "WordPress" },
 };
 
-export function mapIntegrationsToAccounts(integrations: Integration[]): Account[] {
+export function mapIntegrationsToAccounts(
+  integrations: Integration[],
+): Account[] {
   const groups = new Map<string, Integration[]>();
 
   for (const item of integrations) {
@@ -86,7 +129,11 @@ export function mapIntegrationsToAccounts(integrations: Integration[]): Account[
       handle: item.name,
       avatarBg: accentColor,
       avatarUrl: item.picture,
-      status: item.refreshNeeded ? "reconnect" : item.disabled ? "disconnected" : "connected",
+      status: item.refreshNeeded
+        ? "reconnect"
+        : item.disabled
+          ? "disconnected"
+          : "connected",
       stats: [],
     }));
 

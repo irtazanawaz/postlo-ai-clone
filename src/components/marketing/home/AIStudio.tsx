@@ -32,15 +32,15 @@ const CAPTIONS = [
 
 const PLATFORM_PILLS = [
   { key: "📸 Instagram", icon: "/icons/📸.png", label: "Instagram" },
-  { key: "🎵 TikTok",    icon: "/icons/🎵.png", label: "TikTok"    },
-  { key: "💼 LinkedIn",  icon: "/icons/💼.png", label: "LinkedIn"  },
-  { key: "𝕏 Twitter",   icon: null,             label: "X Twitter" },
+  { key: "🎵 TikTok", icon: "/icons/🎵.png", label: "TikTok" },
+  { key: "💼 LinkedIn", icon: "/icons/💼.png", label: "LinkedIn" },
+  { key: "𝕏 Twitter", icon: null, label: "X Twitter" },
 ];
 
 export const PostWriterMockup = () => {
-  const [idea, setIdea]             = useState(`"Write a post about my new productivity tutorial — make it engaging and motivating for aspiring creators"`);
+  const [idea, setIdea] = useState(`"Write a post about my new productivity tutorial — make it engaging and motivating for aspiring creators"`);
   const [captionIdx, setCaptionIdx] = useState(0);
-  const [platforms, setPlatforms]   = useState(new Set(["📸 Instagram", "🎵 TikTok", "💼 LinkedIn"]));
+  const [platforms, setPlatforms] = useState(new Set(["📸 Instagram", "🎵 TikTok", "💼 LinkedIn"]));
 
   const togglePlatform = (p: string) => setPlatforms(prev => { const n = new Set(prev); n.has(p) ? n.delete(p) : n.add(p); return n; });
 
@@ -74,7 +74,8 @@ export const PostWriterMockup = () => {
               const active = platforms.has(key);
               return (
                 <span key={key} onClick={() => togglePlatform(key)} className="flex items-center gap-1 cursor-pointer transition-all"
-                  style={{ padding: "3px 9px", borderRadius: 100, fontSize: 10, fontFamily: "var(--font-sans)", fontWeight: 500,
+                  style={{
+                    padding: "3px 9px", borderRadius: 100, fontSize: 10, fontFamily: "var(--font-sans)", fontWeight: 500,
                     background: active ? "#7b2fff" : "rgba(255,255,255,0.05)",
                     border: `1px solid ${active ? "#7b2fff" : "rgba(255,255,255,0.07)"}`,
                     color: active ? "#fff" : "#6b6880",
@@ -106,20 +107,20 @@ export const PostWriterMockup = () => {
 };
 
 const IMAGE_GRID_CELLS = [
-  { bg: "linear-gradient(135deg,rgba(255,107,74,0.157) 0%,rgba(255,179,71,0.157) 100%)",  Icon: Camera    },
-  { bg: "linear-gradient(135deg,rgba(123,47,255,0.157) 0%,rgba(255,107,74,0.125) 100%)",  Icon: Building2 },
-  { bg: "linear-gradient(135deg,rgba(59,139,255,0.125) 0%,rgba(123,47,255,0.125) 100%)",  Icon: Sparkles  },
-  { bg: "linear-gradient(135deg,rgba(34,212,107,0.125) 0%,rgba(59,139,255,0.125) 100%)",  Icon: Leaf      },
-  { bg: "linear-gradient(135deg,rgba(255,107,74,0.125) 0%,rgba(123,47,255,0.157) 100%)",  Icon: Palette   },
-  { bg: "linear-gradient(135deg,rgba(245,197,66,0.125) 0%,rgba(255,107,74,0.125) 100%)",  Icon: Zap       },
+  { bg: "linear-gradient(135deg,rgba(255,107,74,0.157) 0%,rgba(255,179,71,0.157) 100%)", Icon: Camera },
+  { bg: "linear-gradient(135deg,rgba(123,47,255,0.157) 0%,rgba(255,107,74,0.125) 100%)", Icon: Building2 },
+  { bg: "linear-gradient(135deg,rgba(59,139,255,0.125) 0%,rgba(123,47,255,0.125) 100%)", Icon: Sparkles },
+  { bg: "linear-gradient(135deg,rgba(34,212,107,0.125) 0%,rgba(59,139,255,0.125) 100%)", Icon: Leaf },
+  { bg: "linear-gradient(135deg,rgba(255,107,74,0.125) 0%,rgba(123,47,255,0.157) 100%)", Icon: Palette },
+  { bg: "linear-gradient(135deg,rgba(245,197,66,0.125) 0%,rgba(255,107,74,0.125) 100%)", Icon: Zap },
 ];
 
 const IMAGE_STYLE_TABS = ["Photorealistic", "Cinematic", "Illustration", "Minimal"];
 
 export const ImageGenMockup = () => {
-  const [activeStyle, setActiveStyle]   = useState("Photorealistic");
-  const [selectedImg, setSelectedImg]   = useState(0);
-  const [imgPrompt, setImgPrompt]       = useState("");
+  const [activeStyle, setActiveStyle] = useState("Photorealistic");
+  const [selectedImg, setSelectedImg] = useState(0);
+  const [imgPrompt, setImgPrompt] = useState("");
 
   return (
     <div style={mockupShell}>
@@ -130,7 +131,8 @@ export const ImageGenMockup = () => {
             const active = activeStyle === label;
             return (
               <span key={label} onClick={() => setActiveStyle(label)} className="cursor-pointer"
-                style={{ padding: "3px 10px", borderRadius: 100, fontSize: 10, fontFamily: "var(--font-sans)", fontWeight: 500,
+                style={{
+                  padding: "3px 10px", borderRadius: 100, fontSize: 10, fontFamily: "var(--font-sans)", fontWeight: 500,
                   background: active ? "rgba(255,107,74,0.12)" : "transparent",
                   border: active ? "1px solid #FF6B4A" : "1px solid rgba(255,255,255,0.07)",
                   color: active ? "#FF6B4A" : "#6b6880",
@@ -167,16 +169,16 @@ export const ImageGenMockup = () => {
 };
 
 const VIDEO_SETTINGS = [
-  { label: "Duration", value: "15 seconds"    },
-  { label: "Format",   value: "9:16 Vertical" },
-  { label: "Style",    value: "Cinematic"      },
+  { label: "Duration", value: "15 seconds" },
+  { label: "Format", value: "9:16 Vertical" },
+  { label: "Style", value: "Cinematic" },
   { label: "Platform", value: "TikTok / Reels" },
 ];
 
 export const VideoGenMockup = () => {
   const [videoPrompt, setVideoPrompt] = useState("");
-  const [progress, setProgress]       = useState(0);
-  const [generating, setGenerating]   = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [generating, setGenerating] = useState(false);
 
   useEffect(() => {
     if (!generating) return;
