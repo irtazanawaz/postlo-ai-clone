@@ -8,23 +8,23 @@ import { saveGeneratedImages } from "@/lib/api";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 
 
-export type CanvasState  = "idle" | "loading" | "result";
-export type AspectRatio  = "1:1" | "16:9" | "9:16" | "4:5";
-export type Variations   = 1 | 2 | 4;
+export type CanvasState = "idle" | "loading" | "result";
+export type AspectRatio = "1:1" | "16:9" | "9:16" | "4:5";
+export type Variations = 1 | 2 | 4;
 
 export interface ImageCanvasProps {
-  canvasState:    CanvasState;
-  onRegenerate:   () => void;
-  aspectRatio:    AspectRatio;
-  images?:        { id: string; url?: string; path: string }[];
+  canvasState: CanvasState;
+  onRegenerate: () => void;
+  aspectRatio: AspectRatio;
+  images?: { id: string; url?: string; path: string }[];
   onSaveSuccess?: () => void;
 }
 
 const RATIO_DIMS: Record<AspectRatio, { w: number; h: number }> = {
-  "1:1":  { w: 300, h: 300 },
+  "1:1": { w: 300, h: 300 },
   "16:9": { w: 320, h: 180 },
   "9:16": { w: 180, h: 320 },
-  "4:5":  { w: 240, h: 300 },
+  "4:5": { w: 240, h: 300 },
 };
 
 
@@ -59,10 +59,10 @@ function CanvasLoading() {
         {dotColors.map((color, i) => (
           <div key={i} className="rounded-full"
             style={{
-              width:      4,
-              height:     4,
+              width: 4,
+              height: 4,
               background: color,
-              animation:  `dot-pulse 1.2s ease-in-out ${i * 0.2}s infinite`,
+              animation: `dot-pulse 1.2s ease-in-out ${i * 0.2}s infinite`,
             }} />
         ))}
       </div>
@@ -73,7 +73,7 @@ function CanvasLoading() {
         <div className="h-full rounded-full"
           style={{
             background: "linear-gradient(90deg, #00D4C8 0%, #7B2FFF 100%)",
-            animation:  "bar-fill 2.5s ease-in-out infinite alternate",
+            animation: "bar-fill 2.5s ease-in-out infinite alternate",
           }} />
       </div>
     </div>
@@ -98,8 +98,8 @@ function CanvasResultImage({
         <div key={img.id} className="rounded-xl overflow-hidden"
           style={{
             aspectRatio: `${w} / ${h}`,
-            border:      "1px solid rgba(255,255,255,0.09)",
-            boxShadow:   "0 4px 24px rgba(123,47,255,0.2)",
+            border: "1px solid rgba(255,255,255,0.09)",
+            boxShadow: "0 4px 24px rgba(123,47,255,0.2)",
           }}>
           <img src={img.path} alt="" className="w-full h-full object-cover" />
         </div>
@@ -150,14 +150,13 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, im
       </div>
 
       <div
-        className={`flex-1 min-h-0 rounded-xl py-2 border border-[#FFFFFF0F] flex justify-center overflow-auto ${
-          shouldTopAlignResult ? "items-start pt-4" : "items-center"
-        }`}
+        className={`flex-1 min-h-0 rounded-xl py-2 border border-[#FFFFFF0F] flex justify-center overflow-auto ${shouldTopAlignResult ? "items-start pt-4" : "items-center"
+          }`}
         style={{ background: "#252538" }}
       >
-        {canvasState === "idle"    && <CanvasIdle />}
+        {canvasState === "idle" && <CanvasIdle />}
         {canvasState === "loading" && <CanvasLoading />}
-        {canvasState === "result"  && <CanvasResultImage aspectRatio={aspectRatio} images={safeImages} />}
+        {canvasState === "result" && <CanvasResultImage aspectRatio={aspectRatio} images={safeImages} />}
       </div>
 
       {canvasState === "result" && (

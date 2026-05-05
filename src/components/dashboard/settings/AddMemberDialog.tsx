@@ -21,10 +21,10 @@ interface AddMemberDialogProps {
 export default function AddMemberDialog({ open, onClose, onAdd, editMember, onEdit }: AddMemberDialogProps) {
   const isEditMode = !!editMember;
 
-  const [email, setEmail]           = useState("");
-  const [role, setRole]             = useState<MemberRole>("Admin");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState<MemberRole>("Admin");
   const [sendInvite, setSendInvite] = useState(true);
-  const [loading, setLoading]       = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (editMember) {

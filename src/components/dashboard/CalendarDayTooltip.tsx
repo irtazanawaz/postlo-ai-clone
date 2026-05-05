@@ -22,7 +22,7 @@ interface GroupedPosts {
 
 function groupPostsByPlatform(posts: ScheduledPost[]): GroupedPosts[] {
   const map = new Map<string, GroupedPosts>();
-  
+
   for (const post of posts) {
     if (!map.has(post.label)) {
       map.set(post.label, {
@@ -34,7 +34,7 @@ function groupPostsByPlatform(posts: ScheduledPost[]): GroupedPosts[] {
     }
     map.get(post.label)!.posts.push(post);
   }
-  
+
   return Array.from(map.values());
 }
 

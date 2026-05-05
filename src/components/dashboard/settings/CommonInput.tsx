@@ -34,7 +34,7 @@ export default function CommonInput({
           opacity: disabled ? 0.6 : 1,
         }}
         onFocus={e => { if (!disabled) e.currentTarget.style.borderColor = "#7B2FFF"; }}
-        onBlur={e =>  { e.currentTarget.style.borderColor = "#434968"; }}
+        onBlur={e => { e.currentTarget.style.borderColor = "#434968"; }}
       />
     </div>
   );

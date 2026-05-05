@@ -182,8 +182,8 @@ export default function TeamsTab() {
 
                 <div className="flex justify-center">
                   <DropdownMenu items={[
-                    { label: "Edit role",      icon: <Pencil size={15} style={{ color: "#8A88A0" }} />, onClick: () => handleEditRole(member) },
-                    { label: "Remove member",  icon: <UserMinus size={15} />, onClick: () => removeMember(member.id), variant: "danger", dividerAbove: true },
+                    { label: "Edit role", icon: <Pencil size={15} style={{ color: "#8A88A0" }} />, onClick: () => handleEditRole(member) },
+                    { label: "Remove member", icon: <UserMinus size={15} />, onClick: () => removeMember(member.id), variant: "danger", dividerAbove: true },
                   ]} />
                 </div>
               </div>

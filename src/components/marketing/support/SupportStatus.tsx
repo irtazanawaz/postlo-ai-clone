@@ -10,7 +10,7 @@ export default function SupportStatus() {
             All systems operational
           </div>
           <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
-            {[["green","Publishing Engine"],["green","Analytics"],["green","AI Features"],["green","Scheduling"],["yellow","API (minor delays)"]].map(([color, label]) => (
+            {[["green", "Publishing Engine"], ["green", "Analytics"], ["green", "AI Features"], ["green", "Scheduling"], ["yellow", "API (minor delays)"]].map(([color, label]) => (
               <div key={label} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "#9A98AA" }}>
                 <span style={{ width: 7, height: 7, borderRadius: "50%", background: color === "green" ? "#22D46B" : "#F5C542", display: "inline-block" }} />
                 {label}

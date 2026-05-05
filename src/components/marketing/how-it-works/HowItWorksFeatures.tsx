@@ -9,12 +9,12 @@ import { PostWriterMockup, ImageGenMockup, VideoGenMockup, TitleBar, mockupShell
 
 export function PlatformsVisual() {
   const platforms = [
-    { Icon: FaInstagram, name: "Instagram", on: true  },
-    { Icon: FaTiktok,    name: "TikTok",    on: true  },
-    { Icon: FaXTwitter,  name: "Twitter",   on: true  },
-    { Icon: FaLinkedin,  name: "LinkedIn",  on: true  },
-    { Icon: FaFacebook,  name: "Facebook",  on: true  },
-    { Icon: FaYoutube,   name: "YouTube",   on: false },
+    { Icon: FaInstagram, name: "Instagram", on: true },
+    { Icon: FaTiktok, name: "TikTok", on: true },
+    { Icon: FaXTwitter, name: "Twitter", on: true },
+    { Icon: FaLinkedin, name: "LinkedIn", on: true },
+    { Icon: FaFacebook, name: "Facebook", on: true },
+    { Icon: FaYoutube, name: "YouTube", on: false },
   ];
   const [hovered, setHovered] = useState<string | null>(null);
   return (
@@ -37,13 +37,13 @@ function ComposeVisual() {
   return (
     <div style={{ background: "#232330", borderRadius: 14, border: "1px solid rgba(255,255,255,0.07)", overflow: "hidden" }}>
       <div style={{ padding: "14px 18px", borderBottom: "1px solid rgba(255,255,255,0.07)", display: "flex", gap: 6 }}>
-        {["#FF5F57","#FEBC2E","#28C840"].map(c => <div key={c} style={{ width: 10, height: 10, borderRadius: "50%", background: c }} />)}
+        {["#FF5F57", "#FEBC2E", "#28C840"].map(c => <div key={c} style={{ width: 10, height: 10, borderRadius: "50%", background: c }} />)}
       </div>
       <div style={{ padding: 18 }}>
         <div style={{ fontSize: 13, color: "#F0EEF8", lineHeight: 1.6, marginBottom: 14 }}>🔥 Behind the scenes of my biggest video yet. Everything creators don&apos;t show you... Drop a 🎬 if you want it!</div>
         <div style={{ width: "100%", height: 90, background: "linear-gradient(135deg,rgba(123,47,255,0.25),rgba(255,107,74,0.2))", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, marginBottom: 14 }}>🎬</div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          {[["📸 Insta",true],["🎵 TikTok",true],["💼 LinkedIn",true],["𝕏 Twitter",false]].map(([label, on]) => (
+          {[["📸 Insta", true], ["🎵 TikTok", true], ["💼 LinkedIn", true], ["𝕏 Twitter", false]].map(([label, on]) => (
             <span key={label as string} style={{ padding: "3px 10px", borderRadius: 100, fontSize: 10, fontWeight: 600, background: on ? "#7B2FFF" : "#1C1C28", color: on ? "white" : "#6B6880", border: on ? "none" : "1px solid rgba(255,255,255,0.07)" }}>{label}</span>
           ))}
         </div>
@@ -54,10 +54,10 @@ function ComposeVisual() {
 
 function ScheduleVisual() {
   const items = [
-    { time: "9:00 AM",  title: "Morning motivation reel 🌅", icons: ["📸","🎵"],           live: true  },
-    { time: "12:30 PM", title: "Tutorial carousel drop 🛠️",  icons: ["📸","💼"],           live: false },
-    { time: "6:00 PM",  title: "Behind the scenes video 🎬", icons: ["📸","🎵","💼","👥"], live: false },
-    { time: "9:00 PM",  title: "Community Q&A thread 💬",    icons: ["𝕏","💼"],            live: false },
+    { time: "9:00 AM", title: "Morning motivation reel 🌅", icons: ["📸", "🎵"], live: true },
+    { time: "12:30 PM", title: "Tutorial carousel drop 🛠️", icons: ["📸", "💼"], live: false },
+    { time: "6:00 PM", title: "Behind the scenes video 🎬", icons: ["📸", "🎵", "💼", "👥"], live: false },
+    { time: "9:00 PM", title: "Community Q&A thread 💬", icons: ["𝕏", "💼"], live: false },
   ];
   const [hovered, setHovered] = useState<string | null>(null);
   return (
@@ -108,8 +108,8 @@ export default function HowItWorksFeatures() {
                     />
                     <div style={{ padding: 24 }}>
                       {visual === "platforms" && <PlatformsVisual />}
-                      {visual === "compose"   && <ComposeVisual />}
-                      {visual === "schedule"  && <ScheduleVisual />}
+                      {visual === "compose" && <ComposeVisual />}
+                      {visual === "schedule" && <ScheduleVisual />}
                     </div>
                   </div>
                 )}

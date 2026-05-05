@@ -58,7 +58,7 @@ export async function saveGeneratedImages(paths: string[]): Promise<GeneratedIma
 }
 
 export async function generateImage(params: GenerateImageParams): Promise<GeneratedImage[]> {
-  return apiRequest<GeneratedImage[]>({
+  const response = await apiRequest<{ urls: string[] }>({
     url: "/media/replicate/generate-image",
     method: "POST",
     timeout: 120_000,
@@ -77,4 +77,12 @@ export async function generateImage(params: GenerateImageParams): Promise<Genera
       },
     },
   });
+  return response.urls.map((url, index) => ({
+    id: `temp-${Date.now()}-${index}`,
+    name: `Generated Image ${index + 1}`,
+    url,
+    path: url,
+    thumbnail: null,
+    alt: params.prompt,
+  }));
 }

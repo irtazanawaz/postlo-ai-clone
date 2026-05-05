@@ -8,9 +8,9 @@ import { SUPPORT_CHANNELS, timeBadge } from "@/lib/landing-constants";
 export default function SupportChannels() {
   function handleChannel(ch: typeof SUPPORT_CHANNELS[0]) {
     if (ch.scrollToForm) { document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); return; }
-    if (ch.name === "Email Us")          toast("Opening email client… support@postlo.ai");
+    if (ch.name === "Email Us") toast("Opening email client… support@postlo.ai");
     if (ch.name === "Discord Community") toast("Opening Discord… Join our creator community");
-    if (ch.name === "Help Center")       toast("Opening help center…");
+    if (ch.name === "Help Center") toast("Opening help center…");
   }
 
   return (

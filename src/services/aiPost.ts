@@ -23,6 +23,7 @@ export async function generateAICaption(params: GenerateCaptionParams): Promise<
   const ndjson = await apiRequest<string>({
     url: "/posts/generator",
     method: "POST",
+    timeout: 120_000,
     data: {
       research: params.research,
       tone: params.tone,

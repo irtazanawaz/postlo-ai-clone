@@ -80,9 +80,9 @@ export default function AccountCard({
   const status = deriveCardStatus(subAccounts);
   const activeCfg = STATUS_CFG[status];
   const removeEntity =
-    id === "facebook"            ? "pages"    :
-    id === "youtube"             ? "channels" :
-    "accounts";
+    id === "facebook" ? "pages" :
+      id === "youtube" ? "channels" :
+        "accounts";
   const removeDescription = `This will remove all ${removeEntity} from Postlo. You can reconnect anytime.`;
 
   const removeDialog = useToggle(false);

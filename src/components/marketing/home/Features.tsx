@@ -37,7 +37,7 @@ export default function Features() {
                   <h3 style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 15, color: "#f0eef8" }}>
                     {title}
                   </h3>
-                  <p style={{ fontFamily: "var(--font-sans)", fontWeight: 400,minHeight: 65, fontSize: 13, lineHeight: "21px", color: "#6b6880" }}>
+                  <p style={{ fontFamily: "var(--font-sans)", fontWeight: 400, minHeight: 65, fontSize: 13, lineHeight: "21px", color: "#6b6880" }}>
                     {description}
                   </p>
                 </div>

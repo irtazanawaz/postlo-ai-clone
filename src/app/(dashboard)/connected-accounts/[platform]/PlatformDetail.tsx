@@ -22,8 +22,8 @@ export default function PlatformDetail({ platform }: Props) {
   );
 
   const accounts = data ? mapIntegrationsToAccounts(data.integrations) : [];
-  const account  = accounts.find((a) => a.id === platform) ?? null;
-  const refresh  = useCallback(() => { void mutate(); }, [mutate]);
+  const account = accounts.find((a) => a.id === platform) ?? null;
+  const refresh = useCallback(() => { void mutate(); }, [mutate]);
 
   useBackButton(() => router.push("/connected-accounts"));
 

@@ -29,7 +29,7 @@ interface PlatformTileProps {
 }
 
 function PlatformTile({ platform, isConnecting, disabled, onConnect }: PlatformTileProps) {
-  const meta  = PLATFORM_META[platform.identifier];
+  const meta = PLATFORM_META[platform.identifier];
   const color = meta?.color ?? "#7B2FFF";
 
   return (
@@ -60,10 +60,10 @@ function PlatformTile({ platform, isConnecting, disabled, onConnect }: PlatformT
 }
 
 export default function AddAccountDialog({ open, onClose, onConnected, onPageSelection }: AddAccountDialogProps) {
-  const isReady       = useAuthStore((s) => s.isReady);
+  const isReady = useAuthStore((s) => s.isReady);
   const connectStatus = useSocialStore((s) => s.status);
   const [pendingPinterestId, setPendingPinterestId] = useState<string | null>(null);
-  const [isSavingBoard, setIsSavingBoard]           = useState(false);
+  const [isSavingBoard, setIsSavingBoard] = useState(false);
 
   const { startConnect } = useSocialConnect(
     () => { onConnected?.(); onClose(); },
@@ -94,44 +94,44 @@ export default function AddAccountDialog({ open, onClose, onConnected, onPageSel
   const { data, isLoading } = useApiQuery<AvailableIntegrationsResponse>(
     open && isReady ? "/integrations" : null
   );
-  const platforms     = data?.social ?? [];
+  const platforms = data?.social ?? [];
   const anyConnecting = Object.values(connectStatus).includes("connecting");
 
   return (
     <>
-    <PinterestBoardDialog
-      open={pendingPinterestId !== null}
-      integrationId={pendingPinterestId ?? ""}
-      onConfirm={handleBoardConfirm}
-      onCancel={handleBoardCancel}
-      isSaving={isSavingBoard}
-    />
-    <Dialog open={open} onClose={onClose} title="Add Account" maxWidth={600}>
-      {isLoading ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
-          {Array.from({ length: 7 }).map((_, i) => (
-            <div key={i} className="h-24 rounded-xl animate-pulse" style={{ background: "#252538" }} />
-          ))}
-        </div>
-      ) : platforms.length === 0 ? (
-        <Empty
-          title="No platforms available"
-          description="There are no platforms available to connect right now."
-        />
-      ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 max-h-125 overflow-y-auto">
-          {platforms.map((platform) => (
-            <PlatformTile
-              key={platform.identifier}
-              platform={platform}
-              isConnecting={connectStatus[platform.identifier] === "connecting"}
-              disabled={anyConnecting}
-              onConnect={startConnect}
-            />
-          ))}
-        </div>
-      )}
-    </Dialog>
+      <PinterestBoardDialog
+        open={pendingPinterestId !== null}
+        integrationId={pendingPinterestId ?? ""}
+        onConfirm={handleBoardConfirm}
+        onCancel={handleBoardCancel}
+        isSaving={isSavingBoard}
+      />
+      <Dialog open={open} onClose={onClose} title="Add Account" maxWidth={600}>
+        {isLoading ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
+            {Array.from({ length: 7 }).map((_, i) => (
+              <div key={i} className="h-24 rounded-xl animate-pulse" style={{ background: "#252538" }} />
+            ))}
+          </div>
+        ) : platforms.length === 0 ? (
+          <Empty
+            title="No platforms available"
+            description="There are no platforms available to connect right now."
+          />
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 max-h-125 overflow-y-auto">
+            {platforms.map((platform) => (
+              <PlatformTile
+                key={platform.identifier}
+                platform={platform}
+                isConnecting={connectStatus[platform.identifier] === "connecting"}
+                disabled={anyConnecting}
+                onConnect={startConnect}
+              />
+            ))}
+          </div>
+        )}
+      </Dialog>
     </>
   );
 }
