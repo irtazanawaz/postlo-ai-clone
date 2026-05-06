@@ -147,7 +147,7 @@ export const useOverview = () => {
   const isReady = useAuthStore((s) => s.isReady);
   const { data, isLoading } = useApiQuery<OverviewResponse>(isReady ? "/overview" : null);
   const { data: recentPostsData, isLoading: isRecentPostsLoading } =
-    useApiQuery<RecentPostsResponse>(isReady ? "/overview/recent-posts" : null);
+    useApiQuery<RecentPostsResponse>(isReady ? "/overview/recent-posts?filter=active" : null);
 
   const stats   = useMemo(() => toStats(data),   [data]);
   const credits = useMemo(() => toCredits(data), [data]);

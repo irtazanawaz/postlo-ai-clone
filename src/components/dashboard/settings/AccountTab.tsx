@@ -3,18 +3,35 @@
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
 import toast from "react-hot-toast";
+import { z } from "zod";
 import CommonInput from "./CommonInput";
 import ProfileUpload from "./ProfileUpload";
-import { getUserProfile, updateUserProfile, type UserProfile } from "@/services/userProfile";
+import { getUserProfile, updateUserProfile } from "@/services/userProfile";
 
-export interface AccountFormData {
-  firstName: string;
-  lastName: string;
-  email: string;
-  organization: string;
-  phone: string;
-  address: string;
-}
+const nameRegex = /^[a-zA-Z\s\-']{2,50}$/;
+const phoneRegex = /^[+\d][\d\s\-().]{6,19}$/;
+
+const accountSchema = z.object({
+  firstName: z
+    .string()
+    .min(1, "First name is required")
+    .regex(nameRegex, "Enter a valid name (letters only, 2–50 chars)"),
+  lastName: z
+    .string()
+    .min(1, "Last name is required")
+    .regex(nameRegex, "Enter a valid last name"),
+  email: z
+    .string()
+    .min(1, "Email is required")
+    .email("Enter a valid email address"),
+  organization: z.string(),
+  phone: z
+    .string()
+    .refine(v => !v.trim() || phoneRegex.test(v.trim()), "Enter a valid phone number"),
+  address: z.string(),
+});
+
+type AccountFormData = z.infer<typeof accountSchema>;
 
 const DEFAULT_FORM: AccountFormData = {
   firstName: "",
@@ -28,21 +45,28 @@ const DEFAULT_FORM: AccountFormData = {
 export default function AccountTab() {
   const { isLoaded } = useUser();
   const [form, setForm] = useState<AccountFormData>(DEFAULT_FORM);
+  const [originalForm, setOriginalForm] = useState<AccountFormData>(DEFAULT_FORM);
+  const [errors, setErrors] = useState<Partial<Record<keyof AccountFormData, string>>>({});
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+
+  // Check if form has been modified
+  const hasChanges = JSON.stringify(form) !== JSON.stringify(originalForm);
 
   useEffect(() => {
     const loadProfile = async () => {
       try {
         const profile = await getUserProfile();
-        setForm({
+        const loadedData = {
           firstName: profile.name || "",
           lastName: profile.lastName || "",
           email: profile.email || "",
           organization: profile.organization || "",
           phone: profile.phoneNumber || "",
           address: profile.address || "",
-        });
+        };
+        setForm(loadedData);
+        setOriginalForm(loadedData);
       } catch (error: any) {
         console.error("Failed to load profile:", error);
         
@@ -61,10 +85,28 @@ export default function AccountTab() {
     }
   }, [isLoaded]);
 
-  const set = (key: keyof AccountFormData) => (v: string) =>
+  const set = (key: keyof AccountFormData) => (v: string) => {
     setForm(prev => ({ ...prev, [key]: v }));
+    if (errors[key]) setErrors(prev => ({ ...prev, [key]: undefined }));
+  };
+
+  const validate = (): boolean => {
+    const result = accountSchema.safeParse(form);
+    if (result.success) {
+      setErrors({});
+      return true;
+    }
+    const e: Partial<Record<keyof AccountFormData, string>> = {};
+    for (const issue of result.error.issues) {
+      const field = issue.path[0] as keyof AccountFormData;
+      if (!e[field]) e[field] = issue.message;
+    }
+    setErrors(e);
+    return false;
+  };
 
   const handleSave = async () => {
+    if (!validate()) return;
     setIsSaving(true);
     try {
       const updatedProfile = await updateUserProfile({
@@ -76,14 +118,16 @@ export default function AccountTab() {
         address: form.address,
       });
 
-      setForm({
+      const updatedData = {
         firstName: updatedProfile.name || "",
         lastName: updatedProfile.lastName || "",
         email: updatedProfile.email || "",
         organization: updatedProfile.organization || "",
         phone: updatedProfile.phoneNumber || "",
         address: updatedProfile.address || "",
-      });
+      };
+      setForm(updatedData);
+      setOriginalForm(updatedData);
       toast.success("Profile updated successfully!");
     } catch (error: any) {
       console.error("Failed to update profile:", error);
@@ -93,20 +137,9 @@ export default function AccountTab() {
     }
   };
 
-  const handleCancel = async () => {
-    try {
-      const profile = await getUserProfile();
-      setForm({
-        firstName: profile.name || "",
-        lastName: profile.lastName || "",
-        email: profile.email || "",
-        organization: profile.organization || "",
-        phone: profile.phoneNumber || "",
-        address: profile.address || "",
-      });
-    } catch (error) {
-      console.error("Failed to reload profile:", error);
-    }
+  const handleCancel = () => {
+    setForm(originalForm);
+    setErrors({});
   };
 
   if (!isLoaded || isLoading) {
@@ -136,26 +169,26 @@ export default function AccountTab() {
 
       <div className="px-6 py-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <CommonInput label="First Name" value={form.firstName} onChange={set("firstName")} placeholder="First Name" />
-          <CommonInput label="Last Name" value={form.lastName} onChange={set("lastName")} placeholder="Last Name" />
-          <CommonInput label="Email" value={form.email} onChange={set("email")} placeholder="Email" type="email" />
+          <CommonInput label="First Name" value={form.firstName} onChange={set("firstName")} placeholder="First Name" error={errors.firstName} />
+          <CommonInput label="Last Name" value={form.lastName} onChange={set("lastName")} placeholder="Last Name" error={errors.lastName} />
+          <CommonInput label="Email" value={form.email} onChange={set("email")} placeholder="Email" type="email" error={errors.email} />
           <CommonInput label="Organization" value={form.organization} onChange={set("organization")} placeholder="Organization" />
-          <CommonInput label="Phone Number" value={form.phone} onChange={set("phone")} placeholder="Phone Number" type="tel" />
+          <CommonInput label="Phone Number" value={form.phone} onChange={set("phone")} placeholder="Phone Number" type="tel" error={errors.phone} />
           <CommonInput label="Address" value={form.address} onChange={set("address")} placeholder="Address" />
         </div>
 
         <div className="flex items-center gap-3 mt-7">
           <button
             onClick={handleSave}
-            disabled={isSaving}
+            disabled={isSaving || !hasChanges}
             className="flex flex-row justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)", borderRadius: 9, color: "#fff" }}>
             {isSaving ? "Saving..." : "Save Changes"}
           </button>
           <button
             onClick={handleCancel}
-            disabled={isSaving}
-            className="flex flex-row items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60"
+            disabled={isSaving || !hasChanges}
+            className="flex flex-row items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "rgba(168,170,174,0.16)", borderRadius: 6, color: "#FFFFFF" }}>
             Cancel
           </button>
