@@ -3,16 +3,9 @@
 import { useState } from "react";
 import { useUser } from "@clerk/nextjs";
 import toast from "react-hot-toast";
+import { z } from "zod";
 import CommonInput from "./CommonInput";
-import { updateUserPassword } from "@/services/userProfile";
-
-interface PasswordForm {
-  current: string;
-  newPass: string;
-  confirm: string;
-}
-
-const EMPTY: PasswordForm = { current: "", newPass: "", confirm: "" };
+import { updateUserPassword, type UpdatePasswordParams } from "@/services/userProfile";
 
 const PASSWORD_REQUIREMENTS = [
   "Minimum 8 characters long – the more, the better",
@@ -20,68 +13,83 @@ const PASSWORD_REQUIREMENTS = [
   "At least one number, symbol, or whitespace character",
 ];
 
+const passwordSchema = z
+  .string()
+  .min(8, "Password must be at least 8 characters")
+  .regex(/[a-z]/, "Password must contain at least one lowercase letter")
+  .regex(/[\d\W\s]/, "Password must contain at least one number, symbol, or space");
+
+const buildSchema = (requireCurrent: boolean) =>
+  z
+    .object({
+      current: requireCurrent
+        ? z.string().min(1, "Current password is required")
+        : z.string(),
+      newPass: passwordSchema,
+      confirm: z.string().min(1, "Please confirm your new password"),
+    })
+    .refine(d => d.newPass === d.confirm, {
+      message: "Passwords do not match",
+      path: ["confirm"],
+    })
+    .refine(
+      d => !requireCurrent || d.current !== d.newPass,
+      {
+        message: "New password must be different from current password",
+        path: ["newPass"],
+      }
+    );
+
+type PasswordForm = { current: string; newPass: string; confirm: string };
+type PasswordErrors = Partial<Record<keyof PasswordForm, string>>;
+
+const EMPTY: PasswordForm = { current: "", newPass: "", confirm: "" };
+
 export default function SecurityTab() {
   const { isLoaded, user } = useUser();
   const [form, setForm] = useState<PasswordForm>(EMPTY);
+  const [errors, setErrors] = useState<PasswordErrors>({});
   const [isSaving, setIsSaving] = useState(false);
 
-  const set = (key: keyof PasswordForm) => (v: string) =>
-    setForm(prev => ({ ...prev, [key]: v }));
+  const isOAuthUser = !!(user?.externalAccounts && user.externalAccounts.length > 0);
 
-  const validatePassword = (password: string): boolean => {
-    if (password.length < 8) return false;
-    if (!/[a-z]/.test(password)) return false;
-    if (!/[\d\W\s]/.test(password)) return false;
-    return true;
+  const set = (key: keyof PasswordForm) => (v: string) => {
+    setForm(prev => ({ ...prev, [key]: v }));
+    if (errors[key]) setErrors(prev => ({ ...prev, [key]: undefined }));
+  };
+
+  const validate = (): boolean => {
+    const result = buildSchema(!isOAuthUser).safeParse(form);
+    if (result.success) {
+      setErrors({});
+      return true;
+    }
+    const e: PasswordErrors = {};
+    for (const issue of result.error.issues) {
+      const field = issue.path[0] as keyof PasswordForm;
+      if (!e[field]) e[field] = issue.message;
+    }
+    setErrors(e);
+    return false;
   };
 
   const handleSave = async () => {
-    // Validation
-    if (!form.newPass || !form.confirm) {
-      toast.error("New password and confirmation are required");
-      return;
-    }
-
-    if (form.newPass !== form.confirm) {
-      toast.error("New passwords do not match");
-      return;
-    }
-
-    if (!validatePassword(form.newPass)) {
-      toast.error("Password does not meet requirements");
-      return;
-    }
-
-    const isOAuthUser = user?.externalAccounts && user.externalAccounts.length > 0;
-
-    if (!isOAuthUser && !form.current) {
-      toast.error("Current password is required");
-      return;
-    }
-
+    if (!validate()) return;
     setIsSaving(true);
     try {
-      const payload: any = {
-        newPassword: form.newPass,
-      };
-
-      if (!isOAuthUser) {
-        payload.currentPassword = form.current;
-      }
+      const payload: UpdatePasswordParams = { newPassword: form.newPass };
+      if (!isOAuthUser) payload.currentPassword = form.current;
 
       const response = await updateUserPassword(payload);
-
       if (response.success) {
         toast.success(response.message || "Password updated successfully!");
         setForm(EMPTY);
+        setErrors({});
       }
     } catch (error: any) {
       console.error("Failed to update password:", error);
-
-      if (error?.response?.status === 400) {
-        toast.error(error?.response?.data?.message || "Invalid password");
-      } else if (error?.response?.status === 401) {
-        toast.error("Not authenticated. Please log in again.");
+      if (error?.response?.status === 401) {
+        toast.error("Current password is incorrect");
       } else {
         toast.error(error?.message || "Failed to update password");
       }
@@ -90,10 +98,15 @@ export default function SecurityTab() {
     }
   };
 
+  const handleCancel = () => {
+    setForm(EMPTY);
+    setErrors({});
+  };
+
   if (!isLoaded) {
     return (
       <div className="overflow-hidden" style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 6 }}>
-        <div className="px-6 py-6 flex items-center justify-center min-h-[400px]">
+        <div className="px-6 py-6 flex items-center justify-center min-h-100">
           <div className="flex flex-col items-center gap-3">
             <div className="size-8 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0" }}>
@@ -105,18 +118,14 @@ export default function SecurityTab() {
     );
   }
 
-  const isOAuthUser = user?.externalAccounts && user.externalAccounts.length > 0;
-
   return (
     <div className="overflow-hidden" style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 6 }}>
-
       <div className="px-6 py-6">
         <p style={{ fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 500, lineHeight: "24px", color: "#CFD3EC", marginBottom: 20 }}>
           Profile Details
         </p>
 
         <div className="flex flex-col gap-5">
-          {/* Only show current password field for email/password users */}
           {!isOAuthUser && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <CommonInput
@@ -125,6 +134,8 @@ export default function SecurityTab() {
                 onChange={set("current")}
                 placeholder="Current Password"
                 type="password"
+                showToggle
+                error={errors.current}
               />
             </div>
           )}
@@ -136,6 +147,8 @@ export default function SecurityTab() {
               onChange={set("newPass")}
               placeholder="New Password"
               type="password"
+              showToggle
+              error={errors.newPass}
             />
             <CommonInput
               label="Confirm New Password"
@@ -143,6 +156,8 @@ export default function SecurityTab() {
               onChange={set("confirm")}
               placeholder="Confirm New Password"
               type="password"
+              showToggle
+              error={errors.confirm}
             />
           </div>
 
@@ -169,7 +184,6 @@ export default function SecurityTab() {
             </ul>
           </div>
 
-          {/* Actions */}
           <div className="flex items-center gap-3">
             <button
               onClick={handleSave}
@@ -179,7 +193,7 @@ export default function SecurityTab() {
               {isSaving ? "Saving..." : "Save Changes"}
             </button>
             <button
-              onClick={() => setForm(EMPTY)}
+              onClick={handleCancel}
               disabled={isSaving}
               className="flex flex-row items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60"
               style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "rgba(168,170,174,0.16)", borderRadius: 6, color: "#F0EEF8" }}>
@@ -188,7 +202,6 @@ export default function SecurityTab() {
           </div>
         </div>
       </div>
-
     </div>
   );
 }

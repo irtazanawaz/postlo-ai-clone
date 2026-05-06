@@ -1,103 +1,69 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
-import { Heart, MessageCircle, Send, Bookmark, Eye, BarChart2, ArrowLeft, ArrowRight } from "lucide-react";
+import { Calendar, ArrowLeft, ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import Dialog from "@/components/ui/Dialog";
 
-
-interface StatItem {
-  value: string;
-  sub: string;
-  up: boolean;
-}
-
 export interface PostViewPost {
   id: string;
   platform: string;
-  username: string;
-  avatarLetter: string;
-  avatarGradient?: string;
-  media: string[];        // array of image/video URLs; empty = placeholder
-  caption: string;
-  hashtags: string[];
-  likes: number;
-  comments: number;
-  shares: number;
-  bookmarks: number;
-  stats: {
-    totalReach: StatItem;
-    avgEngagement: StatItem;
-  };
+  accountName: string;
+  accountPicture: string;
+  media: string[];
+  content: string;
+  state: string;
+  publishDate: string;
 }
 
 export interface PostViewDialogProps {
   open: boolean;
   onClose: () => void;
   post?: PostViewPost;
-}
-
-
-export const DUMMY_POST_VIEW: PostViewPost = {
-  id: "demo-1",
-  platform: "Instagram",
-  username: "@saramitchell",
-  avatarLetter: "S",
-  avatarGradient: "linear-gradient(135deg,#7B2FFF,#FF6B4A)",
-  media: [],
-  caption:
-    "Stop letting money stress run your life. Gen Z finance course is LIVE — real talk, no spreadsheets. 🔗 Link in bio!",
-  hashtags: ["#PersonalFinance", "#GenZMoney"],
-  likes: 12000,
-  comments: 100000,
-  shares: 4200,
-  bookmarks: 8900,
-  stats: {
-    totalReach: { value: "128K", sub: "18% vs last month", up: true },
-    avgEngagement: { value: "6.4%", sub: "0.8% this week", up: true },
-  },
-};
-
-
-function fmt(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(n >= 10_000 ? 0 : 1)}K`;
-  return String(n);
+  loading?: boolean;
 }
 
 const VIDEO_RE = /\.(mp4|webm)(\?|$)/i;
 
+const STATE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
+  PUBLISHED: { label: "Published", color: "#22D46B", bg: "rgba(34,212,107,0.12)"  },
+  QUEUE:     { label: "Scheduled", color: "#7B2FFF", bg: "rgba(123,47,255,0.15)"  },
+  ERROR:     { label: "Failed",    color: "#EF4444", bg: "rgba(239,68,68,0.12)"   },
+  DRAFT:     { label: "Draft",     color: "#8A88A0", bg: "rgba(138,136,160,0.12)" },
+};
 
-function EngagementPill({ Icon, count }: { Icon: React.ElementType; count: number }) {
+function StateBadge({ state }: { state: string }) {
+  const s = STATE_STYLES[state] ?? { label: state, color: "#8A88A0", bg: "rgba(138,136,160,0.12)" };
   return (
-    <div className="flex items-center gap-1.5">
-      <Icon size={16} style={{ color: "#9A98AA" }} />
-      <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#9A98AA" }}>
-        {fmt(count)}
-      </span>
-    </div>
+    <span
+      className="px-2 py-0.5 rounded-full text-[10px] font-semibold"
+      style={{ background: s.bg, color: s.color, border: `1px solid ${s.color}33` }}
+    >
+      {s.label}
+    </span>
   );
 }
 
-function StatCard({ icon: Icon, label, value, sub, up }: {
-  icon: React.ElementType; label: string; value: string; sub: string; up: boolean;
-}) {
+function AccountAvatar({ picture, name }: { picture: string; name: string }) {
+  const [imgError, setImgError] = useState(false);
+  if (picture && !imgError) {
+    return (
+      <img
+        src={picture}
+        alt={name}
+        className="size-8 rounded-full object-cover shrink-0"
+        onError={() => setImgError(true)}
+      />
+    );
+  }
   return (
     <div
-      className="flex-1 rounded-xl p-4 flex flex-col gap-2"
-      style={{ background: "#252538", border: "1px solid rgba(255,255,255,0.06)" }}
+      className="size-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
+      style={{ background: "linear-gradient(135deg,#7B2FFF,#3B8BFF)" }}
     >
-      <Icon size={16} style={{ color: "#F0EEF8" }} />
-      <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#8A88A0" }}>{label}</span>
-      <p style={{ fontFamily: "var(--font-hero)", fontSize: 28, fontWeight: 500, color: "#F0EEF8", lineHeight: 1 }}>
-        {value}
-      </p>
-      <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: up ? "#22D46B" : "#8A88A0" }}>
-        {up && "↑ "}{sub}
-      </p>
+      {name?.[0]?.toUpperCase() ?? "?"}
     </div>
   );
 }
@@ -115,20 +81,7 @@ function MediaSlider({ media }: { media: string[] }) {
     transition: "background 0.2s ease",
   });
 
-  if (media.length === 0) {
-    return (
-      <div
-        className="w-full rounded-[10px] overflow-hidden flex items-center justify-center"
-        style={{
-          aspectRatio: "1",
-          background: "linear-gradient(135deg,rgba(123,47,255,0.25) 0%,rgba(255,107,74,0.18) 100%)",
-          border: "1px solid rgba(255,255,255,0.07)",
-        }}
-      >
-        <Image src="/icons/💸.png" alt="placeholder" width={48} height={48} />
-      </div>
-    );
-  }
+  if (media.length === 0) return null;
 
   return (
     <div className="relative w-full" style={{ aspectRatio: "1" }}>
@@ -194,67 +147,82 @@ function MediaSlider({ media }: { media: string[] }) {
   );
 }
 
+function formatDate(iso: string): string {
+  try {
+    return new Date(iso).toLocaleDateString("en-US", {
+      month: "short", day: "numeric", year: "numeric",
+      hour: "2-digit", minute: "2-digit",
+    });
+  } catch {
+    return iso;
+  }
+}
 
-export default function PostViewDialog({
-  open,
-  onClose,
-  post = DUMMY_POST_VIEW,
-}: PostViewDialogProps) {
+export default function PostViewDialog({ open, onClose, post, loading }: PostViewDialogProps) {
+  const platformLabel = post
+    ? post.platform.charAt(0).toUpperCase() + post.platform.slice(1)
+    : "";
+
   return (
     <Dialog open={open} onClose={onClose} title="Post View" maxWidth={500}>
-      <div className="flex flex-col gap-4 overflow-y-auto">
-
-        <div className="rounded-2xl border border-border" style={{ background: "#1E1E2E" }}>
-          <div className="px-4 py-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-            <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 600, color: "#F0EEF8" }}>
-              {post.platform} Preview
-            </span>
-          </div>
-
-          <div className="p-4 flex flex-col gap-3">
-            <div className="flex items-center gap-2">
-              <div
-                className="size-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
-                style={{ background: post.avatarGradient ?? "linear-gradient(135deg,#7B2FFF,#FF6B4A)" }}
-              >
-                {post.avatarLetter}
-              </div>
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 600, color: "#F0EEF8" }}>
-                {post.username}
-              </span>
-            </div>
-
-            <MediaSlider media={post.media} />
-
-            <div className="flex items-center gap-4">
-              <EngagementPill Icon={Heart} count={post.likes} />
-              <EngagementPill Icon={MessageCircle} count={post.comments} />
-              <EngagementPill Icon={Send} count={post.shares} />
-              <EngagementPill Icon={Bookmark} count={post.bookmarks} />
-            </div>
-
-            <p
-              className="line-clamp-4"
-              style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#9A98AA", lineHeight: 1.6, whiteSpace: "pre-line" }}
-            >
-              <span style={{ color: "#F0EEF8", fontWeight: 600 }}>{post.username}</span>{" "}
-              {post.caption}
+      {loading || !post ? (
+        <div className="flex items-center justify-center min-h-75">
+          <div className="flex flex-col items-center gap-3">
+            <div className="size-7 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
+            <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#8A88A0" }}>
+              Loading post...
             </p>
-
-            {post.hashtags.length > 0 && (
-              <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#7B2FFF" }}>
-                {post.hashtags.join(" ")}
-              </p>
-            )}
           </div>
         </div>
+      ) : (
+        <div className="flex flex-col gap-4">
+          <div className="rounded-2xl border border-border" style={{ background: "#1E1E2E" }}>
+            <div
+              className="px-4 py-3 flex items-center justify-between"
+              style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
+            >
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 600, color: "#F0EEF8" }}>
+                {platformLabel} Post
+              </span>
+              <StateBadge state={post.state} />
+            </div>
 
-        <div className="flex gap-3">
-          <StatCard icon={Eye} label="Total Reach"    {...post.stats.totalReach} />
-          <StatCard icon={BarChart2} label="Avg Engagement" {...post.stats.avgEngagement} />
+            <div className="p-4 flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <AccountAvatar picture={post.accountPicture} name={post.accountName} />
+                <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 600, color: "#F0EEF8" }}>
+                  {post.accountName}
+                </span>
+              </div>
+
+              <MediaSlider media={post.media} />
+
+              {post.content && (
+                <>
+                  <style>{`.post-content-scroll::-webkit-scrollbar{width:4px}.post-content-scroll::-webkit-scrollbar-track{background:transparent}.post-content-scroll::-webkit-scrollbar-thumb{background:#3a3a55;border-radius:4px}`}</style>
+                  <div
+                    className="post-content-scroll overflow-y-auto rounded-lg px-3 py-2.5"
+                    style={{ maxHeight: 160, background: "#252538", border: "1px solid rgba(255,255,255,0.06)", scrollbarWidth: "thin", scrollbarColor: "#3a3a55 transparent" }}
+                  >
+                    <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#C0BED0", lineHeight: 1.65, whiteSpace: "pre-line" }}>
+                      {post.content}
+                    </p>
+                  </div>
+                </>
+              )}
+
+              {post.publishDate && (
+                <div className="flex items-center gap-1.5">
+                  <Calendar size={12} color="#5A5870" />
+                  <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#5A5870" }}>
+                    {formatDate(post.publishDate)}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-
-      </div>
+      )}
     </Dialog>
   );
 }

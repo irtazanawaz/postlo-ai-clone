@@ -4,8 +4,10 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { createPortal } from "react-dom";
 import CalendarDayTooltip from "./CalendarDayTooltip";
-import PostViewDialog, { DUMMY_POST_VIEW } from "./PostViewDialog";
+import PostViewDialog from "./PostViewDialog";
 import type { PostViewPost } from "./PostViewDialog";
+import { getPostById } from "@/services/posts";
+import toast from "react-hot-toast";
 
 
 export type PostType = "scheduled" | "published" | "error" | "ai-draft" | "draft" | "ai-video";
@@ -165,7 +167,8 @@ function DayCellPosts({ posts, onPostClick, disabled }: { posts: ScheduledPost[]
               window.innerHeight - 155
             ),
             left: expandedAnchor.rect.left,
-            minWidth: Math.max(expandedAnchor.rect.width, 180),
+            minWidth: Math.max(expandedAnchor.rect.width, 120),
+            maxWidth: 160,
             maxHeight: 155,
             background: "#1E1E2E",
             border: "1px solid rgba(255,255,255,0.08)",
@@ -209,42 +212,38 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
   const viewDate = viewDateProp ?? internalDate;
   const setViewDate = onViewDateChange ?? setInternalDate;
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
+  const [postLoading, setPostLoading] = useState(false);
+  const [fetchedPost, setFetchedPost] = useState<PostViewPost | null>(null);
 
-  const handlePostClick = (id: string) => {
-    setSelectedPostId(id);
+  const handlePostClick = async (id: string) => {
     setDialogOpen(true);
+    setFetchedPost(null);
+    setPostLoading(true);
+    try {
+      const detail = await getPostById(id);
+      const p = detail.posts[0];
+      if (p) {
+        setFetchedPost({
+          id: p.id,
+          platform: p.integration.providerIdentifier,
+          accountName: p.integration.name,
+          accountPicture: p.integration.picture,
+          media: p.image.map(img => img.url || img.path).filter(Boolean),
+          content: p.content,
+          state: p.state,
+          publishDate: p.publishDate,
+        });
+      }
+    } catch {
+      toast.error("Failed to load post details");
+      setDialogOpen(false);
+    } finally {
+      setPostLoading(false);
+    }
   };
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
   const weeks = buildCalendarWeeks(year, month);
-
-  const toPostView = (p: ScheduledPost | undefined): PostViewPost => {
-    if (!p) return DUMMY_POST_VIEW;
-
-    return {
-      id: p.id,
-      platform: p.label,
-      username: p.title,
-      avatarLetter: p.title?.[0] ?? "?",
-      avatarGradient: undefined,
-      media: [],
-      caption: p.title,
-      hashtags: [],
-      likes: 0,
-      comments: 0,
-      shares: 0,
-      bookmarks: 0,
-      stats: {
-        totalReach: { value: "0", sub: "", up: true },
-        avgEngagement: { value: "0%", sub: "", up: true },
-      },
-    };
-  };
-
-  const selectedPost = selectedPostId
-    ? toPostView(posts.find(p => p.id === selectedPostId))
-    : DUMMY_POST_VIEW;
 
   const postsByDate = posts.reduce<Record<string, ScheduledPost[]>>((acc, p) => {
     (acc[p.date] ??= []).push(p);
@@ -318,7 +317,8 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
       <PostViewDialog
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
-        post={selectedPost}
+        post={fetchedPost ?? undefined}
+        loading={postLoading}
       />
 
     </div>

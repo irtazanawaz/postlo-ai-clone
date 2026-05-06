@@ -30,8 +30,11 @@ export default function ProfileUpload() {
     }
 
     const validTypes = ["image/jpeg", "image/jpg", "image/gif", "image/png"];
-    if (!validTypes.includes(file.type)) {
+    const validExtensions = [".jpg", ".jpeg", ".gif", ".png"];
+    const ext = "." + file.name.split(".").pop()?.toLowerCase();
+    if (!validTypes.includes(file.type) || !validExtensions.includes(ext)) {
       toast.error("Only JPG, GIF, or PNG files are allowed");
+      e.target.value = "";
       return;
     }
 

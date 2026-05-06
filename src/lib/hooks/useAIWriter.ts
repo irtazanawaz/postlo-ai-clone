@@ -90,6 +90,7 @@ export function useAIWriter() {
   const clearAI = () => {
     setAiCaption("");
     setIdeaState("");
+    setContextImages([]);
   };
 
   return {
