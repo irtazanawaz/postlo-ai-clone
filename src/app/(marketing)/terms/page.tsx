@@ -60,7 +60,7 @@ const TermsPage = () => {
               <SectionList items={[
                 <><Strong>Your content remains yours.</Strong> You retain ownership of captions, media, prompts, drafts, and other materials you submit to Postlo.ai.</>,
                 <><Strong>Service permissions.</Strong> You authorize us to process, format, store, and transmit your content as needed to provide publishing, scheduling, and related features.</>,
-                <><Strong>Third-party platforms.</Strong> Your use of connected social platforms is also subject to those platforms&apos; own terms and policies.</>,
+                <><Strong>Third-party platforms.</Strong> Your use of connected social platforms is also subject to those platforms&apos; own terms and policies. When you connect your TikTok account, your use of TikTok through Postlo.ai is also subject to{" "}<a href="https://www.tiktok.com/legal/terms-of-service" target="_blank" rel="noopener noreferrer" className="text-[#B78FFF] font-medium hover:opacity-90">TikTok&apos;s Terms of Service</a>. Postlo.ai uses TikTok&apos;s API to publish content on your behalf.</>,
               ]} />
             </Section>
 

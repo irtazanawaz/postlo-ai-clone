@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Empty from "@/components/ui/Empty";
 import { PLATFORM_ICON } from "@/lib/constants";
 import type { RecentPostItem } from "@/types/overview";
@@ -15,10 +16,12 @@ interface Props {
 
 export default function RecentPosts({ posts, isLoading }: Props) {
   return (
-    <div className="rounded-xl border border-border p-5 flex flex-col gap-4 transition-all duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]" style={{ background: "#1c1c28" }}>
+    <div className="rounded-xl border border-border p-5 min-h-96 flex flex-col gap-4 transition-all duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]" style={{ background: "#1c1c28" }}>
       <div className="flex items-center justify-between">
         <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>Recent Posts</p>
-        <button className="text-xs transition-opacity hover:opacity-80 cursor-pointer" style={{ color: "#7B2FFF", fontFamily: "var(--font-sans)", fontWeight: 500 }}>View All</button>
+        <Link href="/recent-posts" className="text-xs transition-opacity hover:opacity-80 cursor-pointer" style={{ color: "#7B2FFF", fontFamily: "var(--font-sans)", fontWeight: 500 }}>
+          View All
+        </Link>
       </div>
 
       <div className="flex flex-col">

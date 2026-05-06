@@ -93,3 +93,31 @@ export type CreatePostPayload =
 export interface CreatePostResponse {
   id: string;
 }
+
+export interface PostDetailImage {
+  id: string;
+  path: string;
+  url: string;
+  alt: string;
+  thumbnail: string;
+  type: string;
+}
+
+export interface PostDetailItem {
+  id: string;
+  state: string;
+  publishDate: string;
+  content: string;
+  image: PostDetailImage[];
+  integration: ApiPostIntegration;
+  settings: string;
+  releaseURL?: string;
+}
+
+export interface PostDetailResponse {
+  group: string;
+  posts: PostDetailItem[];
+  integrationPicture: string;
+  integration: string;
+  settings: PostSettings;
+}

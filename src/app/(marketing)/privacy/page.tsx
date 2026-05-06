@@ -70,25 +70,33 @@ const PrivacyPage = () => {
               ]} />
             </Section>
 
-            <Section title="4) Cookies and Similar Technologies">
+            <Section title="4) TikTok Integration and Data">
+              <p className="text-sm leading-6 text-muted2">
+                When you connect your TikTok account, Postlo.ai accesses your TikTok username, profile information, and authorization tokens to enable content publishing on your behalf. We do not store TikTok video data beyond what is necessary to complete a publish request. Your TikTok data is governed by{" "}
+                <a href="https://www.tiktok.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#B78FFF] font-medium hover:opacity-90">TikTok&apos;s Privacy Policy</a>
+                {" "}in addition to ours.
+              </p>
+            </Section>
+
+            <Section title="5) Cookies and Similar Technologies">
               <p className="text-sm leading-6 text-muted2">
                 We use cookies and similar technologies to keep you signed in, remember preferences, and understand how the site is used. You can control cookies through your browser settings.
               </p>
             </Section>
 
-            <Section title="5) Data Retention">
+            <Section title="6) Data Retention">
               <p className="text-sm leading-6 text-muted2">
                 We retain information for as long as needed to provide the service, comply with legal obligations, resolve disputes, and enforce agreements. You can remove connected accounts and delete content within the product where available.
               </p>
             </Section>
 
-            <Section title="6) Security">
+            <Section title="7) Security">
               <p className="text-sm leading-6 text-muted2">
                 We use reasonable technical and organizational measures to protect your information. No method of transmission or storage is 100% secure, so we cannot guarantee absolute security.
               </p>
             </Section>
 
-            <Section title="7) Your Choices">
+            <Section title="8) Your Choices">
               <SectionList items={[
                 "Access and update certain account information through your settings.",
                 "Disconnect social accounts at any time from Connected Accounts.",
@@ -96,13 +104,13 @@ const PrivacyPage = () => {
               ]} />
             </Section>
 
-            <Section title="8) Children's Privacy">
+            <Section title="9) Children's Privacy">
               <p className="text-sm leading-6 text-muted2">
                 Postlo.ai is not directed to children under 13, and we do not knowingly collect personal information from children.
               </p>
             </Section>
 
-            <Section title="9) Changes to This Policy">
+            <Section title="10) Changes to This Policy">
               <p className="text-sm leading-6 text-muted2">
                 We may update this policy from time to time. If we make material changes, we will post the updated policy on this page and update the effective date.
               </p>
