@@ -51,7 +51,9 @@ export default function Dialog({ open, onClose, title, children, maxWidth = 560 
           </button>
         </div>
 
-        {children}
+        <div className="overflow-y-auto flex-1">
+          {children}
+        </div>
       </div>
     </div>
   );
