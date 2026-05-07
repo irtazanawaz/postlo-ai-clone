@@ -1,11 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Calendar, ArrowLeft, ArrowRight } from "lucide-react";
+import { Calendar, ArrowLeft, ArrowRight, Heart, MessageCircle, Share2 } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import Dialog from "@/components/ui/Dialog";
+import { PLATFORM_META } from "./accountCards";
 
 export interface PostViewPost {
   id: string;
@@ -28,11 +29,17 @@ export interface PostViewDialogProps {
 const VIDEO_RE = /\.(mp4|webm)(\?|$)/i;
 
 const STATE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
-  PUBLISHED: { label: "Published", color: "#22D46B", bg: "rgba(34,212,107,0.12)"  },
-  QUEUE:     { label: "Scheduled", color: "#7B2FFF", bg: "rgba(123,47,255,0.15)"  },
-  ERROR:     { label: "Failed",    color: "#EF4444", bg: "rgba(239,68,68,0.12)"   },
-  DRAFT:     { label: "Draft",     color: "#8A88A0", bg: "rgba(138,136,160,0.12)" },
+  PUBLISHED: { label: "Published", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
+  QUEUE: { label: "Scheduled", color: "#7B2FFF", bg: "rgba(123,47,255,0.15)" },
+  ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
+  DRAFT: { label: "Draft", color: "#8A88A0", bg: "rgba(138,136,160,0.12)" },
 };
+
+const POST_ACTIONS = [
+  { Icon: Heart, hoverColor: "#EF4444", fillOnHover: true, align: "left" as const },
+  { Icon: MessageCircle, hoverColor: "#7B2FFF", fillOnHover: false, align: "left" as const },
+  { Icon: Share2, hoverColor: "#7B2FFF", fillOnHover: false, align: "left" as const },
+];
 
 function StateBadge({ state }: { state: string }) {
   const s = STATE_STYLES[state] ?? { label: state, color: "#8A88A0", bg: "rgba(138,136,160,0.12)" };
@@ -147,6 +154,67 @@ function MediaSlider({ media }: { media: string[] }) {
   );
 }
 
+function PostContent({ content }: { content: string }) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const lines = content.split('\n');
+  const hasMultipleLines = lines.length > 5 || content.length > 250;
+
+  return (
+    <div>
+      <p 
+        style={{ 
+          fontFamily: "var(--font-sans)", 
+          fontSize: 13, 
+          color: "#F0EEF8", 
+          lineHeight: 1.6, 
+          whiteSpace: "pre-line",
+          ...(isExpanded ? {} : {
+            display: "-webkit-box",
+            WebkitLineClamp: 4,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+          })
+        }}
+      >
+        {content}
+      </p>
+      {hasMultipleLines && (
+        <button
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="mt-1 transition-colors hover:text-[#B78FFF]"
+          style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0", fontWeight: 500 }}
+        >
+          {isExpanded ? "See less" : "See more"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function PostActions() {
+  return (
+    <div className="flex items-center gap-4 pt-1">
+      {POST_ACTIONS.map((action, index) => {
+        const { Icon, hoverColor, fillOnHover, align } = action;
+        return (
+          <button
+            key={index}
+            className={`flex items-center gap-1.5 transition-colors group`}
+            style={{ color: "#8A88A0" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = hoverColor)}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#8A88A0")}
+          >
+            <Icon 
+              size={20} 
+              className={fillOnHover ? "group-hover:fill-current" : ""} 
+            />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function formatDate(iso: string): string {
   try {
     return new Date(iso).toLocaleDateString("en-US", {
@@ -159,9 +227,11 @@ function formatDate(iso: string): string {
 }
 
 export default function PostViewDialog({ open, onClose, post, loading }: PostViewDialogProps) {
-  const platformLabel = post
+  const platformMeta = post ? PLATFORM_META[post.platform] : null;
+  const platformLabel = platformMeta?.label ?? (post
     ? post.platform.charAt(0).toUpperCase() + post.platform.slice(1)
-    : "";
+    : "");
+  const PlatformIcon = platformMeta?.Icon;
 
   return (
     <Dialog open={open} onClose={onClose} title="Post View" maxWidth={500}>
@@ -181,9 +251,27 @@ export default function PostViewDialog({ open, onClose, post, loading }: PostVie
               className="px-4 py-3 flex items-center justify-between"
               style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
             >
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 600, color: "#F0EEF8" }}>
-                {platformLabel} Post
-              </span>
+              <div className="flex items-center gap-2">
+                {PlatformIcon && (
+                  <div
+                    className="flex items-center justify-center rounded-md"
+                    style={{
+                      width: 29,
+                      height: 29,
+                      border: `1px solid ${platformMeta?.color}33`,
+                      background: `${platformMeta?.color}15`
+                    }}
+                  >
+                    <PlatformIcon
+                      size={16}
+                      style={{ color: platformMeta?.color ?? "#F0EEF8" }}
+                    />
+                  </div>
+                )}
+                <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 600, color: "#F0EEF8" }}>
+                  {platformLabel}
+                </span>
+              </div>
               <StateBadge state={post.state} />
             </div>
 
@@ -197,19 +285,9 @@ export default function PostViewDialog({ open, onClose, post, loading }: PostVie
 
               <MediaSlider media={post.media} />
 
-              {post.content && (
-                <>
-                  <style>{`.post-content-scroll::-webkit-scrollbar{width:4px}.post-content-scroll::-webkit-scrollbar-track{background:transparent}.post-content-scroll::-webkit-scrollbar-thumb{background:#3a3a55;border-radius:4px}`}</style>
-                  <div
-                    className="post-content-scroll overflow-y-auto rounded-lg px-3 py-2.5"
-                    style={{ maxHeight: 160, background: "#252538", border: "1px solid rgba(255,255,255,0.06)", scrollbarWidth: "thin", scrollbarColor: "#3a3a55 transparent" }}
-                  >
-                    <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#C0BED0", lineHeight: 1.65, whiteSpace: "pre-line" }}>
-                      {post.content}
-                    </p>
-                  </div>
-                </>
-              )}
+              {post.media.length > 0 && <PostActions />}
+
+              {post.content && <PostContent content={post.content} />}
 
               {post.publishDate && (
                 <div className="flex items-center gap-1.5">

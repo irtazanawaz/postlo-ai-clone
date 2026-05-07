@@ -19,26 +19,20 @@ const passwordSchema = z
   .regex(/[a-z]/, "Password must contain at least one lowercase letter")
   .regex(/[\d\W\s]/, "Password must contain at least one number, symbol, or space");
 
-const buildSchema = (requireCurrent: boolean) =>
-  z
-    .object({
-      current: requireCurrent
-        ? z.string().min(1, "Current password is required")
-        : z.string(),
-      newPass: passwordSchema,
-      confirm: z.string().min(1, "Please confirm your new password"),
-    })
-    .refine(d => d.newPass === d.confirm, {
-      message: "Passwords do not match",
-      path: ["confirm"],
-    })
-    .refine(
-      d => !requireCurrent || d.current !== d.newPass,
-      {
-        message: "New password must be different from current password",
-        path: ["newPass"],
-      }
-    );
+const schema = z
+  .object({
+    current: z.string(),
+    newPass: passwordSchema,
+    confirm: z.string().min(1, "Please confirm your new password"),
+  })
+  .refine(d => d.newPass === d.confirm, {
+    message: "Passwords do not match",
+    path: ["confirm"],
+  })
+  .refine(d => !d.current || d.newPass !== d.current, {
+    message: "New password must be different from current password",
+    path: ["newPass"],
+  });
 
 type PasswordForm = { current: string; newPass: string; confirm: string };
 type PasswordErrors = Partial<Record<keyof PasswordForm, string>>;
@@ -51,26 +45,26 @@ export default function SecurityTab() {
   const [errors, setErrors] = useState<PasswordErrors>({});
   const [isSaving, setIsSaving] = useState(false);
 
-  const isOAuthUser = !!(user?.externalAccounts && user.externalAccounts.length > 0);
-
   const set = (key: keyof PasswordForm) => (v: string) => {
     setForm(prev => ({ ...prev, [key]: v }));
     if (errors[key]) setErrors(prev => ({ ...prev, [key]: undefined }));
   };
 
   const validate = (): boolean => {
-    const result = buildSchema(!isOAuthUser).safeParse(form);
-    if (result.success) {
-      setErrors({});
-      return true;
-    }
+    const result = schema.safeParse(form);
     const e: PasswordErrors = {};
-    for (const issue of result.error.issues) {
-      const field = issue.path[0] as keyof PasswordForm;
-      if (!e[field]) e[field] = issue.message;
+    if (!result.success) {
+      for (const issue of result.error.issues) {
+        const field = issue.path[0] as keyof PasswordForm;
+        if (!e[field]) e[field] = issue.message;
+      }
+    }
+    if (!form.current.trim()) {
+      e.current = "Current password is required";
     }
     setErrors(e);
-    return false;
+    // Only block on newPass / confirm errors — current is validated by backend
+    return !e.newPass && !e.confirm;
   };
 
   const handleSave = async () => {
@@ -78,20 +72,24 @@ export default function SecurityTab() {
     setIsSaving(true);
     try {
       const payload: UpdatePasswordParams = { newPassword: form.newPass };
-      if (!isOAuthUser) payload.currentPassword = form.current;
+      if (form.current) payload.currentPassword = form.current;
 
       const response = await updateUserPassword(payload);
       if (response.success) {
         toast.success(response.message || "Password updated successfully!");
         setForm(EMPTY);
         setErrors({});
+        await user?.reload();
       }
     } catch (error: any) {
       console.error("Failed to update password:", error);
-      if (error?.response?.status === 401) {
-        toast.error("Current password is incorrect");
+      const msg: string = error?.message || "";
+      if (msg.toLowerCase().includes("required")) {
+        setErrors(prev => ({ ...prev, current: "Current password is required" }));
+      } else if (error?.response?.status === 401 || msg.toLowerCase().includes("incorrect") || msg.toLowerCase().includes("invalid") || msg.toLowerCase().includes("current password")) {
+        setErrors(prev => ({ ...prev, current: "Current password is incorrect" }));
       } else {
-        toast.error(error?.message || "Failed to update password");
+        toast.error(msg || "Failed to update password");
       }
     } finally {
       setIsSaving(false);
@@ -126,19 +124,18 @@ export default function SecurityTab() {
         </p>
 
         <div className="flex flex-col gap-5">
-          {!isOAuthUser && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <CommonInput
-                label="Current Password"
-                value={form.current}
-                onChange={set("current")}
-                placeholder="Current Password"
-                type="password"
-                showToggle
-                error={errors.current}
-              />
-            </div>
-          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <CommonInput
+              label="Current Password"
+              value={form.current}
+              onChange={set("current")}
+              placeholder="Current Password"
+              type="password"
+              showToggle
+              error={errors.current}
+              hint={!errors.current ? "Leave blank only if this is your first time setting a password" : undefined}
+            />
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <CommonInput
@@ -161,13 +158,6 @@ export default function SecurityTab() {
             />
           </div>
 
-          {isOAuthUser && (
-            <div className="p-3 rounded-lg" style={{ background: "rgba(0,212,200,0.08)", border: "1px solid rgba(0,212,200,0.2)" }}>
-              <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#00D4C8", lineHeight: 1.5 }}>
-                <strong>Note:</strong> You signed in with Google/Apple. Current password is not required.
-              </p>
-            </div>
-          )}
 
           <div>
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 600, color: "#CFD3EC", marginBottom: 8 }}>
