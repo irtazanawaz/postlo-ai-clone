@@ -6,6 +6,7 @@ import { Palette, RefreshCw, ImageDown, ArrowRight } from "lucide-react";
 import toast from "react-hot-toast";
 import { saveGeneratedImages } from "@/lib/api";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 
 
 export type CanvasState = "idle" | "loading" | "result";
@@ -133,6 +134,7 @@ export default function ImageCanvas({ canvasState, onRegenerate, aspectRatio, im
   };
 
   const handleUseInPost = () => {
+    useDraftPostStore.getState().clearDraft();
     setPendingMedia(safeImages.map((img) => ({ id: img.id, path: img.path, alt: "", thumbnail: "", thumbnailTimestamp: 0 })));
     router.push("/create-post");
   };

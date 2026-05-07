@@ -15,11 +15,11 @@ const accountSchema = z.object({
   firstName: z
     .string()
     .min(1, "First name is required")
-    .regex(nameRegex, "Enter a valid name (letters only, 2–50 chars)"),
+    .refine(v => nameRegex.test(v), "Enter a valid name (letters only, 2–50 chars)"),
   lastName: z
     .string()
     .min(1, "Last name is required")
-    .regex(nameRegex, "Enter a valid last name"),
+    .refine(v => nameRegex.test(v), "Enter a valid last name"),
   email: z
     .string()
     .min(1, "Email is required")
@@ -43,7 +43,7 @@ const DEFAULT_FORM: AccountFormData = {
 };
 
 export default function AccountTab() {
-  const { isLoaded } = useUser();
+  const { isLoaded, user } = useUser();
   const [form, setForm] = useState<AccountFormData>(DEFAULT_FORM);
   const [originalForm, setOriginalForm] = useState<AccountFormData>(DEFAULT_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof AccountFormData, string>>>({});
@@ -128,6 +128,7 @@ export default function AccountTab() {
       };
       setForm(updatedData);
       setOriginalForm(updatedData);
+      await user?.update({ firstName: form.firstName, lastName: form.lastName });
       toast.success("Profile updated successfully!");
     } catch (error: any) {
       console.error("Failed to update profile:", error);

@@ -251,8 +251,19 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
   }, {});
 
   return (
-    <div className="flex-1 rounded-xl overflow-hidden min-w-0"
-      style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
+    <>
+      <style jsx>{`
+        @keyframes shimmer {
+          0% {
+            background-position: -200% 0;
+          }
+          100% {
+            background-position: 200% 0;
+          }
+        }
+      `}</style>
+      <div className="flex-1 rounded-xl overflow-hidden min-w-0"
+        style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
 
       {/* Month navigation */}
       <div className="flex items-center justify-between px-5 py-4 shrink-0">
@@ -303,7 +314,29 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
                   </span>
                   {isLoading ? (
                     cell.isCurrentMonth && (
-                      <div className="h-3 rounded animate-pulse mt-0.5" style={{ background: "#353550" }} />
+                      <div className="flex flex-col gap-1">
+                        <div 
+                          className="h-3.5 rounded animate-pulse" 
+                          style={{ 
+                            background: "linear-gradient(90deg, #353550 0%, #454560 50%, #353550 100%)",
+                            backgroundSize: "200% 100%",
+                            animation: "shimmer 1.5s ease-in-out infinite",
+                            animationDelay: `${(wi * 7 + di) * 0.05}s`
+                          }} 
+                        />
+                        {((wi + di) % 3 !== 0) && (
+                          <div 
+                            className="h-3.5 rounded animate-pulse" 
+                            style={{ 
+                              background: "linear-gradient(90deg, #353550 0%, #454560 50%, #353550 100%)",
+                              backgroundSize: "200% 100%",
+                              animation: "shimmer 1.5s ease-in-out infinite",
+                              animationDelay: `${(wi * 7 + di) * 0.05 + 0.1}s`,
+                              width: "85%"
+                            }} 
+                          />
+                        )}
+                      </div>
                     )
                   ) : (
                     <DayCellPosts posts={dayPosts} disabled={!cell.isCurrentMonth} onPostClick={handlePostClick} />
@@ -322,5 +355,6 @@ export default function ScheduleCalendar({ posts, viewDate: viewDateProp, onView
       />
 
     </div>
+    </>
   );
 }
