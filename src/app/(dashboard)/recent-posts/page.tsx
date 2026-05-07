@@ -148,7 +148,7 @@ function RecentPostsPage() {
           ))}
         </div>
 
-        <div className="flex flex-col flex-1">
+        <div className="flex flex-col justify-center flex-1">
           {isLoading ? (
             Array.from({ length: LIMIT }, (_, i) => <PostSkeleton key={i} />)
           ) : posts.length === 0 ? (

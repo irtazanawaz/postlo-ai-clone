@@ -38,9 +38,9 @@ export default function CommonInput({
           value={value}
           onChange={e => onChange(e.target.value)}
           placeholder={placeholder}
-          autoComplete="off"
+          autoComplete="new-password"
           disabled={disabled}
-          className="w-full px-4 py-3 outline-none transition-all placeholder:text-[#5e5c76] box-border"
+          className="w-full px-4 py-3 outline-none transition-all placeholder:text-[#5e5c76] box-border [&:-webkit-autofill]:bg-[#252538]! [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_#252538] [&:-webkit-autofill]:filter-none [&:-webkit-autofill]:text-[#F0EEF8] [&:-webkit-autofill]:[-webkit-text-fill-color:#F0EEF8]"
           style={{
             fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8",
             background: disabled ? "rgba(37,37,56,0.5)" : "#252538",
