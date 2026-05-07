@@ -11,16 +11,21 @@ interface CommonInputProps {
   type?: string;
   disabled?: boolean;
   error?: string;
+  warn?: string;
+  hint?: string;
   showToggle?: boolean;
 }
 
 export default function CommonInput({
-  label, value, onChange, placeholder, type = "text", disabled = false, error, showToggle = false,
+  label, value, onChange, placeholder, type = "text", disabled = false, error, warn, hint, showToggle = false,
 }: CommonInputProps) {
   const [visible, setVisible] = useState(false);
 
   const isPassword = type === "password";
   const resolvedType = isPassword && showToggle ? (visible ? "text" : "password") : type;
+
+  const borderColor = error ? "#EF4444" : warn ? "#F5A623" : "#434968";
+  const focusBorderColor = error ? "#EF4444" : warn ? "#F5A623" : "#7B2FFF";
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -39,14 +44,14 @@ export default function CommonInput({
           style={{
             fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8",
             background: disabled ? "rgba(37,37,56,0.5)" : "#252538",
-            border: `1px solid ${error ? "#EF4444" : "#434968"}`,
+            border: `1px solid ${borderColor}`,
             borderRadius: 6,
             cursor: disabled ? "not-allowed" : "text",
             opacity: disabled ? 0.6 : 1,
             paddingRight: isPassword && showToggle ? 42 : undefined,
           }}
-          onFocus={e => { if (!disabled) e.currentTarget.style.borderColor = error ? "#EF4444" : "#7B2FFF"; }}
-          onBlur={e => { e.currentTarget.style.borderColor = error ? "#EF4444" : "#434968"; }}
+          onFocus={e => { if (!disabled) e.currentTarget.style.borderColor = focusBorderColor; }}
+          onBlur={e => { e.currentTarget.style.borderColor = borderColor; }}
         />
         {isPassword && showToggle && (
           <button
@@ -62,6 +67,12 @@ export default function CommonInput({
       </div>
       {error && (
         <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#EF4444" }}>{error}</p>
+      )}
+      {!error && warn && (
+        <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#F5A623" }}>{warn}</p>
+      )}
+      {!error && !warn && hint && (
+        <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>{hint}</p>
       )}
     </div>
   );

@@ -33,6 +33,7 @@ export interface CreditItem {
 }
 
 export interface RecentPostsResponse {
+  pages: number;
   posts: {
     id: string;
     title: string;

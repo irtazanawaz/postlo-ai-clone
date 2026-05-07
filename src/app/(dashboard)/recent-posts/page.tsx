@@ -11,42 +11,42 @@ import type { RecentPostsResponse, RecentPostTag, PlatformKey } from "@/types/ov
 
 type Filter = "all" | "schedule" | "active";
 
-const LIMIT = 12;
+const LIMIT = 14;
 
 const FILTERS: { label: string; value: Filter }[] = [
-  { label: "All",       value: "all"      },
+  { label: "All", value: "all" },
   { label: "Scheduled", value: "schedule" },
-  { label: "Active",    value: "active"   },
+  { label: "Active", value: "active" },
 ];
 
 const AI_TAG_ICONS: Record<string, string> = {
   "AI Written": "/icons/✍️.png",
-  "AI Image":   "/icons/🖼️.png",
-  "AI Video":   "/icons/🎬.png",
+  "AI Image": "/icons/🖼️.png",
+  "AI Video": "/icons/🎬.png",
 };
 
 const AI_KIND_TAGS: Record<string, RecentPostTag> = {
   ai_writing: { label: "AI Written", color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
-  ai_image:   { label: "AI Image",   color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
-  ai_video:   { label: "AI Video",   color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
+  ai_image: { label: "AI Image", color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
+  ai_video: { label: "AI Video", color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
 };
 
 function toPlatformKey(providerIdentifier: string): PlatformKey | null {
   const id = providerIdentifier.toLowerCase();
   if (id.includes("instagram")) return "ig";
-  if (id.includes("tiktok"))    return "tk";
+  if (id.includes("tiktok")) return "tk";
   if (id.includes("twitter") || id === "x") return "tw";
-  if (id.includes("linkedin"))  return "li";
-  if (id.includes("facebook"))  return "fb";
-  if (id.includes("youtube"))   return "yt";
+  if (id.includes("linkedin")) return "li";
+  if (id.includes("facebook")) return "fb";
+  if (id.includes("youtube")) return "yt";
   if (id.includes("pinterest")) return "pt";
   return null;
 }
 
 function toStateTags(state: string): RecentPostTag[] {
   const s = state.toUpperCase();
-  if (s === "PUBLISHED") return [{ label: "Live",      color: "#22D46B", bg: "#22D46B1F" }];
-  if (s === "QUEUE")     return [{ label: "Scheduled", color: "#3B8BFF", bg: "#3B8BFF1F" }];
+  if (s === "PUBLISHED") return [{ label: "Live", color: "#22D46B", bg: "#22D46B1F" }];
+  if (s === "QUEUE") return [{ label: "Scheduled", color: "#3B8BFF", bg: "#3B8BFF1F" }];
   return [];
 }
 
@@ -78,7 +78,6 @@ function PostRow({ post, isLast }: PostRowProps) {
   return (
     <div
       className="flex items-start gap-3 py-3 rounded-lg px-2 -mx-2 transition-colors duration-150 hover:bg-white/3 cursor-pointer"
-      style={{ borderBottom: isLast ? "none" : "1px solid rgba(255,255,255,0.05)" }}
     >
       <div className="size-10 rounded-md border border-[#FFFFFF0F] shrink-0 flex items-center justify-center overflow-hidden" style={{ background: "#252538" }}>
         {PlatformIcon && <PlatformIcon className="size-5" style={{ color: "#F0EEF8" }} />}
@@ -114,12 +113,11 @@ function RecentPostsPage() {
   const [page, setPage] = useState(1);
 
   const { data, isLoading } = useApiQuery<RecentPostsResponse>(
-    `/overview/recent-posts?filter=${filter}&limit=100`
+    `/overview/recent-posts?filter=${filter}&page=${page}&limit=${LIMIT}`
   );
 
-  const allPosts = data?.posts ?? [];
-  const totalPages = Math.max(1, Math.ceil(allPosts.length / LIMIT));
-  const posts = allPosts.slice((page - 1) * LIMIT, page * LIMIT);
+  const posts = data?.posts ?? [];
+  const totalPages = data?.pages ?? 1;
 
   const handleFilterChange = (f: Filter) => {
     setFilter(f);
@@ -141,8 +139,8 @@ function RecentPostsPage() {
               style={{
                 fontFamily: "var(--font-sans)",
                 background: filter === f.value ? "rgba(123,47,255,0.2)" : "rgba(255,255,255,0.04)",
-                color:      filter === f.value ? "#B78FFF" : "#8A88A0",
-                border:    `1px solid ${filter === f.value ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.07)"}`,
+                color: filter === f.value ? "#B78FFF" : "#8A88A0",
+                border: `1px solid ${filter === f.value ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.07)"}`,
               }}
             >
               {f.label}
@@ -152,7 +150,7 @@ function RecentPostsPage() {
 
         <div className="flex flex-col flex-1">
           {isLoading ? (
-            Array.from({ length: 5 }, (_, i) => <PostSkeleton key={i} />)
+            Array.from({ length: LIMIT }, (_, i) => <PostSkeleton key={i} />)
           ) : posts.length === 0 ? (
             <Empty
               title="No posts found."
