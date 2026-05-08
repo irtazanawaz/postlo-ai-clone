@@ -13,9 +13,10 @@ export interface DropdownProps {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  isActive?: boolean;
 }
 
-export default function Dropdown({ options, value, onChange, placeholder }: DropdownProps) {
+export default function Dropdown({ options, value, onChange, placeholder, isActive = false }: DropdownProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -35,9 +36,9 @@ export default function Dropdown({ options, value, onChange, placeholder }: Drop
         onClick={() => setOpen(p => !p)}
         className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[11px] font-medium cursor-pointer transition-all"
         style={{
-          background: "#252538",
-          border: `1px solid ${open ? "#7B2FFF" : "rgba(255,255,255,0.07)"}`,
-          color: "#F0EEF8",
+          background: isActive ? "rgba(123,47,255,0.15)" : "#252538",
+          border: `1px solid ${open ? "#7B2FFF" : isActive ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.07)"}`,
+          color: isActive ? "#B78FFF" : "#8A88A0",
           fontFamily: "var(--font-sans)",
         }}>
         <span>{selected?.label ?? placeholder ?? "Select…"}</span>
