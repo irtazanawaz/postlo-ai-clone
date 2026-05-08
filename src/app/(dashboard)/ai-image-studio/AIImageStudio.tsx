@@ -73,8 +73,8 @@ const AIImageStudio = () => {
   return (
     <div className="ai-page-layout">
 
-      <div className="shrink-0 rounded-xl flex flex-col overflow-y-auto pb-2"
-        style={{ border: "1px solid #FFFFFF0F", minWidth: 300, background: "#1E1E2E" }}>
+      <div className="shrink-0 rounded-xl flex flex-col overflow-y-auto pb-2 min-w-[320px] w-full max-w-full xl:max-w-[320px]"
+        style={{ border: "1px solid #FFFFFF0F", background: "#1E1E2E" }}>
         <div className="p-5 flex flex-col gap-5">
 
           <div className="flex items-center justify-between">
@@ -83,7 +83,7 @@ const AIImageStudio = () => {
             </span>
             <span className="px-2 py-0.5 rounded-xl text-[10px] font-bold tracking-wide"
               style={{ background: "linear-gradient(105.86deg, rgba(0,212,200,0.15) 0%, rgba(123,47,255,0.1) 100%)", border: "1px solid #00D4C840", color: "#00D4C8", fontFamily: "var(--font-sans)" }}>
-              DALL·E 3
+              Flux 2 Pro
             </span>
           </div>
 
@@ -160,4 +160,4 @@ const AIImageStudio = () => {
   );
 };
 
-export default withPageTitle("AI Image Studio", AIImageStudio, "Generate images with DALL·E 3");
+export default withPageTitle("AI Image Studio", AIImageStudio, "Generate images with Flux 2 Pro");

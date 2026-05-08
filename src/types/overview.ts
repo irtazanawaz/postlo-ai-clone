@@ -33,18 +33,28 @@ export interface CreditItem {
 }
 
 export interface RecentPostsResponse {
+  pages: number;
+  total: number;
+  page: number;
+  limit: number;
   posts: {
     id: string;
+    group?: string;
     title: string;
     state: string;
     publishDate: string;
+    createdAt?: string;
     releaseURL: string | null;
+    thumbnail: string | null;
     kind?: 'post' | 'ai_writing' | 'ai_image' | 'ai_video';
     aiKinds?: Array<'ai_writing' | 'ai_image' | 'ai_video'>;
-    tags?: string[];
+    tags?: { id: string; name: string; color: string }[];
     integration: {
+      id: string;
       providerIdentifier: string;
+      name: string;
       picture: string | null;
+      type?: string;
     };
   }[];
 }

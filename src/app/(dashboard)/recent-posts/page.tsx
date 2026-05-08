@@ -1,108 +1,213 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { MoreVertical, ExternalLink, Edit, Trash2, Search, X } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { useBackButton } from "@/lib/hooks/useBackButton";
 import { useApiQuery } from "@/lib/api/useApi";
-import { PLATFORM_ICON } from "@/lib/constants";
+import { PLATFORM_META } from "@/components/dashboard/accountCards";
+import Dropdown from "@/components/ui/Dropdown";
 import Empty from "@/components/ui/Empty";
-import type { RecentPostsResponse, RecentPostTag, PlatformKey } from "@/types/overview";
+import Table, { Column } from "@/components/ui/Table";
+import Pagination from "@/components/ui/Pagination";
+import toast from "react-hot-toast";
+import type { RecentPostsResponse } from "@/types/overview";
 
-type Filter = "all" | "schedule" | "active";
+const PLATFORM_ICON_SRC: Record<string, string> = {
+  instagram: "/icons/instagram.png",
+  "instagram-standalone": "/icons/instagram.png",
+  facebook: "/icons/facebook.png",
+  x: "/icons/twitter.png",
+  tiktok: "/icons/tiktok.png",
+  youtube: "/icons/youtube.png",
+  linkedin: "/icons/linkdin.png",
+  "linkedin-page": "/icons/linkdin.png",
+  pinterest: "/icons/pinterest.png",
+};
+
+const PLATFORM_OPTIONS = [
+  { value: "all", label: "All Platforms" },
+  { value: "instagram", label: "Instagram" },
+  { value: "facebook", label: "Facebook" },
+  { value: "x", label: "X (Twitter)" },
+  { value: "linkedin", label: "LinkedIn" },
+  { value: "tiktok", label: "TikTok" },
+  { value: "youtube", label: "YouTube" },
+  { value: "pinterest", label: "Pinterest" },
+];
+
+type FilterValue = "all" | "schedule" | "active";
+type Post = RecentPostsResponse["posts"][number];
 
 const LIMIT = 12;
 
-const FILTERS: { label: string; value: Filter }[] = [
-  { label: "All",       value: "all"      },
+const FILTERS: { label: string; value: FilterValue }[] = [
+  { label: "All Recent Post", value: "all" },
   { label: "Scheduled", value: "schedule" },
-  { label: "Active",    value: "active"   },
+  { label: "Live", value: "active" },
 ];
 
-const AI_TAG_ICONS: Record<string, string> = {
-  "AI Written": "/icons/✍️.png",
-  "AI Image":   "/icons/🖼️.png",
-  "AI Video":   "/icons/🎬.png",
+const STATE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
+  PUBLISHED: { label: "Live", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
+  QUEUE: { label: "Scheduled", color: "#3B8BFF", bg: "rgba(59,139,255,0.12)" },
+  ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
+  DRAFT: { label: "Draft", color: "#8A88A0", bg: "rgba(138,136,160,0.12)" },
 };
 
-const AI_KIND_TAGS: Record<string, RecentPostTag> = {
-  ai_writing: { label: "AI Written", color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
-  ai_image:   { label: "AI Image",   color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
-  ai_video:   { label: "AI Video",   color: "#00D4C8", bg: "#00D4C81A", border: "1px solid #00D4C833" },
-};
-
-function toPlatformKey(providerIdentifier: string): PlatformKey | null {
-  const id = providerIdentifier.toLowerCase();
-  if (id.includes("instagram")) return "ig";
-  if (id.includes("tiktok"))    return "tk";
-  if (id.includes("twitter") || id === "x") return "tw";
-  if (id.includes("linkedin"))  return "li";
-  if (id.includes("facebook"))  return "fb";
-  if (id.includes("youtube"))   return "yt";
-  if (id.includes("pinterest")) return "pt";
-  return null;
+function formatDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
-function toStateTags(state: string): RecentPostTag[] {
-  const s = state.toUpperCase();
-  if (s === "PUBLISHED") return [{ label: "Live",      color: "#22D46B", bg: "#22D46B1F" }];
-  if (s === "QUEUE")     return [{ label: "Scheduled", color: "#3B8BFF", bg: "#3B8BFF1F" }];
-  return [];
+interface ActionMenuProps {
+  post: Post;
+  onEdit: () => void;
+  onDelete: () => void;
 }
 
-const PostSkeleton = () => (
-  <div className="flex items-start gap-3 py-3 rounded-lg px-2 -mx-2 animate-pulse">
-    <div className="size-10 rounded-md bg-white/5 shrink-0" />
-    <div className="flex-1 min-w-0 space-y-2">
-      <div className="h-4 bg-white/5 rounded w-3/4" />
-      <div className="h-3 bg-white/5 rounded w-1/2" />
-    </div>
-  </div>
-);
-
-interface PostRowProps {
-  post: RecentPostsResponse["posts"][number];
-  isLast: boolean;
-}
-
-function PostRow({ post, isLast }: PostRowProps) {
-  const platform = toPlatformKey(post.integration.providerIdentifier);
-  const PlatformIcon = platform ? PLATFORM_ICON[platform] : null;
-
-  const tags: RecentPostTag[] = [
-    ...(post.aiKinds ?? []).map(k => AI_KIND_TAGS[k]).filter(Boolean),
-    ...toStateTags(post.state),
-    ...(post.tags ?? []).map(t => ({ label: t, color: "#8A88A0", bg: "#5A587033" })),
-  ];
+function PostPreviewCell({ post }: { post: Post }) {
+  const [imgError, setImgError] = useState(false);
+  const thumbnail = post.thumbnail;
 
   return (
-    <div
-      className="flex items-start gap-3 py-3 rounded-lg px-2 -mx-2 transition-colors duration-150 hover:bg-white/3 cursor-pointer"
-      style={{ borderBottom: isLast ? "none" : "1px solid rgba(255,255,255,0.05)" }}
-    >
-      <div className="size-10 rounded-md border border-[#FFFFFF0F] shrink-0 flex items-center justify-center overflow-hidden" style={{ background: "#252538" }}>
-        {PlatformIcon && <PlatformIcon className="size-5" style={{ color: "#F0EEF8" }} />}
-      </div>
-
-      <div className="flex-1 min-w-0">
-        <p className="text-[13px] leading-snug mb-2 line-clamp-2" style={{ color: "#f0eef8", fontFamily: "var(--font-sans)" }}>
-          &ldquo;{post.title || "Untitled post"}&rdquo;
-        </p>
-        <div className="flex items-center gap-1.5 flex-wrap">
-          {tags.filter(t => AI_TAG_ICONS[t.label]).map(t => (
-            <img key={t.label} src={AI_TAG_ICONS[t.label]} alt={t.label} width={16} height={16} className="shrink-0" />
-          ))}
-          {tags.map(t => (
-            <span
-              key={t.label}
-              className="text-[10px] font-medium px-2 py-0.5 rounded-full"
-              style={{ color: t.color, background: t.bg, border: t.border, fontFamily: "var(--font-sans)" }}
-            >
-              {t.label}
-            </span>
-          ))}
+    <div className="flex items-center gap-3">
+      {thumbnail && !imgError ? (
+        <img
+          src={thumbnail}
+          alt="Post preview"
+          className="size-12 rounded-lg object-cover shrink-0"
+          style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+          onError={() => setImgError(true)}
+        />
+      ) : (
+        <div
+          className="size-12 rounded-lg flex items-center justify-center shrink-0"
+          style={{ background: "#252538", border: "1px solid rgba(255,255,255,0.06)" }}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5870" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
         </div>
+      )}
+      <div className="flex-1 min-w-0 max-w-[500px]">
+        <p className="text-[13px] font-medium text-[#F0EEF8] leading-[1.4] line-clamp-2 break-words">
+          {post.title || "Untitled post"}
+        </p>
       </div>
+    </div>
+  );
+}
+
+function AccountWithPlatform({ post }: { post: Post }) {
+  const [imgError, setImgError] = useState(false);
+  const platformMeta = PLATFORM_META[post.integration.providerIdentifier];
+  const iconSrc = PLATFORM_ICON_SRC[post.integration.providerIdentifier];
+  const accountPicture = post.integration.picture;
+
+  return (
+    <div className="flex items-center gap-3">
+      <div className="relative shrink-0">
+        {accountPicture && !imgError ? (
+          <img
+            src={accountPicture}
+            alt={post.integration.name}
+            className="size-10 rounded-full object-cover"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div
+            className="size-10 rounded-full flex items-center justify-center text-white text-sm font-bold"
+            style={{ background: "linear-gradient(135deg,#7B2FFF,#3B8BFF)" }}
+          >
+            {post.integration.name?.[0]?.toUpperCase() ?? "?"}
+          </div>
+        )}
+        {iconSrc && (
+          <img
+            src={iconSrc}
+            alt={post.integration.providerIdentifier}
+            width={18}
+            height={18}
+            className="absolute -bottom-0.5 -right-0.5 object-contain rounded-full"
+          />
+        )}
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className="text-[13px] font-semibold whitespace-nowrap" style={{ color: "#F0EEF8" }}>
+          {post.integration.name}
+        </p>
+        <p className="text-[11px]" style={{ color: "#8A88A0" }}>
+          {platformMeta?.label || post.integration.providerIdentifier}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function ActionMenu({ post, onEdit, onDelete }: ActionMenuProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const isLive = post.state.toUpperCase() === "PUBLISHED";
+
+  return (
+    <div className="relative">
+      <button
+        onClick={(e) => { e.stopPropagation(); setIsOpen(!isOpen); }}
+        className="p-1.5 rounded-md hover:bg-white/5 transition-colors"
+      >
+        <MoreVertical size={16} color="#8A88A0" />
+      </button>
+
+      {isOpen && (
+        <>
+          <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
+          <div
+            className="absolute right-0 top-full mt-1 w-40 rounded-lg overflow-hidden z-20"
+            style={{
+              background: "#1E1E2E",
+              border: "1px solid rgba(255,255,255,0.08)",
+              boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
+            }}
+          >
+            {isLive && post.releaseURL && (
+              <a
+                href={post.releaseURL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => { e.stopPropagation(); setIsOpen(false); }}
+                className="flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
+                style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8" }}
+              >
+                <ExternalLink size={14} />
+                View Live
+              </a>
+            )}
+            <button
+              onClick={(e) => { e.stopPropagation(); onEdit(); setIsOpen(false); }}
+              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
+              style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8" }}
+            >
+              <Edit size={14} />
+              Edit
+            </button>
+            <button
+              onClick={(e) => { e.stopPropagation(); onDelete(); setIsOpen(false); }}
+              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
+              style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#EF4444" }}
+            >
+              <Trash2 size={14} />
+              Delete
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -110,85 +215,221 @@ function PostRow({ post, isLast }: PostRowProps) {
 function RecentPostsPage() {
   const router = useRouter();
   useBackButton(() => router.back());
-  const [filter, setFilter] = useState<Filter>("all");
+
+  const [statusFilter, setStatusFilter] = useState<FilterValue>("all");
+  const [platform, setPlatform] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [page, setPage] = useState(1);
 
-  const { data, isLoading } = useApiQuery<RecentPostsResponse>(
-    `/overview/recent-posts?filter=${filter}&limit=100`
-  );
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+      setPage(1);
+    }, 400);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
 
-  const allPosts = data?.posts ?? [];
-  const totalPages = Math.max(1, Math.ceil(allPosts.length / LIMIT));
-  const posts = allPosts.slice((page - 1) * LIMIT, page * LIMIT);
+  const apiUrl = [
+    `/overview/recent-posts?page=${page}&limit=${LIMIT}`,
+    statusFilter !== "all" ? `&filter=${statusFilter}` : "",
+    platform !== "all" ? `&platform=${platform}` : "",
+    debouncedSearch ? `&search=${encodeURIComponent(debouncedSearch)}` : "",
+  ].join("");
 
-  const handleFilterChange = (f: Filter) => {
-    setFilter(f);
+  const { data, isLoading } = useApiQuery<RecentPostsResponse>(apiUrl);
+
+  const posts = data?.posts ?? [];
+  const totalPages = data?.pages ?? 1;
+
+  const handleFilterChange = (f: FilterValue) => {
+    setStatusFilter(f);
     setPage(1);
   };
 
+  const handlePlatformChange = (v: string) => {
+    setPlatform(v);
+    setPage(1);
+  };
+
+  const handleClear = () => {
+    setStatusFilter("all");
+    setPlatform("all");
+    setSearchQuery("");
+    setPage(1);
+  };
+
+  const hasActiveFilters = statusFilter !== "all" || platform !== "all" || searchQuery !== "";
+
+  const columns: Column<Post>[] = [
+    {
+      key: "preview",
+      header: "Post Preview",
+      render: (post) => <PostPreviewCell post={post} />,
+    },
+    {
+      key: "account",
+      header: "Platform",
+      render: (post) => <AccountWithPlatform post={post} />,
+    },
+    {
+      key: "status",
+      header: "Status",
+      render: (post) => {
+        const state = STATE_STYLES[post.state.toUpperCase()] ?? {
+          label: post.state,
+          color: "#8A88A0",
+          bg: "rgba(138,136,160,0.12)",
+        };
+        return (
+          <span
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+            style={{ color: state.color, background: state.bg, border: `1px solid ${state.color}33` }}
+          >
+            <span className="size-1.5 rounded-full" style={{ background: state.color }} />
+            {state.label}
+          </span>
+        );
+      },
+    },
+    {
+      key: "date",
+      header: "Date & Time",
+      render: (post) => (
+        <p className="text-[13px] whitespace-nowrap" style={{ color: "#F0EEF8" }}>
+          {formatDate(post.publishDate)}
+        </p>
+      ),
+    },
+    {
+      key: "actions",
+      header: "Actions",
+      render: (post) => (
+        <div className="flex items-center">
+          <ActionMenu
+            post={post}
+            onEdit={() => toast.success("Edit functionality coming soon!")}
+            onDelete={() => toast.error("Delete functionality coming soon!")}
+          />
+        </div>
+      ),
+    },
+  ];
+
   return (
-    <div className="p-5 lg:p-6 flex flex-col gap-5 min-h-full" style={{ background: "#12121a" }}>
-
-
-      <div className="rounded-xl border min-h-[calc(100vh-110px)] border-border p-5 flex flex-col gap-4" style={{ background: "#1c1c28" }}>
-
-        <div className="flex items-center gap-2">
-          {FILTERS.map(f => (
-            <button
-              key={f.value}
-              onClick={() => handleFilterChange(f.value)}
-              className="px-3 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all"
-              style={{
-                fontFamily: "var(--font-sans)",
-                background: filter === f.value ? "rgba(123,47,255,0.2)" : "rgba(255,255,255,0.04)",
-                color:      filter === f.value ? "#B78FFF" : "#8A88A0",
-                border:    `1px solid ${filter === f.value ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.07)"}`,
-              }}
-            >
-              {f.label}
-            </button>
-          ))}
+    <div className="p-5 lg:p-6 flex flex-col gap-5 min-h-full" style={{ background: "#0F0F17" }}>
+      <div className="w-full flex flex-col gap-5">
+        <div>
+          <h1
+            className="text-2xl font-bold mb-1"
+            style={{ fontFamily: "var(--font-sans)", color: "#F0EEF8" }}
+          >
+            Recent Posts
+          </h1>
+          <p className="text-sm" style={{ fontFamily: "var(--font-sans)", color: "#8A88A0" }}>
+            Manage and review all your published posts
+          </p>
         </div>
 
-        <div className="flex flex-col flex-1">
-          {isLoading ? (
-            Array.from({ length: 5 }, (_, i) => <PostSkeleton key={i} />)
-          ) : posts.length === 0 ? (
-            <Empty
-              title="No posts found."
-              description="Try a different filter or check back later."
-              py="py-12"
-            />
-          ) : (
-            <>
-              {posts.map((post, i) => (
-                <PostRow key={post.id} post={post} isLast={i === posts.length - 1} />
+        <div
+          className="rounded-xl border overflow-hidden flex flex-col min-h-[calc(100vh-180px)]"
+          style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
+        >
+          {/* Toolbar */}
+          <div className="px-6 py-4 flex flex-wrap items-center gap-3 border-b border-white/5">
+            {/* Status filter pills */}
+            <div className="flex items-center gap-2 flex-wrap">
+              {FILTERS.map((f) => (
+                <button
+                  key={f.value}
+                  onClick={() => handleFilterChange(f.value)}
+                  className="whitespace-nowrap px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all"
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    background: statusFilter === f.value ? "rgba(123,47,255,0.2)" : "rgba(255,255,255,0.04)",
+                    color: statusFilter === f.value ? "#B78FFF" : "#8A88A0",
+                    border: `1px solid ${statusFilter === f.value ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.07)"}`,
+                  }}
+                >
+                  {f.label}
+                </button>
               ))}
+            </div>
 
-              {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 mt-auto pt-6">
+            <div className="flex items-center gap-3 ml-auto w-full sm:w-auto flex-wrap sm:flex-nowrap">
+              <div className="w-full sm:w-40">
+                <Dropdown
+                  options={PLATFORM_OPTIONS}
+                  value={platform}
+                  onChange={handlePlatformChange}
+                  isActive={platform !== "all"}
+                />
+              </div>
+
+              <div className="relative w-full sm:w-56">
+                <Search
+                  size={14}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  style={{ color: "#5A5870" }}
+                />
+                <input
+                  type="text"
+                  placeholder="Search posts..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-8 pr-8 py-2 rounded-lg text-[12px] outline-none transition-all"
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    background: "#252538",
+                    border: "1px solid rgba(255,255,255,0.07)",
+                    color: "#F0EEF8",
+                  }}
+                />
+                {searchQuery && (
                   <button
-                    onClick={() => setPage(p => p - 1)}
-                    disabled={page === 1}
-                    className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                    style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.1)", color: "#F0EEF8" }}
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 hover:opacity-70 transition-opacity"
                   >
-                    ← Prev
+                    <X size={13} style={{ color: "#8A88A0" }} />
                   </button>
-                  <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#8A88A0" }}>
-                    {page} / {totalPages}
-                  </span>
-                  <button
-                    onClick={() => setPage(p => p + 1)}
-                    disabled={page === totalPages}
-                    className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                    style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.1)", color: "#F0EEF8" }}
-                  >
-                    Next →
-                  </button>
-                </div>
-              )}
-            </>
+                )}
+              </div>
+
+              <button
+                onClick={handleClear}
+                disabled={!hasActiveFilters}
+                className="whitespace-nowrap px-3 py-2 rounded-lg text-[12px] font-semibold transition-all disabled:cursor-not-allowed"
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  color: hasActiveFilters ? "#EF4444" : "#8A88A0",
+                  border: `1px solid ${hasActiveFilters ? "rgba(239,68,68,0.25)" : "rgba(255,255,255,0.1)"}`,
+                  background: hasActiveFilters ? "rgba(239,68,68,0.08)" : "rgba(255,255,255,0.06)",
+                }}
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <Table
+            columns={columns}
+            data={posts}
+            isLoading={isLoading}
+            emptyState={
+              <Empty
+                title="No posts found"
+                description={
+                  searchQuery || platform !== "all"
+                    ? "Try adjusting your search or filters"
+                    : "Create your first post to get started"
+                }
+                py="py-0"
+              />
+            }
+          />
+
+          {!isLoading && posts.length > 0 && (
+            <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
           )}
         </div>
       </div>
