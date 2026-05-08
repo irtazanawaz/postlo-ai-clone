@@ -105,7 +105,7 @@ function MediaSlider({ media }: { media: string[] }) {
           {media.map((url, i) => (
             <SwiperSlide key={i}>
               {VIDEO_RE.test(url) ? (
-                <video src={url} className="w-full h-full object-cover" muted playsInline />
+                <video src={url} className="w-full h-full object-cover" controls playsInline />
               ) : (
                 <img src={url} alt={`media-${i}`} className="w-full h-full object-cover" />
               )}
