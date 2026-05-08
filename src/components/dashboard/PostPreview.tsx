@@ -86,7 +86,7 @@ export default function PostPreview({
                 {uploadedMedia.map((item, i) => (
                   <SwiperSlide key={i}>
                     {VIDEO_RE.test(item.path) ? (
-                      <video src={item.path} className="w-full h-full object-cover" muted playsInline />
+                      <video src={item.path} className="w-full h-full object-cover" controls playsInline />
                     ) : (
                       <img src={item.path} alt="preview" className="w-full h-full object-cover" />
                     )}
