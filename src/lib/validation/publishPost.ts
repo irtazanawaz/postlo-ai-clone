@@ -71,8 +71,8 @@ export const validatePublishPost = (input: PublishValidationInput): PublishValid
   const hasInstagram = platformIds.some((platformId) => platformId.includes("instagram"));
   const hasPinterest = platformIds.some((platformId) => platformId.includes("pinterest"));
 
-  if (hasTikTok && !hasVideo) {
-    const message = "TikTok requires at least one video before publishing.";
+  if (hasTikTok && !hasMedia) {
+    const message = "TikTok requires at least one image or video before publishing.";
     return { ok: false, toastMessage: message, errors: { media: message } };
   }
 

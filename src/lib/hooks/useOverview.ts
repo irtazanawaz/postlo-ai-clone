@@ -129,7 +129,7 @@ const toRecentPosts = (data: RecentPostsResponse | undefined): RecentPostItem[] 
         const allTags = [
       ...aiTags,
       ...(stateTag ? [stateTag] : []),
-      ...(post.tags && post.tags.length > 0 ? post.tags.map(toApiTag) : []),
+      ...(post.tags && post.tags.length > 0 ? post.tags.map(tag => toApiTag(tag.name)) : []),
     ];
     
     return {
