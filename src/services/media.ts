@@ -79,6 +79,29 @@ export async function uploadImage(file: File, onProgress?: (percent: number) => 
   return uploadMultipart(file, onProgress);
 }
 
+export async function uploadImageForAI(file: File): Promise<MediaItem> {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("preventSave", "true");
+
+  const response = await apiRequest<{ id: string; path: string }>({
+    url: "/media/upload-simple",
+    method: "POST",
+    data: formData,
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+
+  return {
+    id: response.id,
+    path: response.path,
+    alt: "",
+    thumbnail: "",
+    thumbnailTimestamp: 0,
+  };
+}
+
 export async function uploadVideo(file: File, onProgress?: (percent: number) => void): Promise<MediaItem> {
   return uploadMultipart(file, onProgress);
 }
