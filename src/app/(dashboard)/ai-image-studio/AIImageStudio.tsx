@@ -139,9 +139,28 @@ const AIImageStudio = () => {
           ) : (
             <div className="grid grid-cols-2 gap-2 mt-1">
               {recentImages.map((img) => (
-                <div key={img.id} className="rounded-xl overflow-hidden cursor-pointer transition-all duration-200 hover:scale-[1.03]"
+                <div key={img.id} className="relative rounded-xl overflow-hidden cursor-pointer transition-all duration-200 hover:scale-[1.03]"
                   style={{ aspectRatio: "1/1", border: "1px solid rgba(255,255,255,0.07)" }}>
-                  <Image src={img.thumbnail ?? img.path} alt={img.name} height={125} width={125} className="w-full h-full object-cover" />
+                  {img.type === "video" ? (
+                    <>
+                      <video
+                        src={img.path}
+                        poster={img.thumbnail ?? undefined}
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div className="flex items-center justify-center rounded-full"
+                          style={{ width: 28, height: 28, background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)", border: "1px solid rgba(255,255,255,0.2)" }}>
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><polygon points="5,3 19,12 5,21" /></svg>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <Image src={img.thumbnail ?? img.path} alt={img.name} height={125} width={125} className="w-full h-full object-cover" />
+                  )}
                 </div>
               ))}
             </div>

@@ -22,6 +22,7 @@ export interface GalleryItem {
   id: string;
   name: string;
   path: string;
+  type: "image" | "video";
   thumbnail: string | null;
   alt: string | null;
   thumbnailTimestamp: number | null;

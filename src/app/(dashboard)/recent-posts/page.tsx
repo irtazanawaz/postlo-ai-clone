@@ -71,32 +71,55 @@ interface ActionMenuProps {
   onDelete: () => void;
 }
 
+const THUMB_VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
+
 function PostPreviewCell({ post }: { post: Post }) {
-  const [imgError, setImgError] = useState(false);
+  const [mediaError, setMediaError] = useState(false);
   const thumbnail = post.thumbnail;
+  const isVideo = thumbnail ? THUMB_VIDEO_RE.test(thumbnail) : false;
+
+  const fallback = (
+    <div
+      className="size-12 rounded-lg flex items-center justify-center shrink-0"
+      style={{ background: "#252538", border: "1px solid rgba(255,255,255,0.06)" }}
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5870" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <polyline points="21 15 16 10 5 21" />
+      </svg>
+    </div>
+  );
 
   return (
     <div className="flex items-center gap-3">
-      {thumbnail && !imgError ? (
-        <img
-          src={thumbnail}
-          alt="Post preview"
-          className="size-12 rounded-lg object-cover shrink-0"
-          style={{ border: "1px solid rgba(255,255,255,0.07)" }}
-          onError={() => setImgError(true)}
-        />
-      ) : (
-        <div
-          className="size-12 rounded-lg flex items-center justify-center shrink-0"
-          style={{ background: "#252538", border: "1px solid rgba(255,255,255,0.06)" }}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5870" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2" />
-            <circle cx="8.5" cy="8.5" r="1.5" />
-            <polyline points="21 15 16 10 5 21" />
-          </svg>
-        </div>
-      )}
+      {thumbnail && !mediaError ? (
+        isVideo ? (
+          <div className="relative size-12 rounded-lg overflow-hidden shrink-0" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
+            <video
+              src={thumbnail}
+              muted
+              playsInline
+              preload="metadata"
+              className="w-full h-full object-cover"
+              onError={() => setMediaError(true)}
+            />
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="flex items-center justify-center rounded-full" style={{ width: 20, height: 20, background: "rgba(0,0,0,0.6)" }}>
+                <svg width="7" height="7" viewBox="0 0 24 24" fill="#fff"><polygon points="5,3 19,12 5,21" /></svg>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <img
+            src={thumbnail}
+            alt="Post preview"
+            className="size-12 rounded-lg object-cover shrink-0"
+            style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+            onError={() => setMediaError(true)}
+          />
+        )
+      ) : fallback}
       <div className="flex-1 min-w-0 max-w-[500px]">
         <p className="text-[13px] font-medium text-[#F0EEF8] leading-[1.4] line-clamp-2 break-words">
           {post.title || "Untitled post"}
@@ -237,9 +260,13 @@ function RecentPostsPage() {
     debouncedSearch ? `&search=${encodeURIComponent(debouncedSearch)}` : "",
   ].join("");
 
-  const { data, isLoading } = useApiQuery<RecentPostsResponse>(apiUrl);
+  const { data, isLoading } = useApiQuery<RecentPostsResponse>(apiUrl, undefined, {
+    refreshInterval: 30_000,
+  });
 
-  const posts = data?.posts ?? [];
+  const posts = [...(data?.posts ?? [])].sort(
+    (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
+  );
   const totalPages = data?.pages ?? 1;
 
   const handleFilterChange = (f: FilterValue) => {

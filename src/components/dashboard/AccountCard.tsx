@@ -125,9 +125,16 @@ export default function AccountCard({
             <div key={i} className="h-14 rounded-xl animate-pulse" style={{ background: "#252538" }} />
           ))}
         </div>
-      ) : displayStats.length > 0 ? (
+      ) : (
         <div className="mx-5 mb-4 grid grid-cols-3 gap-2">
-          {displayStats.map((s, i) => (
+          {(displayStats.length > 0
+            ? displayStats
+            : [
+                { label: "Followers", value: null },
+                { label: "Posts/Month", value: null },
+                { label: "Engagement", value: null },
+              ]
+          ).map((s, i) => (
             <div key={s.label} className="flex flex-col items-center justify-center py-2 rounded-xl" style={{ background: "#252538" }}>
               <span style={{ fontFamily: "var(--font-sans)", fontSize: 17, fontWeight: 700, color: i === 0 && s.value !== null ? accentColor : "#F0EEF8" }}>
                 {s.value ?? "—"}
@@ -136,7 +143,7 @@ export default function AccountCard({
             </div>
           ))}
         </div>
-      ) : null}
+      )}
 
       <div className="px-5 pb-5 flex flex-col gap-2">
         <div className="flex gap-2">
