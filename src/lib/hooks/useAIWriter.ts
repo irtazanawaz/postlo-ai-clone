@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
-import { uploadImage, generateAICaption, ApiError, type PostFormat, type PostTone } from "@/lib/api";
+import { uploadImageForAI, generateAICaption, ApiError, type PostFormat, type PostTone } from "@/lib/api";
 import toast from "react-hot-toast";
 
 export function useAIWriter() {
@@ -51,7 +51,7 @@ export function useAIWriter() {
     if (!toUpload.length) return;
     setImageUploading(true);
     try {
-      const uploaded = await Promise.all(toUpload.map(f => uploadImage(f)));
+      const uploaded = await Promise.all(toUpload.map(f => uploadImageForAI(f)));
       setContextImages(prev => [...prev, ...uploaded].slice(0, MAX_CONTEXT_IMAGES));
     } catch (err) {
       const msg = err instanceof ApiError ? err.message : "";
