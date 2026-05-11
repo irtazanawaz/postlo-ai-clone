@@ -202,7 +202,7 @@ const AIPostWriter = () => {
                   <div className="flex flex-wrap gap-2">
                     {contextImages.filter(img => img.thumbnail || img.path).map((img, index) => (
                       <div
-                        key={img.id}
+                        key={`${img.id}-${index}`}
                         className="relative rounded-md overflow-hidden shrink-0"
                         style={{ width: 46, height: 46, border: "1px solid rgba(255,255,255,0.1)" }}
                         onMouseEnter={() => setHoveredImageIndex(index)}
