@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { MoreVertical, ExternalLink, Edit, Trash2, Search, X } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
@@ -13,6 +13,9 @@ import Table, { Column } from "@/components/ui/Table";
 import Pagination from "@/components/ui/Pagination";
 import toast from "react-hot-toast";
 import type { RecentPostsResponse } from "@/types/overview";
+import { deletePost } from "@/services/posts";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
+import DeleteConfirmDialog from "@/components/ui/DeleteConfirmDialog";
 
 const PLATFORM_ICON_SRC: Record<string, string> = {
   instagram: "/icons/instagram.png",
@@ -67,16 +70,19 @@ function formatDate(iso: string): string {
 
 interface ActionMenuProps {
   post: Post;
+  isDeleting: boolean;
   onEdit: () => void;
   onDelete: () => void;
 }
 
 const THUMB_VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
+const THUMB_DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 
 function PostPreviewCell({ post }: { post: Post }) {
   const [mediaError, setMediaError] = useState(false);
   const thumbnail = post.thumbnail;
   const isVideo = thumbnail ? THUMB_VIDEO_RE.test(thumbnail) : false;
+  const isDoc = thumbnail ? THUMB_DOC_RE.test(thumbnail) : false;
 
   const fallback = (
     <div
@@ -94,7 +100,19 @@ function PostPreviewCell({ post }: { post: Post }) {
   return (
     <div className="flex items-center gap-3">
       {thumbnail && !mediaError ? (
-        isVideo ? (
+        isDoc ? (
+          <div
+            className="size-12 rounded-lg flex flex-col items-center justify-center gap-0.5 shrink-0"
+            style={{ background: "#252538", border: "1px solid rgba(255,255,255,0.07)" }}
+          >
+            <span className="text-[18px] leading-none">
+              {/\.pdf(\?|$)/i.test(thumbnail) ? "📄" : /\.pptx?(\?|$)/i.test(thumbnail) ? "📊" : "📝"}
+            </span>
+            <span className="text-[7px] font-bold uppercase" style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}>
+              {/\.pdf(\?|$)/i.test(thumbnail) ? "PDF" : /\.pptx?(\?|$)/i.test(thumbnail) ? "PPT" : "DOC"}
+            </span>
+          </div>
+        ) : isVideo ? (
           <div className="relative size-12 rounded-lg overflow-hidden shrink-0" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
             <video
               src={thumbnail}
@@ -120,8 +138,8 @@ function PostPreviewCell({ post }: { post: Post }) {
           />
         )
       ) : fallback}
-      <div className="flex-1 min-w-0 max-w-[500px]">
-        <p className="text-[13px] font-medium text-[#F0EEF8] leading-[1.4] line-clamp-2 break-words">
+      <div className="flex-1 min-w-0 max-w-125">
+        <p className="text-[13px] font-medium text-[#F0EEF8] leading-[1.4] line-clamp-2 wrap-break">
           {post.title || "Untitled post"}
         </p>
       </div>
@@ -175,24 +193,27 @@ function AccountWithPlatform({ post }: { post: Post }) {
   );
 }
 
-function ActionMenu({ post, onEdit, onDelete }: ActionMenuProps) {
+function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const isLive = post.state.toUpperCase() === "PUBLISHED";
+
+  const close = () => setIsOpen(false);
 
   return (
     <div className="relative">
       <button
         onClick={(e) => { e.stopPropagation(); setIsOpen(!isOpen); }}
-        className="p-1.5 rounded-md hover:bg-white/5 transition-colors"
+        disabled={isDeleting}
+        className="p-1.5 rounded-md hover:bg-white/5 transition-colors disabled:opacity-40"
       >
         <MoreVertical size={16} color="#8A88A0" />
       </button>
 
       {isOpen && (
         <>
-          <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
+          <div className="fixed inset-0 z-10" onClick={close} />
           <div
-            className="absolute right-0 top-full mt-1 w-40 rounded-lg overflow-hidden z-20"
+            className="absolute right-0 top-full mt-1 w-44 rounded-lg overflow-hidden z-20"
             style={{
               background: "#1E1E2E",
               border: "1px solid rgba(255,255,255,0.08)",
@@ -204,7 +225,7 @@ function ActionMenu({ post, onEdit, onDelete }: ActionMenuProps) {
                 href={post.releaseURL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => { e.stopPropagation(); setIsOpen(false); }}
+                onClick={(e) => { e.stopPropagation(); close(); }}
                 className="flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
                 style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8" }}
               >
@@ -213,7 +234,7 @@ function ActionMenu({ post, onEdit, onDelete }: ActionMenuProps) {
               </a>
             )}
             <button
-              onClick={(e) => { e.stopPropagation(); onEdit(); setIsOpen(false); }}
+              onClick={(e) => { e.stopPropagation(); onEdit(); close(); }}
               className="w-full flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
               style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8" }}
             >
@@ -221,9 +242,9 @@ function ActionMenu({ post, onEdit, onDelete }: ActionMenuProps) {
               Edit
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); onDelete(); setIsOpen(false); }}
+              onClick={(e) => { e.stopPropagation(); onDelete(); close(); }}
               className="w-full flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
-              style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#EF4444" }}
+              style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#EF4444", borderTop: "1px solid rgba(255,255,255,0.06)" }}
             >
               <Trash2 size={14} />
               Delete
@@ -244,6 +265,8 @@ function RecentPostsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [deletingGroupId, setDeletingGroupId] = useState<string | null>(null);
+  const [postToDelete, setPostToDelete] = useState<Post | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -260,35 +283,60 @@ function RecentPostsPage() {
     debouncedSearch ? `&search=${encodeURIComponent(debouncedSearch)}` : "",
   ].join("");
 
-  const { data, isLoading } = useApiQuery<RecentPostsResponse>(apiUrl, undefined, {
+  const { data, isLoading, mutate } = useApiQuery<RecentPostsResponse>(apiUrl, undefined, {
     refreshInterval: 30_000,
   });
 
-  const posts = [...(data?.posts ?? [])].sort(
-    (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
+  const handleDelete = useCallback(async (post: Post) => {
+    if (!post.group) return;
+    try {
+      setDeletingGroupId(post.group);
+      await deletePost(post.group);
+      await mutate();
+      setPostToDelete(null);
+      toast.success("Post deleted successfully.");
+    } catch {
+      toast.error("Failed to delete post.");
+    } finally {
+      setDeletingGroupId(null);
+    }
+  }, [mutate]);
+
+  const handleEdit = useCallback((post: Post) => {
+    if (!post.group) return;
+    useDraftPostStore.getState().clearDraft();
+    useDraftPostStore.getState().setEditGroupId(post.group);
+    router.push("/create-post");
+  }, [router]);
+
+  const posts = useMemo(() =>
+    [...(data?.posts ?? [])].sort(
+      (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
+    ),
+    [data]
   );
   const totalPages = data?.pages ?? 1;
 
-  const handleFilterChange = (f: FilterValue) => {
+  const handleFilterChange = useCallback((f: FilterValue) => {
     setStatusFilter(f);
     setPage(1);
-  };
+  }, []);
 
-  const handlePlatformChange = (v: string) => {
+  const handlePlatformChange = useCallback((v: string) => {
     setPlatform(v);
     setPage(1);
-  };
+  }, []);
 
-  const handleClear = () => {
+  const handleClear = useCallback(() => {
     setStatusFilter("all");
     setPlatform("all");
     setSearchQuery("");
     setPage(1);
-  };
+  }, []);
 
   const hasActiveFilters = statusFilter !== "all" || platform !== "all" || searchQuery !== "";
 
-  const columns: Column<Post>[] = [
+  const columns = useMemo<Column<Post>[]>(() => [
     {
       key: "preview",
       header: "Post Preview",
@@ -335,13 +383,14 @@ function RecentPostsPage() {
         <div className="flex items-center">
           <ActionMenu
             post={post}
-            onEdit={() => toast.success("Edit functionality coming soon!")}
-            onDelete={() => toast.error("Delete functionality coming soon!")}
+            isDeleting={deletingGroupId === post.group}
+            onEdit={() => handleEdit(post)}
+            onDelete={() => setPostToDelete(post)}
           />
         </div>
       ),
     },
-  ];
+  ], [deletingGroupId, handleEdit]);
 
   return (
     <div className="p-5 lg:p-6 flex flex-col gap-5 min-h-full" style={{ background: "#0F0F17" }}>
@@ -362,9 +411,7 @@ function RecentPostsPage() {
           className="rounded-xl border overflow-hidden flex flex-col min-h-[calc(100vh-180px)]"
           style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
         >
-          {/* Toolbar */}
           <div className="px-6 py-4 flex flex-wrap items-center gap-3 border-b border-white/5">
-            {/* Status filter pills */}
             <div className="flex items-center gap-2 flex-wrap">
               {FILTERS.map((f) => (
                 <button
@@ -460,6 +507,14 @@ function RecentPostsPage() {
           )}
         </div>
       </div>
+
+      <DeleteConfirmDialog
+        open={!!postToDelete}
+        title="Delete Post"
+        isDeleting={!!deletingGroupId}
+        onClose={() => setPostToDelete(null)}
+        onConfirm={() => handleDelete(postToDelete!)}
+      />
     </div>
   );
 }

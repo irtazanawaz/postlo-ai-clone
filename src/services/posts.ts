@@ -8,3 +8,11 @@ export async function createPost(payload: CreatePostPayload): Promise<CreatePost
 export async function getPostById(postId: string): Promise<PostDetailResponse> {
   return apiRequest<PostDetailResponse>({ url: `/posts/${postId}`, method: "GET" });
 }
+
+export async function getPostGroup(groupId: string): Promise<PostDetailResponse> {
+  return apiRequest<PostDetailResponse>({ url: `/posts/group/${groupId}`, method: "GET" });
+}
+
+export async function deletePost(groupId: string): Promise<void> {
+  await apiRequest<void>({ url: `/posts/${groupId}`, method: "DELETE" });
+}

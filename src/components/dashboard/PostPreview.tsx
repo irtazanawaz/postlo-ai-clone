@@ -7,6 +7,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import type { MediaItem } from "@/types/media";
+import { DOC_RE } from "@/components/dashboard/DocPreview";
+import DocSlidePreview from "@/components/dashboard/DocSlidePreview";
 
 export interface PostPreviewProps {
   caption: string;
@@ -87,6 +89,8 @@ export default function PostPreview({
                   <SwiperSlide key={i}>
                     {VIDEO_RE.test(item.path) ? (
                       <video src={item.path} className="w-full h-full object-cover" controls playsInline />
+                    ) : (item.type === "document" || DOC_RE.test(item.path)) ? (
+                      <DocSlidePreview path={item.path} />
                     ) : (
                       <img src={item.path} alt="preview" className="w-full h-full object-cover" />
                     )}

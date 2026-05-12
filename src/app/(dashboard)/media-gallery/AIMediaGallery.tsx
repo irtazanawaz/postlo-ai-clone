@@ -71,7 +71,7 @@ const AIMediaGallery = () => {
 
       <div className="flex items-center justify-between sm:gap-3 gap-2 mb-4 text-sm sm:text-[16px]">
         <h1 className="whitespace-nowrap" style={{ fontFamily: "var(--font-sans)", fontWeight: 700, color: "#F0EEF8" }}>
-          AI Media Gallery
+          Media Gallery
         </h1>
         <div className="flex gap-2 shrink-0">
           {[
@@ -160,4 +160,4 @@ const AIMediaGallery = () => {
   );
 };
 
-export default withPageTitle("AI Media Gallery", AIMediaGallery, "All your AI-generated media");
+export default withPageTitle("Media Gallery", AIMediaGallery, "All your AI-generated media");

@@ -3,7 +3,7 @@ export { generateAICaption } from "@/services/aiPost";
 export type { GenerateCaptionParams, PostFormat, PostTone } from "@/services/aiPost";
 export { generateImage, saveGeneratedImages, galleryUrl } from "@/services/aiImage";
 export type { GenerateImageParams, GeneratedImage, ImageAspectRatio, GalleryItem, GalleryResponse, GalleryParams } from "@/services/aiImage";
-export { uploadMedia, uploadImage, uploadVideo, uploadImageForAI } from "@/services/media";
+export { uploadMedia, uploadImage, uploadVideo, uploadImageForAI, uploadDocument } from "@/services/media";
 export { createPost } from "@/services/posts";
 export { connectSocial, connectProvider, connectPinterestBoard, getProviderPages, getSocialOAuthUrl, toSocialProviderSlug, getPinterestBoards } from "@/services/social";
 export type { PinterestBoard } from "@/services/social";

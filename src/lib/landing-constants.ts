@@ -315,7 +315,7 @@ export const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   Product: [
     { label: "How It Works",  href: "/how-it-works" },
     { label: "AI Studio",     href: "/ai-image-studio"     },
-    { label: "Media Gallery", href: "/ai-media-gallery"   },
+    { label: "Media Gallery", href: "/media-gallery"   },
     { label: "Changelog",     href: "#"             },
   ],
   Pricing: [
