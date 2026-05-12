@@ -1,145 +1,176 @@
-# Postlo AI Frontend
+# Postlo AI — Frontend
 
-The all-in-one AI creator platform. Write, generate and publish to every platform — in one place.
+Next.js 16 App Router frontend for the Postlo AI social media management platform.
+
+---
 
 ## Tech Stack
 
 | Layer | Technology |
-|-------|-----------|
+|---|---|
 | Framework | Next.js 16 (App Router) |
 | Language | TypeScript 5.8 |
-| UI | React 19 |
-| Styling | Tailwind CSS v4 + inline styles |
+| UI | React 19, Tailwind CSS v4 |
 | Auth | Clerk |
-| State Management | Zustand v5 |
-| Server State | SWR v2 |
-| Validation | Zod v4 |
-| HTTP Client | Axios |
-| Media Carousel | Swiper |
-| Icons | Lucide React |
-| Notifications | React Hot Toast |
-| Package Manager | pnpm |
+| Data fetching | SWR v2 |
+| PDF preview | react-pdf (pdfjs-dist v5) |
+| Package manager | pnpm |
+
+---
+
+## Getting Started
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+---
 
 ## Project Structure
 
 ```
 src/
 ├── app/
-│   ├── (dashboard)/               # Authenticated dashboard route group
-│   │   ├── layout.tsx             # Dashboard shell (sidebar + header)
-│   │   ├── overview/              # Home dashboard — stats, recent posts, credits
-│   │   ├── create-post/           # Post composer
-│   │   ├── ai-post-writer/        # AI caption generator + post composer
-│   │   ├── ai-image-studio/       # AI image generation (Flux 2 Pro)
-│   │   ├── ai-video-generator/    # AI video generation
-│   │   ├── ai-media-gallery/      # Saved AI-generated media
-│   │   ├── schedule/              # Schedule calendar
-│   │   ├── recent-posts/          # Paginated post history
-│   │   ├── connected-accounts/    # OAuth social accounts
-│   │   └── settings/              # Profile, security, billing
-│   ├── layout.tsx                 # Root layout (Clerk provider, fonts)
-│   └── globals.css                # Global styles
+│   └── (dashboard)/
+│       ├── page.tsx                  # Home / post composer
+│       ├── ai-image-studio/          # AI image generation
+│       ├── ai-video-generator/       # AI video generation
+│       ├── ai-post-writer/           # AI caption writer
+│       ├── ai-media-gallery/         # Uploaded media gallery
+│       ├── recent-posts/             # Published / scheduled posts list
+│       └── connected-accounts/       # Social account management
 ├── components/
-│   ├── dashboard/
-│   │   ├── overview/              # Overview widgets (stats, credits, recent posts)
-│   │   ├── settings/              # Settings tabs (AccountTab, SecurityTab, etc.)
-│   │   ├── PostComposer.tsx       # Media + account + schedule selector
-│   │   ├── PostPreview.tsx        # Live post preview (supports video playback)
-│   │   ├── PostViewDialog.tsx     # Post detail dialog (supports video playback)
-│   │   ├── ImageCanvas.tsx        # AI image result canvas
-│   │   ├── VideoCanvas.tsx        # AI video result canvas
-│   │   ├── ScheduleCalendar.tsx   # Calendar view of scheduled posts
-│   │   ├── MediaUploader.tsx      # Drag-and-drop / click media upload
-│   │   ├── AddAccountDialog.tsx   # Social OAuth connect dialog
-│   │   └── ...
-│   └── ui/                        # Shared primitives (Dialog, Empty, etc.)
+│   └── dashboard/
+│       ├── PostComposer.tsx          # Main compose panel
+│       ├── MediaUploader.tsx         # Media + document uploader
+│       ├── DocPreview.tsx            # Inline doc thumbnail (emoji card)
+│       ├── DocSlidePreview.tsx       # LinkedIn-style PDF page carousel
+│       ├── PostPreview.tsx           # Live post preview panel
+│       ├── PostViewDialog.tsx        # Full post detail dialog
+│       ├── MediaCard.tsx             # Gallery media card
+│       └── PublishToAccounts.tsx     # Account / schedule selector
 ├── lib/
-│   ├── api/                       # API request helpers + SWR hook
-│   ├── hooks/                     # Feature hooks (usePostForm, useAIWriter, ...)
-│   ├── stores/                    # Zustand stores
-│   │   ├── authStore.ts
-│   │   ├── draftPostStore.ts      # Create Post draft (persisted)
-│   │   ├── draftAIPostStore.ts    # AI Post Writer draft (persisted)
-│   │   ├── mediaTransferStore.ts  # Cross-page media handoff
-│   │   ├── sidebarStore.ts
-│   │   └── headerStore.ts
-│   ├── hoc/                       # withPageTitle HOC
-│   ├── constants/                 # Platform icons, colours
-│   └── validation/                # Zod schemas (publish, settings)
+│   ├── hooks/
+│   │   ├── usePostForm.ts            # Publish flow state + API calls
+│   │   ├── usePublishPlatforms.ts    # Platform list fetcher
+│   │   └── usePostPreview.ts        # Preview state (username, board)
+│   └── validation/
+│       └── publishPost.ts            # Publish-time validation rules
 ├── services/
-│   ├── media.ts                   # Multipart S3 upload
-│   └── aiImage.ts                 # AI image API wrappers
-└── types/                         # Shared TypeScript interfaces
+│   ├── media.ts                      # Upload APIs (image, video, document)
+│   ├── posts.ts                      # Create / fetch posts
+│   ├── aiImage.ts                    # AI image generation + gallery
+│   └── aiPost.ts                     # AI caption generation
+└── types/
+    ├── media.ts                      # MediaItem interface
+    └── posts.ts                      # Post payload types
 ```
 
-## Getting Started
+---
 
-### Prerequisites
+## Media Upload
 
-- Node.js v18+
-- pnpm (`npm install -g pnpm`)
+### Images & Videos
+Uploaded via multipart upload:
+`/media/create-multipart-upload` → `/media/sign-part` → `/media/complete-multipart-upload`
 
-### Installation
+### Documents (LinkedIn only)
+Uploaded via `POST /media/upload-document` (PDF, DOC, DOCX — max 100 MB).
 
-```bash
-git clone https://github.com/ahmadzaib/postlo-ai-frontend.git
-cd postlo-ai-frontend
-pnpm install
+```json
+Response: { "path": "https://...", "name": "filename.pdf" }
 ```
 
-### Development
+Documents are **not** saved to the media gallery. The returned `path` is used directly in the post payload.
 
-```bash
-pnpm dev
+---
+
+## Post Creation
+
+### Image / video post
+```json
+{
+  "type": "now",
+  "date": "2026-05-12T10:00:00.000Z",
+  "shortLink": false,
+  "tags": [],
+  "posts": [{
+    "integration": { "id": "account-id" },
+    "settings": { "__type": "linkedin", "post_type": "post" },
+    "value": [{ "content": "caption text", "image": [ ...MediaItem ] }]
+  }]
+}
 ```
 
-### Build
-
-```bash
-pnpm build
+### Document post (LinkedIn)
+```json
+{
+  "value": [{
+    "content": "caption text",
+    "media": [{ "type": "document", "path": "https://..." }]
+  }]
+}
 ```
 
-### Start Production Server
+---
 
-```bash
-pnpm start
+## Publish Validation Rules
+
+| Rule | Detail |
+|---|---|
+| Account required | At least one account must be selected |
+| Caption limit | Max 2,200 characters |
+| Schedule date | Must be a valid future datetime |
+| Upload complete | All files must finish uploading before publish |
+| Document — max 1 | LinkedIn supports only one document per post |
+| Document — LinkedIn only | Blocked if any non-LinkedIn platform is selected |
+| TikTok | Requires at least one image or video |
+| Instagram | Requires at least one image or video |
+| Pinterest | Requires at least one image |
+| Empty post | Caption or media required |
+
+---
+
+## Document Preview
+
+`DocSlidePreview` renders PDF documents as a LinkedIn-style page carousel using `react-pdf`.
+
+- **PDF** — actual pages rendered via PDF.js with prev/next navigation (`1 / N`)
+- **DOC / DOCX** — styled placeholder card (emoji + filename)
+- Used in: `PostPreview`, `PostViewDialog`
+
+`DocPreview` (small thumbnail) is used in: `MediaUploader` file strip, `MediaCard` (gallery), `recent-posts` table.
+
+---
+
+## Media Uploader UX
+
+The `MediaUploader` enforces mutual exclusion between documents and media:
+
+- **Document button** — disabled when images/videos are uploaded, or when a document is already present (max 1 doc)
+- **+ (Add more) button** — disabled when a document is uploaded
+- Info toast shown when a document is uploaded without a LinkedIn account selected
+- Publish-time validation is the final enforcement gate
+
+Supported formats:
+
+| Type | Formats |
+|---|---|
+| Images | JPG, PNG, GIF, WebP, BMP |
+| Videos | MP4, MOV, WebM |
+| Documents | PDF, DOC, DOCX (LinkedIn only) |
+
+---
+
+## Environment Variables
+
+Create a `.env.local` file at the project root:
+
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+NEXT_PUBLIC_API_URL=
 ```
-
-### Type Check
-
-```bash
-pnpm type-check
-```
-
-## Pages
-
-| Route | Description |
-|-------|-------------|
-| `/overview` | Dashboard home — monthly stats, AI credits, recent posts |
-| `/create-post` | Compose and publish a post to multiple accounts |
-| `/ai-post-writer` | AI-generated captions with optional context images |
-| `/ai-image-studio` | Generate images with Flux 2 Pro |
-| `/ai-video-generator` | Generate short-form videos with AI |
-| `/ai-media-gallery` | Browse and manage saved AI-generated media |
-| `/schedule` | Calendar view of scheduled and published posts |
-| `/recent-posts` | Paginated post history with filter (all / scheduled / active) |
-| `/connected-accounts` | Connect and manage social media accounts via OAuth |
-| `/settings` | Account profile, password/security, billing |
-
-## Key Patterns
-
-### Cross-page media transfer
-`mediaTransferStore` (`setPendingMedia` / `consumePendingMedia`) is used to hand media between pages without persisting it to any draft store. The receiving page consumes the pending media once on mount.
-
-### Draft persistence
-`draftPostStore` and `draftAIPostStore` use Zustand `persist` middleware (localStorage). Drafts survive page refreshes. They are cleared on successful publish or explicit cancel.
-
-### Post publish flow
-`usePostForm` → `buildCreatePostPayloads` groups selected accounts by timing, fires parallel `POST /posts` calls via `Promise.allSettled`, then shows per-outcome toasts.
-
-### Media upload
-All uploads use multipart S3 upload (`/media/create-multipart-upload` → sign parts → PUT → `/media/complete-multipart-upload`). Chunks are 5 MB. On any failure the upload is aborted via `/media/abort-multipart-upload`.
-
-## License
-
-MIT

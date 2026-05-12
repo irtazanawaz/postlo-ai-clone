@@ -32,7 +32,19 @@ interface PreparedPost {
   post: PostItem;
 }
 
+const DOC_PATH_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
+
 function buildPostValue(caption: string, uploadedMedia: MediaItem[]) {
+  const hasDocument = uploadedMedia.some(m => m.type === "document" || DOC_PATH_RE.test(m.path));
+  if (hasDocument) {
+    return [{
+      content: caption,
+      media: uploadedMedia.map(m => ({
+        type: m.type === "document" || DOC_PATH_RE.test(m.path) ? "document" : "image",
+        path: m.path,
+      })),
+    }];
+  }
   return [{ content: caption, image: uploadedMedia }];
 }
 

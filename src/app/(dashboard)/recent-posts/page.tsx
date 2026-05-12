@@ -72,11 +72,13 @@ interface ActionMenuProps {
 }
 
 const THUMB_VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
+const THUMB_DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 
 function PostPreviewCell({ post }: { post: Post }) {
   const [mediaError, setMediaError] = useState(false);
   const thumbnail = post.thumbnail;
   const isVideo = thumbnail ? THUMB_VIDEO_RE.test(thumbnail) : false;
+  const isDoc = thumbnail ? THUMB_DOC_RE.test(thumbnail) : false;
 
   const fallback = (
     <div
@@ -94,7 +96,19 @@ function PostPreviewCell({ post }: { post: Post }) {
   return (
     <div className="flex items-center gap-3">
       {thumbnail && !mediaError ? (
-        isVideo ? (
+        isDoc ? (
+          <div
+            className="size-12 rounded-lg flex flex-col items-center justify-center gap-0.5 shrink-0"
+            style={{ background: "#252538", border: "1px solid rgba(255,255,255,0.07)" }}
+          >
+            <span className="text-[18px] leading-none">
+              {/\.pdf(\?|$)/i.test(thumbnail) ? "📄" : /\.pptx?(\?|$)/i.test(thumbnail) ? "📊" : "📝"}
+            </span>
+            <span className="text-[7px] font-bold uppercase" style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}>
+              {/\.pdf(\?|$)/i.test(thumbnail) ? "PDF" : /\.pptx?(\?|$)/i.test(thumbnail) ? "PPT" : "DOC"}
+            </span>
+          </div>
+        ) : isVideo ? (
           <div className="relative size-12 rounded-lg overflow-hidden shrink-0" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
             <video
               src={thumbnail}

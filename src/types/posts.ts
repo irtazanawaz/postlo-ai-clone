@@ -24,7 +24,8 @@ export interface ScheduledPostsResponse {
 export interface PostValue {
   content: string;
   delay?: number;
-  image: MediaItem[];
+  image?: MediaItem[];
+  media?: { type: string; path: string }[];
 }
 
 export interface PostSettings {

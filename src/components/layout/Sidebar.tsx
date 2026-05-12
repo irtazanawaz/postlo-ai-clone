@@ -35,7 +35,7 @@ const NAV_SECTIONS = [
       { href: "/ai-post-writer", label: "AI Post Writer", icon: "/icons/✍️.png", badge: "ai" as Badge },
       { href: "/ai-image-studio", label: "AI Image Studio", icon: "/icons/🎨.png", badge: "ai" as Badge },
       { href: "/ai-video-generator", label: "AI Video Generator", icon: "/icons/🎬.png", badge: "ai" as Badge },
-      { href: "/ai-media-gallery", label: "AI Media Gallery", icon: "/icons/🖼️.png", badge: null },
+      { href: "/media-gallery", label: "Media Gallery", icon: "/icons/🖼️.png", badge: null },
     ],
   },
 ];

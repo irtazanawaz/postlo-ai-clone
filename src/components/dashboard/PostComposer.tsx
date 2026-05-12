@@ -46,6 +46,13 @@ export default function PostComposer({
     0
   );
 
+  const isLinkedInOnly =
+    selectedAccountCount > 0 &&
+    Object.entries(selectedAccounts).every(
+      ([platformId, accountIds]) =>
+        accountIds.size === 0 || platformId.toLowerCase().includes("linkedin")
+    );
+
   return (
     <>
       <div>
@@ -68,6 +75,7 @@ export default function PostComposer({
             onMediaChange={onMediaChange}
             onUploadStateChange={onUploadStateChange}
             initialMedia={initialMedia}
+            allowDocuments={isLinkedInOnly}
           />
         </div>
       </div>
