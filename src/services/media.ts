@@ -109,3 +109,15 @@ export async function uploadVideo(file: File, onProgress?: (percent: number) => 
 export function uploadMedia(file: File, onProgress?: (percent: number) => void): Promise<MediaItem> {
   return uploadMultipart(file, onProgress);
 }
+
+export async function uploadDocument(file: File): Promise<MediaItem> {
+  const formData = new FormData();
+  formData.append("file", file);
+  const result = await apiRequest<{ path: string; name?: string }>({
+    url: "/media/upload-document",
+    method: "POST",
+    data: formData,
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return { id: "", path: result.path, alt: result.name ?? "", thumbnail: "", thumbnailTimestamp: 0, type: "document" };
+}

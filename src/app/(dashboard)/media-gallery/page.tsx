@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AIMediaGallery from "./AIMediaGallery";
 
 export const metadata: Metadata = {
-  title: "AI Media Gallery",
+  title: "Media Gallery",
 };
 
 export default AIMediaGallery;

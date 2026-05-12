@@ -3,9 +3,9 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Plus, X, Loader } from "lucide-react";
+import { Plus, X, Loader, FileText } from "lucide-react";
 import toast from "react-hot-toast";
-import { uploadMedia } from "@/services/media";
+import { uploadMedia, uploadDocument } from "@/services/media";
 import { ApiError } from "@/lib/api";
 import type { MediaItem } from "@/types/media";
 
@@ -21,13 +21,17 @@ export interface MediaUploaderProps {
   onMediaChange?: (media: MediaItem[]) => void;
   onUploadStateChange?: (isUploading: boolean) => void;
   initialMedia?: MediaItem[];
+  allowDocuments?: boolean;
 }
 
 const MAX_MEDIA = 8;
 const MAX_VISIBLE = 5;
 const VIDEO_URL_RE = /\.(mp4|mov|webm)(\?|$)/i;
+const DOC_EXT_RE = /\.(pdf|docx?|pptx?)$/i;
 const ALLOWED_EXT_RE = /\.(jpe?g|png|gif|webp|bmp|mp4|mov|webm)$/i;
+const ALLOWED_EXT_WITH_DOCS_RE = /\.(jpe?g|png|gif|webp|bmp|mp4|mov|webm|pdf|docx?|pptx?)$/i;
 const ALLOWED_FORMATS = "JPG, JPEG, PNG, GIF, WebP, MP4, MOV, WebM";
+const ALLOWED_FORMATS_WITH_DOCS = "JPG, PNG, GIF, WebP, MP4, MOV, WebM, PDF, DOC, DOCX, PPT, PPTX";
 
 const AI_ACTIONS = [
   { type: "image" as const, route: "/ai-image-studio", src: "/icons/🖼️.png", alt: "Image" },
@@ -47,9 +51,10 @@ function toInitialEntries(media: MediaItem[]): FileEntry[] {
   }));
 }
 
-export default function MediaUploader({ onMediaChange, onUploadStateChange, initialMedia }: MediaUploaderProps) {
+export default function MediaUploader({ onMediaChange, onUploadStateChange, initialMedia, allowDocuments = false }: MediaUploaderProps) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const docInputRef = useRef<HTMLInputElement>(null);
   const filesRef = useRef<FileEntry[]>([]);
 
   const [files, setFiles] = useState<FileEntry[]>(() => toInitialEntries(initialMedia ?? []));
@@ -99,9 +104,17 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
       return;
     }
 
-    const invalid = selected.filter(f => !ALLOWED_EXT_RE.test(f.name));
+    const hasDoc = selected.some(f => DOC_EXT_RE.test(f.name));
+    if (hasDoc && !allowDocuments) {
+      toast("Documents are only supported on LinkedIn.", { icon: "ℹ️" });
+      return;
+    }
+
+    const extRe = allowDocuments ? ALLOWED_EXT_WITH_DOCS_RE : ALLOWED_EXT_RE;
+    const formats = allowDocuments ? ALLOWED_FORMATS_WITH_DOCS : ALLOWED_FORMATS;
+    const invalid = selected.filter(f => !extRe.test(f.name));
     if (invalid.length > 0) {
-      toast.error(`Unsupported file type: "${invalid[0].name}". Allowed formats: ${ALLOWED_FORMATS}.`);
+      toast.error(`Unsupported file type: "${invalid[0].name}". Allowed formats: ${formats}.`);
       return;
     }
 
@@ -126,15 +139,65 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
         updateEntry(entry.previewUrl, { status: "done", mediaItem, progress: 100 });
       } catch (err) {
         updateEntry(entry.previewUrl, { status: "error", progress: 0 });
+        const formats = allowDocuments ? ALLOWED_FORMATS_WITH_DOCS : ALLOWED_FORMATS;
         const isExtensionError = err instanceof ApiError && /extension|file.*(type|format)/i.test(err.message);
         toast.error(
           isExtensionError
-            ? `"${entry.file.name}" has an unsupported format. Allowed: ${ALLOWED_FORMATS}.`
+            ? `"${entry.file.name}" has an unsupported format. Allowed: ${formats}.`
             : `Failed to upload "${entry.file.name}". Please remove it and try again.`
         );
       }
     }
-  }, [updateEntry]);
+  }, [updateEntry, allowDocuments]);
+
+  const handleDocFileChange = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = Array.from(e.target.files ?? []);
+    if (!selected.length) return;
+    e.target.value = "";
+    const currentCount = filesRef.current.length;
+    if (currentCount >= MAX_MEDIA) {
+      toast.error(`You can upload a maximum of ${MAX_MEDIA} media files.`);
+      return;
+    }
+    if (!allowDocuments) {
+      toast("Documents are only supported on LinkedIn.", { icon: "ℹ️" });
+    }
+    const invalid = selected.filter(f => !DOC_EXT_RE.test(f.name));
+    if (invalid.length > 0) {
+      toast.error(`Unsupported file type: "${invalid[0].name}". Allowed formats: ${ALLOWED_FORMATS_WITH_DOCS}.`);
+      return;
+    }
+    const remaining = MAX_MEDIA - currentCount;
+    const accepted = selected.slice(0, remaining);
+    if (accepted.length < selected.length) {
+      toast.error(`Only ${remaining} more file${remaining === 1 ? "" : "s"} can be added (max ${MAX_MEDIA}).`);
+    }
+    const newEntries: FileEntry[] = accepted.map(file => ({
+      file,
+      previewUrl: URL.createObjectURL(file),
+      status: "uploading" as const,
+      progress: 0,
+    }));
+    setFiles(prev => [...prev, ...newEntries]);
+    for (const entry of newEntries) {
+      if (!entry.file) continue;
+      try {
+        const mediaItem = await uploadDocument(entry.file);
+        updateEntry(entry.previewUrl, { status: "done", mediaItem, progress: 100 });
+      } catch (err) {
+        updateEntry(entry.previewUrl, { status: "error", progress: 0 });
+        const isExtensionError = err instanceof ApiError && /extension|file.*(type|format)/i.test(err.message);
+        toast.error(
+          isExtensionError
+            ? `"${entry.file.name}" has an unsupported format. Allowed: PDF, DOC, DOCX.`
+            : `Failed to upload "${entry.file.name}". Please remove it and try again.`
+        );
+      }
+    }
+  }, [updateEntry, allowDocuments]);
+
+  const hasDocInFiles = files.some(f => DOC_EXT_RE.test(f.file?.name ?? f.previewUrl));
+  const hasMediaInFiles = files.some(f => !DOC_EXT_RE.test(f.file?.name ?? f.previewUrl));
 
   const showFiles = files.length > MAX_VISIBLE ? files.slice(0, MAX_VISIBLE - 1) : files;
   const overflowFile = files.length > MAX_VISIBLE ? files[MAX_VISIBLE - 1] : null;
@@ -165,13 +228,29 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
           </span>
         </div>
       ))}
+
+      <button
+        onClick={() => !(hasMediaInFiles || hasDocInFiles) && docInputRef.current?.click()}
+        className="relative size-15 rounded-[10px] flex flex-col items-center justify-center shrink-0 cursor-pointer hover:opacity-80 transition-opacity gap-1"
+        style={{
+          background: "rgba(123,47,255,0.1)",
+          border: "1.5px solid rgba(123,47,255,0.5)",
+          opacity: hasMediaInFiles || hasDocInFiles ? 0.3 : 1,
+          pointerEvents: hasMediaInFiles || hasDocInFiles ? "none" : "auto",
+        }}
+      >
+        <FileText size={18} color="#fff" />
+        <span className="text-[8px] font-semibold" style={{ color: "#fff", fontFamily: "var(--font-sans)" }}>
+          Document
+        </span>
+      </button>
       <div
         className="relative"
         onMouseEnter={() => setGalleryHovered(true)}
         onMouseLeave={() => setGalleryHovered(false)}
       >
         <button
-          onClick={() => router.push("/ai-media-gallery")}
+          onClick={() => router.push("/media-gallery")}
           className="size-15 rounded-[10px] flex items-center justify-center cursor-pointer hover:bg-white/5"
           style={{ border: "1px dashed #FFFFFF0F", color: "#8A88A0" }}
         >
@@ -197,7 +276,12 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
             className="w-full h-full rounded-[10px] overflow-hidden"
             style={{ border: `1px solid ${status === "error" ? "rgba(220,50,50,0.5)" : "rgba(255,255,255,0.1)"}` }}
           >
-            {isVideoEntry(file, previewUrl) ? (
+            {(file ? DOC_EXT_RE.test(file.name) : DOC_EXT_RE.test(previewUrl)) ? (
+              <div className="w-full h-full flex flex-col items-center justify-center gap-1 px-1" style={{ background: "#1E1E2E" }}>
+                <span className="text-[18px]">{(file?.name ?? previewUrl).toLowerCase().includes(".pdf") ? "📄" : "📝"}</span>
+                <span className="text-[8px] text-center leading-tight truncate w-full" style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}>{file?.name ?? "Document"}</span>
+              </div>
+            ) : isVideoEntry(file, previewUrl) ? (
               <video src={previewUrl} className="w-full h-full object-cover" muted preload="metadata" />
             ) : (
               <img src={previewUrl} alt={file?.name ?? ""} className="w-full h-full object-cover" />
@@ -234,7 +318,11 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
           className="relative shrink-0 rounded-[10px] overflow-hidden"
           style={{ width: 60, height: 60, border: "1px solid rgba(255,255,255,0.1)" }}
         >
-          {isVideoEntry(overflowFile.file, overflowFile.previewUrl) ? (
+          {(overflowFile.file ? DOC_EXT_RE.test(overflowFile.file.name) : DOC_EXT_RE.test(overflowFile.previewUrl)) ? (
+            <div className="w-full h-full flex items-center justify-center" style={{ background: "#1E1E2E" }}>
+              <span className="text-[20px]">{overflowFile.previewUrl.toLowerCase().includes(".pdf") ? "📄" : "📝"}</span>
+            </div>
+          ) : isVideoEntry(overflowFile.file, overflowFile.previewUrl) ? (
             <video src={overflowFile.previewUrl} className="w-full h-full object-cover" muted />
           ) : (
             <img src={overflowFile.previewUrl} className="w-full h-full object-cover" />
@@ -248,10 +336,12 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
       )}
 
       <input ref={fileInputRef} type="file" accept="image/*,video/*" multiple className="hidden" onChange={handleFileChange} />
+      <input ref={docInputRef} type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleDocFileChange} />
 
       <button
         onClick={() => fileInputRef.current?.click()}
-        className="size-15 rounded-[10px] flex items-center justify-center cursor-pointer hover:bg-white/5"
+        disabled={hasDocInFiles}
+        className="size-15 rounded-[10px] flex items-center justify-center cursor-pointer hover:bg-white/5 transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
         style={{ border: "1px dashed #FFFFFF0F", color: "#8A88A0" }}
       >
         <Plus size={18} />
