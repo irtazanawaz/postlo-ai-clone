@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { MoreVertical, ExternalLink, Edit, Trash2, Search, X } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
@@ -138,8 +138,8 @@ function PostPreviewCell({ post }: { post: Post }) {
           />
         )
       ) : fallback}
-      <div className="flex-1 min-w-0 max-w-[500px]">
-        <p className="text-[13px] font-medium text-[#F0EEF8] leading-[1.4] line-clamp-2 break-words">
+      <div className="flex-1 min-w-0 max-w-125">
+        <p className="text-[13px] font-medium text-[#F0EEF8] leading-[1.4] line-clamp-2 wrap-break">
           {post.title || "Untitled post"}
         </p>
       </div>
@@ -287,7 +287,7 @@ function RecentPostsPage() {
     refreshInterval: 30_000,
   });
 
-  const handleDelete = async (post: Post) => {
+  const handleDelete = useCallback(async (post: Post) => {
     if (!post.group) return;
     try {
       setDeletingGroupId(post.group);
@@ -300,40 +300,43 @@ function RecentPostsPage() {
     } finally {
       setDeletingGroupId(null);
     }
-  };
+  }, [mutate]);
 
-  const handleEdit = (post: Post) => {
+  const handleEdit = useCallback((post: Post) => {
     if (!post.group) return;
     useDraftPostStore.getState().clearDraft();
     useDraftPostStore.getState().setEditGroupId(post.group);
     router.push("/create-post");
-  };
+  }, [router]);
 
-  const posts = [...(data?.posts ?? [])].sort(
-    (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
+  const posts = useMemo(() =>
+    [...(data?.posts ?? [])].sort(
+      (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
+    ),
+    [data]
   );
   const totalPages = data?.pages ?? 1;
 
-  const handleFilterChange = (f: FilterValue) => {
+  const handleFilterChange = useCallback((f: FilterValue) => {
     setStatusFilter(f);
     setPage(1);
-  };
+  }, []);
 
-  const handlePlatformChange = (v: string) => {
+  const handlePlatformChange = useCallback((v: string) => {
     setPlatform(v);
     setPage(1);
-  };
+  }, []);
 
-  const handleClear = () => {
+  const handleClear = useCallback(() => {
     setStatusFilter("all");
     setPlatform("all");
     setSearchQuery("");
     setPage(1);
-  };
+  }, []);
 
   const hasActiveFilters = statusFilter !== "all" || platform !== "all" || searchQuery !== "";
 
-  const columns: Column<Post>[] = [
+  const columns = useMemo<Column<Post>[]>(() => [
     {
       key: "preview",
       header: "Post Preview",
@@ -387,7 +390,7 @@ function RecentPostsPage() {
         </div>
       ),
     },
-  ];
+  ], [deletingGroupId, handleEdit]);
 
   return (
     <div className="p-5 lg:p-6 flex flex-col gap-5 min-h-full" style={{ background: "#0F0F17" }}>
@@ -408,9 +411,7 @@ function RecentPostsPage() {
           className="rounded-xl border overflow-hidden flex flex-col min-h-[calc(100vh-180px)]"
           style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
         >
-          {/* Toolbar */}
           <div className="px-6 py-4 flex flex-wrap items-center gap-3 border-b border-white/5">
-            {/* Status filter pills */}
             <div className="flex items-center gap-2 flex-wrap">
               {FILTERS.map((f) => (
                 <button
