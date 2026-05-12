@@ -7,6 +7,7 @@ import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import Dialog from "@/components/ui/Dialog";
 import { PLATFORM_META } from "./accountCards";
+import DocSlidePreview from "@/components/dashboard/DocSlidePreview";
 
 export interface PostViewPost {
   id: string;
@@ -26,7 +27,8 @@ export interface PostViewDialogProps {
   loading?: boolean;
 }
 
-const VIDEO_RE = /\.(mp4|webm)(\?|$)/i;
+const VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
+const DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 
 const STATE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
   PUBLISHED: { label: "Published", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
@@ -106,6 +108,8 @@ function MediaSlider({ media }: { media: string[] }) {
             <SwiperSlide key={i}>
               {VIDEO_RE.test(url) ? (
                 <video src={url} className="w-full h-full object-cover" controls playsInline />
+              ) : DOC_RE.test(url) ? (
+                <DocSlidePreview path={url} />
               ) : (
                 <img src={url} alt={`media-${i}`} className="w-full h-full object-cover" />
               )}

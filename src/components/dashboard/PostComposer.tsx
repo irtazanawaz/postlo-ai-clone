@@ -20,6 +20,7 @@ export interface PostComposerProps {
   onMediaChange?: (media: MediaItem[]) => void;
   onUploadStateChange?: (isUploading: boolean) => void;
   isPublishing?: boolean;
+  isEditMode?: boolean;
   mediaKey?: number;
   initialMedia?: MediaItem[];
 }
@@ -35,6 +36,7 @@ export default function PostComposer({
   onMediaChange,
   onUploadStateChange,
   isPublishing = false,
+  isEditMode = false,
   mediaKey,
   initialMedia,
 }: PostComposerProps) {
@@ -46,9 +48,16 @@ export default function PostComposer({
     0
   );
 
+  const isLinkedInOnly =
+    selectedAccountCount > 0 &&
+    Object.entries(selectedAccounts).every(
+      ([platformId, accountIds]) =>
+        accountIds.size === 0 || platformId.toLowerCase().includes("linkedin")
+    );
+
   return (
     <>
-      <div>
+      <div className={isEditMode ? "opacity-90 pointer-events-none select-none" : ""}>
         <p
           className="mb-2"
           style={{
@@ -68,11 +77,12 @@ export default function PostComposer({
             onMediaChange={onMediaChange}
             onUploadStateChange={onUploadStateChange}
             initialMedia={initialMedia}
+            allowDocuments={isLinkedInOnly}
           />
         </div>
       </div>
 
-      <div>
+      <div className={isEditMode ? "opacity-90 pointer-events-none select-none" : ""}>
         <p
           className="mb-3"
           style={{
@@ -138,8 +148,10 @@ export default function PostComposer({
         }}
       >
         {isPublishing
-          ? "Publishing..."
-          : `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}
+          ? (isEditMode ? "Updating..." : "Publishing...")
+          : isEditMode
+            ? "Update Post"
+            : `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}
       </button>
     </>
   );

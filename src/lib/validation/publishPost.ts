@@ -16,6 +16,7 @@ export type PublishValidationResult =
   | { ok: false; toastMessage: string; errors?: ValidationErrors };
 
 const VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
+const DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 export const MAX_CAPTION_LENGTH = 2200;
 
 export const validatePublishPost = (input: PublishValidationInput): PublishValidationResult => {
@@ -29,8 +30,9 @@ export const validatePublishPost = (input: PublishValidationInput): PublishValid
 
   const trimmedCaption = caption.trim();
   const hasMedia = uploadedMedia.length > 0;
-  const hasVideo = uploadedMedia.some((media) => VIDEO_RE.test(media.path));
-  const hasImage = uploadedMedia.some((media) => !VIDEO_RE.test(media.path));
+  const hasImage = uploadedMedia.some((media) => !VIDEO_RE.test(media.path) && !DOC_RE.test(media.path));
+  const documents = uploadedMedia.filter((media) => media.type === "document" || DOC_RE.test(media.path));
+  const hasDocument = documents.length > 0;
 
   const activeSelections = Object.entries(selectedAccounts).filter(([, accountIds]) => accountIds.size > 0);
   const accountIds = activeSelections.flatMap(([, accountIds]) => [...accountIds]);
@@ -70,6 +72,17 @@ export const validatePublishPost = (input: PublishValidationInput): PublishValid
   const hasTikTok = platformIds.some((platformId) => platformId.includes("tiktok"));
   const hasInstagram = platformIds.some((platformId) => platformId.includes("instagram"));
   const hasPinterest = platformIds.some((platformId) => platformId.includes("pinterest"));
+  const hasNonLinkedIn = platformIds.some((platformId) => !platformId.includes("linkedin"));
+
+  if (hasDocument && documents.length > 1) {
+    const message = "LinkedIn supports only one document per post.";
+    return { ok: false, toastMessage: message, errors: { media: message } };
+  }
+
+  if (hasDocument && hasNonLinkedIn) {
+    const message = "Documents can only be posted to LinkedIn.";
+    return { ok: false, toastMessage: message, errors: { media: message } };
+  }
 
   if (hasTikTok && !hasMedia) {
     const message = "TikTok requires at least one image or video before publishing.";

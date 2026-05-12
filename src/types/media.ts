@@ -4,4 +4,5 @@ export interface MediaItem {
   alt: string;
   thumbnail: string;
   thumbnailTimestamp: number;
+  type?: "image" | "video" | "document";
 }
