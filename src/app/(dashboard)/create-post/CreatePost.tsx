@@ -1,25 +1,36 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
+import { getPostGroup } from "@/services/posts";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 import Image from "next/image";
+import toast from "react-hot-toast";
+import type { MediaItem } from "@/types/media";
 
 interface CreatePostProps {
   initialCaption: string;
 }
 
-const CreatePost = ({ initialCaption }: CreatePostProps) => {
+function CreatePostForm({ initialCaption }: CreatePostProps) {
   const router = useRouter();
   const draft = useDraftPostStore();
+  const editGroupId = draft.editGroupId;
+  const initialSelectedAccounts = draft.editSelectedAccounts.length > 0
+    ? draft.editSelectedAccounts.reduce<Record<string, Set<string>>>((acc, { platformId, accountId }) => {
+        const set = acc[platformId] ?? new Set<string>();
+        set.add(accountId);
+        return { ...acc, [platformId]: set };
+      }, {})
+    : undefined;
   const setPendingMedia = useMediaTransferStore(s => s.setPendingMedia);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -37,11 +48,16 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   } = usePostForm({
     initialCaption: draft.caption || initialCaption,
     initialMedia: draft.uploadedMedia.length > 0 ? draft.uploadedMedia : useMediaTransferStore.getState().pendingMedia,
+    editGroupId,
+    initialSelectedAccounts,
     onSyncDraft: (c, m) => {
       draft.setCaption(c);
       draft.setUploadedMedia(m);
     },
-    onSuccess: () => draft.clearDraft(),
+    onSuccess: () => {
+      draft.clearDraft();
+      if (editGroupId) router.push("/recent-posts");
+    },
   });
 
   return (
@@ -51,7 +67,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
         <div className="rounded-2xl border border-border overflow-visible" style={{ background: "#1E1E2E" }}>
           <div className="flex items-center justify-between px-4 sm:px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
             <span style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>
-              Compose Post
+              {editGroupId ? "Edit Post" : "Compose Post"}
             </span>
           </div>
 
@@ -140,6 +156,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               isPublishing={isPublishing}
+              isEditMode={!!editGroupId}
               mediaKey={mediaKey}
               initialMedia={uploadedMedia.length > 0 ? uploadedMedia : undefined}
             />
@@ -157,6 +174,60 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       </div>
     </div>
   );
+}
+
+const CreatePost = ({ initialCaption }: CreatePostProps) => {
+  const router = useRouter();
+  const draft = useDraftPostStore();
+  const editGroupId = draft.editGroupId;
+  const needsFetch = !!editGroupId && !draft.caption && draft.uploadedMedia.length === 0 && draft.editSelectedAccounts.length === 0;
+
+  const [isLoadingEdit, setIsLoadingEdit] = useState(needsFetch);
+
+  useEffect(() => {
+    if (!needsFetch) return;
+
+    getPostGroup(editGroupId!).then(group => {
+      const firstPost = group.posts[0];
+      if (!firstPost) { router.push("/recent-posts"); return; }
+
+      const media: MediaItem[] = (firstPost.image ?? []).map(img => ({
+        id: img.id,
+        path: img.url || img.path,
+        alt: img.alt ?? "",
+        thumbnail: img.thumbnail ?? "",
+        thumbnailTimestamp: 0,
+        type: (img.type === "video" ? "video" : img.type === "document" ? "document" : "image") as MediaItem["type"],
+      }));
+      const editSelectedAccounts = group.posts.map(p => ({
+        platformId: p.integration.providerIdentifier,
+        accountId: p.integration.id,
+      }));
+
+      draft.setCaption(firstPost.content);
+      draft.setUploadedMedia(media);
+      draft.setEditSelectedAccounts(editSelectedAccounts);
+    }).catch(() => {
+      toast.error("Failed to load post for editing.");
+      router.push("/recent-posts");
+    }).finally(() => {
+      setIsLoadingEdit(false);
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (isLoadingEdit) {
+    return (
+      <div className="min-h-full flex items-center justify-center" style={{ background: "#12121a" }}>
+        <div className="flex flex-col items-center gap-3">
+          <div className="size-8 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
+          <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0" }}>Loading post…</p>
+        </div>
+      </div>
+    );
+  }
+
+  return <CreatePostForm initialCaption={initialCaption} />;
 };
 
 export default withPageTitle("Create Post", CreatePost, "Write & generate your post");

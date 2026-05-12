@@ -2,11 +2,20 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { MediaItem } from "@/lib/api";
 
+export interface EditAccountEntry {
+  platformId: string;
+  accountId: string;
+}
+
 interface DraftPostStore {
   caption: string;
   uploadedMedia: MediaItem[];
+  editGroupId: string | null;
+  editSelectedAccounts: EditAccountEntry[];
   setCaption: (caption: string) => void;
   setUploadedMedia: (media: MediaItem[]) => void;
+  setEditGroupId: (id: string | null) => void;
+  setEditSelectedAccounts: (accounts: EditAccountEntry[]) => void;
   clearDraft: () => void;
 }
 
@@ -15,9 +24,13 @@ export const useDraftPostStore = create<DraftPostStore>()(
     (set) => ({
       caption: "",
       uploadedMedia: [],
+      editGroupId: null,
+      editSelectedAccounts: [],
       setCaption: (caption) => set({ caption }),
       setUploadedMedia: (uploadedMedia) => set({ uploadedMedia }),
-      clearDraft: () => set({ caption: "", uploadedMedia: [] }),
+      setEditGroupId: (editGroupId) => set({ editGroupId }),
+      setEditSelectedAccounts: (editSelectedAccounts) => set({ editSelectedAccounts }),
+      clearDraft: () => set({ caption: "", uploadedMedia: [], editGroupId: null, editSelectedAccounts: [] }),
     }),
     { name: "postlo-draft-post" }
   )

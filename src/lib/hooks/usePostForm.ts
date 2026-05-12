@@ -20,6 +20,8 @@ import {
 interface UsePostFormOptions {
   initialCaption?: string;
   initialMedia?: MediaItem[];
+  editGroupId?: string | null;
+  initialSelectedAccounts?: Record<string, Set<string>>;
   onSyncDraft?: (caption: string, uploadedMedia: MediaItem[]) => void;
   onSuccess?: () => void;
 }
@@ -48,7 +50,7 @@ function buildPostValue(caption: string, uploadedMedia: MediaItem[]) {
   return [{ content: caption, image: uploadedMedia }];
 }
 
-function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: string): CreatePostPayload[] {
+function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: string, editGroupId?: string | null): CreatePostPayload[] {
   const payloads: CreatePostPayload[] = [];
 
   const nowPosts = preparedPosts.filter(({ type }) => type === "now");
@@ -59,6 +61,7 @@ function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: 
       date: publishNowDate,
       tags: [],
       posts: nowPosts.map(({ post }) => post),
+      ...(editGroupId ? { group: editGroupId } : {}),
     });
   }
 
@@ -76,6 +79,7 @@ function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: 
       date,
       tags: [],
       posts,
+      ...(editGroupId ? { group: editGroupId } : {}),
     });
   }
 
@@ -85,12 +89,25 @@ function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: 
 export function usePostForm({
   initialCaption = "",
   initialMedia = [],
+  editGroupId = null,
+  initialSelectedAccounts,
   onSyncDraft,
   onSuccess,
 }: UsePostFormOptions = {}) {
   const [caption, setCaption] = useState(initialCaption);
-  const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>({});
-  const [accountScheduleSettings, setAccountScheduleSettings] = useState<AccountScheduleSettings>({});
+  const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>(
+    initialSelectedAccounts ?? {}
+  );
+  const [accountScheduleSettings, setAccountScheduleSettings] = useState<AccountScheduleSettings>(() => {
+    if (!initialSelectedAccounts) return {};
+    const settings: AccountScheduleSettings = {};
+    for (const accountIds of Object.values(initialSelectedAccounts)) {
+      for (const accountId of accountIds) {
+        settings[accountId] = EMPTY_ACCOUNT_SCHEDULE;
+      }
+    }
+    return settings;
+  });
   const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>(initialMedia);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
@@ -254,14 +271,14 @@ export function usePostForm({
           date,
           post: {
             integration: { id: accountId },
-            settings: buildSettings(platformId, accountId),
+            settings: editGroupId ? {} : buildSettings(platformId, accountId),
             value: buildPostValue(caption, uploadedMedia),
           },
         });
       }
     }
 
-    const payloads = buildCreatePostPayloads(preparedPosts, publishNowDate);
+    const payloads = buildCreatePostPayloads(preparedPosts, publishNowDate, editGroupId);
 
     try {
       setIsPublishing(true);
@@ -287,7 +304,9 @@ export function usePostForm({
           0
         );
 
-        if (scheduledCount > 0 && scheduledCount < selectedCount) {
+        if (editGroupId) {
+          toast.success("Post updated successfully!");
+        } else if (scheduledCount > 0 && scheduledCount < selectedCount) {
           toast.success("Posts published and scheduled!");
         } else if (scheduledCount === selectedCount) {
           toast.success("Posts scheduled!");

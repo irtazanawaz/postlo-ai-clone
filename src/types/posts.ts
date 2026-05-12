@@ -60,6 +60,7 @@ export interface CreateNowPostPayload {
   date: string;
   tags: string[];
   posts: PostItem[];
+  group?: string;
 }
 
 export interface CreateScheduledPostPayload {
@@ -68,6 +69,7 @@ export interface CreateScheduledPostPayload {
   date: string;
   tags: string[];
   posts: PostItem[];
+  group?: string;
 }
 
 export interface CreateBatchPostPayload {
@@ -75,6 +77,7 @@ export interface CreateBatchPostPayload {
   shortLink: boolean;
   tags: string[];
   posts: BatchPostItem[];
+  group?: string;
 }
 
 export interface CreateDraftPostPayload {
@@ -83,6 +86,7 @@ export interface CreateDraftPostPayload {
   date: string;
   tags: string[];
   posts: PostItem[];
+  group?: string;
 }
 
 export type CreatePostPayload =

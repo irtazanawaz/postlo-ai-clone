@@ -13,6 +13,9 @@ import Table, { Column } from "@/components/ui/Table";
 import Pagination from "@/components/ui/Pagination";
 import toast from "react-hot-toast";
 import type { RecentPostsResponse } from "@/types/overview";
+import { deletePost } from "@/services/posts";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
+import DeleteConfirmDialog from "@/components/ui/DeleteConfirmDialog";
 
 const PLATFORM_ICON_SRC: Record<string, string> = {
   instagram: "/icons/instagram.png",
@@ -67,6 +70,7 @@ function formatDate(iso: string): string {
 
 interface ActionMenuProps {
   post: Post;
+  isDeleting: boolean;
   onEdit: () => void;
   onDelete: () => void;
 }
@@ -189,24 +193,27 @@ function AccountWithPlatform({ post }: { post: Post }) {
   );
 }
 
-function ActionMenu({ post, onEdit, onDelete }: ActionMenuProps) {
+function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const isLive = post.state.toUpperCase() === "PUBLISHED";
+
+  const close = () => setIsOpen(false);
 
   return (
     <div className="relative">
       <button
         onClick={(e) => { e.stopPropagation(); setIsOpen(!isOpen); }}
-        className="p-1.5 rounded-md hover:bg-white/5 transition-colors"
+        disabled={isDeleting}
+        className="p-1.5 rounded-md hover:bg-white/5 transition-colors disabled:opacity-40"
       >
         <MoreVertical size={16} color="#8A88A0" />
       </button>
 
       {isOpen && (
         <>
-          <div className="fixed inset-0 z-10" onClick={() => setIsOpen(false)} />
+          <div className="fixed inset-0 z-10" onClick={close} />
           <div
-            className="absolute right-0 top-full mt-1 w-40 rounded-lg overflow-hidden z-20"
+            className="absolute right-0 top-full mt-1 w-44 rounded-lg overflow-hidden z-20"
             style={{
               background: "#1E1E2E",
               border: "1px solid rgba(255,255,255,0.08)",
@@ -218,7 +225,7 @@ function ActionMenu({ post, onEdit, onDelete }: ActionMenuProps) {
                 href={post.releaseURL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => { e.stopPropagation(); setIsOpen(false); }}
+                onClick={(e) => { e.stopPropagation(); close(); }}
                 className="flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
                 style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8" }}
               >
@@ -227,7 +234,7 @@ function ActionMenu({ post, onEdit, onDelete }: ActionMenuProps) {
               </a>
             )}
             <button
-              onClick={(e) => { e.stopPropagation(); onEdit(); setIsOpen(false); }}
+              onClick={(e) => { e.stopPropagation(); onEdit(); close(); }}
               className="w-full flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
               style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8" }}
             >
@@ -235,9 +242,9 @@ function ActionMenu({ post, onEdit, onDelete }: ActionMenuProps) {
               Edit
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); onDelete(); setIsOpen(false); }}
+              onClick={(e) => { e.stopPropagation(); onDelete(); close(); }}
               className="w-full flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
-              style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#EF4444" }}
+              style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#EF4444", borderTop: "1px solid rgba(255,255,255,0.06)" }}
             >
               <Trash2 size={14} />
               Delete
@@ -258,6 +265,8 @@ function RecentPostsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [deletingGroupId, setDeletingGroupId] = useState<string | null>(null);
+  const [postToDelete, setPostToDelete] = useState<Post | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -274,9 +283,31 @@ function RecentPostsPage() {
     debouncedSearch ? `&search=${encodeURIComponent(debouncedSearch)}` : "",
   ].join("");
 
-  const { data, isLoading } = useApiQuery<RecentPostsResponse>(apiUrl, undefined, {
+  const { data, isLoading, mutate } = useApiQuery<RecentPostsResponse>(apiUrl, undefined, {
     refreshInterval: 30_000,
   });
+
+  const handleDelete = async (post: Post) => {
+    if (!post.group) return;
+    try {
+      setDeletingGroupId(post.group);
+      await deletePost(post.group);
+      await mutate();
+      setPostToDelete(null);
+      toast.success("Post deleted successfully.");
+    } catch {
+      toast.error("Failed to delete post.");
+    } finally {
+      setDeletingGroupId(null);
+    }
+  };
+
+  const handleEdit = (post: Post) => {
+    if (!post.group) return;
+    useDraftPostStore.getState().clearDraft();
+    useDraftPostStore.getState().setEditGroupId(post.group);
+    router.push("/create-post");
+  };
 
   const posts = [...(data?.posts ?? [])].sort(
     (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
@@ -349,8 +380,9 @@ function RecentPostsPage() {
         <div className="flex items-center">
           <ActionMenu
             post={post}
-            onEdit={() => toast.success("Edit functionality coming soon!")}
-            onDelete={() => toast.error("Delete functionality coming soon!")}
+            isDeleting={deletingGroupId === post.group}
+            onEdit={() => handleEdit(post)}
+            onDelete={() => setPostToDelete(post)}
           />
         </div>
       ),
@@ -474,6 +506,14 @@ function RecentPostsPage() {
           )}
         </div>
       </div>
+
+      <DeleteConfirmDialog
+        open={!!postToDelete}
+        title="Delete Post"
+        isDeleting={!!deletingGroupId}
+        onClose={() => setPostToDelete(null)}
+        onConfirm={() => handleDelete(postToDelete!)}
+      />
     </div>
   );
 }
