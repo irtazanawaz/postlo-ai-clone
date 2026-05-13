@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { MoreVertical, ExternalLink, Edit, Trash2, Search, X } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { useBackButton } from "@/lib/hooks/useBackButton";
 import { useApiQuery } from "@/lib/api/useApi";
+import { useSWRConfig } from "swr";
 import { PLATFORM_META } from "@/components/dashboard/accountCards";
 import Dropdown from "@/components/ui/Dropdown";
 import Empty from "@/components/ui/Empty";
@@ -195,14 +196,26 @@ function AccountWithPlatform({ post }: { post: Post }) {
 
 function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [menuPos, setMenuPos] = useState({ top: 0, right: 0 });
+  const btnRef = useRef<HTMLButtonElement>(null);
   const isLive = post.state.toUpperCase() === "PUBLISHED";
 
   const close = () => setIsOpen(false);
 
+  const handleOpen = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (btnRef.current) {
+      const rect = btnRef.current.getBoundingClientRect();
+      setMenuPos({ top: rect.bottom + 4, right: window.innerWidth - rect.right });
+    }
+    setIsOpen(v => !v);
+  };
+
   return (
-    <div className="relative">
+    <div>
       <button
-        onClick={(e) => { e.stopPropagation(); setIsOpen(!isOpen); }}
+        ref={btnRef}
+        onClick={handleOpen}
         disabled={isDeleting}
         className="p-1.5 rounded-md hover:bg-white/5 transition-colors disabled:opacity-40"
       >
@@ -211,10 +224,12 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
 
       {isOpen && (
         <>
-          <div className="fixed inset-0 z-10" onClick={close} />
+          <div className="fixed inset-0 z-[50]" onClick={close} />
           <div
-            className="absolute right-0 top-full mt-1 w-44 rounded-lg overflow-hidden z-20"
+            className="fixed w-44 rounded-lg overflow-hidden z-[51]"
             style={{
+              top: menuPos.top,
+              right: menuPos.right,
               background: "#1E1E2E",
               border: "1px solid rgba(255,255,255,0.08)",
               boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
@@ -259,6 +274,7 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
 function RecentPostsPage() {
   const router = useRouter();
   useBackButton(() => router.back());
+  const { mutate: globalMutate } = useSWRConfig();
 
   const [statusFilter, setStatusFilter] = useState<FilterValue>("all");
   const [platform, setPlatform] = useState("all");
@@ -285,6 +301,7 @@ function RecentPostsPage() {
 
   const { data, isLoading, mutate } = useApiQuery<RecentPostsResponse>(apiUrl, undefined, {
     refreshInterval: 30_000,
+    revalidateOnFocus: false,
   });
 
   const handleDelete = useCallback(async (post: Post) => {
@@ -293,6 +310,7 @@ function RecentPostsPage() {
       setDeletingGroupId(post.group);
       await deletePost(post.group);
       await mutate();
+      globalMutate((key) => typeof key === "string" && key !== apiUrl && (key.startsWith("/overview") || key.startsWith("/posts")));
       setPostToDelete(null);
       toast.success("Post deleted successfully.");
     } catch {
@@ -300,7 +318,7 @@ function RecentPostsPage() {
     } finally {
       setDeletingGroupId(null);
     }
-  }, [mutate]);
+  }, [mutate, globalMutate, apiUrl]);
 
   const handleEdit = useCallback((post: Post) => {
     if (!post.group) return;
@@ -503,7 +521,9 @@ function RecentPostsPage() {
           />
 
           {!isLoading && posts.length > 0 && (
-            <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+            <div className="mt-auto">
+              <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+            </div>
           )}
         </div>
       </div>
