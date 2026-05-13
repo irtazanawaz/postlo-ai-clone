@@ -111,7 +111,7 @@ export function useSchedulePosts(year: number, month: number) {
   const params = new URLSearchParams({ display: "month", customer: "", startDate, endDate });
   const url = isReady ? `/posts?${params.toString()}` : null;
 
-  const { data, isLoading } = useApiQuery<ScheduledPostsResponse>(url);
+  const { data, isLoading } = useApiQuery<ScheduledPostsResponse>(url, undefined, { refreshInterval: 60_000 });
 
   const posts = data?.posts ?? [];
   const now = new Date();

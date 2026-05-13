@@ -6,7 +6,10 @@ import toast from "react-hot-toast";
 import { z } from "zod";
 import CommonInput from "./CommonInput";
 import ProfileUpload from "./ProfileUpload";
-import { getUserProfile, updateUserProfile } from "@/services/userProfile";
+import { updateUserProfile } from "@/services/userProfile";
+import type { UserProfile } from "@/services/userProfile";
+import { useApiQuery } from "@/lib/api/useApi";
+import { useAuthStore } from "@/lib/stores/authStore";
 
 const nameRegex = /^[a-zA-Z\s\-']{2,50}$/;
 const phoneRegex = /^[+\d][\d\s\-().]{6,19}$/;
@@ -44,46 +47,33 @@ const DEFAULT_FORM: AccountFormData = {
 
 export default function AccountTab() {
   const { isLoaded, user } = useUser();
+  const isReady = useAuthStore(s => s.isReady);
   const [form, setForm] = useState<AccountFormData>(DEFAULT_FORM);
   const [originalForm, setOriginalForm] = useState<AccountFormData>(DEFAULT_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof AccountFormData, string>>>({});
   const [isSaving, setIsSaving] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
 
-  // Check if form has been modified
+  const { data: profile, isLoading, mutate } = useApiQuery<UserProfile>(
+    isReady ? "/user/profile" : null,
+    undefined,
+    { refreshInterval: 300_000 }
+  );
+
   const hasChanges = JSON.stringify(form) !== JSON.stringify(originalForm);
 
   useEffect(() => {
-    const loadProfile = async () => {
-      try {
-        const profile = await getUserProfile();
-        const loadedData = {
-          firstName: profile.name || "",
-          lastName: profile.lastName || "",
-          email: profile.email || "",
-          organization: profile.organization || "",
-          phone: profile.phoneNumber || "",
-          address: profile.address || "",
-        };
-        setForm(loadedData);
-        setOriginalForm(loadedData);
-      } catch (error: any) {
-        console.error("Failed to load profile:", error);
-        
-        if (error?.status === 404 || error?.message?.includes("Cannot GET")) {
-          toast.error("Backend API not ready yet.");
-        } else {
-          toast.error("Failed to load profile data");
-        }
-      } finally {
-        setIsLoading(false);
-      }
+    if (!profile) return;
+    const loaded = {
+      firstName: profile.name || "",
+      lastName: profile.lastName || "",
+      email: profile.email || "",
+      organization: profile.organization || "",
+      phone: profile.phoneNumber || "",
+      address: profile.address || "",
     };
-
-    if (isLoaded) {
-      loadProfile();
-    }
-  }, [isLoaded]);
+    setForm(loaded);
+    setOriginalForm(loaded);
+  }, [profile]);
 
   const set = (key: keyof AccountFormData) => (v: string) => {
     setForm(prev => ({ ...prev, [key]: v }));
@@ -118,20 +108,10 @@ export default function AccountTab() {
         address: form.address,
       });
 
-      const updatedData = {
-        firstName: updatedProfile.name || "",
-        lastName: updatedProfile.lastName || "",
-        email: updatedProfile.email || "",
-        organization: updatedProfile.organization || "",
-        phone: updatedProfile.phoneNumber || "",
-        address: updatedProfile.address || "",
-      };
-      setForm(updatedData);
-      setOriginalForm(updatedData);
+      await mutate(updatedProfile, { revalidate: false });
       await user?.update({ firstName: form.firstName, lastName: form.lastName });
       toast.success("Profile updated successfully!");
     } catch (error: any) {
-      console.error("Failed to update profile:", error);
       toast.error(error?.message || "Failed to update profile");
     } finally {
       setIsSaving(false);
@@ -143,7 +123,7 @@ export default function AccountTab() {
     setErrors({});
   };
 
-  if (!isLoaded || isLoading) {
+  if (isLoading) {
     return (
       <div className="overflow-hidden" style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 6 }}>
         <div className="px-6 py-6 flex items-center justify-center min-h-[400px]">

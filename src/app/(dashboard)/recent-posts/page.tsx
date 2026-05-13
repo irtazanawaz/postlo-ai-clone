@@ -6,6 +6,7 @@ import { MoreVertical, ExternalLink, Edit, Trash2, Search, X } from "lucide-reac
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { useBackButton } from "@/lib/hooks/useBackButton";
 import { useApiQuery } from "@/lib/api/useApi";
+import { useSWRConfig } from "swr";
 import { PLATFORM_META } from "@/components/dashboard/accountCards";
 import Dropdown from "@/components/ui/Dropdown";
 import Empty from "@/components/ui/Empty";
@@ -259,6 +260,7 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
 function RecentPostsPage() {
   const router = useRouter();
   useBackButton(() => router.back());
+  const { mutate: globalMutate } = useSWRConfig();
 
   const [statusFilter, setStatusFilter] = useState<FilterValue>("all");
   const [platform, setPlatform] = useState("all");
@@ -285,6 +287,7 @@ function RecentPostsPage() {
 
   const { data, isLoading, mutate } = useApiQuery<RecentPostsResponse>(apiUrl, undefined, {
     refreshInterval: 30_000,
+    revalidateOnFocus: false,
   });
 
   const handleDelete = useCallback(async (post: Post) => {
@@ -293,6 +296,7 @@ function RecentPostsPage() {
       setDeletingGroupId(post.group);
       await deletePost(post.group);
       await mutate();
+      globalMutate((key) => typeof key === "string" && key !== apiUrl && (key.startsWith("/overview") || key.startsWith("/posts")));
       setPostToDelete(null);
       toast.success("Post deleted successfully.");
     } catch {
@@ -300,7 +304,7 @@ function RecentPostsPage() {
     } finally {
       setDeletingGroupId(null);
     }
-  }, [mutate]);
+  }, [mutate, globalMutate, apiUrl]);
 
   const handleEdit = useCallback((post: Post) => {
     if (!post.group) return;
