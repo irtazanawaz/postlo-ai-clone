@@ -7,8 +7,10 @@ import AuthSync from "@/components/auth/AuthSync";
 
 const swrConfig: SWRConfiguration = {
   fetcher,
-  revalidateOnFocus: true,
+  revalidateOnFocus: false,
+  revalidateOnReconnect: true,
   shouldRetryOnError: false,
+  dedupingInterval: 60_000,
 };
 
 export default function Providers({ children }: { children: React.ReactNode }) {

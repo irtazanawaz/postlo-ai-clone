@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
-import { getPostGroup } from "@/services/posts";
+import { useApiQuery } from "@/lib/api/useApi";
+import type { PostDetailResponse } from "@/types/posts";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
@@ -182,41 +183,39 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const editGroupId = draft.editGroupId;
   const needsFetch = !!editGroupId && !draft.caption && draft.uploadedMedia.length === 0 && draft.editSelectedAccounts.length === 0;
 
-  const [isLoadingEdit, setIsLoadingEdit] = useState(needsFetch);
+  const { data: groupData, error: groupError } = useApiQuery<PostDetailResponse>(
+    needsFetch ? `/posts/group/${editGroupId}` : null
+  );
 
   useEffect(() => {
-    if (!needsFetch) return;
+    if (!groupData) return;
 
-    getPostGroup(editGroupId!).then(group => {
-      const firstPost = group.posts[0];
-      if (!firstPost) { router.push("/recent-posts"); return; }
+    const firstPost = groupData.posts[0];
+    if (!firstPost) { router.push("/recent-posts"); return; }
 
-      const media: MediaItem[] = (firstPost.image ?? []).map(img => ({
-        id: img.id,
-        path: img.url || img.path,
-        alt: img.alt ?? "",
-        thumbnail: img.thumbnail ?? "",
-        thumbnailTimestamp: 0,
-        type: (img.type === "video" ? "video" : img.type === "document" ? "document" : "image") as MediaItem["type"],
-      }));
-      const editSelectedAccounts = group.posts.map(p => ({
-        platformId: p.integration.providerIdentifier,
-        accountId: p.integration.id,
-      }));
+    const media: MediaItem[] = (firstPost.image ?? []).map(img => ({
+      id: img.id,
+      path: img.url || img.path,
+      alt: img.alt ?? "",
+      thumbnail: img.thumbnail ?? "",
+      thumbnailTimestamp: 0,
+      type: (img.type === "video" ? "video" : img.type === "document" ? "document" : "image") as MediaItem["type"],
+    }));
 
-      draft.setCaption(firstPost.content);
-      draft.setUploadedMedia(media);
-      draft.setEditSelectedAccounts(editSelectedAccounts);
-    }).catch(() => {
-      toast.error("Failed to load post for editing.");
-      router.push("/recent-posts");
-    }).finally(() => {
-      setIsLoadingEdit(false);
-    });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    useDraftPostStore.getState().setCaption(firstPost.content);
+    useDraftPostStore.getState().setUploadedMedia(media);
+    useDraftPostStore.getState().setEditSelectedAccounts(
+      groupData.posts.map(p => ({ platformId: p.integration.providerIdentifier, accountId: p.integration.id }))
+    );
+  }, [groupData, router]);
 
-  if (isLoadingEdit) {
+  useEffect(() => {
+    if (!groupError) return;
+    toast.error("Failed to load post for editing.");
+    router.push("/recent-posts");
+  }, [groupError, router]);
+
+  if (needsFetch) {
     return (
       <div className="min-h-full flex items-center justify-center" style={{ background: "#12121a" }}>
         <div className="flex flex-col items-center gap-3">

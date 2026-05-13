@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import toast from "react-hot-toast";
+import { useSWRConfig } from "swr";
 import { usePostPreview } from "./usePostPreview";
 import {
   createPost,
@@ -9,6 +10,8 @@ import {
   type PostItem,
   type PostSettings,
 } from "@/lib/api";
+import { updatePost } from "@/services/posts";
+import type { UpdatePostPayload } from "@/types/posts";
 import { validatePublishPost, MAX_CAPTION_LENGTH, type ValidationErrors } from "@/lib/validation/publishPost";
 import {
   EMPTY_ACCOUNT_SCHEDULE,
@@ -50,7 +53,7 @@ function buildPostValue(caption: string, uploadedMedia: MediaItem[]) {
   return [{ content: caption, image: uploadedMedia }];
 }
 
-function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: string, editGroupId?: string | null): CreatePostPayload[] {
+function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: string): CreatePostPayload[] {
   const payloads: CreatePostPayload[] = [];
 
   const nowPosts = preparedPosts.filter(({ type }) => type === "now");
@@ -61,7 +64,6 @@ function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: 
       date: publishNowDate,
       tags: [],
       posts: nowPosts.map(({ post }) => post),
-      ...(editGroupId ? { group: editGroupId } : {}),
     });
   }
 
@@ -79,7 +81,6 @@ function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: 
       date,
       tags: [],
       posts,
-      ...(editGroupId ? { group: editGroupId } : {}),
     });
   }
 
@@ -118,6 +119,7 @@ export function usePostForm({
   const isCaptionLimitReached = caption.length >= MAX_CAPTION_LENGTH;
 
   const { platforms, firstUsername, extraCount, boardByAccountId } = usePostPreview(selectedAccounts);
+  const { mutate: globalMutate } = useSWRConfig();
 
   const syncDraftRef = useRef(onSyncDraft);
   syncDraftRef.current = onSyncDraft;
@@ -278,42 +280,63 @@ export function usePostForm({
       }
     }
 
-    const payloads = buildCreatePostPayloads(preparedPosts, publishNowDate, editGroupId);
-
     try {
       setIsPublishing(true);
-      const results = await Promise.allSettled(payloads.map(createPost));
 
-      const failed = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
-      const succeeded = results.length - failed.length;
+      if (editGroupId) {
+        const firstScheduled = preparedPosts.find(p => p.type === "schedule");
+        const updatePayload: UpdatePostPayload = {
+          type: firstScheduled ? "schedule" : "now",
+          shortLink: false,
+          date: firstScheduled ? firstScheduled.date : publishNowDate,
+          tags: [],
+          posts: preparedPosts.map(p => p.post),
+        };
 
-      if (failed.length > 0 && succeeded === 0) {
-        const err = failed[0].reason;
-        const message = err instanceof ApiError ? err.message : "";
-        const cleanMessage = message.replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "").replace(/:$/, "").trim();
-        toast.error(cleanMessage || "Failed to publish. Please try again.");
-        return;
-      }
-
-      if (failed.length > 0) {
-        toast.error(`${succeeded} post${succeeded > 1 ? "s" : ""} sent, ${failed.length} failed. Please retry the others.`);
-      } else {
-        const selectedCount = Object.values(selectedAccounts).reduce((sum, ids) => sum + ids.size, 0);
-        const scheduledCount = Object.values(selectedAccounts).reduce(
-          (sum, ids) => sum + [...ids].filter((id) => accountScheduleSettings[id]?.mode === "schedule").length,
-          0
-        );
-
-        if (editGroupId) {
+        try {
+          await updatePost(editGroupId, updatePayload);
           toast.success("Post updated successfully!");
-        } else if (scheduledCount > 0 && scheduledCount < selectedCount) {
-          toast.success("Posts published and scheduled!");
-        } else if (scheduledCount === selectedCount) {
-          toast.success("Posts scheduled!");
+        } catch (err) {
+          const message = err instanceof ApiError ? err.message : "";
+          const cleanMessage = message.replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "").replace(/:$/, "").trim();
+          toast.error(cleanMessage || "Failed to update post. Please try again.");
+          return;
+        }
+      } else {
+        const payloads = buildCreatePostPayloads(preparedPosts, publishNowDate);
+        const results = await Promise.allSettled(payloads.map(createPost));
+
+        const failed = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
+        const succeeded = results.length - failed.length;
+
+        if (failed.length > 0 && succeeded === 0) {
+          const err = failed[0].reason;
+          const message = err instanceof ApiError ? err.message : "";
+          const cleanMessage = message.replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "").replace(/:$/, "").trim();
+          toast.error(cleanMessage || "Failed to publish. Please try again.");
+          return;
+        }
+
+        if (failed.length > 0) {
+          toast.error(`${succeeded} post${succeeded > 1 ? "s" : ""} sent, ${failed.length} failed. Please retry the others.`);
         } else {
-          toast.success("Posts published!");
+          const selectedCount = Object.values(selectedAccounts).reduce((sum, ids) => sum + ids.size, 0);
+          const scheduledCount = Object.values(selectedAccounts).reduce(
+            (sum, ids) => sum + [...ids].filter((id) => accountScheduleSettings[id]?.mode === "schedule").length,
+            0
+          );
+
+          if (scheduledCount > 0 && scheduledCount < selectedCount) {
+            toast.success("Posts published and scheduled!");
+          } else if (scheduledCount === selectedCount) {
+            toast.success("Posts scheduled!");
+          } else {
+            toast.success("Posts published!");
+          }
         }
       }
+
+      globalMutate((key) => typeof key === "string" && (key.startsWith("/overview") || key.startsWith("/posts")));
 
       setCaption("");
       setUploadedMedia([]);
