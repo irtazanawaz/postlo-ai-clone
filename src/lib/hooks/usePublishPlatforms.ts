@@ -7,7 +7,9 @@ import type { PlatformEntry } from "@/components/dashboard/PublishToAccounts";
 export function usePublishPlatforms(): { platforms: PlatformEntry[]; isLoading: boolean } {
   const isReady = useAuthStore((s) => s.isReady);
   const { data, isLoading } = useApiQuery<IntegrationsListResponse>(
-    isReady ? "/integrations/list" : null
+    isReady ? "/integrations/list" : null,
+    undefined,
+    { refreshInterval: 300_000 }
   );
 
   if (!data) {

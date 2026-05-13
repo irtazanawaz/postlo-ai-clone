@@ -2,19 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Images, SearchX } from "lucide-react";
+import { Images } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import MediaCard from "@/components/dashboard/MediaCard";
 import Empty from "@/components/ui/Empty";
 import { useApiQuery } from "@/lib/api/useApi";
 import { galleryUrl, type GalleryResponse } from "@/lib/api";
+import Pagination from "@/components/ui/Pagination";
 
-type FilterKey = "all" | "image" | "video";
+type FilterKey = "all" | "image" | "video" | "document";
 
 const TABS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "All" },
   { key: "image", label: "🎨 Images" },
   { key: "video", label: "🎬 Videos" },
+  { key: "document", label: "📄 Files" },
 ];
 
 const PAGE_LIMIT = 20;
@@ -23,18 +25,10 @@ const AIMediaGallery = () => {
   const router = useRouter();
   const [page, setPage] = useState(1);
   const [filter, setFilter] = useState<FilterKey>("all");
-  const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-
-  useEffect(() => {
-    const t = setTimeout(() => setDebouncedSearch(search), 400);
-    return () => clearTimeout(t);
-  }, [search]);
-
-  useEffect(() => { setPage(1); }, [filter, debouncedSearch]);
+  useEffect(() => { setPage(1); }, [filter]);
 
   const { data, isLoading } = useApiQuery<GalleryResponse>(
-    galleryUrl(page, { limit: PAGE_LIMIT, type: filter, q: debouncedSearch })
+    galleryUrl(page, { limit: PAGE_LIMIT, type: filter })
   );
 
   const items = data?.results ?? [];
@@ -43,15 +37,10 @@ const AIMediaGallery = () => {
     all: { title: "Your gallery is empty", description: "Generate your first image or video and it will appear here.", href: "/ai-image-studio", label: "Generate Image" },
     image: { title: "No images yet", description: "Head to the Image Studio and generate your first image.", href: "/ai-image-studio", label: "Generate Image" },
     video: { title: "No videos yet", description: "Head to the Video Generator and create your first video.", href: "/ai-video-generator", label: "Generate Video" },
+    document: { title: "No files yet", description: "Upload documents when creating a post and they will appear here.", href: "/create-post", label: "Create Post" },
   };
 
-  const emptyProps = debouncedSearch
-    ? {
-      icon: SearchX,
-      title: "No results found",
-      description: "Try adjusting your search or filter to find what you're looking for.",
-    }
-    : {
+  const emptyProps = {
       icon: Images,
       ...TAB_EMPTY[filter],
       action: (
@@ -64,7 +53,7 @@ const AIMediaGallery = () => {
           {TAB_EMPTY[filter].label}
         </button>
       ),
-    };
+  };
 
   return (
     <div className="p-6 min-h-[calc(100vh-160px)]" style={{ background: "#12121a" }}>
@@ -108,13 +97,6 @@ const AIMediaGallery = () => {
           })}
         </div>
 
-        <input
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-          placeholder="Search by prompt..."
-          className="rounded-[11px] p-3 text-[12px] outline-none flex-1 min-w-40 max-w-full sm:max-w-75 placeholder:text-[#5A5870] transition-all border border-[#FFFFFF0F] focus:border-[#7B2FFF] text-[#F0EEF8] bg-[#1E1E2E]"
-          style={{ fontFamily: "var(--font-sans)" }}
-        />
       </div>
 
       <div className="flex flex-col justify-between min-h-[calc(100vh-160px)]">
@@ -134,27 +116,7 @@ const AIMediaGallery = () => {
           </div>
         )}
 
-        {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-2 mt-6">
-            <button
-              onClick={() => setPage(p => Math.max(1, p - 1))}
-              disabled={page === 1}
-              className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-              style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.1)", color: "#F0EEF8" }}>
-              ← Prev
-            </button>
-            <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#8A88A0" }}>
-              {page} / {totalPages}
-            </span>
-            <button
-              onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-              disabled={page === totalPages}
-              className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-              style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.1)", color: "#F0EEF8" }}>
-              Next →
-            </button>
-          </div>
-        )}
+        <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ export interface GalleryItem {
   id: string;
   name: string;
   path: string;
-  type: "image" | "video";
+  type: "image" | "video" | "document";
   thumbnail: string | null;
   alt: string | null;
   thumbnailTimestamp: number | null;
@@ -37,7 +37,7 @@ export interface GalleryResponse {
 export interface GalleryParams {
   page?: number;
   limit?: number;
-  type?: "image" | "video" | "all";
+  type?: "image" | "video" | "document" | "all";
   q?: string;
 }
 

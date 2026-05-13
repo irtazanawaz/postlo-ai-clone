@@ -95,6 +95,14 @@ export type CreatePostPayload =
   | CreateBatchPostPayload
   | CreateDraftPostPayload;
 
+export interface UpdatePostPayload {
+  type: "now" | "schedule";
+  shortLink: boolean;
+  date: string;
+  tags: string[];
+  posts: PostItem[];
+}
+
 export interface CreatePostResponse {
   id: string;
 }
