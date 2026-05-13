@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { MoreVertical, ExternalLink, Edit, Trash2, Search, X } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
@@ -196,14 +196,26 @@ function AccountWithPlatform({ post }: { post: Post }) {
 
 function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [menuPos, setMenuPos] = useState({ top: 0, right: 0 });
+  const btnRef = useRef<HTMLButtonElement>(null);
   const isLive = post.state.toUpperCase() === "PUBLISHED";
 
   const close = () => setIsOpen(false);
 
+  const handleOpen = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (btnRef.current) {
+      const rect = btnRef.current.getBoundingClientRect();
+      setMenuPos({ top: rect.bottom + 4, right: window.innerWidth - rect.right });
+    }
+    setIsOpen(v => !v);
+  };
+
   return (
-    <div className="relative">
+    <div>
       <button
-        onClick={(e) => { e.stopPropagation(); setIsOpen(!isOpen); }}
+        ref={btnRef}
+        onClick={handleOpen}
         disabled={isDeleting}
         className="p-1.5 rounded-md hover:bg-white/5 transition-colors disabled:opacity-40"
       >
@@ -212,10 +224,12 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
 
       {isOpen && (
         <>
-          <div className="fixed inset-0 z-10" onClick={close} />
+          <div className="fixed inset-0 z-[50]" onClick={close} />
           <div
-            className="absolute right-0 top-full mt-1 w-44 rounded-lg overflow-hidden z-20"
+            className="fixed w-44 rounded-lg overflow-hidden z-[51]"
             style={{
+              top: menuPos.top,
+              right: menuPos.right,
               background: "#1E1E2E",
               border: "1px solid rgba(255,255,255,0.08)",
               boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
@@ -507,7 +521,9 @@ function RecentPostsPage() {
           />
 
           {!isLoading && posts.length > 0 && (
-            <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+            <div className="mt-auto">
+              <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+            </div>
           )}
         </div>
       </div>

@@ -60,11 +60,11 @@ export default function MediaCard({ item }: { item: GalleryItem }) {
       </div>
 
       <div className="p-2.5" style={{ background: "#12121a" }}>
-        <p className="truncate" style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: "#F0EEF8" }}>
+        {/* <p className="truncate" style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: "#F0EEF8" }}>
           {item.name}
-        </p>
+        </p> */}
         {formattedDate && (
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#6B6880", marginTop: 1 }}>
+          <p style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#F0EEF8", marginTop: 1 }}>
             {formattedDate}
           </p>
         )}
