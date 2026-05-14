@@ -38,9 +38,19 @@ export default function PostPreview({
   });
 
   return (
-    <div className="rounded-2xl border border-border pb-2" style={{ background: "#1E1E2E" }}>
+    <div
+      className="rounded-2xl border border-border pb-2"
+      style={{ background: "#1E1E2E" }}
+    >
       <div className="px-4 py-3.5">
-        <span style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 13, color: "#F0EEF8" }}>
+        <span
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontWeight: 600,
+            fontSize: 13,
+            color: "#F0EEF8",
+          }}
+        >
           Post Preview
         </span>
       </div>
@@ -54,13 +64,24 @@ export default function PostPreview({
           >
             {firstUsername?.[0]?.toUpperCase() ?? "?"}
           </div>
-          <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, color: "#f0eef8" }}>
+          <span
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 12,
+              fontWeight: 600,
+              color: "#f0eef8",
+            }}
+          >
             @{firstUsername ?? "username"}
           </span>
           {extraCount > 0 && (
             <span
               className="min-w-6 min-h-6 flex items-center justify-center rounded-full text-[11px] font-semibold"
-              style={{ background: "rgba(123,47,255,0.2)", color: "#B78FFF", fontFamily: "var(--font-sans)" }}
+              style={{
+                background: "rgba(123,47,255,0.2)",
+                color: "#B78FFF",
+                fontFamily: "var(--font-sans)",
+              }}
             >
               +{extraCount}
             </span>
@@ -72,34 +93,51 @@ export default function PostPreview({
           <div
             className="absolute inset-0 rounded-[10px] overflow-hidden"
             style={{
-              background: uploadedMedia.length === 0
-                ? "linear-gradient(135deg, rgba(123,47,255,0.2) 0%, rgba(255,107,74,0.15) 100%)"
-                : "none",
+              background:
+                uploadedMedia.length === 0
+                  ? "linear-gradient(135deg, rgba(123,47,255,0.2) 0%, rgba(255,107,74,0.15) 100%)"
+                  : "none",
               border: "1px solid rgba(255,255,255,0.07)",
             }}
           >
             {uploadedMedia.length > 0 ? (
               <Swiper
-                onSwiper={s => { swiperRef.current = s; }}
-                onSlideChange={s => setCurrentIndex(s.activeIndex)}
+                onSwiper={(s) => {
+                  swiperRef.current = s;
+                }}
+                onSlideChange={(s) => setCurrentIndex(s.activeIndex)}
                 style={{ width: "100%", height: "100%" }}
                 speed={320}
               >
                 {uploadedMedia.map((item, i) => (
                   <SwiperSlide key={i}>
                     {VIDEO_RE.test(item.path) ? (
-                      <video src={item.path} className="w-full h-full object-cover" controls playsInline />
-                    ) : (item.type === "document" || DOC_RE.test(item.path)) ? (
+                      <video
+                        src={item.path}
+                        className="w-full h-full object-cover"
+                        controls
+                        playsInline
+                      />
+                    ) : item.type === "document" || DOC_RE.test(item.path) ? (
                       <DocSlidePreview path={item.path} />
                     ) : (
-                      <img src={item.path} alt="preview" className="w-full h-full object-cover" />
+                      <img
+                        src={item.path}
+                        alt="preview"
+                        className="w-full h-full object-cover"
+                      />
                     )}
                   </SwiperSlide>
                 ))}
               </Swiper>
             ) : (
               <div className="w-full h-full flex items-center justify-center">
-                <Image src="/icons/💸.png" alt="preview" width={48} height={48} />
+                <Image
+                  src="/icons/💸.png"
+                  alt="preview"
+                  width={48}
+                  height={48}
+                />
               </div>
             )}
           </div>
@@ -112,7 +150,11 @@ export default function PostPreview({
                 className="absolute -left-3 top-1/2 -translate-y-1/2 size-8 rounded-full flex items-center justify-center z-10 hover:brightness-110 active:scale-95 disabled:pointer-events-none"
                 style={btnStyle(isFirst)}
               >
-                <ArrowLeft size={15} strokeWidth={2.5} color={isFirst ? "#5D5D5D" : "#F0EEF8"} />
+                <ArrowLeft
+                  size={15}
+                  strokeWidth={2.5}
+                  color={isFirst ? "#5D5D5D" : "#F0EEF8"}
+                />
               </button>
               <button
                 onClick={() => swiperRef.current?.slideNext()}
@@ -120,7 +162,11 @@ export default function PostPreview({
                 className="absolute -right-3 top-1/2 -translate-y-1/2 size-8 rounded-full flex items-center justify-center z-10 hover:brightness-110 active:scale-95 disabled:pointer-events-none"
                 style={btnStyle(isLast)}
               >
-                <ArrowRight size={15} strokeWidth={2.5} color={isLast ? "#5D5D5D" : "#F0EEF8"} />
+                <ArrowRight
+                  size={15}
+                  strokeWidth={2.5}
+                  color={isLast ? "#5D5D5D" : "#F0EEF8"}
+                />
               </button>
 
               <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
@@ -145,15 +191,31 @@ export default function PostPreview({
         {/* Caption preview */}
         <p
           className="line-clamp-4"
-          style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#9A98AA", lineHeight: 1.6, whiteSpace: "pre-line" }}
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 11,
+            color: "#9A98AA",
+            lineHeight: 1.6,
+            whiteSpace: "pre-line",
+          }}
         >
-          <span style={{ color: "#f0eef8", fontWeight: 600 }}>{firstUsername ?? "username"}</span>{" "}
-          {caption.slice(0, 120)}{caption.length > 120 ? "…" : ""}
+          <span style={{ color: "#f0eef8", fontWeight: 600 }}>
+            {firstUsername ?? "username"}
+          </span>{" "}
+          {caption.slice(0, 120)}
+          {caption.length > 120 ? "…" : ""}
         </p>
 
         {/* Hashtags */}
         {caption.match(/#\w+/g) && (
-          <p className="mt-1.5" style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#7B2FFF" }}>
+          <p
+            className="mt-1.5"
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 11,
+              color: "#7B2FFF",
+            }}
+          >
             {caption.match(/#\w+/g)?.join(" ")}
           </p>
         )}

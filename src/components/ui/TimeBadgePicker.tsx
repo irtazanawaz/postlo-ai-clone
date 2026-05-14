@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
-import { PortalPopover, stopPropagation, useAnchoredPopover } from "@/components/ui/AnchoredPopover";
+import {
+  PortalPopover,
+  stopPropagation,
+  useAnchoredPopover,
+} from "@/components/ui/AnchoredPopover";
 
 interface TimeBadgePickerProps {
   value: string;
@@ -15,12 +19,23 @@ function formatScheduledTime(value: string) {
 }
 
 function build24HourTime(hour12: number, minute: number, period: "AM" | "PM") {
-  const hours24 = period === "AM" ? (hour12 === 12 ? 0 : hour12) : hour12 === 12 ? 12 : hour12 + 12;
+  const hours24 =
+    period === "AM"
+      ? hour12 === 12
+        ? 0
+        : hour12
+      : hour12 === 12
+        ? 12
+        : hour12 + 12;
   return `${String(hours24).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 }
 
-export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProps) {
-  const { open, mounted, buttonRect, buttonRef, popoverRef, toggleOpen } = useAnchoredPopover();
+export default function TimeBadgePicker({
+  value,
+  onChange,
+}: TimeBadgePickerProps) {
+  const { open, mounted, buttonRect, buttonRef, popoverRef, toggleOpen } =
+    useAnchoredPopover();
   const [hourInput, setHourInput] = useState("12");
   const [minuteInput, setMinuteInput] = useState("00");
   const [period, setPeriod] = useState<"AM" | "PM">("PM");
@@ -28,7 +43,7 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
   const [minuteError, setMinuteError] = useState("");
 
   useEffect(() => {
-    if (open) return; 
+    if (open) return;
     const [hourString, minuteString] = value.split(":");
     const hour24 = Number(hourString);
     const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
@@ -39,7 +54,11 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
     setMinuteError("");
   }, [value, open]);
 
-  const commitTime = (nextHour12: number, nextMinute: number, nextPeriod: "AM" | "PM") => {
+  const commitTime = (
+    nextHour12: number,
+    nextMinute: number,
+    nextPeriod: "AM" | "PM",
+  ) => {
     onChange(build24HourTime(nextHour12, nextMinute, nextPeriod));
   };
 
@@ -55,7 +74,10 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
 
   const handleMinuteBlur = () => {
     setMinuteError("");
-    const normalizedMinute = Math.min(59, Math.max(0, Number(minuteInput) || 0));
+    const normalizedMinute = Math.min(
+      59,
+      Math.max(0, Number(minuteInput) || 0),
+    );
     setMinuteInput(String(normalizedMinute).padStart(2, "0"));
     commitTime(parsedHour, normalizedMinute, period);
   };
@@ -126,8 +148,11 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
                   return;
                 }
                 const nextHour = Number(cleaned);
-                setHourError(nextHour < 1 || nextHour > 12 ? "Hour must be 1-12" : "");
-                if (nextHour >= 1 && nextHour <= 12) commitTime(nextHour, parsedMinute, period);
+                setHourError(
+                  nextHour < 1 || nextHour > 12 ? "Hour must be 1-12" : "",
+                );
+                if (nextHour >= 1 && nextHour <= 12)
+                  commitTime(nextHour, parsedMinute, period);
               }}
               onFocus={(event) => event.target.select()}
               onBlur={handleHourBlur}
@@ -192,7 +217,8 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
                 }
                 const nextMinute = Number(cleaned);
                 setMinuteError(nextMinute > 59 ? "Minute must be 0-59" : "");
-                if (nextMinute <= 59) commitTime(parsedHour, nextMinute, period);
+                if (nextMinute <= 59)
+                  commitTime(parsedHour, nextMinute, period);
               }}
               onFocus={(event) => event.target.select()}
               onBlur={handleMinuteBlur}
@@ -222,7 +248,10 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
 
           <div
             className="flex rounded-[10px] overflow-hidden"
-            style={{ border: "1px solid rgba(255,255,255,0.08)", background: "#252538" }}
+            style={{
+              border: "1px solid rgba(255,255,255,0.08)",
+              background: "#252538",
+            }}
           >
             {(["AM", "PM"] as const).map((nextPeriod) => (
               <button
@@ -235,8 +264,14 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
                 className="flex-1 px-4 py-3 text-[12px] font-bold cursor-pointer transition-all"
                 style={{
                   fontFamily: "var(--font-sans)",
-                  background: period === nextPeriod ? "rgba(123,47,255,0.3)" : "transparent",
-                  borderRight: nextPeriod === "AM" ? "1px solid rgba(255,255,255,0.08)" : "none",
+                  background:
+                    period === nextPeriod
+                      ? "rgba(123,47,255,0.3)"
+                      : "transparent",
+                  borderRight:
+                    nextPeriod === "AM"
+                      ? "1px solid rgba(255,255,255,0.08)"
+                      : "none",
                   color: "#B78FFF",
                 }}
               >
@@ -246,7 +281,10 @@ export default function TimeBadgePicker({ value, onChange }: TimeBadgePickerProp
           </div>
 
           {(hourError || minuteError) && (
-            <p className="text-[11px]" style={{ color: "#EF4444", fontFamily: "var(--font-sans)" }}>
+            <p
+              className="text-[11px]"
+              style={{ color: "#EF4444", fontFamily: "var(--font-sans)" }}
+            >
               {hourError || minuteError}
             </p>
           )}

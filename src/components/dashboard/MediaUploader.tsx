@@ -29,13 +29,25 @@ const MAX_VISIBLE = 5;
 const VIDEO_URL_RE = /\.(mp4|mov|webm)(\?|$)/i;
 const DOC_EXT_RE = /\.(pdf|docx?|pptx?)$/i;
 const ALLOWED_EXT_RE = /\.(jpe?g|png|gif|webp|bmp|mp4|mov|webm)$/i;
-const ALLOWED_EXT_WITH_DOCS_RE = /\.(jpe?g|png|gif|webp|bmp|mp4|mov|webm|pdf|docx?|pptx?)$/i;
+const ALLOWED_EXT_WITH_DOCS_RE =
+  /\.(jpe?g|png|gif|webp|bmp|mp4|mov|webm|pdf|docx?|pptx?)$/i;
 const ALLOWED_FORMATS = "JPG, JPEG, PNG, GIF, WebP, MP4, MOV, WebM";
-const ALLOWED_FORMATS_WITH_DOCS = "JPG, PNG, GIF, WebP, MP4, MOV, WebM, PDF, DOC, DOCX, PPT, PPTX";
+const ALLOWED_FORMATS_WITH_DOCS =
+  "JPG, PNG, GIF, WebP, MP4, MOV, WebM, PDF, DOC, DOCX, PPT, PPTX";
 
 const AI_ACTIONS = [
-  { type: "image" as const, route: "/ai-image-studio", src: "/icons/🖼️.png", alt: "Image" },
-  { type: "video" as const, route: "/ai-video-generator", src: "/icons/🎬.png", alt: "Video" },
+  {
+    type: "image" as const,
+    route: "/ai-image-studio",
+    src: "/icons/🖼️.png",
+    alt: "Image",
+  },
+  {
+    type: "video" as const,
+    route: "/ai-video-generator",
+    src: "/icons/🎬.png",
+    alt: "Video",
+  },
 ];
 
 function isVideoEntry(file: File | undefined, previewUrl: string) {
@@ -43,7 +55,7 @@ function isVideoEntry(file: File | undefined, previewUrl: string) {
 }
 
 function toInitialEntries(media: MediaItem[]): FileEntry[] {
-  return media.map(item => ({
+  return media.map((item) => ({
     previewUrl: item.path,
     status: "done" as const,
     mediaItem: item,
@@ -51,13 +63,20 @@ function toInitialEntries(media: MediaItem[]): FileEntry[] {
   }));
 }
 
-export default function MediaUploader({ onMediaChange, onUploadStateChange, initialMedia, allowDocuments = false }: MediaUploaderProps) {
+export default function MediaUploader({
+  onMediaChange,
+  onUploadStateChange,
+  initialMedia,
+  allowDocuments = false,
+}: MediaUploaderProps) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const docInputRef = useRef<HTMLInputElement>(null);
   const filesRef = useRef<FileEntry[]>([]);
 
-  const [files, setFiles] = useState<FileEntry[]>(() => toInitialEntries(initialMedia ?? []));
+  const [files, setFiles] = useState<FileEntry[]>(() =>
+    toInitialEntries(initialMedia ?? []),
+  );
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [galleryHovered, setGalleryHovered] = useState(false);
 
@@ -69,139 +88,190 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
   useEffect(() => {
     filesRef.current = files;
     onMediaChangeRef.current?.(
-      files.filter(f => f.status === "done" && f.mediaItem).map(f => f.mediaItem as MediaItem)
+      files
+        .filter((f) => f.status === "done" && f.mediaItem)
+        .map((f) => f.mediaItem as MediaItem),
     );
-    onUploadStateChangeRef.current?.(files.some(f => f.status === "uploading"));
+    onUploadStateChangeRef.current?.(
+      files.some((f) => f.status === "uploading"),
+    );
   }, [files]);
 
   useEffect(() => {
     return () => {
-      filesRef.current.forEach(f => {
+      filesRef.current.forEach((f) => {
         if (f.previewUrl.startsWith("blob:")) URL.revokeObjectURL(f.previewUrl);
       });
     };
   }, []);
 
-  const updateEntry = useCallback((previewUrl: string, patch: Partial<FileEntry>) => {
-    setFiles(prev => prev.map(f => f.previewUrl === previewUrl ? { ...f, ...patch } as FileEntry : f));
-  }, []);
+  const updateEntry = useCallback(
+    (previewUrl: string, patch: Partial<FileEntry>) => {
+      setFiles((prev) =>
+        prev.map((f) =>
+          f.previewUrl === previewUrl ? ({ ...f, ...patch } as FileEntry) : f,
+        ),
+      );
+    },
+    [],
+  );
 
   const removeFile = useCallback((index: number) => {
-    setFiles(prev => {
+    setFiles((prev) => {
       const entry = prev[index];
-      if (entry.previewUrl.startsWith("blob:")) URL.revokeObjectURL(entry.previewUrl);
+      if (entry.previewUrl.startsWith("blob:"))
+        URL.revokeObjectURL(entry.previewUrl);
       return prev.filter((_, i) => i !== index);
     });
   }, []);
 
-  const handleFileChange = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = Array.from(e.target.files ?? []);
-    if (!selected.length) return;
-    e.target.value = "";
-    const currentCount = filesRef.current.length;
-    if (currentCount >= MAX_MEDIA) {
-      toast.error(`You can upload a maximum of ${MAX_MEDIA} media files.`);
-      return;
-    }
+  const handleFileChange = useCallback(
+    async (e: React.ChangeEvent<HTMLInputElement>) => {
+      const selected = Array.from(e.target.files ?? []);
+      if (!selected.length) return;
+      e.target.value = "";
+      const currentCount = filesRef.current.length;
+      if (currentCount >= MAX_MEDIA) {
+        toast.error(`You can upload a maximum of ${MAX_MEDIA} media files.`);
+        return;
+      }
 
-    const hasDoc = selected.some(f => DOC_EXT_RE.test(f.name));
-    if (hasDoc && !allowDocuments) {
-      toast("Documents are only supported on LinkedIn.", { icon: "ℹ️" });
-      return;
-    }
+      const hasDoc = selected.some((f) => DOC_EXT_RE.test(f.name));
+      if (hasDoc && !allowDocuments) {
+        toast("Documents are only supported on LinkedIn.", { icon: "ℹ️" });
+        return;
+      }
 
-    const extRe = allowDocuments ? ALLOWED_EXT_WITH_DOCS_RE : ALLOWED_EXT_RE;
-    const formats = allowDocuments ? ALLOWED_FORMATS_WITH_DOCS : ALLOWED_FORMATS;
-    const invalid = selected.filter(f => !extRe.test(f.name));
-    if (invalid.length > 0) {
-      toast.error(`Unsupported file type: "${invalid[0].name}". Allowed formats: ${formats}.`);
-      return;
-    }
-
-    const remaining = MAX_MEDIA - currentCount;
-    const accepted = selected.slice(0, remaining);
-    if (accepted.length < selected.length) {
-      toast.error(`Only ${remaining} more file${remaining === 1 ? "" : "s"} can be added (max ${MAX_MEDIA}).`);
-    }
-
-    const newEntries: FileEntry[] = accepted.map(file => ({
-      file,
-      previewUrl: URL.createObjectURL(file),
-      status: "uploading" as const,
-      progress: 0,
-    }));
-    setFiles(prev => [...prev, ...newEntries]);
-
-    for (const entry of newEntries) {
-      if (!entry.file) continue;
-      try {
-        const mediaItem = await uploadMedia(entry.file, progress => updateEntry(entry.previewUrl, { progress }));
-        updateEntry(entry.previewUrl, { status: "done", mediaItem, progress: 100 });
-      } catch (err) {
-        updateEntry(entry.previewUrl, { status: "error", progress: 0 });
-        const formats = allowDocuments ? ALLOWED_FORMATS_WITH_DOCS : ALLOWED_FORMATS;
-        const isExtensionError = err instanceof ApiError && /extension|file.*(type|format)/i.test(err.message);
+      const extRe = allowDocuments ? ALLOWED_EXT_WITH_DOCS_RE : ALLOWED_EXT_RE;
+      const formats = allowDocuments
+        ? ALLOWED_FORMATS_WITH_DOCS
+        : ALLOWED_FORMATS;
+      const invalid = selected.filter((f) => !extRe.test(f.name));
+      if (invalid.length > 0) {
         toast.error(
-          isExtensionError
-            ? `"${entry.file.name}" has an unsupported format. Allowed: ${formats}.`
-            : `Failed to upload "${entry.file.name}". Please remove it and try again.`
+          `Unsupported file type: "${invalid[0].name}". Allowed formats: ${formats}.`,
+        );
+        return;
+      }
+
+      const remaining = MAX_MEDIA - currentCount;
+      const accepted = selected.slice(0, remaining);
+      if (accepted.length < selected.length) {
+        toast.error(
+          `Only ${remaining} more file${remaining === 1 ? "" : "s"} can be added (max ${MAX_MEDIA}).`,
         );
       }
-    }
-  }, [updateEntry, allowDocuments]);
 
-  const handleDocFileChange = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = Array.from(e.target.files ?? []);
-    if (!selected.length) return;
-    e.target.value = "";
-    const currentCount = filesRef.current.length;
-    if (currentCount >= MAX_MEDIA) {
-      toast.error(`You can upload a maximum of ${MAX_MEDIA} media files.`);
-      return;
-    }
-    if (!allowDocuments) {
-      toast("Documents are only supported on LinkedIn.", { icon: "ℹ️" });
-    }
-    const invalid = selected.filter(f => !DOC_EXT_RE.test(f.name));
-    if (invalid.length > 0) {
-      toast.error(`Unsupported file type: "${invalid[0].name}". Allowed formats: ${ALLOWED_FORMATS_WITH_DOCS}.`);
-      return;
-    }
-    const remaining = MAX_MEDIA - currentCount;
-    const accepted = selected.slice(0, remaining);
-    if (accepted.length < selected.length) {
-      toast.error(`Only ${remaining} more file${remaining === 1 ? "" : "s"} can be added (max ${MAX_MEDIA}).`);
-    }
-    const newEntries: FileEntry[] = accepted.map(file => ({
-      file,
-      previewUrl: URL.createObjectURL(file),
-      status: "uploading" as const,
-      progress: 0,
-    }));
-    setFiles(prev => [...prev, ...newEntries]);
-    for (const entry of newEntries) {
-      if (!entry.file) continue;
-      try {
-        const mediaItem = await uploadDocument(entry.file);
-        updateEntry(entry.previewUrl, { status: "done", mediaItem, progress: 100 });
-      } catch (err) {
-        updateEntry(entry.previewUrl, { status: "error", progress: 0 });
-        const isExtensionError = err instanceof ApiError && /extension|file.*(type|format)/i.test(err.message);
+      const newEntries: FileEntry[] = accepted.map((file) => ({
+        file,
+        previewUrl: URL.createObjectURL(file),
+        status: "uploading" as const,
+        progress: 0,
+      }));
+      setFiles((prev) => [...prev, ...newEntries]);
+
+      for (const entry of newEntries) {
+        if (!entry.file) continue;
+        try {
+          const mediaItem = await uploadMedia(entry.file, (progress) =>
+            updateEntry(entry.previewUrl, { progress }),
+          );
+          updateEntry(entry.previewUrl, {
+            status: "done",
+            mediaItem,
+            progress: 100,
+          });
+        } catch (err) {
+          updateEntry(entry.previewUrl, { status: "error", progress: 0 });
+          const formats = allowDocuments
+            ? ALLOWED_FORMATS_WITH_DOCS
+            : ALLOWED_FORMATS;
+          const isExtensionError =
+            err instanceof ApiError &&
+            /extension|file.*(type|format)/i.test(err.message);
+          toast.error(
+            isExtensionError
+              ? `"${entry.file.name}" has an unsupported format. Allowed: ${formats}.`
+              : `Failed to upload "${entry.file.name}". Please remove it and try again.`,
+          );
+        }
+      }
+    },
+    [updateEntry, allowDocuments],
+  );
+
+  const handleDocFileChange = useCallback(
+    async (e: React.ChangeEvent<HTMLInputElement>) => {
+      const selected = Array.from(e.target.files ?? []);
+      if (!selected.length) return;
+      e.target.value = "";
+      const currentCount = filesRef.current.length;
+      if (currentCount >= MAX_MEDIA) {
+        toast.error(`You can upload a maximum of ${MAX_MEDIA} media files.`);
+        return;
+      }
+      if (!allowDocuments) {
+        toast("Documents are only supported on LinkedIn.", { icon: "ℹ️" });
+      }
+      const invalid = selected.filter((f) => !DOC_EXT_RE.test(f.name));
+      if (invalid.length > 0) {
         toast.error(
-          isExtensionError
-            ? `"${entry.file.name}" has an unsupported format. Allowed: PDF, DOC, DOCX.`
-            : `Failed to upload "${entry.file.name}". Please remove it and try again.`
+          `Unsupported file type: "${invalid[0].name}". Allowed formats: ${ALLOWED_FORMATS_WITH_DOCS}.`,
+        );
+        return;
+      }
+      const remaining = MAX_MEDIA - currentCount;
+      const accepted = selected.slice(0, remaining);
+      if (accepted.length < selected.length) {
+        toast.error(
+          `Only ${remaining} more file${remaining === 1 ? "" : "s"} can be added (max ${MAX_MEDIA}).`,
         );
       }
-    }
-  }, [updateEntry, allowDocuments]);
+      const newEntries: FileEntry[] = accepted.map((file) => ({
+        file,
+        previewUrl: URL.createObjectURL(file),
+        status: "uploading" as const,
+        progress: 0,
+      }));
+      setFiles((prev) => [...prev, ...newEntries]);
+      for (const entry of newEntries) {
+        if (!entry.file) continue;
+        try {
+          const mediaItem = await uploadDocument(entry.file);
+          updateEntry(entry.previewUrl, {
+            status: "done",
+            mediaItem,
+            progress: 100,
+          });
+        } catch (err) {
+          updateEntry(entry.previewUrl, { status: "error", progress: 0 });
+          const isExtensionError =
+            err instanceof ApiError &&
+            /extension|file.*(type|format)/i.test(err.message);
+          toast.error(
+            isExtensionError
+              ? `"${entry.file.name}" has an unsupported format. Allowed: PDF, DOC, DOCX.`
+              : `Failed to upload "${entry.file.name}". Please remove it and try again.`,
+          );
+        }
+      }
+    },
+    [updateEntry, allowDocuments],
+  );
 
-  const hasDocInFiles = files.some(f => DOC_EXT_RE.test(f.file?.name ?? f.previewUrl));
-  const hasMediaInFiles = files.some(f => !DOC_EXT_RE.test(f.file?.name ?? f.previewUrl));
+  const hasDocInFiles = files.some((f) =>
+    DOC_EXT_RE.test(f.file?.name ?? f.previewUrl),
+  );
+  const hasMediaInFiles = files.some(
+    (f) => !DOC_EXT_RE.test(f.file?.name ?? f.previewUrl),
+  );
 
-  const showFiles = files.length > MAX_VISIBLE ? files.slice(0, MAX_VISIBLE - 1) : files;
-  const overflowFile = files.length > MAX_VISIBLE ? files[MAX_VISIBLE - 1] : null;
-  const overflowCount = files.length > MAX_VISIBLE ? files.length - (MAX_VISIBLE - 1) : 0;
+  const showFiles =
+    files.length > MAX_VISIBLE ? files.slice(0, MAX_VISIBLE - 1) : files;
+  const overflowFile =
+    files.length > MAX_VISIBLE ? files[MAX_VISIBLE - 1] : null;
+  const overflowCount =
+    files.length > MAX_VISIBLE ? files.length - (MAX_VISIBLE - 1) : 0;
 
   return (
     <div className="flex items-center gap-2 flex-wrap">
@@ -222,7 +292,12 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
           <Image src={src} alt={alt} width={23} height={23} />
           <span
             className="absolute bottom-0.5 right-0.5 text-[8px] font-bold"
-            style={{ background: "rgba(0,212,200,0.85)", borderRadius: 3, padding: "1px 4px", color: "#0A0A0F" }}
+            style={{
+              background: "rgba(0,212,200,0.85)",
+              borderRadius: 3,
+              padding: "1px 4px",
+              color: "#0A0A0F",
+            }}
           >
             AI
           </span>
@@ -230,7 +305,9 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
       ))}
 
       <button
-        onClick={() => !(hasMediaInFiles || hasDocInFiles) && docInputRef.current?.click()}
+        onClick={() =>
+          !(hasMediaInFiles || hasDocInFiles) && docInputRef.current?.click()
+        }
         className="relative size-15 rounded-[10px] flex flex-col items-center justify-center shrink-0 cursor-pointer hover:opacity-80 transition-opacity gap-1"
         style={{
           background: "rgba(123,47,255,0.1)",
@@ -240,7 +317,10 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
         }}
       >
         <FileText size={18} color="#fff" />
-        <span className="text-[8px] font-semibold" style={{ color: "#fff", fontFamily: "var(--font-sans)" }}>
+        <span
+          className="text-[8px] font-semibold"
+          style={{ color: "#fff", fontFamily: "var(--font-sans)" }}
+        >
           Document
         </span>
       </button>
@@ -258,7 +338,12 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
         </button>
         <span
           className="pointer-events-none absolute top-full mt-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md p-1 text-[11px] font-medium z-50 transition-opacity duration-150"
-          style={{ background: "#2E2C45", border: "1px solid rgba(255,255,255,0.08)", color: "#f0eef8", opacity: galleryHovered ? 1 : 0 }}
+          style={{
+            background: "#2E2C45",
+            border: "1px solid rgba(255,255,255,0.08)",
+            color: "#f0eef8",
+            opacity: galleryHovered ? 1 : 0,
+          }}
         >
           Open Gallery
         </span>
@@ -274,36 +359,86 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
           {/* Image/video clipped independently so the X button is not clipped */}
           <div
             className="w-full h-full rounded-[10px] overflow-hidden"
-            style={{ border: `1px solid ${status === "error" ? "rgba(220,50,50,0.5)" : "rgba(255,255,255,0.1)"}` }}
+            style={{
+              border: `1px solid ${status === "error" ? "rgba(220,50,50,0.5)" : "rgba(255,255,255,0.1)"}`,
+            }}
           >
-            {(file ? DOC_EXT_RE.test(file.name) : DOC_EXT_RE.test(previewUrl)) ? (
-              <div className="w-full h-full flex flex-col items-center justify-center gap-1 px-1" style={{ background: "#1E1E2E" }}>
-                <span className="text-[18px]">{(file?.name ?? previewUrl).toLowerCase().includes(".pdf") ? "📄" : "📝"}</span>
-                <span className="text-[8px] text-center leading-tight truncate w-full" style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}>{file?.name ?? "Document"}</span>
+            {(
+              file ? DOC_EXT_RE.test(file.name) : DOC_EXT_RE.test(previewUrl)
+            ) ? (
+              <div
+                className="w-full h-full flex flex-col items-center justify-center gap-1 px-1"
+                style={{ background: "#1E1E2E" }}
+              >
+                <span className="text-[18px]">
+                  {(file?.name ?? previewUrl).toLowerCase().includes(".pdf")
+                    ? "📄"
+                    : "📝"}
+                </span>
+                <span
+                  className="text-[8px] text-center leading-tight truncate w-full"
+                  style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}
+                >
+                  {file?.name ?? "Document"}
+                </span>
               </div>
             ) : isVideoEntry(file, previewUrl) ? (
-              <video src={previewUrl} className="w-full h-full object-cover" muted preload="metadata" />
+              <video
+                src={previewUrl}
+                className="w-full h-full object-cover"
+                muted
+                preload="metadata"
+              />
             ) : (
-              <img src={previewUrl} alt={file?.name ?? ""} className="w-full h-full object-cover" />
+              <img
+                src={previewUrl}
+                alt={file?.name ?? ""}
+                className="w-full h-full object-cover"
+              />
             )}
 
             {status === "uploading" && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1" style={{ background: "rgba(0,0,0,0.6)" }}>
+              <div
+                className="absolute inset-0 flex flex-col items-center justify-center gap-1"
+                style={{ background: "rgba(0,0,0,0.6)" }}
+              >
                 <Loader size={14} color="#B78FFF" className="animate-spin" />
-                <span style={{ fontSize: 9, color: "#B78FFF", fontFamily: "var(--font-sans)" }}>{progress}%</span>
+                <span
+                  style={{
+                    fontSize: 9,
+                    color: "#B78FFF",
+                    fontFamily: "var(--font-sans)",
+                  }}
+                >
+                  {progress}%
+                </span>
               </div>
             )}
 
             {status === "error" && hoveredIndex !== i && (
-              <div className="absolute inset-0 flex items-center justify-center" style={{ background: "rgba(0,0,0,0.6)" }}>
-                <span style={{ fontSize: 9, color: "#FF4C51", fontFamily: "var(--font-sans)" }}>Failed</span>
+              <div
+                className="absolute inset-0 flex items-center justify-center"
+                style={{ background: "rgba(0,0,0,0.6)" }}
+              >
+                <span
+                  style={{
+                    fontSize: 9,
+                    color: "#FF4C51",
+                    fontFamily: "var(--font-sans)",
+                  }}
+                >
+                  Failed
+                </span>
               </div>
             )}
           </div>
 
           {status !== "uploading" && hoveredIndex === i && (
             <button
-              onClick={e => { e.stopPropagation(); removeFile(i); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                removeFile(i);
+              }}
               className="absolute z-10 -top-1 -right-1 size-5 rounded-full flex items-center justify-center cursor-pointer"
               style={{ background: "rgba(220,50,50,0.9)" }}
             >
@@ -316,27 +451,72 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
       {overflowFile && (
         <div
           className="relative shrink-0 rounded-[10px] overflow-hidden"
-          style={{ width: 60, height: 60, border: "1px solid rgba(255,255,255,0.1)" }}
+          style={{
+            width: 60,
+            height: 60,
+            border: "1px solid rgba(255,255,255,0.1)",
+          }}
         >
-          {(overflowFile.file ? DOC_EXT_RE.test(overflowFile.file.name) : DOC_EXT_RE.test(overflowFile.previewUrl)) ? (
-            <div className="w-full h-full flex items-center justify-center" style={{ background: "#1E1E2E" }}>
-              <span className="text-[20px]">{overflowFile.previewUrl.toLowerCase().includes(".pdf") ? "📄" : "📝"}</span>
+          {(
+            overflowFile.file
+              ? DOC_EXT_RE.test(overflowFile.file.name)
+              : DOC_EXT_RE.test(overflowFile.previewUrl)
+          ) ? (
+            <div
+              className="w-full h-full flex items-center justify-center"
+              style={{ background: "#1E1E2E" }}
+            >
+              <span className="text-[20px]">
+                {overflowFile.previewUrl.toLowerCase().includes(".pdf")
+                  ? "📄"
+                  : "📝"}
+              </span>
             </div>
           ) : isVideoEntry(overflowFile.file, overflowFile.previewUrl) ? (
-            <video src={overflowFile.previewUrl} className="w-full h-full object-cover" muted />
+            <video
+              src={overflowFile.previewUrl}
+              className="w-full h-full object-cover"
+              muted
+            />
           ) : (
-            <img src={overflowFile.previewUrl} className="w-full h-full object-cover" />
+            <img
+              src={overflowFile.previewUrl}
+              className="w-full h-full object-cover"
+            />
           )}
-          <div className="absolute inset-0 flex items-center justify-center" style={{ background: "rgba(0,0,0,0.4)" }}>
-            <span style={{ fontSize: 14, fontWeight: 400, color: "#fff", fontFamily: "var(--font-sans)" }}>
+          <div
+            className="absolute inset-0 flex items-center justify-center"
+            style={{ background: "rgba(0,0,0,0.4)" }}
+          >
+            <span
+              style={{
+                fontSize: 14,
+                fontWeight: 400,
+                color: "#fff",
+                fontFamily: "var(--font-sans)",
+              }}
+            >
               +{overflowCount}
             </span>
           </div>
         </div>
       )}
 
-      <input ref={fileInputRef} type="file" accept="image/*,video/*" multiple className="hidden" onChange={handleFileChange} />
-      <input ref={docInputRef} type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleDocFileChange} />
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*,video/*"
+        multiple
+        className="hidden"
+        onChange={handleFileChange}
+      />
+      <input
+        ref={docInputRef}
+        type="file"
+        accept=".pdf,.doc,.docx"
+        className="hidden"
+        onChange={handleDocFileChange}
+      />
 
       <button
         onClick={() => fileInputRef.current?.click()}
@@ -346,8 +526,6 @@ export default function MediaUploader({ onMediaChange, onUploadStateChange, init
       >
         <Plus size={18} />
       </button>
-
-
     </div>
   );
 }

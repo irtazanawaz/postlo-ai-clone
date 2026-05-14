@@ -22,7 +22,9 @@ const PrivacyPage = () => {
                 Privacy Policy
               </h1>
               <p className="font-light text-[15px] leading-6.5 text-muted2 max-w-190 mx-auto">
-                This policy explains what information Postlo.ai collects, how we use it, and the choices you have when you use our website and app.
+                This policy explains what information Postlo.ai collects, how we
+                use it, and the choices you have when you use our website and
+                app.
               </p>
             </div>
           </Reveal>
@@ -34,7 +36,10 @@ const PrivacyPage = () => {
           <div className="rounded-2xl bg-white/3 border border-white/7 px-5 py-5.5 mb-4.5">
             <p className="text-[13px] leading-5.5 text-muted2">
               If you have any questions about this policy, contact us at{" "}
-              <a href="mailto:support@postlo.ai" className="text-[#B78FFF] font-medium hover:opacity-90">
+              <a
+                href="mailto:support@postlo.ai"
+                className="text-[#B78FFF] font-medium hover:opacity-90"
+              >
                 support@postlo.ai
               </a>
               .
@@ -43,76 +48,133 @@ const PrivacyPage = () => {
 
           <div className="flex flex-col gap-6">
             <Section title="1) Information We Collect">
-              <SectionList items={[
-                <><Strong>Account information</Strong> (name, email, authentication identifiers) when you sign up or log in.</>,
-                <><Strong>Connected account data</Strong> (social platform identifiers, usernames, profile pictures, and authorization tokens) when you connect third-party accounts.</>,
-                <><Strong>Content you provide</Strong> (captions, prompts, drafts, scheduled posts) and any files you upload (images/videos).</>,
-                <><Strong>Usage and device data</Strong> (pages viewed, features used, approximate location from IP, browser/device information) for security and analytics.</>,
-              ]} />
+              <SectionList
+                items={[
+                  <>
+                    <Strong>Account information</Strong> (name, email,
+                    authentication identifiers) when you sign up or log in.
+                  </>,
+                  <>
+                    <Strong>Connected account data</Strong> (social platform
+                    identifiers, usernames, profile pictures, and authorization
+                    tokens) when you connect third-party accounts.
+                  </>,
+                  <>
+                    <Strong>Content you provide</Strong> (captions, prompts,
+                    drafts, scheduled posts) and any files you upload
+                    (images/videos).
+                  </>,
+                  <>
+                    <Strong>Usage and device data</Strong> (pages viewed,
+                    features used, approximate location from IP, browser/device
+                    information) for security and analytics.
+                  </>,
+                ]}
+              />
             </Section>
 
             <Section title="2) How We Use Information">
-              <SectionList items={[
-                "Provide, operate, and maintain Postlo.ai (publishing, scheduling, media uploads, and connected accounts).",
-                "Process your requests, including generating AI-assisted content and enabling cross-platform publishing.",
-                "Communicate with you about your account, updates, security alerts, and support requests.",
-                "Detect, prevent, and investigate fraud, abuse, and security incidents.",
-                "Improve our product, performance, and user experience.",
-              ]} />
+              <SectionList
+                items={[
+                  "Provide, operate, and maintain Postlo.ai (publishing, scheduling, media uploads, and connected accounts).",
+                  "Process your requests, including generating AI-assisted content and enabling cross-platform publishing.",
+                  "Communicate with you about your account, updates, security alerts, and support requests.",
+                  "Detect, prevent, and investigate fraud, abuse, and security incidents.",
+                  "Improve our product, performance, and user experience.",
+                ]}
+              />
             </Section>
 
             <Section title="3) Sharing and Disclosure">
-              <p className="text-sm leading-6 text-muted2 mb-2">We share information only as needed to run Postlo.ai, including with:</p>
-              <SectionList items={[
-                <><Strong>Social platforms you connect</Strong> (to publish content and retrieve basic integration details).</>,
-                <><Strong>Service providers</Strong> who help us host, store, and deliver the service (e.g., infrastructure, file storage, analytics, and customer support tools).</>,
-                <><Strong>Legal and safety</Strong> when required by law, or to protect rights, safety, and security.</>,
-              ]} />
+              <p className="text-sm leading-6 text-muted2 mb-2">
+                We share information only as needed to run Postlo.ai, including
+                with:
+              </p>
+              <SectionList
+                items={[
+                  <>
+                    <Strong>Social platforms you connect</Strong> (to publish
+                    content and retrieve basic integration details).
+                  </>,
+                  <>
+                    <Strong>Service providers</Strong> who help us host, store,
+                    and deliver the service (e.g., infrastructure, file storage,
+                    analytics, and customer support tools).
+                  </>,
+                  <>
+                    <Strong>Legal and safety</Strong> when required by law, or
+                    to protect rights, safety, and security.
+                  </>,
+                ]}
+              />
             </Section>
 
             <Section title="4) TikTok Integration and Data">
               <p className="text-sm leading-6 text-muted2">
-                When you connect your TikTok account, Postlo.ai accesses your TikTok username, profile information, and authorization tokens to enable content publishing on your behalf. We do not store TikTok video data beyond what is necessary to complete a publish request. Your TikTok data is governed by{" "}
-                <a href="https://www.tiktok.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#B78FFF] font-medium hover:opacity-90">TikTok&apos;s Privacy Policy</a>
-                {" "}in addition to ours.
+                When you connect your TikTok account, Postlo.ai accesses your
+                TikTok username, profile information, and authorization tokens
+                to enable content publishing on your behalf. We do not store
+                TikTok video data beyond what is necessary to complete a publish
+                request. Your TikTok data is governed by{" "}
+                <a
+                  href="https://www.tiktok.com/legal/privacy-policy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#B78FFF] font-medium hover:opacity-90"
+                >
+                  TikTok&apos;s Privacy Policy
+                </a>{" "}
+                in addition to ours.
               </p>
             </Section>
 
             <Section title="5) Cookies and Similar Technologies">
               <p className="text-sm leading-6 text-muted2">
-                We use cookies and similar technologies to keep you signed in, remember preferences, and understand how the site is used. You can control cookies through your browser settings.
+                We use cookies and similar technologies to keep you signed in,
+                remember preferences, and understand how the site is used. You
+                can control cookies through your browser settings.
               </p>
             </Section>
 
             <Section title="6) Data Retention">
               <p className="text-sm leading-6 text-muted2">
-                We retain information for as long as needed to provide the service, comply with legal obligations, resolve disputes, and enforce agreements. You can remove connected accounts and delete content within the product where available.
+                We retain information for as long as needed to provide the
+                service, comply with legal obligations, resolve disputes, and
+                enforce agreements. You can remove connected accounts and delete
+                content within the product where available.
               </p>
             </Section>
 
             <Section title="7) Security">
               <p className="text-sm leading-6 text-muted2">
-                We use reasonable technical and organizational measures to protect your information. No method of transmission or storage is 100% secure, so we cannot guarantee absolute security.
+                We use reasonable technical and organizational measures to
+                protect your information. No method of transmission or storage
+                is 100% secure, so we cannot guarantee absolute security.
               </p>
             </Section>
 
             <Section title="8) Your Choices">
-              <SectionList items={[
-                "Access and update certain account information through your settings.",
-                "Disconnect social accounts at any time from Connected Accounts.",
-                "Opt out of non-essential marketing emails (where provided) by using the unsubscribe link.",
-              ]} />
+              <SectionList
+                items={[
+                  "Access and update certain account information through your settings.",
+                  "Disconnect social accounts at any time from Connected Accounts.",
+                  "Opt out of non-essential marketing emails (where provided) by using the unsubscribe link.",
+                ]}
+              />
             </Section>
 
             <Section title="9) Children's Privacy">
               <p className="text-sm leading-6 text-muted2">
-                Postlo.ai is not directed to children under 13, and we do not knowingly collect personal information from children.
+                Postlo.ai is not directed to children under 13, and we do not
+                knowingly collect personal information from children.
               </p>
             </Section>
 
             <Section title="10) Changes to This Policy">
               <p className="text-sm leading-6 text-muted2">
-                We may update this policy from time to time. If we make material changes, we will post the updated policy on this page and update the effective date.
+                We may update this policy from time to time. If we make material
+                changes, we will post the updated policy on this page and update
+                the effective date.
               </p>
             </Section>
           </div>
@@ -124,10 +186,18 @@ const PrivacyPage = () => {
 
 export default PrivacyPage;
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <div>
-      <h2 className="font-hero text-lg tracking-[0.5px] text-off-white mb-2.5">{title}</h2>
+      <h2 className="font-hero text-lg tracking-[0.5px] text-off-white mb-2.5">
+        {title}
+      </h2>
       {children}
     </div>
   );

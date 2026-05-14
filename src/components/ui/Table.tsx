@@ -18,7 +18,13 @@ interface TableProps<T> {
   onRowClick?: (item: T, index: number) => void;
 }
 
-function TableSkeleton({ columns, rows }: { columns: Column<any>[]; rows: number }) {
+function TableSkeleton({
+  columns,
+  rows,
+}: {
+  columns: Column<any>[];
+  rows: number;
+}) {
   return (
     <>
       {Array.from({ length: rows }).map((_, rowIndex) => (
@@ -26,7 +32,7 @@ function TableSkeleton({ columns, rows }: { columns: Column<any>[]; rows: number
           {columns.map((col, colIndex) => {
             // Render different skeleton based on column key
             let skeletonContent;
-            
+
             if (col.key === "preview") {
               skeletonContent = (
                 <div className="flex items-center gap-3">
@@ -70,7 +76,10 @@ function TableSkeleton({ columns, rows }: { columns: Column<any>[]; rows: number
             } else {
               // Default skeleton
               skeletonContent = (
-                <div className="h-8 bg-white/5 rounded animate-pulse" style={{ width: col.width || "100%" }} />
+                <div
+                  className="h-8 bg-white/5 rounded animate-pulse"
+                  style={{ width: col.width || "100%" }}
+                />
               );
             }
 
@@ -98,12 +107,19 @@ export default function Table<T>({
     <div className="overflow-x-auto">
       <table className="w-full">
         <thead>
-          <tr className="border-b border-white/5" style={{ background: "#252538" }}>
+          <tr
+            className="border-b border-white/5"
+            style={{ background: "#252538" }}
+          >
             {columns.map((col) => (
               <th
                 key={col.key}
                 className={`px-4 py-3 text-${col.align || "left"} text-[11px] font-semibold uppercase tracking-wider`}
-                style={{ color: "#5A5870", fontFamily: "var(--font-sans)", width: col.width }}
+                style={{
+                  color: "#5A5870",
+                  fontFamily: "var(--font-sans)",
+                  width: col.width,
+                }}
               >
                 {col.header}
               </th>
@@ -115,10 +131,20 @@ export default function Table<T>({
             <TableSkeleton columns={columns} rows={skeletonRows} />
           ) : data.length === 0 ? (
             <tr className="h-full">
-              <td colSpan={columns.length} className="px-4" style={{ height: "calc(100vh - 320px)" }}>
+              <td
+                colSpan={columns.length}
+                className="px-4"
+                style={{ height: "calc(100vh - 320px)" }}
+              >
                 <div className="flex items-center justify-center h-full">
                   {emptyState || (
-                    <div className="text-center" style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}>
+                    <div
+                      className="text-center"
+                      style={{
+                        color: "#8A88A0",
+                        fontFamily: "var(--font-sans)",
+                      }}
+                    >
                       No data available
                     </div>
                   )}
@@ -136,7 +162,11 @@ export default function Table<T>({
                 onClick={() => onRowClick?.(item, index)}
               >
                 {columns.map((col) => (
-                  <td key={col.key} className="px-4 py-4" style={{ verticalAlign: col.valign ?? "middle" }}>
+                  <td
+                    key={col.key}
+                    className="px-4 py-4"
+                    style={{ verticalAlign: col.valign ?? "middle" }}
+                  >
                     {col.render(item, index)}
                   </td>
                 ))}

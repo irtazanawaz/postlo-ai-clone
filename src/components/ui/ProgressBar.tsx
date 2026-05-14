@@ -28,10 +28,15 @@ export default function ProgressBar({
   return (
     <div
       className="rounded-full overflow-hidden w-full"
-      style={{ height, background: "rgba(255,255,255,0.06)" }}>
+      style={{ height, background: "rgba(255,255,255,0.06)" }}
+    >
       <div
         className="h-full rounded-full"
-        style={{ width: `${width}%`, background: gradient ?? color, transition: "width 0.9s cubic-bezier(0.4,0,0.2,1)" }}
+        style={{
+          width: `${width}%`,
+          background: gradient ?? color,
+          transition: "width 0.9s cubic-bezier(0.4,0,0.2,1)",
+        }}
       />
     </div>
   );

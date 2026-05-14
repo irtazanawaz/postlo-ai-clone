@@ -17,10 +17,10 @@ export class ApiError<TData = unknown> extends Error {
 
   constructor(message: string, opts: ApiErrorOptions<TData> = {}) {
     super(message);
-    this.name   = "ApiError";
+    this.name = "ApiError";
     this.status = opts.status;
-    this.data   = opts.data;
-    this.url    = opts.url;
+    this.data = opts.data;
+    this.url = opts.url;
     this.method = opts.method;
     (this as { cause?: unknown }).cause = opts.cause;
   }
@@ -33,21 +33,25 @@ function pickErrorMessage(data: unknown): string | undefined {
 
   if (Array.isArray(d.message)) {
     const messages = d.message
-      .filter((entry): entry is string => typeof entry === "string" && entry.trim().length > 0)
-      .map(entry => entry.trim());
+      .filter(
+        (entry): entry is string =>
+          typeof entry === "string" && entry.trim().length > 0,
+      )
+      .map((entry) => entry.trim());
 
     if (messages.length > 0) return messages.join(" ");
   }
 
-  if (typeof d.message === "string" && d.message.trim()) return d.message.trim();
-  if (typeof d.error   === "string" && d.error.trim())   return d.error.trim();
+  if (typeof d.message === "string" && d.message.trim())
+    return d.message.trim();
+  if (typeof d.error === "string" && d.error.trim()) return d.error.trim();
   return undefined;
 }
 
 function normalizeError(error: unknown): ApiError {
   if (axios.isAxiosError(error)) {
-    const status  = error.response?.status;
-    const data    = error.response?.data as unknown;
+    const status = error.response?.status;
+    const data = error.response?.data as unknown;
     const message =
       pickErrorMessage(data) ??
       error.message ??
@@ -56,18 +60,19 @@ function normalizeError(error: unknown): ApiError {
     return new ApiError(message, {
       status,
       data,
-      url:    error.config?.url,
+      url: error.config?.url,
       method: error.config?.method,
-      cause:  error,
+      cause: error,
     });
   }
 
-  if (error instanceof Error) return new ApiError(error.message, { cause: error });
+  if (error instanceof Error)
+    return new ApiError(error.message, { cause: error });
   return new ApiError("An unexpected error occurred", { cause: error });
 }
 
 export async function apiRequest<TResponse>(
-  config: AxiosRequestConfig
+  config: AxiosRequestConfig,
 ): Promise<TResponse> {
   try {
     const response = await apiClient.request<TResponse>(config);
@@ -79,14 +84,14 @@ export async function apiRequest<TResponse>(
 
 export async function apiGet<TResponse>(
   url: string,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<TResponse> {
   return apiRequest<TResponse>({ ...config, url, method: "GET" });
 }
 
 export async function fetcher<TResponse = unknown>(
   url: string,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<TResponse> {
   return apiGet<TResponse>(url, config);
 }

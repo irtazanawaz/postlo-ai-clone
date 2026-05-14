@@ -12,7 +12,10 @@ import { useSocialConnect } from "@/lib/hooks/useSocialConnect";
 import { connectPinterestBoard, type PinterestBoard } from "@/lib/api";
 import { getErrorMessage } from "@/lib/utils";
 import { PLATFORM_META } from "@/components/dashboard/accountCards";
-import type { AvailableIntegration, AvailableIntegrationsResponse } from "@/types/integration";
+import type {
+  AvailableIntegration,
+  AvailableIntegrationsResponse,
+} from "@/types/integration";
 
 interface AddAccountDialogProps {
   open: boolean;
@@ -28,7 +31,12 @@ interface PlatformTileProps {
   onConnect: (identifier: string) => void;
 }
 
-function PlatformTile({ platform, isConnecting, disabled, onConnect }: PlatformTileProps) {
+function PlatformTile({
+  platform,
+  isConnecting,
+  disabled,
+  onConnect,
+}: PlatformTileProps) {
   const meta = PLATFORM_META[platform.identifier];
   const color = meta?.color ?? "#7B2FFF";
 
@@ -38,19 +46,34 @@ function PlatformTile({ platform, isConnecting, disabled, onConnect }: PlatformT
       disabled={disabled}
       className="flex flex-col items-center justify-center gap-2 px-2 py-4 rounded-xl cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
       style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
-      onMouseEnter={(e) => { if (!disabled) (e.currentTarget).style.borderColor = color + "60"; }}
-      onMouseLeave={(e) => { if (!disabled) (e.currentTarget).style.borderColor = "#FFFFFF0F"; }}
+      onMouseEnter={(e) => {
+        if (!disabled) e.currentTarget.style.borderColor = color + "60";
+      }}
+      onMouseLeave={(e) => {
+        if (!disabled) e.currentTarget.style.borderColor = "#FFFFFF0F";
+      }}
     >
-      <div className="flex items-center justify-center rounded-full" style={{ width: 44, height: 44, background: color }}>
+      <div
+        className="flex items-center justify-center rounded-full"
+        style={{ width: 44, height: 44, background: color }}
+      >
         {meta ? (
           <meta.Icon size={22} color="#fff" />
         ) : (
-          <span className="text-white font-bold text-base">{platform.name.charAt(0).toUpperCase()}</span>
+          <span className="text-white font-bold text-base">
+            {platform.name.charAt(0).toUpperCase()}
+          </span>
         )}
       </div>
       <p
         className="text-center w-full truncate"
-        style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: "#F0EEF8", lineHeight: "1.3" }}
+        style={{
+          fontFamily: "var(--font-sans)",
+          fontSize: 11,
+          fontWeight: 600,
+          color: "#F0EEF8",
+          lineHeight: "1.3",
+        }}
         title={platform.toolTip ?? platform.name}
       >
         {isConnecting ? "Connecting…" : platform.name.replace(/\n/g, " ")}
@@ -59,16 +82,32 @@ function PlatformTile({ platform, isConnecting, disabled, onConnect }: PlatformT
   );
 }
 
-export default function AddAccountDialog({ open, onClose, onConnected, onPageSelection }: AddAccountDialogProps) {
+export default function AddAccountDialog({
+  open,
+  onClose,
+  onConnected,
+  onPageSelection,
+}: AddAccountDialogProps) {
   const isReady = useAuthStore((s) => s.isReady);
   const connectStatus = useSocialStore((s) => s.status);
-  const [pendingPinterestId, setPendingPinterestId] = useState<string | null>(null);
+  const [pendingPinterestId, setPendingPinterestId] = useState<string | null>(
+    null,
+  );
   const [isSavingBoard, setIsSavingBoard] = useState(false);
 
   const { startConnect } = useSocialConnect(
-    () => { onConnected?.(); onClose(); },
-    (tmpId, provider) => { onClose(); onPageSelection?.(tmpId, provider); },
-    (integrationId) => { onClose(); setPendingPinterestId(integrationId); },
+    () => {
+      onConnected?.();
+      onClose();
+    },
+    (tmpId, provider) => {
+      onClose();
+      onPageSelection?.(tmpId, provider);
+    },
+    (integrationId) => {
+      onClose();
+      setPendingPinterestId(integrationId);
+    },
   );
 
   const handleBoardConfirm = async (board: PinterestBoard) => {
@@ -92,7 +131,7 @@ export default function AddAccountDialog({ open, onClose, onConnected, onPageSel
   };
 
   const { data, isLoading } = useApiQuery<AvailableIntegrationsResponse>(
-    open && isReady ? "/integrations" : null
+    open && isReady ? "/integrations" : null,
   );
   const platforms = data?.social ?? [];
   const anyConnecting = Object.values(connectStatus).includes("connecting");
@@ -110,7 +149,11 @@ export default function AddAccountDialog({ open, onClose, onConnected, onPageSel
         {isLoading ? (
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
             {Array.from({ length: 7 }).map((_, i) => (
-              <div key={i} className="h-24 rounded-xl animate-pulse" style={{ background: "#252538" }} />
+              <div
+                key={i}
+                className="h-24 rounded-xl animate-pulse"
+                style={{ background: "#252538" }}
+              />
             ))}
           </div>
         ) : platforms.length === 0 ? (
@@ -124,7 +167,9 @@ export default function AddAccountDialog({ open, onClose, onConnected, onPageSel
               <PlatformTile
                 key={platform.identifier}
                 platform={platform}
-                isConnecting={connectStatus[platform.identifier] === "connecting"}
+                isConnecting={
+                  connectStatus[platform.identifier] === "connecting"
+                }
                 disabled={anyConnecting}
                 onConnect={startConnect}
               />

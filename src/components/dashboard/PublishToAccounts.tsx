@@ -29,8 +29,16 @@ interface PublishToAccountsProps {
   selectedAccounts: Record<string, Set<string>>;
   accountScheduleSettings: AccountScheduleSettings;
   onToggleAccount: (platformId: string, accountId: string) => void;
-  onScheduleModeChange: (platformId: string, accountId: string, mode: ScheduleMode) => void;
-  onScheduledAtChange: (platformId: string, accountId: string, value: string) => void;
+  onScheduleModeChange: (
+    platformId: string,
+    accountId: string,
+    mode: ScheduleMode,
+  ) => void;
+  onScheduledAtChange: (
+    platformId: string,
+    accountId: string,
+    value: string,
+  ) => void;
 }
 
 const EMPTY_DRAFT_SCHEDULE: AccountScheduleDraft = {
@@ -48,12 +56,13 @@ export default function PublishToAccounts({
   onScheduledAtChange,
 }: PublishToAccountsProps) {
   const selectedAccountIds = useMemo(
-    () => Object.values(selectedAccounts).flatMap((accountIds) => [...accountIds]),
-    [selectedAccounts]
+    () =>
+      Object.values(selectedAccounts).flatMap((accountIds) => [...accountIds]),
+    [selectedAccounts],
   );
 
   const scheduledCount = selectedAccountIds.filter(
-    (accountId) => accountScheduleSettings[accountId]?.mode === "schedule"
+    (accountId) => accountScheduleSettings[accountId]?.mode === "schedule",
   ).length;
   const immediateCount = selectedAccountIds.length - scheduledCount;
 
@@ -63,9 +72,9 @@ export default function PublishToAccounts({
         Object.entries(accountScheduleSettings).map(([accountId, setting]) => [
           accountId,
           toAccountScheduleDraft(setting),
-        ])
+        ]),
       ),
-    [accountScheduleSettings]
+    [accountScheduleSettings],
   );
 
   return (
@@ -99,7 +108,11 @@ export default function PublishToAccounts({
                 };
 
                 if ((patch.date || patch.time) && next.date && next.time) {
-                  onScheduledAtChange(id, accountId, toScheduledAtIso(next.date, next.time));
+                  onScheduledAtChange(
+                    id,
+                    accountId,
+                    toScheduledAtIso(next.date, next.time),
+                  );
                 }
               }}
             />
@@ -124,7 +137,8 @@ export default function PublishToAccounts({
                   color: "#B8B5C9",
                 }}
               >
-                {immediateCount} account{immediateCount !== 1 ? "s" : ""} will post immediately
+                {immediateCount} account{immediateCount !== 1 ? "s" : ""} will
+                post immediately
               </p>
             </div>
           )}
@@ -144,7 +158,8 @@ export default function PublishToAccounts({
                   color: "#B8B5C9",
                 }}
               >
-                {scheduledCount} account{scheduledCount !== 1 ? "s" : ""} scheduled
+                {scheduledCount} account{scheduledCount !== 1 ? "s" : ""}{" "}
+                scheduled
               </p>
             </div>
           )}

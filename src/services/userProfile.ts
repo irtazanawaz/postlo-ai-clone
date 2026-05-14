@@ -28,7 +28,6 @@ export interface UpdatePasswordResponse {
   message: string;
 }
 
-
 export async function getUserProfile(): Promise<UserProfile> {
   return apiRequest<UserProfile>({
     url: "/user/profile",
@@ -36,8 +35,9 @@ export async function getUserProfile(): Promise<UserProfile> {
   });
 }
 
-
-export async function updateUserProfile(data: UpdateProfileParams): Promise<UserProfile> {
+export async function updateUserProfile(
+  data: UpdateProfileParams,
+): Promise<UserProfile> {
   return apiRequest<UserProfile>({
     url: "/user/profile",
     method: "PUT",
@@ -45,7 +45,9 @@ export async function updateUserProfile(data: UpdateProfileParams): Promise<User
   });
 }
 
-export async function updateUserPassword(data: UpdatePasswordParams): Promise<UpdatePasswordResponse> {
+export async function updateUserPassword(
+  data: UpdatePasswordParams,
+): Promise<UpdatePasswordResponse> {
   return apiRequest<UpdatePasswordResponse>({
     url: "/user/password",
     method: "PUT",

@@ -1,5 +1,8 @@
 import { useApiQuery } from "@/lib/api/useApi";
-import type { AccountAnalyticsResponse, AccountStat } from "@/types/integration";
+import type {
+  AccountAnalyticsResponse,
+  AccountStat,
+} from "@/types/integration";
 
 const SUPPORTED = ["facebook", "instagram", "pinterest"];
 
@@ -14,7 +17,10 @@ function formatValue(value: number): string | number {
   return value;
 }
 
-export function useAccountAnalytics(integrationId: string, identifier: string): {
+export function useAccountAnalytics(
+  integrationId: string,
+  identifier: string,
+): {
   stats: AccountStat[];
   isLoading: boolean;
   data: AccountAnalyticsResponse | null;
@@ -22,7 +28,7 @@ export function useAccountAnalytics(integrationId: string, identifier: string): 
   const supported = isAnalyticsSupported(identifier);
 
   const { data, isLoading } = useApiQuery<AccountAnalyticsResponse>(
-    supported ? `/analytics/${integrationId}/summary` : null
+    supported ? `/analytics/${integrationId}/summary` : null,
   );
 
   if (!supported || !data) {
@@ -30,9 +36,9 @@ export function useAccountAnalytics(integrationId: string, identifier: string): 
   }
 
   const stats: AccountStat[] = [
-    { label: "Followers",   value: formatValue(data.followers) },
+    { label: "Followers", value: formatValue(data.followers) },
     { label: "Posts/Month", value: data.postsPerMonth },
-    { label: "Engagement",  value: `${data.engagementRate.toFixed(2)}%` },
+    { label: "Engagement", value: `${data.engagementRate.toFixed(2)}%` },
   ];
 
   return { stats, isLoading, data };

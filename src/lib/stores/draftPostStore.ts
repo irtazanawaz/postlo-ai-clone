@@ -29,9 +29,16 @@ export const useDraftPostStore = create<DraftPostStore>()(
       setCaption: (caption) => set({ caption }),
       setUploadedMedia: (uploadedMedia) => set({ uploadedMedia }),
       setEditGroupId: (editGroupId) => set({ editGroupId }),
-      setEditSelectedAccounts: (editSelectedAccounts) => set({ editSelectedAccounts }),
-      clearDraft: () => set({ caption: "", uploadedMedia: [], editGroupId: null, editSelectedAccounts: [] }),
+      setEditSelectedAccounts: (editSelectedAccounts) =>
+        set({ editSelectedAccounts }),
+      clearDraft: () =>
+        set({
+          caption: "",
+          uploadedMedia: [],
+          editGroupId: null,
+          editSelectedAccounts: [],
+        }),
     }),
-    { name: "postlo-draft-post" }
-  )
+    { name: "postlo-draft-post" },
+  ),
 );

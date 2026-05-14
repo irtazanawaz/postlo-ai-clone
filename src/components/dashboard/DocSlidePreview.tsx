@@ -7,11 +7,22 @@ const DocSlidePreview = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-full flex items-center justify-center" style={{ background: "#fff" }}>
-        <span style={{ fontSize: 11, color: "#aaa", fontFamily: "var(--font-sans)" }}>Loading…</span>
+      <div
+        className="w-full h-full flex items-center justify-center"
+        style={{ background: "#fff" }}
+      >
+        <span
+          style={{
+            fontSize: 11,
+            color: "#aaa",
+            fontFamily: "var(--font-sans)",
+          }}
+        >
+          Loading…
+        </span>
       </div>
     ),
-  }
+  },
 );
 
 export default DocSlidePreview;

@@ -12,7 +12,11 @@ import {
 } from "@/lib/api";
 import { updatePost } from "@/services/posts";
 import type { UpdatePostPayload } from "@/types/posts";
-import { validatePublishPost, MAX_CAPTION_LENGTH, type ValidationErrors } from "@/lib/validation/publishPost";
+import {
+  validatePublishPost,
+  MAX_CAPTION_LENGTH,
+  type ValidationErrors,
+} from "@/lib/validation/publishPost";
 import {
   EMPTY_ACCOUNT_SCHEDULE,
   getDefaultScheduledAt,
@@ -40,20 +44,30 @@ interface PreparedPost {
 const DOC_PATH_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 
 function buildPostValue(caption: string, uploadedMedia: MediaItem[]) {
-  const hasDocument = uploadedMedia.some(m => m.type === "document" || DOC_PATH_RE.test(m.path));
+  const hasDocument = uploadedMedia.some(
+    (m) => m.type === "document" || DOC_PATH_RE.test(m.path),
+  );
   if (hasDocument) {
-    return [{
-      content: caption,
-      media: uploadedMedia.map(m => ({
-        type: m.type === "document" || DOC_PATH_RE.test(m.path) ? "document" : "image",
-        path: m.path,
-      })),
-    }];
+    return [
+      {
+        content: caption,
+        media: uploadedMedia.map((m) => ({
+          type:
+            m.type === "document" || DOC_PATH_RE.test(m.path)
+              ? "document"
+              : "image",
+          path: m.path,
+        })),
+      },
+    ];
   }
   return [{ content: caption, image: uploadedMedia }];
 }
 
-function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: string): CreatePostPayload[] {
+function buildCreatePostPayloads(
+  preparedPosts: PreparedPost[],
+  publishNowDate: string,
+): CreatePostPayload[] {
   const payloads: CreatePostPayload[] = [];
 
   const nowPosts = preparedPosts.filter(({ type }) => type === "now");
@@ -68,7 +82,9 @@ function buildCreatePostPayloads(preparedPosts: PreparedPost[], publishNowDate: 
   }
 
   const scheduledByDate = new Map<string, PostItem[]>();
-  for (const { date, post } of preparedPosts.filter(({ type }) => type === "schedule")) {
+  for (const { date, post } of preparedPosts.filter(
+    ({ type }) => type === "schedule",
+  )) {
     const group = scheduledByDate.get(date) ?? [];
     group.push(post);
     scheduledByDate.set(date, group);
@@ -96,29 +112,35 @@ export function usePostForm({
   onSuccess,
 }: UsePostFormOptions = {}) {
   const [caption, setCaption] = useState(initialCaption);
-  const [selectedAccounts, setSelectedAccounts] = useState<Record<string, Set<string>>>(
-    initialSelectedAccounts ?? {}
-  );
-  const [accountScheduleSettings, setAccountScheduleSettings] = useState<AccountScheduleSettings>(() => {
-    if (!initialSelectedAccounts) return {};
-    const settings: AccountScheduleSettings = {};
-    for (const accountIds of Object.values(initialSelectedAccounts)) {
-      for (const accountId of accountIds) {
-        settings[accountId] = EMPTY_ACCOUNT_SCHEDULE;
+  const [selectedAccounts, setSelectedAccounts] = useState<
+    Record<string, Set<string>>
+  >(initialSelectedAccounts ?? {});
+  const [accountScheduleSettings, setAccountScheduleSettings] =
+    useState<AccountScheduleSettings>(() => {
+      if (!initialSelectedAccounts) return {};
+      const settings: AccountScheduleSettings = {};
+      for (const accountIds of Object.values(initialSelectedAccounts)) {
+        for (const accountId of accountIds) {
+          settings[accountId] = EMPTY_ACCOUNT_SCHEDULE;
+        }
       }
-    }
-    return settings;
-  });
+      return settings;
+    });
   const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>(initialMedia);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   const [mediaKey, setMediaKey] = useState(0);
-  const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
+  const [validationErrors, setValidationErrors] = useState<ValidationErrors>(
+    {},
+  );
 
-  const hasVisibleValidationErrors = Boolean(validationErrors.caption || validationErrors.media);
+  const hasVisibleValidationErrors = Boolean(
+    validationErrors.caption || validationErrors.media,
+  );
   const isCaptionLimitReached = caption.length >= MAX_CAPTION_LENGTH;
 
-  const { platforms, firstUsername, extraCount, boardByAccountId } = usePostPreview(selectedAccounts);
+  const { platforms, firstUsername, extraCount, boardByAccountId } =
+    usePostPreview(selectedAccounts);
   const { mutate: globalMutate } = useSWRConfig();
 
   const syncDraftRef = useRef(onSyncDraft);
@@ -144,7 +166,7 @@ export function usePostForm({
       isMediaUploading,
     });
 
-    setValidationErrors(result.ok ? {} : result.errors ?? {});
+    setValidationErrors(result.ok ? {} : (result.errors ?? {}));
   }, [
     caption,
     uploadedMedia,
@@ -155,15 +177,15 @@ export function usePostForm({
   ]);
 
   const toggleAccount = useCallback((platformId: string, accountId: string) => {
-    setAccountScheduleSettings((prev) => (
-      prev[accountId]
-        ? prev
-        : { ...prev, [accountId]: EMPTY_ACCOUNT_SCHEDULE }
-    ));
+    setAccountScheduleSettings((prev) =>
+      prev[accountId] ? prev : { ...prev, [accountId]: EMPTY_ACCOUNT_SCHEDULE },
+    );
 
     setSelectedAccounts((prev) => {
       const current = new Set(prev[platformId] ?? []);
-      current.has(accountId) ? current.delete(accountId) : current.add(accountId);
+      current.has(accountId)
+        ? current.delete(accountId)
+        : current.add(accountId);
 
       if (current.size === 0) {
         const { [platformId]: _removed, ...rest } = prev;
@@ -174,50 +196,60 @@ export function usePostForm({
     });
   }, []);
 
-  const setAccountScheduleMode = useCallback((_platformId: string, accountId: string, mode: ScheduleMode) => {
-    setAccountScheduleSettings((prev) => {
-      const current = prev[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
+  const setAccountScheduleMode = useCallback(
+    (_platformId: string, accountId: string, mode: ScheduleMode) => {
+      setAccountScheduleSettings((prev) => {
+        const current = prev[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
 
-      if (mode === "schedule") {
+        if (mode === "schedule") {
+          return {
+            ...prev,
+            [accountId]: {
+              mode,
+              scheduledAt: current.scheduledAt || getDefaultScheduledAt(),
+            },
+          };
+        }
+
         return {
           ...prev,
           [accountId]: {
-            mode,
-            scheduledAt: current.scheduledAt || getDefaultScheduledAt(),
+            mode: "now",
+            scheduledAt: "",
           },
         };
-      }
+      });
+    },
+    [],
+  );
 
-      return {
+  const setAccountScheduledAt = useCallback(
+    (_platformId: string, accountId: string, value: string) => {
+      setAccountScheduleSettings((prev) => ({
         ...prev,
         [accountId]: {
-          mode: "now",
-          scheduledAt: "",
+          mode: "schedule",
+          scheduledAt: value,
         },
-      };
-    });
-  }, []);
+      }));
+    },
+    [],
+  );
 
-  const setAccountScheduledAt = useCallback((_platformId: string, accountId: string, value: string) => {
-    setAccountScheduleSettings((prev) => ({
-      ...prev,
-      [accountId]: {
-        mode: "schedule",
-        scheduledAt: value,
-      },
-    }));
-  }, []);
-
-  const buildSettings = (platformId: string, accountId: string): PostSettings => {
+  const buildSettings = (
+    platformId: string,
+    accountId: string,
+  ): PostSettings => {
     const platformKey = platformId.toLowerCase();
     const settingsType = platformKey.split("-")[0];
 
     if (platformKey.includes("youtube")) {
-      const firstLine = caption
-        .replace(/<[^>]+>/g, "")
-        .split("\n")
-        .map((line) => line.trim())
-        .find((line) => line.length > 0) ?? "";
+      const firstLine =
+        caption
+          .replace(/<[^>]+>/g, "")
+          .split("\n")
+          .map((line) => line.trim())
+          .find((line) => line.length > 0) ?? "";
 
       return {
         __type: settingsType,
@@ -264,9 +296,11 @@ export function usePostForm({
 
     for (const [platformId, accountIds] of Object.entries(selectedAccounts)) {
       for (const accountId of accountIds) {
-        const scheduleSetting = accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
+        const scheduleSetting =
+          accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
         const type = scheduleSetting.mode === "schedule" ? "schedule" : "now";
-        const date = type === "schedule" ? scheduleSetting.scheduledAt : publishNowDate;
+        const date =
+          type === "schedule" ? scheduleSetting.scheduledAt : publishNowDate;
 
         preparedPosts.push({
           type,
@@ -284,13 +318,13 @@ export function usePostForm({
       setIsPublishing(true);
 
       if (editGroupId) {
-        const firstScheduled = preparedPosts.find(p => p.type === "schedule");
+        const firstScheduled = preparedPosts.find((p) => p.type === "schedule");
         const updatePayload: UpdatePostPayload = {
           type: firstScheduled ? "schedule" : "now",
           shortLink: false,
           date: firstScheduled ? firstScheduled.date : publishNowDate,
           tags: [],
-          posts: preparedPosts.map(p => p.post),
+          posts: preparedPosts.map((p) => p.post),
         };
 
         try {
@@ -298,32 +332,51 @@ export function usePostForm({
           toast.success("Post updated successfully!");
         } catch (err) {
           const message = err instanceof ApiError ? err.message : "";
-          const cleanMessage = message.replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "").replace(/:$/, "").trim();
-          toast.error(cleanMessage || "Failed to update post. Please try again.");
+          const cleanMessage = message
+            .replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "")
+            .replace(/:$/, "")
+            .trim();
+          toast.error(
+            cleanMessage || "Failed to update post. Please try again.",
+          );
           return;
         }
       } else {
         const payloads = buildCreatePostPayloads(preparedPosts, publishNowDate);
         const results = await Promise.allSettled(payloads.map(createPost));
 
-        const failed = results.filter((r): r is PromiseRejectedResult => r.status === "rejected");
+        const failed = results.filter(
+          (r): r is PromiseRejectedResult => r.status === "rejected",
+        );
         const succeeded = results.length - failed.length;
 
         if (failed.length > 0 && succeeded === 0) {
           const err = failed[0].reason;
           const message = err instanceof ApiError ? err.message : "";
-          const cleanMessage = message.replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "").replace(/:$/, "").trim();
+          const cleanMessage = message
+            .replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "")
+            .replace(/:$/, "")
+            .trim();
           toast.error(cleanMessage || "Failed to publish. Please try again.");
           return;
         }
 
         if (failed.length > 0) {
-          toast.error(`${succeeded} post${succeeded > 1 ? "s" : ""} sent, ${failed.length} failed. Please retry the others.`);
+          toast.error(
+            `${succeeded} post${succeeded > 1 ? "s" : ""} sent, ${failed.length} failed. Please retry the others.`,
+          );
         } else {
-          const selectedCount = Object.values(selectedAccounts).reduce((sum, ids) => sum + ids.size, 0);
+          const selectedCount = Object.values(selectedAccounts).reduce(
+            (sum, ids) => sum + ids.size,
+            0,
+          );
           const scheduledCount = Object.values(selectedAccounts).reduce(
-            (sum, ids) => sum + [...ids].filter((id) => accountScheduleSettings[id]?.mode === "schedule").length,
-            0
+            (sum, ids) =>
+              sum +
+              [...ids].filter(
+                (id) => accountScheduleSettings[id]?.mode === "schedule",
+              ).length,
+            0,
           );
 
           if (scheduledCount > 0 && scheduledCount < selectedCount) {
@@ -336,7 +389,11 @@ export function usePostForm({
         }
       }
 
-      globalMutate((key) => typeof key === "string" && (key.startsWith("/overview") || key.startsWith("/posts")));
+      globalMutate(
+        (key) =>
+          typeof key === "string" &&
+          (key.startsWith("/overview") || key.startsWith("/posts")),
+      );
 
       setCaption("");
       setUploadedMedia([]);
@@ -358,7 +415,8 @@ export function usePostForm({
 
   const handleCaptionChange = useCallback((value: string) => {
     setCaption(value);
-    if (value.trim() || uploadedMediaRef.current.length > 0) setValidationErrors({});
+    if (value.trim() || uploadedMediaRef.current.length > 0)
+      setValidationErrors({});
   }, []);
 
   const handleMediaChange = useCallback((media: MediaItem[]) => {

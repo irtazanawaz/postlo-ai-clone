@@ -19,7 +19,11 @@ function getPageRange(current: number, total: number): (number | "…")[] {
   return [1, "…", current - 1, current, current + 1, "…", total];
 }
 
-export default function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
+export default function Pagination({
+  currentPage,
+  totalPages,
+  onPageChange,
+}: PaginationProps) {
   if (totalPages <= 1) return null;
 
   const pages = getPageRange(currentPage, totalPages);
@@ -30,7 +34,11 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         className="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-[12px] font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/5 shrink-0"
-        style={{ fontFamily: "var(--font-sans)", color: "#8A88A0", border: "1px solid rgba(255,255,255,0.08)" }}
+        style={{
+          fontFamily: "var(--font-sans)",
+          color: "#8A88A0",
+          border: "1px solid rgba(255,255,255,0.08)",
+        }}
       >
         <span>←</span>
         <span className="hidden sm:inline">Prev</span>
@@ -42,7 +50,12 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
             <span
               key={`ellipsis-${i}`}
               className="flex items-end justify-center pb-0.5"
-              style={{ width: 32, fontSize: 13, color: "#5A5870", letterSpacing: "0.05em" }}
+              style={{
+                width: 32,
+                fontSize: 13,
+                color: "#5A5870",
+                letterSpacing: "0.05em",
+              }}
             >
               …
             </span>
@@ -57,13 +70,19 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
                 fontFamily: "var(--font-sans)",
                 background: currentPage === p ? "#7B2FFF" : "transparent",
                 color: currentPage === p ? "#fff" : "#8A88A0",
-                border: currentPage === p ? "1px solid #7B2FFF" : "1px solid transparent",
-                boxShadow: currentPage === p ? "0 2px 12px rgba(123,47,255,0.35)" : "none",
+                border:
+                  currentPage === p
+                    ? "1px solid #7B2FFF"
+                    : "1px solid transparent",
+                boxShadow:
+                  currentPage === p
+                    ? "0 2px 12px rgba(123,47,255,0.35)"
+                    : "none",
               }}
             >
               {p}
             </button>
-          )
+          ),
         )}
       </div>
 
@@ -71,7 +90,11 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         className="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-[12px] font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/5 shrink-0"
-        style={{ fontFamily: "var(--font-sans)", color: "#8A88A0", border: "1px solid rgba(255,255,255,0.08)" }}
+        style={{
+          fontFamily: "var(--font-sans)",
+          color: "#8A88A0",
+          border: "1px solid rgba(255,255,255,0.08)",
+        }}
       >
         <span className="hidden sm:inline">Next</span>
         <span>→</span>

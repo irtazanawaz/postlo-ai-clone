@@ -39,17 +39,39 @@ function formatUpcomingDate(iso: string): string {
   const now = new Date();
   const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const targetStart = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const diffDays = Math.round((targetStart.getTime() - todayStart.getTime()) / 86400000);
+  const diffDays = Math.round(
+    (targetStart.getTime() - todayStart.getTime()) / 86400000,
+  );
 
   const h = d.getHours();
   const m = d.getMinutes();
   const minStr = m > 0 ? `:${String(m).padStart(2, "0")}` : "";
-  const timeStr = h === 0 ? `12${minStr}AM` : h < 12 ? `${h}${minStr}AM` : h === 12 ? `12${minStr}PM` : `${h - 12}${minStr}PM`;
+  const timeStr =
+    h === 0
+      ? `12${minStr}AM`
+      : h < 12
+        ? `${h}${minStr}AM`
+        : h === 12
+          ? `12${minStr}PM`
+          : `${h - 12}${minStr}PM`;
 
   if (diffDays === 0) return `Today ${timeStr}`;
   if (diffDays === 1) return `Tomorrow ${timeStr}`;
 
-  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
   return `${months[d.getMonth()]} ${d.getDate()} ${timeStr}`;
 }
 
@@ -58,21 +80,23 @@ function stripHtml(html: string): string {
 }
 
 function toSidebarPlatform(providerIdentifier: string): string {
-  const normalized = providerIdentifier.replace(/-standalone$/, "").replace(/-page$/, "");
+  const normalized = providerIdentifier
+    .replace(/-standalone$/, "")
+    .replace(/-page$/, "");
   if (normalized === "x") return "twitter";
   return normalized;
 }
 
 const STATE_TO_TYPE: Record<string, ScheduledPost["type"]> = {
-  QUEUE:     "scheduled",
-  DRAFT:     "draft",
+  QUEUE: "scheduled",
+  DRAFT: "draft",
   PUBLISHED: "published",
-  ERROR:     "error",
+  ERROR: "error",
 };
 
 const STATE_COLORS: Partial<Record<string, { color: string; dot: string }>> = {
   PUBLISHED: { color: "rgba(34,212,107,0.18)", dot: "#22D46B" },
-  ERROR:     { color: "rgba(239,68,68,0.18)",  dot: "#EF4444" },
+  ERROR: { color: "rgba(239,68,68,0.18)", dot: "#EF4444" },
 };
 
 function apiPostToCalendar(post: ApiPost): ScheduledPost {
@@ -88,7 +112,7 @@ function apiPostToCalendar(post: ApiPost): ScheduledPost {
     title: `${label} — ${content.slice(0, 55) || "No content"}`,
     type: STATE_TO_TYPE[post.state] ?? "scheduled",
     color: stateOverride?.color ?? hexToRgba(hex, 0.25),
-    dot:   stateOverride?.dot   ?? hex,
+    dot: stateOverride?.dot ?? hex,
   };
 }
 
@@ -108,17 +132,29 @@ export function useSchedulePosts(year: number, month: number) {
   const isReady = useAuthStore((s) => s.isReady);
   const { startDate, endDate } = getGridRange(year, month);
 
-  const params = new URLSearchParams({ display: "month", customer: "", startDate, endDate });
+  const params = new URLSearchParams({
+    display: "month",
+    customer: "",
+    startDate,
+    endDate,
+  });
   const url = isReady ? `/posts?${params.toString()}` : null;
 
-  const { data, isLoading } = useApiQuery<ScheduledPostsResponse>(url, undefined, { refreshInterval: 60_000 });
+  const { data, isLoading } = useApiQuery<ScheduledPostsResponse>(
+    url,
+    undefined,
+    { refreshInterval: 60_000 },
+  );
 
   const posts = data?.posts ?? [];
   const now = new Date();
 
   const upcomingPosts = posts
     .filter((p) => new Date(p.publishDate) >= now)
-    .sort((a, b) => new Date(a.publishDate).getTime() - new Date(b.publishDate).getTime())
+    .sort(
+      (a, b) =>
+        new Date(a.publishDate).getTime() - new Date(b.publishDate).getTime(),
+    )
     .slice(0, 10)
     .map(apiPostToUpcoming);
 

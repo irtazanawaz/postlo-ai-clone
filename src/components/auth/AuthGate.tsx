@@ -7,11 +7,22 @@ import { useAuthStore } from "@/lib/stores/authStore";
 import Spinner from "@/components/ui/Spinner";
 
 // Must stay in sync with middleware.ts public routes
-const PUBLIC_PREFIXES = ["/", "/how-it-works", "/pricing", "/privacy", "/terms", "/support", "/sign-in", "/sign-up"];
+const PUBLIC_PREFIXES = [
+  "/",
+  "/how-it-works",
+  "/pricing",
+  "/privacy",
+  "/terms",
+  "/support",
+  "/sign-in",
+  "/sign-up",
+];
 
 function isPublicRoute(pathname: string) {
   return PUBLIC_PREFIXES.some((p) =>
-    p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(p + "/")
+    p === "/"
+      ? pathname === "/"
+      : pathname === p || pathname.startsWith(p + "/"),
   );
 }
 
@@ -31,7 +42,14 @@ export default function AuthGate() {
         pointerEvents: show ? "all" : "none",
       }}
     >
-      <Image src="/images/Logo.png" alt="Postlo" width={140} height={30} priority className="object-contain" />
+      <Image
+        src="/images/Logo.png"
+        alt="Postlo"
+        width={140}
+        height={30}
+        priority
+        className="object-contain"
+      />
       <Spinner size="lg" />
     </div>
   );

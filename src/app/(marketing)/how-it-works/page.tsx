@@ -6,7 +6,14 @@ import HowItWorksCta from "@/components/marketing/how-it-works/HowItWorksCta";
 
 const HowItWorksPage = () => {
   return (
-    <main style={{ background: "#0A0A0F", color: "#F0EEF8", fontFamily: "var(--font-sans)", overflowX: "hidden" }}>
+    <main
+      style={{
+        background: "#0A0A0F",
+        color: "#F0EEF8",
+        fontFamily: "var(--font-sans)",
+        overflowX: "hidden",
+      }}
+    >
       <HowItWorksHero />
       <HowItWorksTimeline />
       <HowItWorksFeatures />

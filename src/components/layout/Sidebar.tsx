@@ -5,7 +5,12 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import {
-  ChevronLeft, ChevronRight, ChevronUp, X, Settings, LogOut,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  X,
+  Settings,
+  LogOut,
 } from "lucide-react";
 import { useClerk, useUser } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
@@ -18,24 +23,64 @@ const NAV_SECTIONS = [
   {
     label: "WORKSPACE",
     items: [
-      { href: "/overview", label: "Overview", icon: "/icons/📊.png", badge: null },
-      { href: "/create-post", label: "Create Post", icon: "/icons/✏️.png", badge: "new" as Badge },
+      {
+        href: "/overview",
+        label: "Overview",
+        icon: "/icons/📊.png",
+        badge: null,
+      },
+      {
+        href: "/create-post",
+        label: "Create Post",
+        icon: "/icons/✏️.png",
+        badge: "new" as Badge,
+      },
     ],
   },
   {
     label: "PUBLISHING",
     items: [
-      { href: "/schedule", label: "Schedule", icon: "/icons/📅.png", badge: null },
-      { href: "/connected-accounts", label: "Connected Accounts", icon: "/icons/🔗.png", badge: null },
+      {
+        href: "/schedule",
+        label: "Schedule",
+        icon: "/icons/📅.png",
+        badge: null,
+      },
+      {
+        href: "/connected-accounts",
+        label: "Connected Accounts",
+        icon: "/icons/🔗.png",
+        badge: null,
+      },
     ],
   },
   {
     label: "AI TOOLS",
     items: [
-      { href: "/ai-post-writer", label: "AI Post Writer", icon: "/icons/✍️.png", badge: "ai" as Badge },
-      { href: "/ai-image-studio", label: "AI Image Studio", icon: "/icons/🎨.png", badge: "ai" as Badge },
-      { href: "/ai-video-generator", label: "AI Video Generator", icon: "/icons/🎬.png", badge: "ai" as Badge },
-      { href: "/media-gallery", label: "Media Gallery", icon: "/icons/🖼️.png", badge: null },
+      {
+        href: "/ai-post-writer",
+        label: "AI Post Writer",
+        icon: "/icons/✍️.png",
+        badge: "ai" as Badge,
+      },
+      {
+        href: "/ai-image-studio",
+        label: "AI Image Studio",
+        icon: "/icons/🎨.png",
+        badge: "ai" as Badge,
+      },
+      {
+        href: "/ai-video-generator",
+        label: "AI Video Generator",
+        icon: "/icons/🎬.png",
+        badge: "ai" as Badge,
+      },
+      {
+        href: "/media-gallery",
+        label: "Media Gallery",
+        icon: "/icons/🖼️.png",
+        badge: null,
+      },
     ],
   },
 ];
@@ -43,9 +88,24 @@ const NAV_SECTIONS = [
 function BadgePill({ type }: { type: Badge }) {
   if (!type) return null;
   if (type === "new")
-    return <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#7B2FFF] text-white">New</span>;
+    return (
+      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#7B2FFF] text-white">
+        New
+      </span>
+    );
   if (type === "ai")
-    return <span className="text-[9px] font-bold px-2 py-0.5 rounded-full text-[#00D4C8]" style={{ background: "linear-gradient(124.44deg, rgba(0,212,200,0.2) 0%, rgba(123,47,255,0.2) 100%)", border: "1px solid rgba(0,212,200,0.3)" }}>AI</span>;
+    return (
+      <span
+        className="text-[9px] font-bold px-2 py-0.5 rounded-full text-[#00D4C8]"
+        style={{
+          background:
+            "linear-gradient(124.44deg, rgba(0,212,200,0.2) 0%, rgba(123,47,255,0.2) 100%)",
+          border: "1px solid rgba(0,212,200,0.3)",
+        }}
+      >
+        AI
+      </span>
+    );
   return null;
 }
 
@@ -68,10 +128,17 @@ export default function Sidebar() {
     return () => document.removeEventListener("mousedown", onOutsideClick);
   }, []);
 
-  const initials = user?.firstName?.[0] ?? user?.emailAddresses?.[0]?.emailAddress?.[0]?.toUpperCase() ?? "U";
-  const displayName = user?.fullName ?? user?.emailAddresses?.[0]?.emailAddress ?? "User";
+  const initials =
+    user?.firstName?.[0] ??
+    user?.emailAddresses?.[0]?.emailAddress?.[0]?.toUpperCase() ??
+    "U";
+  const displayName =
+    user?.fullName ?? user?.emailAddresses?.[0]?.emailAddress ?? "User";
   const role = (user?.publicMetadata?.role as string) ?? "Owner";
-  const profileImage = (user?.hasImage && user?.imageUrl && !user.imageUrl.includes('gravatar')) ? user.imageUrl : null;
+  const profileImage =
+    user?.hasImage && user?.imageUrl && !user.imageUrl.includes("gravatar")
+      ? user.imageUrl
+      : null;
 
   return (
     <>
@@ -79,7 +146,9 @@ export default function Sidebar() {
         onClick={close}
         className={cn(
           "fixed inset-0 z-20 bg-black/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
-          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          isOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none",
         )}
       />
 
@@ -89,29 +158,43 @@ export default function Sidebar() {
           "transition-all duration-300 ease-in-out",
           "lg:static lg:z-auto lg:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full",
-          isCollapsed ? "lg:w-16" : "w-60 lg:w-60"
+          isCollapsed ? "lg:w-16" : "w-60 lg:w-60",
         )}
       >
         <div className="h-16 flex items-center justify-between px-4 shrink-0 border-b border-white/5">
           {!isCollapsed && (
             <a href="/" className="flex items-center gap-1.5">
-              <Image src="/images/Logo.png" alt="Postlo" width={90} height={22} className="object-contain" />
+              <Image
+                src="/images/Logo.png"
+                alt="Postlo"
+                width={90}
+                height={22}
+                className="object-contain"
+              />
               <span className="size-1.5 rounded-full bg-[#22D46B] shadow-[0_0_6px_#22D46B]" />
             </a>
           )}
           <button
-            onClick={() => { close(); toggleCollapse(); }}
+            onClick={() => {
+              close();
+              toggleCollapse();
+            }}
             className={cn(
               "p-1.5 rounded-md transition-colors cursor-pointer border border-white/10 lg:flex hidden hover:bg-white/5 text-muted",
-              isCollapsed && "mx-auto"
+              isCollapsed && "mx-auto",
             )}
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
-            {isCollapsed
-              ? <ChevronRight className="size-5 text-[#F0EEF8]" />
-              : <ChevronLeft className="size-5 text-[#F0EEF8]" />}
+            {isCollapsed ? (
+              <ChevronRight className="size-5 text-[#F0EEF8]" />
+            ) : (
+              <ChevronLeft className="size-5 text-[#F0EEF8]" />
+            )}
           </button>
-          <button onClick={close} className="p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer lg:hidden text-muted">
+          <button
+            onClick={close}
+            className="p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer lg:hidden text-muted"
+          >
             <X className="size-4" />
           </button>
         </div>
@@ -138,15 +221,26 @@ export default function Sidebar() {
                         active
                           ? "bg-[#7B2FFF]/15 border-[#7B2FFF]/20 text-[#F0EEF8] font-medium"
                           : "border-transparent text-[#8A88A0] font-normal hover:bg-white/5",
-                        isCollapsed && "lg:justify-center lg:px-0"
+                        isCollapsed && "lg:justify-center lg:px-0",
                       )}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={icon} alt="" width={22} height={22} className={cn("size-4 shrink-0", active ? "opacity-100" : "opacity-50")} />
-                      <span className={cn(
-                        "flex-1 flex items-center justify-between whitespace-nowrap overflow-hidden transition-all duration-200",
-                        isCollapsed ? "lg:hidden lg:w-0" : "w-auto"
-                      )}>
+                      <img
+                        src={icon}
+                        alt=""
+                        width={22}
+                        height={22}
+                        className={cn(
+                          "size-4 shrink-0",
+                          active ? "opacity-100" : "opacity-50",
+                        )}
+                      />
+                      <span
+                        className={cn(
+                          "flex-1 flex items-center justify-between whitespace-nowrap overflow-hidden transition-all duration-200",
+                          isCollapsed ? "lg:hidden lg:w-0" : "w-auto",
+                        )}
+                      >
                         {itemLabel}
                         <BadgePill type={badge} />
                       </span>
@@ -167,8 +261,10 @@ export default function Sidebar() {
           </button>
         </div> */}
 
-        <div ref={menuRef} className="shrink-0 p-3 flex flex-col gap-3 border-t border-white/5">
-
+        <div
+          ref={menuRef}
+          className="shrink-0 p-3 flex flex-col gap-3 border-t border-white/5"
+        >
           {!isCollapsed && (
             <div>
               <div className="flex items-center justify-between mb-1.5 px-1 text-[11px] text-muted2">
@@ -178,45 +274,108 @@ export default function Sidebar() {
                 </div>
                 <span>31/50</span>
               </div>
-              <ProgressBar value={31} max={50} gradient="linear-gradient(90deg,#22D46B,#00C8FF)" height={4} />
+              <ProgressBar
+                value={31}
+                max={50}
+                gradient="linear-gradient(90deg,#22D46B,#00C8FF)"
+                height={4}
+              />
             </div>
           )}
           <div className="bg-[#161622] border border-[#FFFFFF0F] rounded-lg p-1">
             <button
-              onClick={() => setMenuOpen(v => !v)}
-              className={cn("flex items-center gap-2.5 px-1 w-full transition-colors py-1", isCollapsed && "lg:justify-center lg:px-0")}
+              onClick={() => setMenuOpen((v) => !v)}
+              className={cn(
+                "flex items-center gap-2.5 px-1 w-full transition-colors py-1",
+                isCollapsed && "lg:justify-center lg:px-0",
+              )}
             >
-              <div className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 overflow-hidden capitalize" style={{ background: profileImage ? "transparent" : "linear-gradient(to bottom right, #7B2FFF, #FF6B4A)" }}>
+              <div
+                className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 overflow-hidden capitalize"
+                style={{
+                  background: profileImage
+                    ? "transparent"
+                    : "linear-gradient(to bottom right, #7B2FFF, #FF6B4A)",
+                }}
+              >
                 {profileImage ? (
-                  <Image src={profileImage} alt={displayName} width={28} height={28} className="w-full h-full object-cover" unoptimized />
+                  <Image
+                    src={profileImage}
+                    alt={displayName}
+                    width={28}
+                    height={28}
+                    className="w-full h-full object-cover"
+                    unoptimized
+                  />
                 ) : (
                   initials
                 )}
               </div>
-              <div className={cn("flex-1 min-w-0 text-left transition-all duration-200", isCollapsed ? "lg:hidden" : "block")}>
-                <p className="text-xs font-semibold text-off-white">{displayName}</p>
+              <div
+                className={cn(
+                  "flex-1 min-w-0 text-left transition-all duration-200",
+                  isCollapsed ? "lg:hidden" : "block",
+                )}
+              >
+                <p className="text-xs font-semibold text-off-white">
+                  {displayName}
+                </p>
                 <p className="text-[10px] text-[#00D4C8]">{role}</p>
               </div>
               {!isCollapsed && (
-                <ChevronUp size={14} className="text-[#8A88A0] shrink-0" style={{ transform: menuOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.45s cubic-bezier(0.4,0,0.2,1)" }} />
+                <ChevronUp
+                  size={14}
+                  className="text-[#8A88A0] shrink-0"
+                  style={{
+                    transform: menuOpen ? "rotate(180deg)" : "rotate(0deg)",
+                    transition: "transform 0.45s cubic-bezier(0.4,0,0.2,1)",
+                  }}
+                />
               )}
             </button>
 
-            <div className="flex flex-col gap-0.5 overflow-hidden" style={{ maxHeight: menuOpen ? 120 : 0, opacity: menuOpen ? 1 : 0, paddingTop: menuOpen ? 4 : 0, transition: "max-height 0.45s cubic-bezier(0.4,0,0.2,1), opacity 0.35s ease, padding-top 0.45s cubic-bezier(0.4,0,0.2,1)" }}>
-              <button onClick={() => { setMenuOpen(false); router.push("/settings"); }}
-                className={cn("group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8A88A0] hover:text-[#FFFFFF] hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]", isCollapsed && "lg:justify-center lg:px-2")}
-                title={isCollapsed ? "Settings" : undefined}>
-                <Settings size={18} className="text-[#8A88A0] group-hover:text-[#FFFFFF] shrink-0" />
+            <div
+              className="flex flex-col gap-0.5 overflow-hidden"
+              style={{
+                maxHeight: menuOpen ? 120 : 0,
+                opacity: menuOpen ? 1 : 0,
+                paddingTop: menuOpen ? 4 : 0,
+                transition:
+                  "max-height 0.45s cubic-bezier(0.4,0,0.2,1), opacity 0.35s ease, padding-top 0.45s cubic-bezier(0.4,0,0.2,1)",
+              }}
+            >
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  router.push("/settings");
+                }}
+                className={cn(
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8A88A0] hover:text-[#FFFFFF] hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]",
+                  isCollapsed && "lg:justify-center lg:px-2",
+                )}
+                title={isCollapsed ? "Settings" : undefined}
+              >
+                <Settings
+                  size={18}
+                  className="text-[#8A88A0] group-hover:text-[#FFFFFF] shrink-0"
+                />
                 {!isCollapsed && "Settings"}
               </button>
-              <button onClick={() => signOut(() => router.push("/sign-in"))}
-                className={cn("group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8A88A0] hover:text-white hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]", isCollapsed && "lg:justify-center lg:px-2")}
-                title={isCollapsed ? "Logout" : undefined}>
-                <LogOut size={18} className="text-[#8A88A0] group-hover:text-white shrink-0" />
+              <button
+                onClick={() => signOut(() => router.push("/sign-in"))}
+                className={cn(
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8A88A0] hover:text-white hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]",
+                  isCollapsed && "lg:justify-center lg:px-2",
+                )}
+                title={isCollapsed ? "Logout" : undefined}
+              >
+                <LogOut
+                  size={18}
+                  className="text-[#8A88A0] group-hover:text-white shrink-0"
+                />
                 {!isCollapsed && "Logout"}
               </button>
             </div>
-
           </div>
         </div>
       </aside>

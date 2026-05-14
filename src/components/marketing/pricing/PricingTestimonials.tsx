@@ -9,28 +9,115 @@ export default function PricingTestimonials() {
       <div className="max-w-275 mx-auto">
         <Reveal>
           <div className="text-center mb-12">
-            <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">What creators say</p>
-            <h2 className="text-[24px] md:text-[36px] lg:text-[52px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8" }}>Worth every penny</h2>
+            <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">
+              What creators say
+            </p>
+            <h2
+              className="text-[24px] md:text-[36px] lg:text-[52px] leading-tight lg:leading-15.75"
+              style={{
+                fontFamily: "var(--font-hero)",
+                fontWeight: 500,
+                textTransform: "uppercase",
+                letterSpacing: 0,
+                color: "#f0eef8",
+              }}
+            >
+              Worth every penny
+            </h2>
           </div>
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {PRICING_TESTIMONIALS.map(({ text, name, handle, avatarBg, avatarColor, initial }, index) => (
-            <Reveal key={name} delay={Math.min(index * 100, 200)}>
-              <div className="bg-dark3 border border-border rounded-[20px] p-7.5 transition-all duration-300"
-                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(123,47,255,0.2)"; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = ""; (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.07)"; }}>
-                <div style={{ color: "#FFB347", fontSize: 13, letterSpacing: 2, marginBottom: 14 }}>★★★★★</div>
-                <p className="flex items-center" style={{ fontFamily: "var(--font-sans)", fontWeight: 400, fontSize: 13,minHeight: 84, lineHeight: "21px", color: "#F0EEF8", marginBottom: 20, fontStyle: "italic" }}>{text}</p>
-                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                  <div style={{ width: 38, height: 38, borderRadius: "50%", background: avatarBg, color: avatarColor, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 800, fontFamily: "var(--font-hero)", flexShrink: 0 }}>{initial}</div>
-                  <div>
-                    <div style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 15, color: "#f0eef8" }}>{name}</div>
-                    <div style={{ fontFamily: "var(--font-sans)", fontWeight: 400, fontSize: 13, lineHeight: "21px", color: "#6b6880" }}>{handle}</div>
+          {PRICING_TESTIMONIALS.map(
+            ({ text, name, handle, avatarBg, avatarColor, initial }, index) => (
+              <Reveal key={name} delay={Math.min(index * 100, 200)}>
+                <div
+                  className="bg-dark3 border border-border rounded-[20px] p-7.5 transition-all duration-300"
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLDivElement).style.transform =
+                      "translateY(-3px)";
+                    (e.currentTarget as HTMLDivElement).style.borderColor =
+                      "rgba(123,47,255,0.2)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLDivElement).style.transform = "";
+                    (e.currentTarget as HTMLDivElement).style.borderColor =
+                      "rgba(255,255,255,0.07)";
+                  }}
+                >
+                  <div
+                    style={{
+                      color: "#FFB347",
+                      fontSize: 13,
+                      letterSpacing: 2,
+                      marginBottom: 14,
+                    }}
+                  >
+                    ★★★★★
+                  </div>
+                  <p
+                    className="flex items-center"
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontWeight: 400,
+                      fontSize: 13,
+                      minHeight: 84,
+                      lineHeight: "21px",
+                      color: "#F0EEF8",
+                      marginBottom: 20,
+                      fontStyle: "italic",
+                    }}
+                  >
+                    {text}
+                  </p>
+                  <div
+                    style={{ display: "flex", alignItems: "center", gap: 12 }}
+                  >
+                    <div
+                      style={{
+                        width: 38,
+                        height: 38,
+                        borderRadius: "50%",
+                        background: avatarBg,
+                        color: avatarColor,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 14,
+                        fontWeight: 800,
+                        fontFamily: "var(--font-hero)",
+                        flexShrink: 0,
+                      }}
+                    >
+                      {initial}
+                    </div>
+                    <div>
+                      <div
+                        style={{
+                          fontFamily: "var(--font-sans)",
+                          fontWeight: 600,
+                          fontSize: 15,
+                          color: "#f0eef8",
+                        }}
+                      >
+                        {name}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: "var(--font-sans)",
+                          fontWeight: 400,
+                          fontSize: 13,
+                          lineHeight: "21px",
+                          color: "#6b6880",
+                        }}
+                      >
+                        {handle}
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            ),
+          )}
         </div>
       </div>
     </section>

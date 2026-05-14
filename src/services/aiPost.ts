@@ -1,7 +1,7 @@
 import { apiRequest } from "@/lib/api/request";
 
 export type PostFormat = "one_short" | "one_long";
-export type PostTone   = "excited" | "pro" | "casual" | "funny" | "inspire";
+export type PostTone = "excited" | "pro" | "casual" | "funny" | "inspire";
 
 export interface GenerateCaptionParams {
   research: string;
@@ -19,7 +19,9 @@ function extractContentText(item: ContentItem): string {
   return (item.content as { content?: string })?.content ?? "";
 }
 
-export async function generateAICaption(params: GenerateCaptionParams): Promise<string> {
+export async function generateAICaption(
+  params: GenerateCaptionParams,
+): Promise<string> {
   const ndjson = await apiRequest<string>({
     url: "/posts/generator",
     method: "POST",
@@ -29,7 +31,8 @@ export async function generateAICaption(params: GenerateCaptionParams): Promise<
       tone: params.tone,
       format: params.format,
       isPicture: params.isPicture ?? false,
-      ...(params.images && params.images.length > 0 && { images: params.images }),
+      ...(params.images &&
+        params.images.length > 0 && { images: params.images }),
     },
     responseType: "text",
   });
@@ -40,7 +43,9 @@ export async function generateAICaption(params: GenerateCaptionParams): Promise<
     const trimmed = line.trim();
     if (!trimmed) continue;
     try {
-      const parsed = JSON.parse(trimmed) as { data?: { output?: { hook?: string; content?: ContentItem[] } } };
+      const parsed = JSON.parse(trimmed) as {
+        data?: { output?: { hook?: string; content?: ContentItem[] } };
+      };
       const output = parsed?.data?.output;
       if (output?.hook && Array.isArray(output?.content)) {
         finalOutput = output;

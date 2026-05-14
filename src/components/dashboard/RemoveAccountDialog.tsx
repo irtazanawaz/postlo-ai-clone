@@ -24,7 +24,14 @@ export default function RemoveAccountDialog({
   return (
     <Dialog open={open} onClose={onClose} title={title}>
       <div className="flex flex-col gap-5">
-        <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#B6B4C6", lineHeight: 1.5 }}>
+        <p
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 13,
+            color: "#B6B4C6",
+            lineHeight: 1.5,
+          }}
+        >
           {description}
         </p>
         <div className="flex items-center justify-end gap-2">
@@ -33,7 +40,11 @@ export default function RemoveAccountDialog({
             onClick={onClose}
             disabled={loading}
             className="px-4 py-2 rounded-lg text-[13px] font-semibold transition-all hover:bg-white/5 disabled:opacity-50"
-            style={{ fontFamily: "var(--font-sans)", border: "1px solid #FFFFFF12", color: "#E8E6F3" }}
+            style={{
+              fontFamily: "var(--font-sans)",
+              border: "1px solid #FFFFFF12",
+              color: "#E8E6F3",
+            }}
           >
             Cancel
           </button>
@@ -42,7 +53,12 @@ export default function RemoveAccountDialog({
             onClick={onConfirm}
             disabled={loading}
             className="px-4 py-2 rounded-lg text-[13px] font-semibold transition-all hover:opacity-85 disabled:opacity-50"
-            style={{ fontFamily: "var(--font-sans)", background: "#FF3C3C1A", border: "1px solid #FF3C3C33", color: "#F87171" }}
+            style={{
+              fontFamily: "var(--font-sans)",
+              background: "#FF3C3C1A",
+              border: "1px solid #FF3C3C33",
+              color: "#F87171",
+            }}
           >
             {loading ? "Removing…" : confirmLabel}
           </button>
