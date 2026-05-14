@@ -12,10 +12,12 @@ interface DraftPostStore {
   uploadedMedia: MediaItem[];
   editGroupId: string | null;
   editSelectedAccounts: EditAccountEntry[];
+  draftSelectedAccounts: EditAccountEntry[];
   setCaption: (caption: string) => void;
   setUploadedMedia: (media: MediaItem[]) => void;
   setEditGroupId: (id: string | null) => void;
   setEditSelectedAccounts: (accounts: EditAccountEntry[]) => void;
+  setDraftSelectedAccounts: (accounts: EditAccountEntry[]) => void;
   clearDraft: () => void;
 }
 
@@ -26,19 +28,30 @@ export const useDraftPostStore = create<DraftPostStore>()(
       uploadedMedia: [],
       editGroupId: null,
       editSelectedAccounts: [],
+      draftSelectedAccounts: [],
       setCaption: (caption) => set({ caption }),
       setUploadedMedia: (uploadedMedia) => set({ uploadedMedia }),
       setEditGroupId: (editGroupId) => set({ editGroupId }),
       setEditSelectedAccounts: (editSelectedAccounts) =>
         set({ editSelectedAccounts }),
+      setDraftSelectedAccounts: (draftSelectedAccounts) =>
+        set({ draftSelectedAccounts }),
       clearDraft: () =>
         set({
           caption: "",
           uploadedMedia: [],
           editGroupId: null,
           editSelectedAccounts: [],
+          draftSelectedAccounts: [],
         }),
     }),
-    { name: "postlo-draft-post" },
+    {
+      name: "postlo-draft-post",
+      partialize: (state) => ({
+        caption: state.caption,
+        uploadedMedia: state.uploadedMedia,
+        draftSelectedAccounts: state.draftSelectedAccounts,
+      }),
+    },
   ),
 );

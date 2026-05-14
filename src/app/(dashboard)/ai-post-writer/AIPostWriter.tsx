@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useEffect, useMemo } from "react";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
 import { useAIWriter } from "@/lib/hooks/useAIWriter";
@@ -28,6 +28,22 @@ const FORMATS = [
 const AIPostWriter = () => {
   const draft = useDraftAIPostStore();
   const captionRef = useRef<HTMLTextAreaElement>(null);
+
+  const initialSelectedAccounts = useMemo(
+    () =>
+      draft.selectedAccounts.length > 0
+        ? draft.selectedAccounts.reduce<Record<string, Set<string>>>(
+            (acc, { platformId, accountId }) => {
+              const set = acc[platformId] ?? new Set<string>();
+              set.add(accountId);
+              return { ...acc, [platformId]: set };
+            },
+            {},
+          )
+        : undefined,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
   const {
     idea,
@@ -74,6 +90,7 @@ const AIPostWriter = () => {
   } = usePostForm({
     initialCaption: draft.caption,
     initialMedia: draft.uploadedMedia,
+    initialSelectedAccounts,
     onSyncDraft: (c, m) => {
       draft.setCaption(c);
       draft.setUploadedMedia(m);
@@ -83,6 +100,17 @@ const AIPostWriter = () => {
       draft.clearDraft();
     },
   });
+
+  useEffect(() => {
+    draft.setSelectedAccounts(
+      Object.entries(selectedAccounts).flatMap(([platformId, accountIds]) =>
+        [...(accountIds as Set<string>)].map((accountId) => ({
+          platformId,
+          accountId,
+        })),
+      ),
+    );
+  }, [selectedAccounts]);
 
   const handleUseCaption = () => {
     handleCaptionChange(aiCaption);

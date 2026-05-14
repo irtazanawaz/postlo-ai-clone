@@ -6,6 +6,8 @@ import type { GalleryItem } from "@/services/aiImage";
 
 const VIDEO_EXTS = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
 
+let activeVideo: HTMLVideoElement | null = null;
+
 export default function MediaCard({ item, onClick }: { item: GalleryItem; onClick?: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -25,12 +27,7 @@ export default function MediaCard({ item, onClick }: { item: GalleryItem; onClic
   }, []);
 
   const handleClick = () => {
-    if (isVideo && videoRef.current) {
-      if (hovered) return;
-      playing ? videoRef.current.pause() : videoRef.current.play().catch(() => {});
-    } else {
-      onClick?.();
-    }
+    if (!isVideo) onClick?.();
   };
 
   const badgeColor = isDoc ? "#3B8BFF" : isVideo ? "#FF6B4A" : "#7B2FFF";
@@ -49,18 +46,37 @@ export default function MediaCard({ item, onClick }: { item: GalleryItem; onClic
             <DocPreview path={item.path ?? item.name ?? ""} />
           </div>
         ) : isVideo ? (
-          <video
-            ref={videoRef}
-            src={item.path}
-            poster={item.thumbnail ?? undefined}
-            playsInline
-            preload="metadata"
-            controls={hovered}
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onEnded={() => setPlaying(false)}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+          <>
+            <video
+              ref={videoRef}
+              src={item.path}
+              poster={item.thumbnail ?? undefined}
+              playsInline
+              preload="metadata"
+              controls={hovered}
+              onPlay={() => {
+                if (activeVideo && activeVideo !== videoRef.current) {
+                  activeVideo.pause();
+                }
+                activeVideo = videoRef.current;
+                setPlaying(true);
+              }}
+              onPause={() => {
+                if (activeVideo === videoRef.current) activeVideo = null;
+                setPlaying(false);
+              }}
+              onEnded={() => {
+                if (activeVideo === videoRef.current) activeVideo = null;
+                setPlaying(false);
+              }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              className="absolute inset-x-0 top-0"
+              style={{ bottom: hovered ? 56 : 0 }}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </>
         ) : (
           <img
             src={item.thumbnail ?? item.path}

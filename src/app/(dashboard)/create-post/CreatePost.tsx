@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
-import { useApiQuery } from "@/lib/api/useApi";
-import type { PostDetailResponse } from "@/types/posts";
+import { getPostGroup } from "@/services/posts";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
@@ -25,17 +24,25 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
   const router = useRouter();
   const draft = useDraftPostStore();
   const editGroupId = draft.editGroupId;
-  const initialSelectedAccounts =
+  const accountEntries =
     draft.editSelectedAccounts.length > 0
-      ? draft.editSelectedAccounts.reduce<Record<string, Set<string>>>(
-          (acc, { platformId, accountId }) => {
-            const set = acc[platformId] ?? new Set<string>();
-            set.add(accountId);
-            return { ...acc, [platformId]: set };
-          },
-          {},
-        )
-      : undefined;
+      ? draft.editSelectedAccounts
+      : draft.draftSelectedAccounts;
+  const initialSelectedAccounts = useMemo(
+    () =>
+      accountEntries.length > 0
+        ? accountEntries.reduce<Record<string, Set<string>>>(
+            (acc, { platformId, accountId }) => {
+              const set = acc[platformId] ?? new Set<string>();
+              set.add(accountId);
+              return { ...acc, [platformId]: set };
+            },
+            {},
+          )
+        : undefined,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
   const setPendingMedia = useMediaTransferStore((s) => s.setPendingMedia);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -80,6 +87,15 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
       if (editGroupId) router.push("/recent-posts");
     },
   });
+
+  useEffect(() => {
+    if (editGroupId) return;
+    draft.setDraftSelectedAccounts(
+      Object.entries(selectedAccounts).flatMap(([platformId, accountIds]) =>
+        [...accountIds].map((accountId) => ({ platformId, accountId })),
+      ),
+    );
+  }, [selectedAccounts, editGroupId]);
 
   return (
     <div
@@ -155,6 +171,15 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                   useDraftAIPostStore
                     .getState()
                     .setUploadedMedia(uploadedMedia);
+                  useDraftAIPostStore.getState().setSelectedAccounts(
+                    Object.entries(selectedAccounts).flatMap(
+                      ([platformId, accountIds]) =>
+                        [...accountIds].map((accountId) => ({
+                          platformId,
+                          accountId,
+                        })),
+                    ),
+                  );
                   router.push("/ai-post-writer");
                 }}
                 className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
@@ -290,50 +315,50 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     draft.uploadedMedia.length === 0 &&
     draft.editSelectedAccounts.length === 0;
 
-  const { data: groupData, error: groupError } =
-    useApiQuery<PostDetailResponse>(
-      needsFetch ? `/posts/group/${editGroupId}` : null,
-    );
 
   useEffect(() => {
-    if (!groupData) return;
+    if (!needsFetch || !editGroupId) return;
+    let cancelled = false;
 
-    const firstPost = groupData.posts[0];
-    if (!firstPost) {
-      router.push("/recent-posts");
-      return;
-    }
+    getPostGroup(editGroupId)
+      .then((data) => {
+        if (cancelled) return;
+        const firstPost = data.posts[0];
+        if (!firstPost) {
+          router.push("/recent-posts");
+          return;
+        }
+        const media: MediaItem[] = (firstPost.image ?? []).map((img) => ({
+          id: img.id,
+          path: img.url || img.path,
+          alt: img.alt ?? "",
+          thumbnail: img.thumbnail ?? "",
+          thumbnailTimestamp: 0,
+          type: (img.type === "video"
+            ? "video"
+            : img.type === "document"
+              ? "document"
+              : "image") as MediaItem["type"],
+        }));
+        useDraftPostStore.getState().setCaption(firstPost.content);
+        useDraftPostStore.getState().setUploadedMedia(media);
+        useDraftPostStore.getState().setEditSelectedAccounts(
+          data.posts.map((p) => ({
+            platformId: p.integration.providerIdentifier,
+            accountId: p.integration.id,
+          })),
+        );
+      })
+      .catch(() => {
+        if (cancelled) return;
+        toast.error("Failed to load post for editing.");
+        router.push("/recent-posts");
+      });
 
-    const media: MediaItem[] = (firstPost.image ?? []).map((img) => ({
-      id: img.id,
-      path: img.url || img.path,
-      alt: img.alt ?? "",
-      thumbnail: img.thumbnail ?? "",
-      thumbnailTimestamp: 0,
-      type: (img.type === "video"
-        ? "video"
-        : img.type === "document"
-          ? "document"
-          : "image") as MediaItem["type"],
-    }));
-
-    useDraftPostStore.getState().setCaption(firstPost.content);
-    useDraftPostStore.getState().setUploadedMedia(media);
-    useDraftPostStore
-      .getState()
-      .setEditSelectedAccounts(
-        groupData.posts.map((p) => ({
-          platformId: p.integration.providerIdentifier,
-          accountId: p.integration.id,
-        })),
-      );
-  }, [groupData, router]);
-
-  useEffect(() => {
-    if (!groupError) return;
-    toast.error("Failed to load post for editing.");
-    router.push("/recent-posts");
-  }, [groupError, router]);
+    return () => {
+      cancelled = true;
+    };
+  }, [editGroupId]);
 
   if (needsFetch) {
     return (

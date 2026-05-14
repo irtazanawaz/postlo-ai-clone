@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { uploadMedia, uploadDocument } from "@/services/media";
 import { ApiError } from "@/lib/api";
 import type { MediaItem } from "@/types/media";
+import MediaPickerDialog from "@/components/dashboard/MediaPickerDialog";
 
 interface FileEntry {
   file?: File;
@@ -79,6 +80,7 @@ export default function MediaUploader({
   );
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [galleryHovered, setGalleryHovered] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   const onMediaChangeRef = useRef(onMediaChange);
   const onUploadStateChangeRef = useRef(onUploadStateChange);
@@ -330,7 +332,7 @@ export default function MediaUploader({
         onMouseLeave={() => setGalleryHovered(false)}
       >
         <button
-          onClick={() => router.push("/media-gallery")}
+          onClick={() => setPickerOpen(true)}
           className="size-15 rounded-[10px] flex items-center justify-center cursor-pointer hover:bg-white/5"
           style={{ border: "1px dashed #FFFFFF0F", color: "#8A88A0" }}
         >
@@ -526,6 +528,33 @@ export default function MediaUploader({
       >
         <Plus size={18} />
       </button>
+
+      <MediaPickerDialog
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        maxSelect={MAX_MEDIA - files.length}
+        onSelect={(items) => {
+          const currentCount = filesRef.current.length;
+          const remaining = MAX_MEDIA - currentCount;
+          if (remaining <= 0) {
+            toast.error(`You can upload a maximum of ${MAX_MEDIA} media files.`);
+            return;
+          }
+          const accepted = items.slice(0, remaining);
+          if (accepted.length < items.length) {
+            toast.error(
+              `Only ${remaining} more file${remaining === 1 ? "" : "s"} can be added (max ${MAX_MEDIA}).`,
+            );
+          }
+          const newEntries: FileEntry[] = accepted.map((item) => ({
+            previewUrl: item.path,
+            status: "done" as const,
+            mediaItem: item,
+            progress: 100,
+          }));
+          setFiles((prev) => [...prev, ...newEntries]);
+        }}
+      />
     </div>
   );
 }
