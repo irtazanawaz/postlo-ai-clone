@@ -11,7 +11,7 @@ function SchedulePage() {
   const router = useRouter();
   const [viewDate, setViewDate] = useState(new Date());
   const [upcomingOpen, setUpcomingOpen] = useState(false);
-  const { calendarPosts, upcomingPosts, isLoading } = useSchedulePosts(
+  const { calendarPosts, upcomingPosts, isLoading, postById } = useSchedulePosts(
     viewDate.getFullYear(),
     viewDate.getMonth(),
   );
@@ -44,6 +44,7 @@ function SchedulePage() {
 
       <ScheduleCalendar
         posts={calendarPosts}
+        postById={postById}
         viewDate={viewDate}
         onViewDateChange={setViewDate}
         isLoading={isLoading}

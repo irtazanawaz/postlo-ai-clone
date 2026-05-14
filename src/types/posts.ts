@@ -7,6 +7,15 @@ export interface ApiPostIntegration {
   picture: string;
 }
 
+export interface ApiPostMedia {
+  id: string;
+  path: string;
+  alt: string;
+  thumbnail: string;
+  thumbnailTimestamp: number;
+  type: string;
+}
+
 export interface ApiPost {
   id: string;
   content: string;
@@ -15,6 +24,7 @@ export interface ApiPost {
   group: string;
   tags: string[];
   integration: ApiPostIntegration;
+  media: ApiPostMedia[];
 }
 
 export interface ScheduledPostsResponse {

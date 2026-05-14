@@ -162,5 +162,6 @@ export function useSchedulePosts(year: number, month: number) {
     calendarPosts: posts.map(apiPostToCalendar),
     upcomingPosts,
     isLoading: isReady ? isLoading : true,
+    postById: new Map(posts.map((p) => [p.id, p])),
   };
 }
