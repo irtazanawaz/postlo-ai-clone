@@ -2,7 +2,14 @@
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { MoreVertical, ExternalLink, Edit, Trash2, Search, X } from "lucide-react";
+import {
+  MoreVertical,
+  ExternalLink,
+  Edit,
+  Trash2,
+  Search,
+  X,
+} from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { useBackButton } from "@/lib/hooks/useBackButton";
 import { useApiQuery } from "@/lib/api/useApi";
@@ -52,7 +59,10 @@ const FILTERS: { label: string; value: FilterValue }[] = [
   { label: "Live", value: "active" },
 ];
 
-const STATE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
+const STATE_STYLES: Record<
+  string,
+  { label: string; color: string; bg: string }
+> = {
   PUBLISHED: { label: "Live", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
   QUEUE: { label: "Scheduled", color: "#3B8BFF", bg: "rgba(59,139,255,0.12)" },
   ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
@@ -88,9 +98,21 @@ function PostPreviewCell({ post }: { post: Post }) {
   const fallback = (
     <div
       className="size-12 rounded-lg flex items-center justify-center shrink-0"
-      style={{ background: "#252538", border: "1px solid rgba(255,255,255,0.06)" }}
+      style={{
+        background: "#252538",
+        border: "1px solid rgba(255,255,255,0.06)",
+      }}
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5870" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#5A5870"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <rect x="3" y="3" width="18" height="18" rx="2" />
         <circle cx="8.5" cy="8.5" r="1.5" />
         <polyline points="21 15 16 10 5 21" />
@@ -104,17 +126,34 @@ function PostPreviewCell({ post }: { post: Post }) {
         isDoc ? (
           <div
             className="size-12 rounded-lg flex flex-col items-center justify-center gap-0.5 shrink-0"
-            style={{ background: "#252538", border: "1px solid rgba(255,255,255,0.07)" }}
+            style={{
+              background: "#252538",
+              border: "1px solid rgba(255,255,255,0.07)",
+            }}
           >
             <span className="text-[18px] leading-none">
-              {/\.pdf(\?|$)/i.test(thumbnail) ? "📄" : /\.pptx?(\?|$)/i.test(thumbnail) ? "📊" : "📝"}
+              {/\.pdf(\?|$)/i.test(thumbnail)
+                ? "📄"
+                : /\.pptx?(\?|$)/i.test(thumbnail)
+                  ? "📊"
+                  : "📝"}
             </span>
-            <span className="text-[7px] font-bold uppercase" style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}>
-              {/\.pdf(\?|$)/i.test(thumbnail) ? "PDF" : /\.pptx?(\?|$)/i.test(thumbnail) ? "PPT" : "DOC"}
+            <span
+              className="text-[7px] font-bold uppercase"
+              style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}
+            >
+              {/\.pdf(\?|$)/i.test(thumbnail)
+                ? "PDF"
+                : /\.pptx?(\?|$)/i.test(thumbnail)
+                  ? "PPT"
+                  : "DOC"}
             </span>
           </div>
         ) : isVideo ? (
-          <div className="relative size-12 rounded-lg overflow-hidden shrink-0" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
+          <div
+            className="relative size-12 rounded-lg overflow-hidden shrink-0"
+            style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+          >
             <video
               src={thumbnail}
               muted
@@ -124,8 +163,13 @@ function PostPreviewCell({ post }: { post: Post }) {
               onError={() => setMediaError(true)}
             />
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="flex items-center justify-center rounded-full" style={{ width: 20, height: 20, background: "rgba(0,0,0,0.6)" }}>
-                <svg width="7" height="7" viewBox="0 0 24 24" fill="#fff"><polygon points="5,3 19,12 5,21" /></svg>
+              <div
+                className="flex items-center justify-center rounded-full"
+                style={{ width: 20, height: 20, background: "rgba(0,0,0,0.6)" }}
+              >
+                <svg width="7" height="7" viewBox="0 0 24 24" fill="#fff">
+                  <polygon points="5,3 19,12 5,21" />
+                </svg>
               </div>
             </div>
           </div>
@@ -138,7 +182,9 @@ function PostPreviewCell({ post }: { post: Post }) {
             onError={() => setMediaError(true)}
           />
         )
-      ) : fallback}
+      ) : (
+        fallback
+      )}
       <div className="flex-1 min-w-0 max-w-125">
         <p className="text-[13px] font-medium text-[#F0EEF8] leading-[1.4] line-clamp-2 wrap-break">
           {post.title || "Untitled post"}
@@ -183,7 +229,10 @@ function AccountWithPlatform({ post }: { post: Post }) {
         )}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-[13px] font-semibold whitespace-nowrap" style={{ color: "#F0EEF8" }}>
+        <p
+          className="text-[13px] font-semibold whitespace-nowrap"
+          style={{ color: "#F0EEF8" }}
+        >
           {post.integration.name}
         </p>
         <p className="text-[11px]" style={{ color: "#8A88A0" }}>
@@ -206,9 +255,12 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
     e.stopPropagation();
     if (btnRef.current) {
       const rect = btnRef.current.getBoundingClientRect();
-      setMenuPos({ top: rect.bottom + 4, right: window.innerWidth - rect.right });
+      setMenuPos({
+        top: rect.bottom + 4,
+        right: window.innerWidth - rect.right,
+      });
     }
-    setIsOpen(v => !v);
+    setIsOpen((v) => !v);
   };
 
   return (
@@ -240,26 +292,50 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
                 href={post.releaseURL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => { e.stopPropagation(); close(); }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  close();
+                }}
                 className="flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
-                style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8" }}
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 13,
+                  color: "#F0EEF8",
+                }}
               >
                 <ExternalLink size={14} />
                 View Live
               </a>
             )}
             <button
-              onClick={(e) => { e.stopPropagation(); onEdit(); close(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                onEdit();
+                close();
+              }}
               className="w-full flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
-              style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#F0EEF8" }}
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 13,
+                color: "#F0EEF8",
+              }}
             >
               <Edit size={14} />
               Edit
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); onDelete(); close(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                onDelete();
+                close();
+              }}
               className="w-full flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
-              style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#EF4444", borderTop: "1px solid rgba(255,255,255,0.06)" }}
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 13,
+                color: "#EF4444",
+                borderTop: "1px solid rgba(255,255,255,0.06)",
+              }}
             >
               <Trash2 size={14} />
               Delete
@@ -299,39 +375,56 @@ function RecentPostsPage() {
     debouncedSearch ? `&search=${encodeURIComponent(debouncedSearch)}` : "",
   ].join("");
 
-  const { data, isLoading, mutate } = useApiQuery<RecentPostsResponse>(apiUrl, undefined, {
-    refreshInterval: 30_000,
-    revalidateOnFocus: false,
-  });
+  const { data, isLoading, mutate } = useApiQuery<RecentPostsResponse>(
+    apiUrl,
+    undefined,
+    {
+      refreshInterval: 30_000,
+      revalidateOnFocus: false,
+    },
+  );
 
-  const handleDelete = useCallback(async (post: Post) => {
-    if (!post.group) return;
-    try {
-      setDeletingGroupId(post.group);
-      await deletePost(post.group);
-      await mutate();
-      globalMutate((key) => typeof key === "string" && key !== apiUrl && (key.startsWith("/overview") || key.startsWith("/posts")));
-      setPostToDelete(null);
-      toast.success("Post deleted successfully.");
-    } catch {
-      toast.error("Failed to delete post.");
-    } finally {
-      setDeletingGroupId(null);
-    }
-  }, [mutate, globalMutate, apiUrl]);
+  const handleDelete = useCallback(
+    async (post: Post) => {
+      if (!post.group) return;
+      try {
+        setDeletingGroupId(post.group);
+        await deletePost(post.group);
+        await mutate();
+        globalMutate(
+          (key) =>
+            typeof key === "string" &&
+            key !== apiUrl &&
+            (key.startsWith("/overview") || key.startsWith("/posts")),
+        );
+        setPostToDelete(null);
+        toast.success("Post deleted successfully.");
+      } catch {
+        toast.error("Failed to delete post.");
+      } finally {
+        setDeletingGroupId(null);
+      }
+    },
+    [mutate, globalMutate, apiUrl],
+  );
 
-  const handleEdit = useCallback((post: Post) => {
-    if (!post.group) return;
-    useDraftPostStore.getState().clearDraft();
-    useDraftPostStore.getState().setEditGroupId(post.group);
-    router.push("/create-post");
-  }, [router]);
+  const handleEdit = useCallback(
+    (post: Post) => {
+      if (!post.group) return;
+      useDraftPostStore.getState().clearDraft();
+      useDraftPostStore.getState().setEditGroupId(post.group);
+      router.push("/create-post");
+    },
+    [router],
+  );
 
-  const posts = useMemo(() =>
-    [...(data?.posts ?? [])].sort(
-      (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
-    ),
-    [data]
+  const posts = useMemo(
+    () =>
+      [...(data?.posts ?? [])].sort(
+        (a, b) =>
+          new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime(),
+      ),
+    [data],
   );
   const totalPages = data?.pages ?? 1;
 
@@ -352,66 +445,83 @@ function RecentPostsPage() {
     setPage(1);
   }, []);
 
-  const hasActiveFilters = statusFilter !== "all" || platform !== "all" || searchQuery !== "";
+  const hasActiveFilters =
+    statusFilter !== "all" || platform !== "all" || searchQuery !== "";
 
-  const columns = useMemo<Column<Post>[]>(() => [
-    {
-      key: "preview",
-      header: "Post Preview",
-      render: (post) => <PostPreviewCell post={post} />,
-    },
-    {
-      key: "account",
-      header: "Platform",
-      render: (post) => <AccountWithPlatform post={post} />,
-    },
-    {
-      key: "status",
-      header: "Status",
-      render: (post) => {
-        const state = STATE_STYLES[post.state.toUpperCase()] ?? {
-          label: post.state,
-          color: "#8A88A0",
-          bg: "rgba(138,136,160,0.12)",
-        };
-        return (
-          <span
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
-            style={{ color: state.color, background: state.bg, border: `1px solid ${state.color}33` }}
-          >
-            <span className="size-1.5 rounded-full" style={{ background: state.color }} />
-            {state.label}
-          </span>
-        );
+  const columns = useMemo<Column<Post>[]>(
+    () => [
+      {
+        key: "preview",
+        header: "Post Preview",
+        render: (post) => <PostPreviewCell post={post} />,
       },
-    },
-    {
-      key: "date",
-      header: "Date & Time",
-      render: (post) => (
-        <p className="text-[13px] whitespace-nowrap" style={{ color: "#F0EEF8" }}>
-          {formatDate(post.publishDate)}
-        </p>
-      ),
-    },
-    {
-      key: "actions",
-      header: "Actions",
-      render: (post) => (
-        <div className="flex items-center">
-          <ActionMenu
-            post={post}
-            isDeleting={deletingGroupId === post.group}
-            onEdit={() => handleEdit(post)}
-            onDelete={() => setPostToDelete(post)}
-          />
-        </div>
-      ),
-    },
-  ], [deletingGroupId, handleEdit]);
+      {
+        key: "account",
+        header: "Platform",
+        render: (post) => <AccountWithPlatform post={post} />,
+      },
+      {
+        key: "status",
+        header: "Status",
+        render: (post) => {
+          const state = STATE_STYLES[post.state.toUpperCase()] ?? {
+            label: post.state,
+            color: "#8A88A0",
+            bg: "rgba(138,136,160,0.12)",
+          };
+          return (
+            <span
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+              style={{
+                color: state.color,
+                background: state.bg,
+                border: `1px solid ${state.color}33`,
+              }}
+            >
+              <span
+                className="size-1.5 rounded-full"
+                style={{ background: state.color }}
+              />
+              {state.label}
+            </span>
+          );
+        },
+      },
+      {
+        key: "date",
+        header: "Date & Time",
+        render: (post) => (
+          <p
+            className="text-[13px] whitespace-nowrap"
+            style={{ color: "#F0EEF8" }}
+          >
+            {formatDate(post.publishDate)}
+          </p>
+        ),
+      },
+      {
+        key: "actions",
+        header: "Actions",
+        render: (post) => (
+          <div className="flex items-center">
+            <ActionMenu
+              post={post}
+              isDeleting={deletingGroupId === post.group}
+              onEdit={() => handleEdit(post)}
+              onDelete={() => setPostToDelete(post)}
+            />
+          </div>
+        ),
+      },
+    ],
+    [deletingGroupId, handleEdit],
+  );
 
   return (
-    <div className="p-5 lg:p-6 flex flex-col gap-5 min-h-full" style={{ background: "#0F0F17" }}>
+    <div
+      className="p-5 lg:p-6 flex flex-col gap-5 min-h-full"
+      style={{ background: "#0F0F17" }}
+    >
       <div className="w-full flex flex-col gap-5">
         <div>
           <h1
@@ -420,7 +530,10 @@ function RecentPostsPage() {
           >
             Recent Posts
           </h1>
-          <p className="text-sm" style={{ fontFamily: "var(--font-sans)", color: "#8A88A0" }}>
+          <p
+            className="text-sm"
+            style={{ fontFamily: "var(--font-sans)", color: "#8A88A0" }}
+          >
             Manage and review all your published posts
           </p>
         </div>
@@ -438,7 +551,10 @@ function RecentPostsPage() {
                   className="whitespace-nowrap px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all"
                   style={{
                     fontFamily: "var(--font-sans)",
-                    background: statusFilter === f.value ? "rgba(123,47,255,0.2)" : "rgba(255,255,255,0.04)",
+                    background:
+                      statusFilter === f.value
+                        ? "rgba(123,47,255,0.2)"
+                        : "rgba(255,255,255,0.04)",
                     color: statusFilter === f.value ? "#B78FFF" : "#8A88A0",
                     border: `1px solid ${statusFilter === f.value ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.07)"}`,
                   }}
@@ -495,7 +611,9 @@ function RecentPostsPage() {
                   fontFamily: "var(--font-sans)",
                   color: hasActiveFilters ? "#EF4444" : "#8A88A0",
                   border: `1px solid ${hasActiveFilters ? "rgba(239,68,68,0.25)" : "rgba(255,255,255,0.1)"}`,
-                  background: hasActiveFilters ? "rgba(239,68,68,0.08)" : "rgba(255,255,255,0.06)",
+                  background: hasActiveFilters
+                    ? "rgba(239,68,68,0.08)"
+                    : "rgba(255,255,255,0.06)",
                 }}
               >
                 Clear
@@ -522,7 +640,11 @@ function RecentPostsPage() {
 
           {!isLoading && posts.length > 0 && (
             <div className="mt-auto">
-              <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+              <Pagination
+                currentPage={page}
+                totalPages={totalPages}
+                onPageChange={setPage}
+              />
             </div>
           )}
         </div>
@@ -539,4 +661,8 @@ function RecentPostsPage() {
   );
 }
 
-export default withPageTitle("Recent Posts", RecentPostsPage, "View all your recent posts");
+export default withPageTitle(
+  "Recent Posts",
+  RecentPostsPage,
+  "View all your recent posts",
+);

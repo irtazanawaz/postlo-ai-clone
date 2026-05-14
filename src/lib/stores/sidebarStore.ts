@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 interface SidebarStore {
-  isOpen: boolean;      // mobile drawer open
+  isOpen: boolean; // mobile drawer open
   isCollapsed: boolean; // desktop collapsed to icon-only
   open: () => void;
   close: () => void;

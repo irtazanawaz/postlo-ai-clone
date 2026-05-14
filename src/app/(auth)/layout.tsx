@@ -1,6 +1,10 @@
 import AuthSlider from "@/components/auth/AuthSlider";
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
+export default function AuthLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div className="min-h-screen flex">
       <div className="lg:w-[50%] shrink-0">

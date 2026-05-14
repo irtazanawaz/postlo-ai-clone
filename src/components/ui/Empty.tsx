@@ -17,19 +17,39 @@ export default function Empty({
   py = "py-16",
 }: EmptyProps) {
   return (
-    <div className={`flex flex-col items-center justify-center gap-2.5 ${py} px-4 text-center`}>
+    <div
+      className={`flex flex-col items-center justify-center gap-2.5 ${py} px-4 text-center`}
+    >
       <div
         className="flex items-center justify-center rounded-2xl"
-        style={{ width: 56, height: 56, background: "#1c1c28", border: "1px solid #FFFFFF0F" }}
+        style={{
+          width: 56,
+          height: 56,
+          background: "#1c1c28",
+          border: "1px solid #FFFFFF0F",
+        }}
       >
         <Icon size={24} color="#8A88A0" />
       </div>
       <div className="flex flex-col gap-1">
-        <p style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, color: "#F0EEF8" }}>
+        <p
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 15,
+            fontWeight: 600,
+            color: "#F0EEF8",
+          }}
+        >
           {title}
         </p>
         {description && (
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0" }}>
+          <p
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 13,
+              color: "#8A88A0",
+            }}
+          >
             {description}
           </p>
         )}

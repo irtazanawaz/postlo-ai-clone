@@ -1,9 +1,17 @@
 "use client";
 
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
-import { DayPicker, useDayPicker, type MonthCaptionProps } from "react-day-picker";
+import {
+  DayPicker,
+  useDayPicker,
+  type MonthCaptionProps,
+} from "react-day-picker";
 import "react-day-picker/style.css";
-import { PortalPopover, stopPropagation, useAnchoredPopover } from "@/components/ui/AnchoredPopover";
+import {
+  PortalPopover,
+  stopPropagation,
+  useAnchoredPopover,
+} from "@/components/ui/AnchoredPopover";
 
 interface DateBadgePickerProps {
   value: string;
@@ -12,7 +20,11 @@ interface DateBadgePickerProps {
 
 function formatScheduledDate(value: string) {
   const date = new Date(`${value}T00:00:00`);
-  return date.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
+  return date.toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 function toDateInputValue(date: Date) {
@@ -68,8 +80,19 @@ function CalendarCaption({ calendarMonth }: MonthCaptionProps) {
   );
 }
 
-export default function DateBadgePicker({ value, onChange }: DateBadgePickerProps) {
-  const { open, setOpen, mounted, buttonRect, buttonRef, popoverRef, toggleOpen } = useAnchoredPopover();
+export default function DateBadgePicker({
+  value,
+  onChange,
+}: DateBadgePickerProps) {
+  const {
+    open,
+    setOpen,
+    mounted,
+    buttonRect,
+    buttonRef,
+    popoverRef,
+    toggleOpen,
+  } = useAnchoredPopover();
   const selectedDate = fromDateInputValue(value);
   const today = new Date();
   today.setHours(0, 0, 0, 0);

@@ -9,7 +9,12 @@ type TabSwitcherProps = {
   className?: string;
 };
 
-export default function TabSwitcher({ tabs, active, onChange, className }: TabSwitcherProps) {
+export default function TabSwitcher({
+  tabs,
+  active,
+  onChange,
+  className,
+}: TabSwitcherProps) {
   return (
     <div className={`inline-flex items-center gap-2 ${className ?? ""}`}>
       {tabs.map(({ key, label }) => {
@@ -20,21 +25,25 @@ export default function TabSwitcher({ tabs, active, onChange, className }: TabSw
             onClick={() => onChange(key)}
             className="flex flex-col items-center transition-all cursor-pointer text-sm font-medium"
             style={{
-              padding: "9px 20px 8px", borderRadius: 100,
+              padding: "9px 20px 8px",
+              borderRadius: 100,
               background: isActive ? "#7b2fff" : "transparent",
-              border: isActive ? "1px solid #7b2fff" : "1px solid rgba(255,255,255,0.07)",
+              border: isActive
+                ? "1px solid #7b2fff"
+                : "1px solid rgba(255,255,255,0.07)",
               color: isActive ? "#ffffff" : "#9a98aa",
             }}
-            onMouseEnter={e => {
+            onMouseEnter={(e) => {
               if (isActive) {
-                e.currentTarget.style.boxShadow = "0 0 16px rgba(123,47,255,0.5)";
+                e.currentTarget.style.boxShadow =
+                  "0 0 16px rgba(123,47,255,0.5)";
               } else {
                 e.currentTarget.style.background = "rgba(123,47,255,0.1)";
                 e.currentTarget.style.borderColor = "rgba(123,47,255,0.3)";
                 e.currentTarget.style.color = "#f0eef8";
               }
             }}
-            onMouseLeave={e => {
+            onMouseLeave={(e) => {
               if (isActive) {
                 e.currentTarget.style.boxShadow = "none";
               } else {
@@ -42,7 +51,8 @@ export default function TabSwitcher({ tabs, active, onChange, className }: TabSw
                 e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)";
                 e.currentTarget.style.color = "#9a98aa";
               }
-            }}>
+            }}
+          >
             {label}
           </button>
         );

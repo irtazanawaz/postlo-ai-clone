@@ -25,8 +25,11 @@ export default function ComingSoonPage({
                   fontFamily: "var(--font-hero)",
                   lineHeight: 1.2,
                   paddingBottom: "0.15em",
-                  background: "linear-gradient(99.02deg,#FF6B4A 0%,#FFB347 50%,#7B2FFF 100%)",
-                  WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
+                  background:
+                    "linear-gradient(99.02deg,#FF6B4A 0%,#FFB347 50%,#7B2FFF 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
                 }}
               >
                 {title}
@@ -40,7 +43,9 @@ export default function ComingSoonPage({
           <Reveal>
             <div className="max-w-3xl mx-auto rounded-2xl bg-white/3 border border-white/7 px-5 sm:px-7 py-6 sm:py-7 text-center">
               <p className="text-sm leading-6 text-muted2 max-w-2xl mx-auto">
-                This page is still in progress. You can keep exploring the live parts of Postlo.ai for now, and come back once this section is ready.
+                This page is still in progress. You can keep exploring the live
+                parts of Postlo.ai for now, and come back once this section is
+                ready.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
@@ -54,7 +59,10 @@ export default function ComingSoonPage({
                 <Link
                   href="/support"
                   className="px-5.5 py-2.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all hover:bg-white/8"
-                  style={{ border: "1px solid rgba(255,255,255,0.1)", color: "#f7f3ea" }}
+                  style={{
+                    border: "1px solid rgba(255,255,255,0.1)",
+                    color: "#f7f3ea",
+                  }}
                 >
                   Contact Support
                 </Link>

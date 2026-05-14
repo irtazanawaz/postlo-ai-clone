@@ -16,7 +16,10 @@ export function usePostPreview(selectedAccounts: Record<string, Set<string>>) {
     const map = new Map<string, string>();
     for (const p of platforms) {
       for (const a of p.accounts) {
-        const board = a.board ?? localStorage.getItem(`pinterest_board_${a.id}`) ?? undefined;
+        const board =
+          a.board ??
+          localStorage.getItem(`pinterest_board_${a.id}`) ??
+          undefined;
         if (board) map.set(a.id, board);
       }
     }
@@ -24,7 +27,7 @@ export function usePostPreview(selectedAccounts: Record<string, Set<string>>) {
   }, [platforms]);
 
   const selectedIds = useMemo(
-    () => Object.values(selectedAccounts).flatMap(s => [...s]),
+    () => Object.values(selectedAccounts).flatMap((s) => [...s]),
     [selectedAccounts],
   );
 

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { Plug } from "lucide-react";
 import MediaUploader from "@/components/dashboard/MediaUploader";
-import PublishToAccounts, { type PlatformEntry } from "@/components/dashboard/PublishToAccounts";
+import PublishToAccounts, {
+  type PlatformEntry,
+} from "@/components/dashboard/PublishToAccounts";
 import Empty from "@/components/ui/Empty";
 import { usePublishPlatforms } from "@/lib/hooks/usePublishPlatforms";
 import type { MediaItem } from "@/types/media";
@@ -14,8 +16,16 @@ export interface PostComposerProps {
   selectedAccounts: Record<string, Set<string>>;
   accountScheduleSettings: AccountScheduleSettings;
   onToggleAccount: (platformId: string, accountId: string) => void;
-  onAccountScheduleModeChange: (platformId: string, accountId: string, mode: ScheduleMode) => void;
-  onAccountScheduledAtChange: (platformId: string, accountId: string, value: string) => void;
+  onAccountScheduleModeChange: (
+    platformId: string,
+    accountId: string,
+    mode: ScheduleMode,
+  ) => void;
+  onAccountScheduledAtChange: (
+    platformId: string,
+    accountId: string,
+    value: string,
+  ) => void;
   onPublish: () => void;
   onMediaChange?: (media: MediaItem[]) => void;
   onUploadStateChange?: (isUploading: boolean) => void;
@@ -45,19 +55,23 @@ export default function PostComposer({
 
   const selectedAccountCount = Object.values(selectedAccounts).reduce(
     (sum, set) => sum + set.size,
-    0
+    0,
   );
 
   const isLinkedInOnly =
     selectedAccountCount > 0 &&
     Object.entries(selectedAccounts).every(
       ([platformId, accountIds]) =>
-        accountIds.size === 0 || platformId.toLowerCase().includes("linkedin")
+        accountIds.size === 0 || platformId.toLowerCase().includes("linkedin"),
     );
 
   return (
     <>
-      <div className={isEditMode ? "opacity-90 pointer-events-none select-none" : ""}>
+      <div
+        className={
+          isEditMode ? "opacity-90 pointer-events-none select-none" : ""
+        }
+      >
         <p
           className="mb-2"
           style={{
@@ -82,7 +96,11 @@ export default function PostComposer({
         </div>
       </div>
 
-      <div className={isEditMode ? "opacity-90 pointer-events-none select-none" : ""}>
+      <div
+        className={
+          isEditMode ? "opacity-90 pointer-events-none select-none" : ""
+        }
+      >
         <p
           className="mb-3"
           style={{
@@ -148,7 +166,9 @@ export default function PostComposer({
         }}
       >
         {isPublishing
-          ? (isEditMode ? "Updating..." : "Publishing...")
+          ? isEditMode
+            ? "Updating..."
+            : "Publishing..."
           : isEditMode
             ? "Update Post"
             : `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}

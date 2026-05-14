@@ -1,5 +1,8 @@
 import { useApiQuery } from "@/lib/api/useApi";
-import type { AccountStat, PlatformsSummaryResponse } from "@/types/integration";
+import type {
+  AccountStat,
+  PlatformsSummaryResponse,
+} from "@/types/integration";
 
 function formatValue(value: number): string | number {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
@@ -9,7 +12,7 @@ function formatValue(value: number): string | number {
 
 export function usePlatformAnalytics(enabled: boolean) {
   const { data, isLoading } = useApiQuery<PlatformsSummaryResponse>(
-    enabled ? "/analytics/platforms/summary" : null
+    enabled ? "/analytics/platforms/summary" : null,
   );
 
   function getStatsForPlatform(platformKey: string): AccountStat[] {
@@ -17,9 +20,9 @@ export function usePlatformAnalytics(enabled: boolean) {
     const summary = data[platformKey];
     if (!summary) return [];
     return [
-      { label: "Followers",   value: formatValue(summary.followers) },
+      { label: "Followers", value: formatValue(summary.followers) },
       { label: "Posts/Month", value: summary.postsPerMonth },
-      { label: "Engagement",  value: `${summary.engagementRate.toFixed(2)}%` },
+      { label: "Engagement", value: `${summary.engagementRate.toFixed(2)}%` },
     ];
   }
 

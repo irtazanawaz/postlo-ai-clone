@@ -64,7 +64,11 @@ export function toAccountScheduleDraft(
 ): AccountScheduleDraft {
   return {
     mode: setting?.mode ?? "now",
-    date: setting?.scheduledAt ? toScheduledDateValue(setting.scheduledAt) : fallbackDate,
-    time: setting?.scheduledAt ? toScheduledTimeValue(setting.scheduledAt) : DEFAULT_SCHEDULE_TIME,
+    date: setting?.scheduledAt
+      ? toScheduledDateValue(setting.scheduledAt)
+      : fallbackDate,
+    time: setting?.scheduledAt
+      ? toScheduledTimeValue(setting.scheduledAt)
+      : DEFAULT_SCHEDULE_TIME,
   };
 }

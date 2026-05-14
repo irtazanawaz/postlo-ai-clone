@@ -24,7 +24,9 @@ export function clearBackendJwt() {
   _backendJwt = null;
 }
 
-export function createApiClient(getAccessToken?: GetAccessToken): AxiosInstance {
+export function createApiClient(
+  getAccessToken?: GetAccessToken,
+): AxiosInstance {
   const client = axios.create({
     baseURL: API_BASE_URL,
     headers: { "Content-Type": "application/json" },
@@ -34,14 +36,17 @@ export function createApiClient(getAccessToken?: GetAccessToken): AxiosInstance 
   client.interceptors.request.use(async (config) => {
     const token = _backendJwt ?? (await (getAccessToken ?? _getToken)?.());
     if (token) {
-      config.headers = AxiosHeaders.from(config.headers).set("Authorization", `Bearer ${token}`);
+      config.headers = AxiosHeaders.from(config.headers).set(
+        "Authorization",
+        `Bearer ${token}`,
+      );
     }
     return config;
   });
 
   client.interceptors.response.use(
     (response) => response,
-    (error) => Promise.reject(error)
+    (error) => Promise.reject(error),
   );
 
   return client;

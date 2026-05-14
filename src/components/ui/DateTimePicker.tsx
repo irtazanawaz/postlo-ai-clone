@@ -2,42 +2,59 @@
 
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { DayPicker, useDayPicker, type MonthCaptionProps } from "react-day-picker";
+import {
+  DayPicker,
+  useDayPicker,
+  type MonthCaptionProps,
+} from "react-day-picker";
 import "react-day-picker/style.css";
 
 function CustomCaption({ calendarMonth }: MonthCaptionProps) {
   const { nextMonth, previousMonth, goToMonth } = useDayPicker();
-  const label = calendarMonth.date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const label = calendarMonth.date.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+  });
 
   return (
-    <div className="flex items-center justify-between mb-4 px-1" style={{ paddingTop: '6px' }}>
+    <div
+      className="flex items-center justify-between mb-4 px-1"
+      style={{ paddingTop: "6px" }}
+    >
       <button
         onClick={() => previousMonth && goToMonth(previousMonth)}
         disabled={!previousMonth}
         className="flex items-center justify-center size-8 transition-colors cursor-pointer hover:bg-white/5 disabled:opacity-30 disabled:cursor-not-allowed"
-        style={{ color: "#8A88A0" }}>
+        style={{ color: "#8A88A0" }}
+      >
         <ChevronLeft size={20} />
       </button>
-      <span style={{ fontFamily: "var(--font-sans)", fontWeight: 700, fontSize: 14, color: "#f0eef8" }}>
+      <span
+        style={{
+          fontFamily: "var(--font-sans)",
+          fontWeight: 700,
+          fontSize: 14,
+          color: "#f0eef8",
+        }}
+      >
         {label}
       </span>
       <button
         onClick={() => nextMonth && goToMonth(nextMonth)}
         disabled={!nextMonth}
         className="flex items-center justify-center size-8 rounded-full transition-colors cursor-pointer hover:bg-white/5 disabled:opacity-30 disabled:cursor-not-allowed"
-        style={{ color: "#8A88A0" }}>
+        style={{ color: "#8A88A0" }}
+      >
         <ChevronRight size={20} />
       </button>
     </div>
   );
 }
 
-
 export interface DateTimePickerProps {
   /** Called whenever date or time changes */
   onChange?: (isoString: string) => void;
 }
-
 
 export default function DateTimePicker({ onChange }: DateTimePickerProps) {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
@@ -65,8 +82,13 @@ export default function DateTimePicker({ onChange }: DateTimePickerProps) {
   };
 
   return (
-    <div className="rounded-xl" style={{ background: "#252538", border: "1px solid rgba(255,255,255,0.07)" }}>
-
+    <div
+      className="rounded-xl"
+      style={{
+        background: "#252538",
+        border: "1px solid rgba(255,255,255,0.07)",
+      }}
+    >
       <DayPicker
         mode="single"
         selected={selectedDate}
@@ -81,7 +103,8 @@ export default function DateTimePicker({ onChange }: DateTimePickerProps) {
           weekday: "flex-1 text-center text-[11px] font-semibold py-1",
           week: "flex",
           day: "flex-1 flex items-center justify-center px-1 py-0.5",
-          day_button: "size-[1.875rem] min-w-[1.875rem] min-h-[1.875rem] flex items-center justify-center rounded-full text-[13px] font-medium cursor-pointer transition-all duration-150 hover:bg-white/8",
+          day_button:
+            "size-[1.875rem] min-w-[1.875rem] min-h-[1.875rem] flex items-center justify-center rounded-full text-[13px] font-medium cursor-pointer transition-all duration-150 hover:bg-white/8",
           selected: "rdp-selected",
           today: "rdp-today",
           disabled: "rdp-disabled",
@@ -104,14 +127,37 @@ export default function DateTimePicker({ onChange }: DateTimePickerProps) {
       <TimePicker value={selectedTime} onChange={handleTimeChange} />
 
       {selectedDate && (
-        <div className="px-4" style={{ paddingBottom: '8px' }}>
-          <div className="rounded-[10px] px-3 py-2.5 flex items-center gap-2"
-            style={{ background: "linear-gradient(92.46deg,rgba(0,212,200,0.08) 0%,rgba(123,47,255,0.1) 100%)", border: "1px solid rgba(123,47,255,0.2)" }}>
+        <div className="px-4" style={{ paddingBottom: "8px" }}>
+          <div
+            className="rounded-[10px] px-3 py-2.5 flex items-center gap-2"
+            style={{
+              background:
+                "linear-gradient(92.46deg,rgba(0,212,200,0.08) 0%,rgba(123,47,255,0.1) 100%)",
+              border: "1px solid rgba(123,47,255,0.2)",
+            }}
+          >
             <span style={{ fontSize: 13 }}>📅</span>
-            <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 500, color: "#B78FFF" }}>
-              {selectedDate.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
+            <span
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 12,
+                fontWeight: 500,
+                color: "#B78FFF",
+              }}
+            >
+              {selectedDate.toLocaleDateString("en-US", {
+                weekday: "short",
+                month: "short",
+                day: "numeric",
+              })}
               <span style={{ color: "#4A4860" }}> · </span>
-              <span style={{ color: "#00D4C8" }}>{(() => { const h24 = Number(selectedTime.split(":")[0]); const h12 = h24 % 12 === 0 ? 12 : h24 % 12; return `${String(h12).padStart(2, "0")}:${selectedTime.split(":")[1]} ${h24 >= 12 ? "PM" : "AM"}`; })()}</span>
+              <span style={{ color: "#00D4C8" }}>
+                {(() => {
+                  const h24 = Number(selectedTime.split(":")[0]);
+                  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+                  return `${String(h12).padStart(2, "0")}:${selectedTime.split(":")[1]} ${h24 >= 12 ? "PM" : "AM"}`;
+                })()}
+              </span>
             </span>
           </div>
         </div>
@@ -150,8 +196,17 @@ function TimePicker({ value, onChange }: TimePickerProps) {
   }, [value]);
 
   const updateTime = (newH12: number, newM: number, newPeriod: string) => {
-    const newH24 = newPeriod === "AM" ? (newH12 === 12 ? 0 : newH12) : (newH12 === 12 ? 12 : newH12 + 12);
-    onChange(`${String(newH24).padStart(2, "0")}:${String(newM).padStart(2, "0")}`);
+    const newH24 =
+      newPeriod === "AM"
+        ? newH12 === 12
+          ? 0
+          : newH12
+        : newH12 === 12
+          ? 12
+          : newH12 + 12;
+    onChange(
+      `${String(newH24).padStart(2, "0")}:${String(newM).padStart(2, "0")}`,
+    );
   };
 
   const handleHourChange = (val: string) => {
@@ -170,7 +225,7 @@ function TimePicker({ value, onChange }: TimePickerProps) {
 
   const handleHourBlur = () => {
     setHourError("");
-    
+
     if (hourInput === "") {
       setHourInput("12");
       updateTime(12, m, period);
@@ -204,7 +259,7 @@ function TimePicker({ value, onChange }: TimePickerProps) {
 
   const handleMinuteBlur = () => {
     setMinuteError("");
-    
+
     if (minuteInput === "") {
       setMinuteInput("00");
       updateTime(h12, 0, period);
@@ -221,83 +276,135 @@ function TimePicker({ value, onChange }: TimePickerProps) {
     updateTime(h12, minute, period);
   };
 
-  const spin = "flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8";
+  const spin =
+    "flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8";
 
   return (
     <div className="px-4 py-3 flex flex-col gap-2">
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-1 rounded-lg px-3 py-2 flex-1"
-          style={{ background: "#252538", border: `1px solid ${hourError || minuteError ? "#EF4444" : "rgba(255,255,255,0.08)"}` }}>
-
-        <button className={spin} style={{ color: "#6B6880" }}
-          onClick={() => updateTime(h12 === 1 ? 12 : h12 - 1, m, period)}>
-          <ChevronLeft size={18} />
-        </button>
-        <input
-          type="text"
-          inputMode="numeric"
-          value={hourInput}
-          onChange={(e) => handleHourChange(e.target.value)}
-          onFocus={(e) => e.target.select()}
-          onBlur={handleHourBlur}
-          className="flex-1 text-center bg-transparent outline-none"
-          style={{ fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 700, color: "#f0eef8", letterSpacing: 1 }}
-          maxLength={2}
-          placeholder="12"
-        />
-        <button className={spin} style={{ color: "#6B6880" }}
-          onClick={() => updateTime(h12 === 12 ? 1 : h12 + 1, m, period)}>
-          <ChevronRight size={18} />
-        </button>
-
-        <span style={{ fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 800, color: "#4A4860", margin: "0 2px" }}>:</span>
-
-        <button className={spin} style={{ color: "#6B6880" }}
-          onClick={() => updateTime(h12, m === 0 ? 59 : m - 1, period)}>
-          <ChevronLeft size={18} />
-        </button>
-        <input
-          type="text"
-          inputMode="numeric"
-          value={minuteInput}
-          onChange={(e) => handleMinuteChange(e.target.value)}
-          onFocus={(e) => e.target.select()}
-          onBlur={handleMinuteBlur}
-          className="flex-1 text-center bg-transparent outline-none"
-          style={{ fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 700, color: "#f0eef8", letterSpacing: 1 }}
-          maxLength={2}
-          placeholder="00"
-        />
-        <button className={spin} style={{ color: "#6B6880" }}
-          onClick={() => updateTime(h12, m === 59 ? 0 : m + 1, period)}>
-          <ChevronRight size={18} />
-        </button>
-      </div>
-
-      <div className="flex rounded-lg overflow-hidden shrink-0"
-        style={{ border: "1px solid rgba(255,255,255,0.08)", background: "#252538" }}>
-        {(["AM", "PM"] as const).map(p => (
-          <button key={p} onClick={() => updateTime(h12, m, p)}
-            className="px-4 py-3 text-[12px] font-bold cursor-pointer transition-all"
+        <div
+          className="flex items-center gap-1 rounded-lg px-3 py-2 flex-1"
+          style={{
+            background: "#252538",
+            border: `1px solid ${hourError || minuteError ? "#EF4444" : "rgba(255,255,255,0.08)"}`,
+          }}
+        >
+          <button
+            className={spin}
+            style={{ color: "#6B6880" }}
+            onClick={() => updateTime(h12 === 1 ? 12 : h12 - 1, m, period)}
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={hourInput}
+            onChange={(e) => handleHourChange(e.target.value)}
+            onFocus={(e) => e.target.select()}
+            onBlur={handleHourBlur}
+            className="flex-1 text-center bg-transparent outline-none"
             style={{
               fontFamily: "var(--font-sans)",
-              background: period === p ? "rgba(123,47,255,0.3)" : "transparent",
-              borderRight: p === "AM" ? "1px solid rgba(255,255,255,0.08)" : "none",
-              color: "#B78FFF",
-            }}>
-            {p}
+              fontSize: 14,
+              fontWeight: 700,
+              color: "#f0eef8",
+              letterSpacing: 1,
+            }}
+            maxLength={2}
+            placeholder="12"
+          />
+          <button
+            className={spin}
+            style={{ color: "#6B6880" }}
+            onClick={() => updateTime(h12 === 12 ? 1 : h12 + 1, m, period)}
+          >
+            <ChevronRight size={18} />
           </button>
-        ))}
+
+          <span
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 18,
+              fontWeight: 800,
+              color: "#4A4860",
+              margin: "0 2px",
+            }}
+          >
+            :
+          </span>
+
+          <button
+            className={spin}
+            style={{ color: "#6B6880" }}
+            onClick={() => updateTime(h12, m === 0 ? 59 : m - 1, period)}
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={minuteInput}
+            onChange={(e) => handleMinuteChange(e.target.value)}
+            onFocus={(e) => e.target.select()}
+            onBlur={handleMinuteBlur}
+            className="flex-1 text-center bg-transparent outline-none"
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 14,
+              fontWeight: 700,
+              color: "#f0eef8",
+              letterSpacing: 1,
+            }}
+            maxLength={2}
+            placeholder="00"
+          />
+          <button
+            className={spin}
+            style={{ color: "#6B6880" }}
+            onClick={() => updateTime(h12, m === 59 ? 0 : m + 1, period)}
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+
+        <div
+          className="flex rounded-lg overflow-hidden shrink-0"
+          style={{
+            border: "1px solid rgba(255,255,255,0.08)",
+            background: "#252538",
+          }}
+        >
+          {(["AM", "PM"] as const).map((p) => (
+            <button
+              key={p}
+              onClick={() => updateTime(h12, m, p)}
+              className="px-4 py-3 text-[12px] font-bold cursor-pointer transition-all"
+              style={{
+                fontFamily: "var(--font-sans)",
+                background:
+                  period === p ? "rgba(123,47,255,0.3)" : "transparent",
+                borderRight:
+                  p === "AM" ? "1px solid rgba(255,255,255,0.08)" : "none",
+                color: "#B78FFF",
+              }}
+            >
+              {p}
+            </button>
+          ))}
+        </div>
       </div>
+
+      {(hourError || minuteError) && (
+        <div className="px-4 pb-2">
+          <p
+            className="text-[11px]"
+            style={{ color: "#EF4444", fontFamily: "var(--font-sans)" }}
+          >
+            {hourError || minuteError}
+          </p>
+        </div>
+      )}
     </div>
-    
-    {(hourError || minuteError) && (
-      <div className="px-4 pb-2">
-        <p className="text-[11px]" style={{ color: "#EF4444", fontFamily: "var(--font-sans)" }}>
-          {hourError || minuteError}
-        </p>
-      </div>
-    )}
-  </div>
   );
 }

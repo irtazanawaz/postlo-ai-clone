@@ -7,7 +7,12 @@ interface RadioOptionProps {
   onChange: (value: string) => void;
 }
 
-export default function RadioOption({ label, value, checked, onChange }: RadioOptionProps) {
+export default function RadioOption({
+  label,
+  value,
+  checked,
+  onChange,
+}: RadioOptionProps) {
   return (
     <label
       className="flex items-center gap-2 cursor-pointer select-none"
@@ -22,7 +27,10 @@ export default function RadioOption({ label, value, checked, onChange }: RadioOp
       >
         {checked && <div className="size-1.5 rounded-full bg-white" />}
       </div>
-      <span className="text-[13px] md:text-[15px]" style={{ fontFamily: "var(--font-sans)", color: "#CFD3EC" }}>
+      <span
+        className="text-[13px] md:text-[15px]"
+        style={{ fontFamily: "var(--font-sans)", color: "#CFD3EC" }}
+      >
         {label}
       </span>
     </label>

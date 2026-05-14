@@ -1,4 +1,12 @@
-import { Hero, Stats, Features, Testimonials, AIStudio, HowItWorks, CTA } from "@/components/marketing";
+import {
+  Hero,
+  Stats,
+  Features,
+  Testimonials,
+  AIStudio,
+  HowItWorks,
+  CTA,
+} from "@/components/marketing";
 
 const Home = () => {
   return (

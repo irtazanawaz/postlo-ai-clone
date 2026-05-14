@@ -8,43 +8,203 @@ export default function HowItWorksHero() {
   const ctaHref = isSignedIn ? "/overview" : "/sign-in";
   return (
     <>
-      <section className="px-6 sm:px-16 pt-32 sm:pt-40 pb-16 sm:pb-24" style={{ textAlign: "center", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", width: 650, height: 650, left: -120, top: -150, background: "#7b2fff", opacity: 0.12, filter: "blur(60px)", borderRadius: 325, zIndex: 1, pointerEvents: "none" }} />
-        <div style={{ position: "absolute", width: 500, height: 500, right: -80, bottom: -100, background: "#ff6b4a", opacity: 0.11, filter: "blur(60px)", borderRadius: 250, zIndex: 2, pointerEvents: "none" }} />
-        <div style={{ position: "absolute", left: "55%", right: "26.77%", top: "40%", bottom: "30.83%", background: "#2fffdc", opacity: 0.05, filter: "blur(60px)", borderRadius: 175, zIndex: 3, pointerEvents: "none" }} />
+      <section
+        className="px-6 sm:px-16 pt-32 sm:pt-40 pb-16 sm:pb-24"
+        style={{
+          textAlign: "center",
+          position: "relative",
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            width: 650,
+            height: 650,
+            left: -120,
+            top: -150,
+            background: "#7b2fff",
+            opacity: 0.12,
+            filter: "blur(60px)",
+            borderRadius: 325,
+            zIndex: 1,
+            pointerEvents: "none",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            width: 500,
+            height: 500,
+            right: -80,
+            bottom: -100,
+            background: "#ff6b4a",
+            opacity: 0.11,
+            filter: "blur(60px)",
+            borderRadius: 250,
+            zIndex: 2,
+            pointerEvents: "none",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: "55%",
+            right: "26.77%",
+            top: "40%",
+            bottom: "30.83%",
+            background: "#2fffdc",
+            opacity: 0.05,
+            filter: "blur(60px)",
+            borderRadius: 175,
+            zIndex: 3,
+            pointerEvents: "none",
+          }}
+        />
 
         <div style={{ position: "relative", zIndex: 1 }}>
           <Reveal delay={0}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(123,47,255,0.12)", border: "1px solid rgba(123,47,255,0.25)", padding: "6px 16px", borderRadius: 100, fontSize: 12, fontWeight: 500, color: "#B78FFF", letterSpacing: "0.5px", marginBottom: 22 }}>
-              <span className="animate-pulse" style={{ width: 6, height: 6, background: "#7B2FFF", borderRadius: "50%", display: "inline-block" }} />
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                background: "rgba(123,47,255,0.12)",
+                border: "1px solid rgba(123,47,255,0.25)",
+                padding: "6px 16px",
+                borderRadius: 100,
+                fontSize: 12,
+                fontWeight: 500,
+                color: "#B78FFF",
+                letterSpacing: "0.5px",
+                marginBottom: 22,
+              }}
+            >
+              <span
+                className="animate-pulse"
+                style={{
+                  width: 6,
+                  height: 6,
+                  background: "#7B2FFF",
+                  borderRadius: "50%",
+                  display: "inline-block",
+                }}
+              />
               Social Media Publishing + AI Studio — Now Available
             </div>
           </Reveal>
 
           <Reveal delay={100}>
-            <h1 className="text-[38px] sm:text-[50px] lg:text-[74px] max-w-275 mx-auto" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, lineHeight: 0.92, letterSpacing: 0, textTransform: "uppercase", color: "#f0eef8", marginBottom: 24 }}>
-              How <span style={{ background: "linear-gradient(107.25deg, #FF6B4A 0%, #FFB347 40%, #7B2FFF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Postlo</span> Works
+            <h1
+              className="text-[38px] sm:text-[50px] lg:text-[74px] max-w-275 mx-auto"
+              style={{
+                fontFamily: "var(--font-hero)",
+                fontWeight: 500,
+                lineHeight: 0.92,
+                letterSpacing: 0,
+                textTransform: "uppercase",
+                color: "#f0eef8",
+                marginBottom: 24,
+              }}
+            >
+              How{" "}
+              <span
+                style={{
+                  background:
+                    "linear-gradient(107.25deg, #FF6B4A 0%, #FFB347 40%, #7B2FFF 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                Postlo
+              </span>{" "}
+              Works
             </h1>
           </Reveal>
 
           <Reveal delay={200}>
-            <p style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: 16, lineHeight: "27px", color: "#9a98aa", maxWidth: 540, margin: "0 auto 48px" }}>
-              From connecting your first account to creating content with AI and publishing across every major platform, here is how Postlo helps creators manage the full content workflow in one place.
+            <p
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontWeight: 300,
+                fontSize: 16,
+                lineHeight: "27px",
+                color: "#9a98aa",
+                maxWidth: 540,
+                margin: "0 auto 48px",
+              }}
+            >
+              From connecting your first account to creating content with AI and
+              publishing across every major platform, here is how Postlo helps
+              creators manage the full content workflow in one place.
             </p>
           </Reveal>
 
           <Reveal delay={300}>
-            <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
-              <a href={ctaHref}
-                style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)", color: "white", padding: "16px 36px", borderRadius: 100, fontSize: 15, fontWeight: 600, textDecoration: "none", display: "inline-block", fontFamily: "var(--font-sans)", transition: "all 0.3s" }}
-                onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.transform = "translateY(-2px)"; (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 20px 60px rgba(123,47,255,0.4)"; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.transform = ""; (e.currentTarget as HTMLAnchorElement).style.boxShadow = ""; }}>
+            <div
+              style={{
+                display: "flex",
+                gap: 14,
+                justifyContent: "center",
+                flexWrap: "wrap",
+              }}
+            >
+              <a
+                href={ctaHref}
+                style={{
+                  background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)",
+                  color: "white",
+                  padding: "16px 36px",
+                  borderRadius: 100,
+                  fontSize: 15,
+                  fontWeight: 600,
+                  textDecoration: "none",
+                  display: "inline-block",
+                  fontFamily: "var(--font-sans)",
+                  transition: "all 0.3s",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.transform =
+                    "translateY(-2px)";
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow =
+                    "0 20px 60px rgba(123,47,255,0.4)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.transform = "";
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow = "";
+                }}
+              >
                 Start Free Today →
               </a>
-              <a href="#steps"
-                style={{ background: "transparent", color: "#F0EEF8", padding: "16px 36px", borderRadius: 100, fontSize: 15, fontWeight: 500, textDecoration: "none", border: "1px solid rgba(255,255,255,0.07)", display: "inline-block", fontFamily: "var(--font-sans)", transition: "all 0.3s" }}
-                onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.2)"; (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.05)"; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.07)"; (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}>
+              <a
+                href="#steps"
+                style={{
+                  background: "transparent",
+                  color: "#F0EEF8",
+                  padding: "16px 36px",
+                  borderRadius: 100,
+                  fontSize: 15,
+                  fontWeight: 500,
+                  textDecoration: "none",
+                  border: "1px solid rgba(255,255,255,0.07)",
+                  display: "inline-block",
+                  fontFamily: "var(--font-sans)",
+                  transition: "all 0.3s",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.borderColor =
+                    "rgba(255,255,255,0.2)";
+                  (e.currentTarget as HTMLAnchorElement).style.background =
+                    "rgba(255,255,255,0.05)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.borderColor =
+                    "rgba(255,255,255,0.07)";
+                  (e.currentTarget as HTMLAnchorElement).style.background =
+                    "transparent";
+                }}
+              >
                 See How It Works
               </a>
             </div>

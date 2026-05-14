@@ -16,7 +16,8 @@ function clsx(...args: ClassValue[]): string {
     .flat(Infinity as 1)
     .filter(Boolean)
     .map((arg) => {
-      if (typeof arg === "string" || typeof arg === "number") return String(arg);
+      if (typeof arg === "string" || typeof arg === "number")
+        return String(arg);
       if (typeof arg === "object" && arg !== null) {
         return Object.entries(arg as Record<string, unknown>)
           .filter(([, v]) => Boolean(v))

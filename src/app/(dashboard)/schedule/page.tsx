@@ -13,7 +13,7 @@ function SchedulePage() {
   const [upcomingOpen, setUpcomingOpen] = useState(false);
   const { calendarPosts, upcomingPosts, isLoading } = useSchedulePosts(
     viewDate.getFullYear(),
-    viewDate.getMonth()
+    viewDate.getMonth(),
   );
 
   return (
@@ -22,18 +22,18 @@ function SchedulePage() {
         <button
           onClick={() => setUpcomingOpen(true)}
           className="flex items-center gap-2 px-4 py-2 rounded-[9px] cursor-pointer transition-opacity hover:opacity-90"
-          style={{ 
-            background: "linear-gradient(106.06deg, #7B2FFF 0%, #5B0FDF 100%)", 
-            fontFamily: "var(--font-sans)", 
-            fontSize: 13, 
-            fontWeight: 600, 
-            color: "#FFFFFF" 
+          style={{
+            background: "linear-gradient(106.06deg, #7B2FFF 0%, #5B0FDF 100%)",
+            fontFamily: "var(--font-sans)",
+            fontSize: 13,
+            fontWeight: 600,
+            color: "#FFFFFF",
           }}
         >
           Upcoming Post
           {upcomingPosts.length > 0 && (
-            <span 
-              className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold" 
+            <span
+              className="px-1.5 py-0.5 rounded-full text-[10px] font-semibold"
               style={{ background: "rgba(255,255,255,0.2)", color: "#FFFFFF" }}
             >
               {upcomingPosts.length}
@@ -53,10 +53,17 @@ function SchedulePage() {
         open={upcomingOpen}
         onClose={() => setUpcomingOpen(false)}
         posts={upcomingPosts}
-        onAdd={() => { setUpcomingOpen(false); router.push("/create-post"); }}
+        onAdd={() => {
+          setUpcomingOpen(false);
+          router.push("/create-post");
+        }}
       />
     </div>
   );
 }
 
-export default withPageTitle("Schedule Calendar", SchedulePage, "Plan & schedule your content");
+export default withPageTitle(
+  "Schedule Calendar",
+  SchedulePage,
+  "Plan & schedule your content",
+);

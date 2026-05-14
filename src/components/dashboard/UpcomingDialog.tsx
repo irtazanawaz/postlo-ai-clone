@@ -11,7 +11,12 @@ interface UpcomingDialogProps {
   onAdd?: () => void;
 }
 
-export default function UpcomingDialog({ open, onClose, posts, onAdd }: UpcomingDialogProps) {
+export default function UpcomingDialog({
+  open,
+  onClose,
+  posts,
+  onAdd,
+}: UpcomingDialogProps) {
   return (
     <Dialog open={open} onClose={onClose} title="Upcoming Post" maxWidth={440}>
       <UpcomingSidebar posts={posts} onAdd={onAdd} />

@@ -19,14 +19,14 @@ export function useSocialConnect(
   onPageSelection?: (integrationId: string, provider: string) => void,
   onPinterestConnected?: (integrationId: string) => void,
 ) {
-  const setStatus                = useSocialStore((s) => s.setStatus);
-  const reset                    = useSocialStore((s) => s.reset);
-  const onConnectedRef           = useRef(onConnected);
-  const onPageSelectionRef       = useRef(onPageSelection);
-  const onPinterestConnectedRef  = useRef(onPinterestConnected);
-  onConnectedRef.current           = onConnected;
-  onPageSelectionRef.current       = onPageSelection;
-  onPinterestConnectedRef.current  = onPinterestConnected;
+  const setStatus = useSocialStore((s) => s.setStatus);
+  const reset = useSocialStore((s) => s.reset);
+  const onConnectedRef = useRef(onConnected);
+  const onPageSelectionRef = useRef(onPageSelection);
+  const onPinterestConnectedRef = useRef(onPinterestConnected);
+  onConnectedRef.current = onConnected;
+  onPageSelectionRef.current = onPageSelection;
+  onPinterestConnectedRef.current = onPinterestConnected;
 
   const startConnect = useCallback(
     async (provider: SocialProviderIdentifier) => {
@@ -37,7 +37,9 @@ export function useSocialConnect(
 
         const tab = window.open(url, "_blank");
         if (!tab) {
-          toast.error("Could not open a new tab — please allow pop-ups for this site.");
+          toast.error(
+            "Could not open a new tab — please allow pop-ups for this site.",
+          );
           reset(provider);
           return;
         }
@@ -47,12 +49,20 @@ export function useSocialConnect(
         const cleanup = () => {
           window.removeEventListener("message", handleMessage);
           clearInterval(closedTimer);
-          try { tab.close(); } catch {}
+          try {
+            tab.close();
+          } catch {}
         };
 
         const handleMessage = (event: MessageEvent<OAuthCallbackMessage>) => {
           if (event.origin !== window.location.origin) return;
-          const { type, provider: cbProvider, code, state, error } = event.data ?? {};
+          const {
+            type,
+            provider: cbProvider,
+            code,
+            state,
+            error,
+          } = event.data ?? {};
           if (type !== "oauth_callback" || cbProvider !== provider) return;
 
           cleanup();
@@ -74,13 +84,19 @@ export function useSocialConnect(
                 onPageSelectionRef.current?.(res.id, provider);
               } else {
                 setStatus(provider, "success");
-                toast.success(`${capitalize(toSocialProviderSlug(provider))} connected!`);
+                toast.success(
+                  `${capitalize(toSocialProviderSlug(provider))} connected!`,
+                );
                 onConnectedRef.current?.();
               }
             })
             .catch((err: unknown) => {
               setStatus(provider, "error");
-              toast.error(err instanceof ApiError ? err.message : `Failed to connect ${provider}`);
+              toast.error(
+                err instanceof ApiError
+                  ? err.message
+                  : `Failed to connect ${provider}`,
+              );
             });
         };
 
@@ -93,11 +109,15 @@ export function useSocialConnect(
           }
         }, 500);
       } catch (err) {
-        toast.error(err instanceof ApiError ? err.message : `Failed to start OAuth for ${provider}`);
+        toast.error(
+          err instanceof ApiError
+            ? err.message
+            : `Failed to start OAuth for ${provider}`,
+        );
         reset(provider);
       }
     },
-    [setStatus, reset]
+    [setStatus, reset],
   );
 
   return { startConnect };

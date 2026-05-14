@@ -15,8 +15,10 @@ export interface UpcomingPost {
   type: PostType;
 }
 
-
-const BADGE_CFG: Record<PostType, { label: string; bg: string; color: string }> = {
+const BADGE_CFG: Record<
+  PostType,
+  { label: string; bg: string; color: string }
+> = {
   scheduled: { label: "Scheduled", bg: "#3B8BFF1F", color: "#3B8BFF" },
   published: { label: "Published", bg: "#22D46B1F", color: "#22D46B" },
   error: { label: "Failed", bg: "#EF44441F", color: "#EF4444" },
@@ -39,59 +41,93 @@ const PLATFORM_ICON: Record<string, string | React.ElementType> = {
   brand: "/icons/🏷️.png",
 };
 
-
 const UpcomingItem = ({ item }: { item: UpcomingPost }) => {
   const icon = PLATFORM_ICON[item.platform] ?? "/icons/✨.png";
   const badge = BADGE_CFG[item.type];
   const Icon = typeof icon !== "string" ? (icon as React.ElementType) : null;
 
   return (
-    <div className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors hover:bg-white/5"
-      style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
-
-      <span className="shrink-0 pt-0.5"
-        style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#8A88A0", minWidth: 85, lineHeight: 1.4 }}>
+    <div
+      className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors hover:bg-white/5"
+      style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
+    >
+      <span
+        className="shrink-0 pt-0.5"
+        style={{
+          fontFamily: "var(--font-sans)",
+          fontSize: 10,
+          color: "#8A88A0",
+          minWidth: 85,
+          lineHeight: 1.4,
+        }}
+      >
         {item.dateLabel}
       </span>
 
-      {Icon
-        ? <Icon size={18} />
-        : <img src={icon as string} alt={item.platform} width={18} height={18} style={{ flexShrink: 0, marginTop: 2, objectFit: "contain" }} />
-      }
+      {Icon ? (
+        <Icon size={18} />
+      ) : (
+        <img
+          src={icon as string}
+          alt={item.platform}
+          width={18}
+          height={18}
+          style={{ flexShrink: 0, marginTop: 2, objectFit: "contain" }}
+        />
+      )}
 
       {/* Title + badge */}
       <div className="flex-1 flex items-start justify-between gap-2">
-        <p className="flex-1 line-clamp-3"
-          style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 500, color: "#F0EEF8", lineHeight: 1.45 }}>
+        <p
+          className="flex-1 line-clamp-3"
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 11,
+            fontWeight: 500,
+            color: "#F0EEF8",
+            lineHeight: 1.45,
+          }}
+        >
           {item.title}
         </p>
-        <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold"
-          style={{ background: badge.bg, color: badge.color, fontFamily: "var(--font-sans)" }}>
+        <span
+          className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold"
+          style={{
+            background: badge.bg,
+            color: badge.color,
+            fontFamily: "var(--font-sans)",
+          }}
+        >
           {badge.label}
         </span>
       </div>
-
     </div>
   );
-}
-
+};
 
 interface UpcomingSidebarProps {
   posts: UpcomingPost[];
   onAdd?: () => void;
 }
 
-export default function UpcomingSidebar({ posts, onAdd }: UpcomingSidebarProps) {
+export default function UpcomingSidebar({
+  posts,
+  onAdd,
+}: UpcomingSidebarProps) {
   return (
-    <div className="shrink-0 w-full flex flex-col rounded-xl h-full overflow-y-auto"
-      style={{ background: "#1E1E2E" }}>
-
-      <div className="flex items-center justify-end px-4 py-3 shrink-0"
-        style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+    <div
+      className="shrink-0 w-full flex flex-col rounded-xl h-full overflow-y-auto"
+      style={{ background: "#1E1E2E" }}
+    >
+      <div
+        className="flex items-center justify-end px-4 py-3 shrink-0"
+        style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}
+      >
         <button
           onClick={onAdd}
           className="flex items-center gap-1 px-2 py-1 rounded-lg cursor-pointer hover:bg-white/5 transition-colors text-[11px] font-semibold"
-          style={{ fontFamily: "var(--font-sans)", color: "#7B2FFF" }}>
+          style={{ fontFamily: "var(--font-sans)", color: "#7B2FFF" }}
+        >
           <Plus size={11} /> Add
         </button>
       </div>
@@ -104,10 +140,9 @@ export default function UpcomingSidebar({ posts, onAdd }: UpcomingSidebarProps) 
             py="py-8"
           />
         ) : (
-          posts.map(item => <UpcomingItem key={item.id} item={item} />)
+          posts.map((item) => <UpcomingItem key={item.id} item={item} />)
         )}
       </div>
-
     </div>
   );
 }

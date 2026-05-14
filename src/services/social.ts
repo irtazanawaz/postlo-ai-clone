@@ -8,11 +8,15 @@ import type {
   SocialConnectPayload,
 } from "@/types/integration";
 
-export function toSocialProviderSlug(identifier: SocialProviderIdentifier): string {
+export function toSocialProviderSlug(
+  identifier: SocialProviderIdentifier,
+): string {
   return identifier;
 }
 
-export async function getSocialOAuthUrl(provider: SocialProviderIdentifier): Promise<OAuthStartResponse> {
+export async function getSocialOAuthUrl(
+  provider: SocialProviderIdentifier,
+): Promise<OAuthStartResponse> {
   return apiRequest<OAuthStartResponse>({
     url: `/integrations/social/${toSocialProviderSlug(provider)}`,
     method: "GET",
@@ -21,7 +25,7 @@ export async function getSocialOAuthUrl(provider: SocialProviderIdentifier): Pro
 
 export async function connectSocial(
   provider: SocialProviderIdentifier,
-  payload: SocialConnectPayload
+  payload: SocialConnectPayload,
 ): Promise<SocialConnectResponse> {
   return apiRequest<SocialConnectResponse>({
     url: `/integrations/social/${toSocialProviderSlug(provider)}/connect`,
@@ -43,7 +47,9 @@ export interface PinterestBoard {
   name: string;
 }
 
-export async function getPinterestBoards(integrationId: string): Promise<PinterestBoard[]> {
+export async function getPinterestBoards(
+  integrationId: string,
+): Promise<PinterestBoard[]> {
   return apiRequest<PinterestBoard[]>({
     url: "/integrations/function",
     method: "POST",
@@ -53,7 +59,7 @@ export async function getPinterestBoards(integrationId: string): Promise<Pintere
 
 export async function connectProvider(
   tmpId: string,
-  pageId: string
+  pageId: string,
 ): Promise<ProviderConnectResponse> {
   return apiRequest<ProviderConnectResponse>({
     url: `/integrations/provider/${tmpId}/connect`,
@@ -64,7 +70,7 @@ export async function connectProvider(
 
 export async function connectPinterestBoard(
   integrationId: string,
-  boardId: string
+  boardId: string,
 ): Promise<ProviderConnectResponse> {
   return apiRequest<ProviderConnectResponse>({
     url: `/integrations/provider/${integrationId}/connect`,

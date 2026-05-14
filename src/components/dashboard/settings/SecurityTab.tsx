@@ -5,7 +5,10 @@ import { useUser } from "@clerk/nextjs";
 import toast from "react-hot-toast";
 import { z } from "zod";
 import CommonInput from "./CommonInput";
-import { updateUserPassword, type UpdatePasswordParams } from "@/services/userProfile";
+import {
+  updateUserPassword,
+  type UpdatePasswordParams,
+} from "@/services/userProfile";
 
 const PASSWORD_REQUIREMENTS = [
   "Minimum 8 characters long – the more, the better",
@@ -17,7 +20,10 @@ const passwordSchema = z
   .string()
   .min(8, "Password must be at least 8 characters")
   .regex(/[a-z]/, "Password must contain at least one lowercase letter")
-  .regex(/[\d\W\s]/, "Password must contain at least one number, symbol, or space");
+  .regex(
+    /[\d\W\s]/,
+    "Password must contain at least one number, symbol, or space",
+  );
 
 const schema = z
   .object({
@@ -25,11 +31,11 @@ const schema = z
     newPass: passwordSchema,
     confirm: z.string().min(1, "Please confirm your new password"),
   })
-  .refine(d => d.newPass === d.confirm, {
+  .refine((d) => d.newPass === d.confirm, {
     message: "Passwords do not match",
     path: ["confirm"],
   })
-  .refine(d => !d.current || d.newPass !== d.current, {
+  .refine((d) => !d.current || d.newPass !== d.current, {
     message: "New password must be different from current password",
     path: ["newPass"],
   });
@@ -46,8 +52,8 @@ export default function SecurityTab() {
   const [isSaving, setIsSaving] = useState(false);
 
   const set = (key: keyof PasswordForm) => (v: string) => {
-    setForm(prev => ({ ...prev, [key]: v }));
-    if (errors[key]) setErrors(prev => ({ ...prev, [key]: undefined }));
+    setForm((prev) => ({ ...prev, [key]: v }));
+    if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
   };
 
   const validate = (): boolean => {
@@ -63,7 +69,6 @@ export default function SecurityTab() {
       e.current = "Current password is required";
     }
     setErrors(e);
-    // Only block on newPass / confirm errors — current is validated by backend
     return !e.newPass && !e.confirm;
   };
 
@@ -85,9 +90,20 @@ export default function SecurityTab() {
       console.error("Failed to update password:", error);
       const msg: string = error?.message || "";
       if (msg.toLowerCase().includes("required")) {
-        setErrors(prev => ({ ...prev, current: "Current password is required" }));
-      } else if (error?.response?.status === 401 || msg.toLowerCase().includes("incorrect") || msg.toLowerCase().includes("invalid") || msg.toLowerCase().includes("current password")) {
-        setErrors(prev => ({ ...prev, current: "Current password is incorrect" }));
+        setErrors((prev) => ({
+          ...prev,
+          current: "Current password is required",
+        }));
+      } else if (
+        error?.response?.status === 401 ||
+        msg.toLowerCase().includes("incorrect") ||
+        msg.toLowerCase().includes("invalid") ||
+        msg.toLowerCase().includes("current password")
+      ) {
+        setErrors((prev) => ({
+          ...prev,
+          current: "Current password is incorrect",
+        }));
       } else {
         toast.error(msg || "Failed to update password");
       }
@@ -103,11 +119,24 @@ export default function SecurityTab() {
 
   if (!isLoaded) {
     return (
-      <div className="overflow-hidden" style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 6 }}>
+      <div
+        className="overflow-hidden"
+        style={{
+          background: "#1E1E2E",
+          boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
+          borderRadius: 6,
+        }}
+      >
         <div className="px-6 py-6 flex items-center justify-center min-h-100">
           <div className="flex flex-col items-center gap-3">
             <div className="size-8 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
-            <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0" }}>
+            <p
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 13,
+                color: "#8A88A0",
+              }}
+            >
               Loading security settings...
             </p>
           </div>
@@ -117,9 +146,25 @@ export default function SecurityTab() {
   }
 
   return (
-    <div className="overflow-hidden" style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 6 }}>
+    <div
+      className="overflow-hidden"
+      style={{
+        background: "#1E1E2E",
+        boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
+        borderRadius: 6,
+      }}
+    >
       <div className="px-6 py-6">
-        <p style={{ fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 500, lineHeight: "24px", color: "#CFD3EC", marginBottom: 20 }}>
+        <p
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 18,
+            fontWeight: 500,
+            lineHeight: "24px",
+            color: "#CFD3EC",
+            marginBottom: 20,
+          }}
+        >
           Profile Details
         </p>
 
@@ -133,7 +178,11 @@ export default function SecurityTab() {
               type="password"
               showToggle
               error={errors.current}
-              hint={!errors.current ? "Leave blank only if this is your first time setting a password" : undefined}
+              hint={
+                !errors.current
+                  ? "Leave blank only if this is your first time setting a password"
+                  : undefined
+              }
             />
           </div>
 
@@ -158,15 +207,29 @@ export default function SecurityTab() {
             />
           </div>
 
-
           <div>
-            <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 600, color: "#CFD3EC", marginBottom: 8 }}>
+            <p
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 13,
+                fontWeight: 600,
+                color: "#CFD3EC",
+                marginBottom: 8,
+              }}
+            >
               Password Requirements:
             </p>
             <ul className="flex flex-col gap-1.5">
-              {PASSWORD_REQUIREMENTS.map(req => (
-                <li key={req} className="flex items-start gap-2"
-                  style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#CFD3EC" }}>
+              {PASSWORD_REQUIREMENTS.map((req) => (
+                <li
+                  key={req}
+                  className="flex items-start gap-2"
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: 13,
+                    color: "#CFD3EC",
+                  }}
+                >
                   <span style={{ color: "#8A88A0", marginTop: 1 }}>•</span>
                   {req}
                 </li>
@@ -179,14 +242,29 @@ export default function SecurityTab() {
               onClick={handleSave}
               disabled={isSaving}
               className="flex flex-row justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)", borderRadius: 9, color: "#fff" }}>
+              style={{
+                fontFamily: "var(--font-sans)",
+                padding: "8px 16px 7px",
+                background:
+                  "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)",
+                borderRadius: 9,
+                color: "#fff",
+              }}
+            >
               {isSaving ? "Saving..." : "Save Changes"}
             </button>
             <button
               onClick={handleCancel}
               disabled={isSaving}
               className="flex flex-row items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60"
-              style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "rgba(168,170,174,0.16)", borderRadius: 6, color: "#F0EEF8" }}>
+              style={{
+                fontFamily: "var(--font-sans)",
+                padding: "8px 16px 7px",
+                background: "rgba(168,170,174,0.16)",
+                borderRadius: 6,
+                color: "#F0EEF8",
+              }}
+            >
               Cancel
             </button>
           </div>

@@ -18,16 +18,27 @@ interface DropdownMenuProps {
   menuHeight?: number;
 }
 
-export default function DropdownMenu({ items, menuWidth = 188, menuHeight = 120 }: DropdownMenuProps) {
+export default function DropdownMenu({
+  items,
+  menuWidth = 188,
+  menuHeight = 120,
+}: DropdownMenuProps) {
   const [open, setOpen] = useState(false);
-  const rootRef      = useRef<HTMLDivElement | null>(null);
-  const btnRef       = useRef<HTMLButtonElement | null>(null);
-  const menuRef      = useRef<HTMLDivElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const btnRef = useRef<HTMLButtonElement | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
   const firstItemRef = useRef<HTMLButtonElement | null>(null);
-  const [pos, setPos] = useState<{ top?: number; bottom?: number; left: number } | null>(null);
+  const [pos, setPos] = useState<{
+    top?: number;
+    bottom?: number;
+    left: number;
+  } | null>(null);
 
   useLayoutEffect(() => {
-    if (!open) { setPos(null); return; }
+    if (!open) {
+      setPos(null);
+      return;
+    }
 
     const update = () => {
       const btn = btnRef.current;
@@ -36,7 +47,10 @@ export default function DropdownMenu({ items, menuWidth = 188, menuHeight = 120 
       const gap = 8;
       const spaceDown = window.innerHeight - r.bottom;
       const placement: "down" | "up" = spaceDown < menuHeight ? "up" : "down";
-      const left = Math.min(Math.max(8, r.right - menuWidth), window.innerWidth - menuWidth - 8);
+      const left = Math.min(
+        Math.max(8, r.right - menuWidth),
+        window.innerWidth - menuWidth - 8,
+      );
       if (placement === "down") setPos({ top: r.bottom + gap, left });
       else setPos({ bottom: window.innerHeight - (r.top - gap), left });
     };
@@ -79,49 +93,69 @@ export default function DropdownMenu({ items, menuWidth = 188, menuHeight = 120 
       <button
         ref={btnRef}
         type="button"
-        onClick={() => setOpen(v => !v)}
+        onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
         className="flex items-center justify-center size-8 rounded-lg cursor-pointer transition-all hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B2FFF]/60"
-        style={{ color: "#8A88A0" }}>
+        style={{ color: "#8A88A0" }}
+      >
         <MoreVertical size={16} />
       </button>
 
-      {open && pos && typeof document !== "undefined" && createPortal(
-        <div
-          ref={menuRef}
-          role="menu"
-          className="rounded-xl overflow-hidden p-1"
-          style={{
-            position: "fixed", zIndex: 50,
-            top: pos.top, bottom: pos.bottom, left: pos.left,
-            width: menuWidth,
-            background: "#1E1E2E",
-            border: "1px solid rgba(255,255,255,0.10)",
-            boxShadow: "0 14px 40px rgba(0,0,0,0.55)",
-          }}>
-          {items.map((item, i) => (
-            <div key={item.label}>
-              {item.dividerAbove && <div className="my-1 h-px" style={{ background: "rgba(255,255,255,0.08)" }} />}
-              <button
-                ref={i === 0 ? firstItemRef : undefined}
-                type="button"
-                role="menuitem"
-                onClick={() => { item.onClick(); setOpen(false); }}
-                className={`w-full flex items-center gap-2 text-left px-3 py-2 rounded-lg text-[13px] cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 ${
-                  item.variant === "danger"
-                    ? "hover:bg-[#FF4C51]/10 focus-visible:ring-[#FF4C51]/40"
-                    : "hover:bg-white/5 focus-visible:ring-[#7B2FFF]/50"
-                }`}
-                style={{ fontFamily: "var(--font-sans)", color: item.variant === "danger" ? "#FF4C51" : "#CFD3EC" }}>
-                {item.icon}
-                {item.label}
-              </button>
-            </div>
-          ))}
-        </div>,
-        document.body
-      )}
+      {open &&
+        pos &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            ref={menuRef}
+            role="menu"
+            className="rounded-xl overflow-hidden p-1"
+            style={{
+              position: "fixed",
+              zIndex: 50,
+              top: pos.top,
+              bottom: pos.bottom,
+              left: pos.left,
+              width: menuWidth,
+              background: "#1E1E2E",
+              border: "1px solid rgba(255,255,255,0.10)",
+              boxShadow: "0 14px 40px rgba(0,0,0,0.55)",
+            }}
+          >
+            {items.map((item, i) => (
+              <div key={item.label}>
+                {item.dividerAbove && (
+                  <div
+                    className="my-1 h-px"
+                    style={{ background: "rgba(255,255,255,0.08)" }}
+                  />
+                )}
+                <button
+                  ref={i === 0 ? firstItemRef : undefined}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    item.onClick();
+                    setOpen(false);
+                  }}
+                  className={`w-full flex items-center gap-2 text-left px-3 py-2 rounded-lg text-[13px] cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 ${
+                    item.variant === "danger"
+                      ? "hover:bg-[#FF4C51]/10 focus-visible:ring-[#FF4C51]/40"
+                      : "hover:bg-white/5 focus-visible:ring-[#7B2FFF]/50"
+                  }`}
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    color: item.variant === "danger" ? "#FF4C51" : "#CFD3EC",
+                  }}
+                >
+                  {item.icon}
+                  {item.label}
+                </button>
+              </div>
+            ))}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

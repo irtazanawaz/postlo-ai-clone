@@ -7,7 +7,10 @@ import { ACCOUNT_POPOVER_ATTR } from "@/components/ui/AnchoredPopover";
 import DateBadgePicker from "@/components/ui/DateBadgePicker";
 import ModeDropdown from "@/components/ui/ModeDropdown";
 import TimeBadgePicker from "@/components/ui/TimeBadgePicker";
-import { toAccountScheduleDraft, type AccountScheduleDraft } from "@/types/publish";
+import {
+  toAccountScheduleDraft,
+  type AccountScheduleDraft,
+} from "@/types/publish";
 
 export interface AccountDropdownItem {
   id: string;
@@ -23,7 +26,10 @@ export interface AccountDropdownProps {
   selectedIds: Set<string>;
   onToggleItem: (id: string) => void;
   schedules?: Record<string, AccountScheduleDraft>;
-  onScheduleChange?: (accountId: string, patch: Partial<AccountScheduleDraft>) => void;
+  onScheduleChange?: (
+    accountId: string,
+    patch: Partial<AccountScheduleDraft>,
+  ) => void;
 }
 
 const DEFAULT_SCHEDULE_DRAFT = toAccountScheduleDraft();
@@ -54,7 +60,13 @@ function ItemAvatar({ item }: { item: AccountDropdownItem }) {
 function CheckIcon() {
   return (
     <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
-      <path d="M1 5L4.5 8L11 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M1 5L4.5 8L11 1"
+        stroke="white"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -102,14 +114,23 @@ function AccountItem({
         @{item.username}
       </span>
 
-      <ModeDropdown mode={schedule.mode} onChange={(mode) => onScheduleChange({ mode })} />
+      <ModeDropdown
+        mode={schedule.mode}
+        onChange={(mode) => onScheduleChange({ mode })}
+      />
 
       {isScheduled && (
-        <DateBadgePicker value={schedule.date} onChange={(value) => onScheduleChange({ date: value })} />
+        <DateBadgePicker
+          value={schedule.date}
+          onChange={(value) => onScheduleChange({ date: value })}
+        />
       )}
 
       {isScheduled && (
-        <TimeBadgePicker value={schedule.time} onChange={(value) => onScheduleChange({ time: value })} />
+        <TimeBadgePicker
+          value={schedule.time}
+          onChange={(value) => onScheduleChange({ time: value })}
+        />
       )}
 
       {!isScheduled && (
@@ -146,11 +167,16 @@ export default function AccountDropdown({
 
     function handleClick(event: MouseEvent) {
       const target = event.target as HTMLElement | null;
-      const clickedInsidePopover = target?.closest?.(`[${ACCOUNT_POPOVER_ATTR}="true"]`);
+      const clickedInsidePopover = target?.closest?.(
+        `[${ACCOUNT_POPOVER_ATTR}="true"]`,
+      );
 
       if (clickedInsidePopover) return;
 
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
         setOpen(false);
       }
     }
@@ -160,7 +186,10 @@ export default function AccountDropdown({
   }, [open]);
 
   return (
-    <div ref={containerRef} className="relative w-full font-[family-name:var(--font-sans)]">
+    <div
+      ref={containerRef}
+      className="relative w-full font-[family-name:var(--font-sans)]"
+    >
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}

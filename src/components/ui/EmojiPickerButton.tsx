@@ -12,17 +12,27 @@ interface EmojiPickerButtonProps {
   onChange: (value: string) => void;
 }
 
-export default function EmojiPickerButton({ textareaRef, value, onChange }: EmojiPickerButtonProps) {
+export default function EmojiPickerButton({
+  textareaRef,
+  value,
+  onChange,
+}: EmojiPickerButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const portalRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
-  const [anchor, setAnchor] = useState<{ bottom: number; left: number } | null>(null);
+  const [anchor, setAnchor] = useState<{ bottom: number; left: number } | null>(
+    null,
+  );
 
   useEffect(() => {
     if (!open) return;
     const handler = (e: MouseEvent) => {
       const target = e.target as Node;
-      if (buttonRef.current?.contains(target) || portalRef.current?.contains(target)) return;
+      if (
+        buttonRef.current?.contains(target) ||
+        portalRef.current?.contains(target)
+      )
+        return;
       setOpen(false);
     };
     document.addEventListener("mousedown", handler);
@@ -37,7 +47,7 @@ export default function EmojiPickerButton({ textareaRef, value, onChange }: Emoj
         left: Math.max(8, Math.min(rect.left, window.innerWidth - 360)),
       });
     }
-    setOpen(p => !p);
+    setOpen((p) => !p);
   };
 
   const handleSelect = (emoji: { native: string }) => {
@@ -49,12 +59,12 @@ export default function EmojiPickerButton({ textareaRef, value, onChange }: Emoj
       return;
     }
     const start = textarea.selectionStart ?? value.length;
-    const end   = textarea.selectionEnd   ?? value.length;
+    const end = textarea.selectionEnd ?? value.length;
     onChange(value.slice(0, start) + native + value.slice(end));
     requestAnimationFrame(() => {
       const pos = start + native.length;
       textarea.selectionStart = pos;
-      textarea.selectionEnd   = pos;
+      textarea.selectionEnd = pos;
       textarea.focus();
     });
   };
@@ -71,27 +81,29 @@ export default function EmojiPickerButton({ textareaRef, value, onChange }: Emoj
         <Smile size={16} />
       </button>
 
-      {open && anchor && createPortal(
-        <div
-          ref={portalRef}
-          className="fixed z-9999 top-14 shadow-2xl rounded-xl"
-          style={{
-            bottom: anchor.bottom,
-            left: anchor.left,
-          }}
-        >
-          <Picker
-            data={data}
-            onEmojiSelect={handleSelect}
-            theme="dark"
-            previewPosition="none"
-            skinTonePosition="search"
-            set="native"
-            perLine={8}
-          />
-        </div>,
-        document.body
-      )}
+      {open &&
+        anchor &&
+        createPortal(
+          <div
+            ref={portalRef}
+            className="fixed z-9999 top-14 shadow-2xl rounded-xl"
+            style={{
+              bottom: anchor.bottom,
+              left: anchor.left,
+            }}
+          >
+            <Picker
+              data={data}
+              onEmojiSelect={handleSelect}
+              theme="dark"
+              previewPosition="none"
+              skinTonePosition="search"
+              set="native"
+              perLine={8}
+            />
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

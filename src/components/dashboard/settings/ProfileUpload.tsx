@@ -13,7 +13,11 @@ export default function ProfileUpload() {
   const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
-    if (user?.hasImage && user?.imageUrl && !user.imageUrl.includes('gravatar')) {
+    if (
+      user?.hasImage &&
+      user?.imageUrl &&
+      !user.imageUrl.includes("gravatar")
+    ) {
       setAvatar(user.imageUrl);
     } else {
       setAvatar(null);
@@ -40,10 +44,8 @@ export default function ProfileUpload() {
 
     setIsUploading(true);
     try {
-      // Upload to Clerk
       await user.setProfileImage({ file });
-      
-      // Update local preview
+
       setAvatar(URL.createObjectURL(file));
       toast.success("Profile photo updated successfully!");
     } catch (error: any) {
@@ -59,7 +61,6 @@ export default function ProfileUpload() {
 
     setIsUploading(true);
     try {
-      // Delete the profile image using Clerk's method
       if (user.imageUrl) {
         await user.setProfileImage({ file: null });
       }
@@ -68,7 +69,10 @@ export default function ProfileUpload() {
       toast.success("Profile photo removed");
     } catch (error: any) {
       console.error("Failed to remove avatar:", error);
-      if (error?.errors?.[0]?.code === "form_param_nil" || error?.errors?.[0]?.message?.includes("not found")) {
+      if (
+        error?.errors?.[0]?.code === "form_param_nil" ||
+        error?.errors?.[0]?.message?.includes("not found")
+      ) {
         setAvatar(null);
         if (fileRef.current) fileRef.current.value = "";
         toast.success("Profile photo removed");
@@ -84,11 +88,30 @@ export default function ProfileUpload() {
     <div className="flex flex-col sm:flex-row sm:items-center gap-4">
       <div
         className="shrink-0 overflow-hidden flex items-center justify-center"
-        style={{ width: 100, height: 100, borderRadius: 6, background: "transparent",border: !avatar ? "2px solid rgba(123,47,255,0.6)" : "none" }}>
-        {avatar
-          ? <Image src={avatar} alt="avatar" width={100} height={100} className="w-full h-full object-cover" unoptimized />
-          : <Users2Icon size={50} strokeWidth={1.5} color="rgba(138,136,160,0.5)" />
-        }
+        style={{
+          width: 100,
+          height: 100,
+          borderRadius: 6,
+          background: "transparent",
+          border: !avatar ? "2px solid rgba(123,47,255,0.6)" : "none",
+        }}
+      >
+        {avatar ? (
+          <Image
+            src={avatar}
+            alt="avatar"
+            width={100}
+            height={100}
+            className="w-full h-full object-cover"
+            unoptimized
+          />
+        ) : (
+          <Users2Icon
+            size={50}
+            strokeWidth={1.5}
+            color="rgba(138,136,160,0.5)"
+          />
+        )}
       </div>
 
       <div className="flex flex-col gap-3">
@@ -105,18 +128,41 @@ export default function ProfileUpload() {
             onClick={() => fileRef.current?.click()}
             disabled={isUploading}
             className="flex-1 sm:flex-none flex flex-row justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
-            style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)", borderRadius: 9, color: "#fff" }}>
+            style={{
+              fontFamily: "var(--font-sans)",
+              padding: "8px 16px 7px",
+              background:
+                "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)",
+              borderRadius: 9,
+              color: "#fff",
+            }}
+          >
             {isUploading ? "Uploading..." : "Upload new photo"}
           </button>
           <button
             onClick={handleReset}
             disabled={isUploading || !user?.hasImage}
             className="flex flex-row items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
-            style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "rgba(168,170,174,0.16)", borderRadius: 6, color: "#F0EEF8" }}>
+            style={{
+              fontFamily: "var(--font-sans)",
+              padding: "8px 16px 7px",
+              background: "rgba(168,170,174,0.16)",
+              borderRadius: 6,
+              color: "#F0EEF8",
+            }}
+          >
             Reset
           </button>
         </div>
-        <p style={{ fontFamily: "var(--font-sans)", fontWeight: 400, fontSize: 15, lineHeight: "22px", color: "#8A88A0" }}>
+        <p
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontWeight: 400,
+            fontSize: 15,
+            lineHeight: "22px",
+            color: "#8A88A0",
+          }}
+        >
           Allowed JPG, GIF or PNG. Max size of 800K
         </p>
       </div>

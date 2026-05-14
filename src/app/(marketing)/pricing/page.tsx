@@ -13,7 +13,14 @@ const PricingPage = () => {
   const [yearly, setYearly] = useState(false);
 
   return (
-    <main style={{ background: "#0A0A0F", color: "#F0EEF8", fontFamily: "var(--font-sans)", overflowX: "hidden" }}>
+    <main
+      style={{
+        background: "#0A0A0F",
+        color: "#F0EEF8",
+        fontFamily: "var(--font-sans)",
+        overflowX: "hidden",
+      }}
+    >
       <PricingHero yearly={yearly} setYearly={setYearly} />
       <PricingCards yearly={yearly} />
       <PricingCompare />

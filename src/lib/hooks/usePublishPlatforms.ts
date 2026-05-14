@@ -1,15 +1,21 @@
 import { useApiQuery } from "@/lib/api/useApi";
 import { useAuthStore } from "@/lib/stores/authStore";
 import { PLATFORM_META } from "@/components/dashboard/accountCards";
-import type { IntegrationsListResponse, Integration } from "@/types/integration";
+import type {
+  IntegrationsListResponse,
+  Integration,
+} from "@/types/integration";
 import type { PlatformEntry } from "@/components/dashboard/PublishToAccounts";
 
-export function usePublishPlatforms(): { platforms: PlatformEntry[]; isLoading: boolean } {
+export function usePublishPlatforms(): {
+  platforms: PlatformEntry[];
+  isLoading: boolean;
+} {
   const isReady = useAuthStore((s) => s.isReady);
   const { data, isLoading } = useApiQuery<IntegrationsListResponse>(
     isReady ? "/integrations/list" : null,
     undefined,
-    { refreshInterval: 300_000 }
+    { refreshInterval: 300_000 },
   );
 
   if (!data) {

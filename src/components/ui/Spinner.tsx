@@ -19,12 +19,11 @@ export default function Spinner({ size = "md", className }: SpinnerProps) {
       className={cn(
         "rounded-full border-white/15 border-t-[#7B2FFF] animate-spin",
         SIZE[size],
-        className
+        className,
       )}
     />
   );
 }
-
 
 interface SpinnerOverlayProps {
   label?: string;
@@ -34,9 +33,7 @@ export function SpinnerOverlay({ label }: SpinnerOverlayProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 w-full h-full min-h-50">
       <Spinner size="lg" />
-      {label && (
-        <p className="text-[13px] text-[#8A88A0]">{label}</p>
-      )}
+      {label && <p className="text-[13px] text-[#8A88A0]">{label}</p>}
     </div>
   );
 }
