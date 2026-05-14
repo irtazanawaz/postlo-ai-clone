@@ -1,8 +1,6 @@
 "use client";
 
-import {
-  createPortal,
-} from "react-dom";
+import { createPortal } from "react-dom";
 import {
   useEffect,
   useRef,
@@ -15,7 +13,9 @@ import {
 export const ACCOUNT_POPOVER_ATTR = "data-account-popover-root";
 
 export function stopPropagation(
-  event: Pick<ReactMouseEvent<HTMLElement>, "stopPropagation"> | { stopPropagation: () => void }
+  event:
+    | Pick<ReactMouseEvent<HTMLElement>, "stopPropagation">
+    | { stopPropagation: () => void },
 ) {
   event.stopPropagation();
 }
@@ -95,24 +95,31 @@ export function PortalPopover({
 }: PortalPopoverProps) {
   if (!mounted || !open || !buttonRect) return null;
 
-  const viewportWidth = typeof window !== "undefined" ? window.innerWidth : width + 24;
-  const viewportHeight = typeof window !== "undefined" ? window.innerHeight : estimatedHeight + 24;
+  const viewportWidth =
+    typeof window !== "undefined" ? window.innerWidth : width + 24;
+  const viewportHeight =
+    typeof window !== "undefined" ? window.innerHeight : estimatedHeight + 24;
   const viewportPadding = 12;
   const triggerGap = 8;
   const popoverWidth = Math.min(width, viewportWidth - viewportPadding * 2);
   const left = Math.min(
     Math.max(viewportPadding, buttonRect.left),
-    viewportWidth - popoverWidth - viewportPadding
+    viewportWidth - popoverWidth - viewportPadding,
   );
-  const spaceBelow = viewportHeight - buttonRect.bottom - triggerGap - viewportPadding;
+  const spaceBelow =
+    viewportHeight - buttonRect.bottom - triggerGap - viewportPadding;
   const spaceAbove = buttonRect.top - triggerGap - viewportPadding;
-  const openAbove = spaceBelow < Math.min(estimatedHeight, 220) && spaceAbove > spaceBelow;
+  const openAbove =
+    spaceBelow < Math.min(estimatedHeight, 220) && spaceAbove > spaceBelow;
   const maxHeight = Math.max(160, openAbove ? spaceAbove : spaceBelow);
   const top = openAbove
-    ? Math.max(viewportPadding, buttonRect.top - triggerGap - Math.min(estimatedHeight, maxHeight))
+    ? Math.max(
+        viewportPadding,
+        buttonRect.top - triggerGap - Math.min(estimatedHeight, maxHeight),
+      )
     : Math.min(
         buttonRect.bottom + triggerGap,
-        viewportHeight - maxHeight - viewportPadding
+        viewportHeight - maxHeight - viewportPadding,
       );
 
   return createPortal(
@@ -135,6 +142,6 @@ export function PortalPopover({
     >
       {children}
     </div>,
-    document.body
+    document.body,
   );
 }

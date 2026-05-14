@@ -18,11 +18,14 @@ const accountSchema = z.object({
   firstName: z
     .string()
     .min(1, "First name is required")
-    .refine(v => nameRegex.test(v), "Enter a valid name (letters only, 2–50 chars)"),
+    .refine(
+      (v) => nameRegex.test(v),
+      "Enter a valid name (letters only, 2–50 chars)",
+    ),
   lastName: z
     .string()
     .min(1, "Last name is required")
-    .refine(v => nameRegex.test(v), "Enter a valid last name"),
+    .refine((v) => nameRegex.test(v), "Enter a valid last name"),
   email: z
     .string()
     .min(1, "Email is required")
@@ -30,7 +33,10 @@ const accountSchema = z.object({
   organization: z.string(),
   phone: z
     .string()
-    .refine(v => !v.trim() || phoneRegex.test(v.trim()), "Enter a valid phone number"),
+    .refine(
+      (v) => !v.trim() || phoneRegex.test(v.trim()),
+      "Enter a valid phone number",
+    ),
   address: z.string(),
 });
 
@@ -47,17 +53,22 @@ const DEFAULT_FORM: AccountFormData = {
 
 export default function AccountTab() {
   const { isLoaded, user } = useUser();
-  const isReady = useAuthStore(s => s.isReady);
+  const isReady = useAuthStore((s) => s.isReady);
   const [form, setForm] = useState<AccountFormData>(DEFAULT_FORM);
-  const [originalForm, setOriginalForm] = useState<AccountFormData>(DEFAULT_FORM);
-  const [errors, setErrors] = useState<Partial<Record<keyof AccountFormData, string>>>({});
+  const [originalForm, setOriginalForm] =
+    useState<AccountFormData>(DEFAULT_FORM);
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof AccountFormData, string>>
+  >({});
   const [isSaving, setIsSaving] = useState(false);
 
-  const { data: profile, isLoading, mutate } = useApiQuery<UserProfile>(
-    isReady ? "/user/profile" : null,
-    undefined,
-    { refreshInterval: 300_000 }
-  );
+  const {
+    data: profile,
+    isLoading,
+    mutate,
+  } = useApiQuery<UserProfile>(isReady ? "/user/profile" : null, undefined, {
+    refreshInterval: 300_000,
+  });
 
   const hasChanges = JSON.stringify(form) !== JSON.stringify(originalForm);
 
@@ -76,8 +87,8 @@ export default function AccountTab() {
   }, [profile]);
 
   const set = (key: keyof AccountFormData) => (v: string) => {
-    setForm(prev => ({ ...prev, [key]: v }));
-    if (errors[key]) setErrors(prev => ({ ...prev, [key]: undefined }));
+    setForm((prev) => ({ ...prev, [key]: v }));
+    if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
   };
 
   const validate = (): boolean => {
@@ -109,7 +120,10 @@ export default function AccountTab() {
       });
 
       await mutate(updatedProfile, { revalidate: false });
-      await user?.update({ firstName: form.firstName, lastName: form.lastName });
+      await user?.update({
+        firstName: form.firstName,
+        lastName: form.lastName,
+      });
       toast.success("Profile updated successfully!");
     } catch (error: any) {
       toast.error(error?.message || "Failed to update profile");
@@ -125,11 +139,24 @@ export default function AccountTab() {
 
   if (isLoading) {
     return (
-      <div className="overflow-hidden" style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 6 }}>
+      <div
+        className="overflow-hidden"
+        style={{
+          background: "#1E1E2E",
+          boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
+          borderRadius: 6,
+        }}
+      >
         <div className="px-6 py-6 flex items-center justify-center min-h-[400px]">
           <div className="flex flex-col items-center gap-3">
             <div className="size-8 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
-            <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0" }}>
+            <p
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 13,
+                color: "#8A88A0",
+              }}
+            >
               Loading account details...
             </p>
           </div>
@@ -139,10 +166,25 @@ export default function AccountTab() {
   }
 
   return (
-    <div className="overflow-hidden" style={{ background: "#1E1E2E", boxShadow: "0px 4px 20px rgba(15,20,34,0.4)", borderRadius: 6 }}>
-
+    <div
+      className="overflow-hidden"
+      style={{
+        background: "#1E1E2E",
+        boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
+        borderRadius: 6,
+      }}
+    >
       <div className="px-6 py-6" style={{ borderBottom: "1px solid #434968" }}>
-        <p style={{ fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 500, lineHeight: "24px", color: "#FFFFFF99", marginBottom: 20 }}>
+        <p
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 18,
+            fontWeight: 500,
+            lineHeight: "24px",
+            color: "#FFFFFF99",
+            marginBottom: 20,
+          }}
+        >
           Profile Details
         </p>
         <ProfileUpload />
@@ -150,12 +192,48 @@ export default function AccountTab() {
 
       <div className="px-6 py-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <CommonInput label="First Name" value={form.firstName} onChange={set("firstName")} placeholder="First Name" error={errors.firstName} />
-          <CommonInput label="Last Name" value={form.lastName} onChange={set("lastName")} placeholder="Last Name" error={errors.lastName} />
-          <CommonInput label="Email" value={form.email} onChange={set("email")} placeholder="Email" type="email" error={errors.email} />
-          <CommonInput label="Organization" value={form.organization} onChange={set("organization")} placeholder="Organization" />
-          <CommonInput label="Phone Number" value={form.phone} onChange={set("phone")} placeholder="Phone Number" type="tel" error={errors.phone} />
-          <CommonInput label="Address" value={form.address} onChange={set("address")} placeholder="Address" />
+          <CommonInput
+            label="First Name"
+            value={form.firstName}
+            onChange={set("firstName")}
+            placeholder="First Name"
+            error={errors.firstName}
+          />
+          <CommonInput
+            label="Last Name"
+            value={form.lastName}
+            onChange={set("lastName")}
+            placeholder="Last Name"
+            error={errors.lastName}
+          />
+          <CommonInput
+            label="Email"
+            value={form.email}
+            onChange={set("email")}
+            placeholder="Email"
+            type="email"
+            error={errors.email}
+          />
+          <CommonInput
+            label="Organization"
+            value={form.organization}
+            onChange={set("organization")}
+            placeholder="Organization"
+          />
+          <CommonInput
+            label="Phone Number"
+            value={form.phone}
+            onChange={set("phone")}
+            placeholder="Phone Number"
+            type="tel"
+            error={errors.phone}
+          />
+          <CommonInput
+            label="Address"
+            value={form.address}
+            onChange={set("address")}
+            placeholder="Address"
+          />
         </div>
 
         <div className="flex items-center gap-3 mt-7">
@@ -163,19 +241,33 @@ export default function AccountTab() {
             onClick={handleSave}
             disabled={isSaving || !hasChanges}
             className="flex flex-row justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
-            style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)", borderRadius: 9, color: "#fff" }}>
+            style={{
+              fontFamily: "var(--font-sans)",
+              padding: "8px 16px 7px",
+              background:
+                "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)",
+              borderRadius: 9,
+              color: "#fff",
+            }}
+          >
             {isSaving ? "Saving..." : "Save Changes"}
           </button>
           <button
             onClick={handleCancel}
             disabled={isSaving || !hasChanges}
             className="flex flex-row items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed"
-            style={{ fontFamily: "var(--font-sans)", padding: "8px 16px 7px", background: "rgba(168,170,174,0.16)", borderRadius: 6, color: "#FFFFFF" }}>
+            style={{
+              fontFamily: "var(--font-sans)",
+              padding: "8px 16px 7px",
+              background: "rgba(168,170,174,0.16)",
+              borderRadius: 6,
+              color: "#FFFFFF",
+            }}
+          >
             Cancel
           </button>
         </div>
       </div>
-
     </div>
   );
 }

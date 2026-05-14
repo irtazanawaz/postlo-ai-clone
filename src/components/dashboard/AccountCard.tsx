@@ -6,33 +6,70 @@ import { useMutation } from "@/lib/api/useApi";
 import RemoveAccountDialog from "@/components/dashboard/RemoveAccountDialog";
 import useToggle from "@/lib/hooks/useToggle";
 import { Loader } from "../ui";
-import { STATUS_CFG, deriveCardStatus, type Account, type AccountStat, type SubAccount } from "./accountCards";
+import {
+  STATUS_CFG,
+  deriveCardStatus,
+  type Account,
+  type AccountStat,
+  type SubAccount,
+} from "./accountCards";
 
-export type { Account, AccountStat, AccountStatus, SubAccount } from "./accountCards";
+export type {
+  Account,
+  AccountStat,
+  AccountStatus,
+  SubAccount,
+} from "./accountCards";
 
-function AvatarStack({ accounts, onClick }: { accounts: SubAccount[]; onClick: () => void }) {
+function AvatarStack({
+  accounts,
+  onClick,
+}: {
+  accounts: SubAccount[];
+  onClick: () => void;
+}) {
   const SIZE = 30;
   const OVERLAP = Math.round(SIZE * 0.68);
   const MAX_AVATARS = 3;
 
-  const visible = accounts.slice(0, accounts.length > MAX_AVATARS ? MAX_AVATARS - 1 : MAX_AVATARS);
+  const visible = accounts.slice(
+    0,
+    accounts.length > MAX_AVATARS ? MAX_AVATARS - 1 : MAX_AVATARS,
+  );
   const overflowCount = accounts.length - visible.length;
   const extraAvatar = overflowCount > 0 ? accounts[visible.length] : null;
 
   return (
-    <div onClick={onClick} className="flex items-center justify-end cursor-pointer">
+    <div
+      onClick={onClick}
+      className="flex items-center justify-end cursor-pointer"
+    >
       {visible.map((a, i) => (
         <div
           key={a.id}
           className="relative shrink-0 rounded-full border-2 border-[#373745] overflow-hidden"
-          style={{ width: SIZE, height: SIZE, marginLeft: i === 0 ? 0 : -OVERLAP, zIndex: i + 1 }}
+          style={{
+            width: SIZE,
+            height: SIZE,
+            marginLeft: i === 0 ? 0 : -OVERLAP,
+            zIndex: i + 1,
+          }}
         >
           {a.avatarUrl && !a.avatarUrl.includes("no-picture") ? (
-            <Image src={a.avatarUrl} alt={a.name} fill sizes={`${SIZE}px`} className="object-cover" />
+            <Image
+              src={a.avatarUrl}
+              alt={a.name}
+              fill
+              sizes={`${SIZE}px`}
+              className="object-cover"
+            />
           ) : (
             <div
               className="w-full h-full flex items-center justify-center font-bold text-white"
-              style={{ background: a.avatarBg, fontSize: Math.round(SIZE * 0.38) }}
+              style={{
+                background: a.avatarBg,
+                fontSize: Math.round(SIZE * 0.38),
+              }}
             >
               {a.handle.replace("@", "").charAt(0).toUpperCase()}
             </div>
@@ -42,15 +79,37 @@ function AvatarStack({ accounts, onClick }: { accounts: SubAccount[]; onClick: (
       {overflowCount > 0 && (
         <div
           className="relative shrink-0 rounded-full border-2 border-[#373745] overflow-hidden"
-          style={{ width: SIZE, height: SIZE, marginLeft: -OVERLAP, zIndex: visible.length + 1 }}
+          style={{
+            width: SIZE,
+            height: SIZE,
+            marginLeft: -OVERLAP,
+            zIndex: visible.length + 1,
+          }}
         >
-          {extraAvatar?.avatarUrl && !extraAvatar.avatarUrl.includes("no-picture") ? (
-            <Image src={extraAvatar.avatarUrl} alt={extraAvatar.name} fill sizes={`${SIZE}px`} className="object-cover scale-105" style={{ filter: "saturate(0.95) contrast(1.05)" }} />
+          {extraAvatar?.avatarUrl &&
+          !extraAvatar.avatarUrl.includes("no-picture") ? (
+            <Image
+              src={extraAvatar.avatarUrl}
+              alt={extraAvatar.name}
+              fill
+              sizes={`${SIZE}px`}
+              className="object-cover scale-105"
+              style={{ filter: "saturate(0.95) contrast(1.05)" }}
+            />
           ) : (
-            <div className="absolute inset-0" style={{ background: "#252538B2" }} />
+            <div
+              className="absolute inset-0"
+              style={{ background: "#252538B2" }}
+            />
           )}
-          <div className="absolute inset-0" style={{ background: "#252538B2" }} />
-          <div className="relative w-full h-full flex items-center justify-center" style={{ color: "#FFFFFF", fontSize: 10, letterSpacing: -1 }}>
+          <div
+            className="absolute inset-0"
+            style={{ background: "#252538B2" }}
+          />
+          <div
+            className="relative w-full h-full flex items-center justify-center"
+            style={{ color: "#FFFFFF", fontSize: 10, letterSpacing: -1 }}
+          >
             + {overflowCount}
           </div>
         </div>
@@ -80,39 +139,73 @@ export default function AccountCard({
   const status = deriveCardStatus(subAccounts);
   const activeCfg = STATUS_CFG[status];
   const removeEntity =
-    id === "facebook" ? "pages" :
-      id === "youtube" ? "channels" :
-        "accounts";
+    id === "facebook" ? "pages" : id === "youtube" ? "channels" : "accounts";
   const removeDescription = `This will remove all ${removeEntity} from Postlo. You can reconnect anytime.`;
 
   const removeDialog = useToggle(false);
 
-  const { trigger: remove, isMutating: removing } = useMutation("/integrations", {
-    onSuccess: () => { toast.success(`${platform} removed`); removeDialog.close(); onRefresh?.(); },
-    onError: (err) => toast.error(err.message ?? "Failed to remove"),
-  });
+  const { trigger: remove, isMutating: removing } = useMutation(
+    "/integrations",
+    {
+      onSuccess: () => {
+        toast.success(`${platform} removed`);
+        removeDialog.close();
+        onRefresh?.();
+      },
+      onError: (err) => toast.error(err.message ?? "Failed to remove"),
+    },
+  );
 
   const allIds = subAccounts.map((s) => s.id);
   const removePayload = { data: { ids: allIds }, method: "DELETE" as const };
 
   return (
-    <div className="rounded-xl flex flex-col" style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
+    <div
+      className="rounded-xl flex flex-col"
+      style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
+    >
       <div className="flex items-center justify-between px-5 pt-5 pb-4">
         <div className="flex items-center gap-3">
           <Icon size={28} color="#F0EEF8" />
           <div>
-            <p style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 700, color: "#F0EEF8", lineHeight: 1.3 }}>
+            <p
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 15,
+                fontWeight: 700,
+                color: "#F0EEF8",
+                lineHeight: 1.3,
+              }}
+            >
               {platform}
             </p>
-            <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>{primary.handle}</p>
+            <p
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 11,
+                color: "#8A88A0",
+              }}
+            >
+              {primary.handle}
+            </p>
           </div>
-          {subAccounts.length > 1 && <AvatarStack accounts={subAccounts} onClick={() => onViewAll(account)} />}
+          {subAccounts.length > 1 && (
+            <AvatarStack
+              accounts={subAccounts}
+              onClick={() => onViewAll(account)}
+            />
+          )}
         </div>
 
         <div className="flex items-center gap-2">
           <span
             className="px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide"
-            style={{ background: activeCfg.bg, color: activeCfg.color, border: `1px solid ${activeCfg.border}`, fontFamily: "var(--font-sans)" }}
+            style={{
+              background: activeCfg.bg,
+              color: activeCfg.color,
+              border: `1px solid ${activeCfg.border}`,
+              fontFamily: "var(--font-sans)",
+            }}
           >
             {activeCfg.label}
           </span>
@@ -122,7 +215,11 @@ export default function AccountCard({
       {statsLoading ? (
         <div className="mx-5 mb-4 grid grid-cols-3 gap-2">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-14 rounded-xl animate-pulse" style={{ background: "#252538" }} />
+            <div
+              key={i}
+              className="h-14 rounded-xl animate-pulse"
+              style={{ background: "#252538" }}
+            />
           ))}
         </div>
       ) : (
@@ -135,11 +232,31 @@ export default function AccountCard({
                 { label: "Engagement", value: null },
               ]
           ).map((s, i) => (
-            <div key={s.label} className="flex flex-col items-center justify-center py-2 rounded-xl" style={{ background: "#252538" }}>
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 17, fontWeight: 700, color: i === 0 && s.value !== null ? accentColor : "#F0EEF8" }}>
+            <div
+              key={s.label}
+              className="flex flex-col items-center justify-center py-2 rounded-xl"
+              style={{ background: "#252538" }}
+            >
+              <span
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 17,
+                  fontWeight: 700,
+                  color: i === 0 && s.value !== null ? accentColor : "#F0EEF8",
+                }}
+              >
                 {s.value ?? "—"}
               </span>
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#8A88A0", marginTop: 2 }}>{s.label}</span>
+              <span
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 10,
+                  color: "#8A88A0",
+                  marginTop: 2,
+                }}
+              >
+                {s.label}
+              </span>
             </div>
           ))}
         </div>
@@ -150,7 +267,11 @@ export default function AccountCard({
           <button
             onClick={() => onViewAll(account)}
             className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
-            style={{ fontFamily: "var(--font-sans)", border: "1px solid #FFFFFF1C", color: "#9A98AA" }}
+            style={{
+              fontFamily: "var(--font-sans)",
+              border: "1px solid #FFFFFF1C",
+              color: "#9A98AA",
+            }}
           >
             View
           </button>
@@ -158,7 +279,12 @@ export default function AccountCard({
             onClick={removeDialog.open}
             disabled={removing}
             className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{ fontFamily: "var(--font-sans)", border: "1px solid #FF3C3C33", color: "#F87171", background: "#FF3C3C1A" }}
+            style={{
+              fontFamily: "var(--font-sans)",
+              border: "1px solid #FF3C3C33",
+              color: "#F87171",
+              background: "#FF3C3C1A",
+            }}
           >
             {removing ? (
               <span className="flex items-center justify-center gap-1">

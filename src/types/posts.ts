@@ -31,7 +31,12 @@ export interface PostValue {
 export interface PostSettings {
   __type?: string;
   post_type?: "post" | "story";
-  who_can_reply_post?: "everyone" | "following" | "mentionedUsers" | "subscribers" | "verified";
+  who_can_reply_post?:
+    | "everyone"
+    | "following"
+    | "mentionedUsers"
+    | "subscribers"
+    | "verified";
   community?: string;
   title?: string;
   type?: "public" | "private" | "unlisted";

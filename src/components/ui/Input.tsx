@@ -10,7 +10,10 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, hint, leftIcon, rightIcon, id, ...props }, ref) => {
+  (
+    { className, label, error, hint, leftIcon, rightIcon, id, ...props },
+    ref,
+  ) => {
     const inputId = id ?? label?.toLowerCase().replace(/\s+/g, "-");
 
     return (
@@ -42,7 +45,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                 : "border-slate-300 dark:border-slate-700",
               leftIcon && "pl-10",
               rightIcon && "pr-10",
-              className
+              className,
             )}
             {...props}
           />
@@ -52,15 +55,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
         </div>
 
-        {error && (
-          <p className="text-xs text-red-500 mt-0.5">{error}</p>
-        )}
-        {hint && !error && (
-          <p className="text-xs text-slate-400">{hint}</p>
-        )}
+        {error && <p className="text-xs text-red-500 mt-0.5">{error}</p>}
+        {hint && !error && <p className="text-xs text-slate-400">{hint}</p>}
       </div>
     );
-  }
+  },
 );
 
 Input.displayName = "Input";

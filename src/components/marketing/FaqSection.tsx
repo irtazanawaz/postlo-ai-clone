@@ -15,16 +15,36 @@ interface FaqSectionProps {
   bgDark?: boolean;
 }
 
-export default function FaqSection({ label, heading, items, bgDark }: FaqSectionProps) {
+export default function FaqSection({
+  label,
+  heading,
+  items,
+  bgDark,
+}: FaqSectionProps) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className={`px-6 sm:px-16 py-16 sm:py-24${bgDark ? " bg-dark2" : ""}`}>
+    <section
+      className={`px-6 sm:px-16 py-16 sm:py-24${bgDark ? " bg-dark2" : ""}`}
+    >
       <div className="max-w-200 mx-auto">
         <Reveal>
           <div className="text-center mb-12">
-            <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">{label}</p>
-            <h2 className="text-[24px] md:text-[36px] lg:text-[52px] leading-tight lg:leading-15.75" style={{ fontFamily: "var(--font-hero)", fontWeight: 500, textTransform: "uppercase", letterSpacing: 0, color: "#f0eef8" }}>{heading}</h2>
+            <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">
+              {label}
+            </p>
+            <h2
+              className="text-[24px] md:text-[36px] lg:text-[52px] leading-tight lg:leading-15.75"
+              style={{
+                fontFamily: "var(--font-hero)",
+                fontWeight: 500,
+                textTransform: "uppercase",
+                letterSpacing: 0,
+                color: "#f0eef8",
+              }}
+            >
+              {heading}
+            </h2>
           </div>
         </Reveal>
         <Reveal delay={100}>
@@ -40,21 +60,86 @@ export default function FaqSection({ label, heading, items, bgDark }: FaqSection
                     background: isOpen ? "#232330" : "#1C1C28",
                     border: "1px solid rgba(255,255,255,0.07)",
                     overflow: "hidden",
-                    borderRadius: isFirst ? "16px 16px 0 0" : isLast ? "0 0 16px 16px" : 0,
+                    borderRadius: isFirst
+                      ? "16px 16px 0 0"
+                      : isLast
+                        ? "0 0 16px 16px"
+                        : 0,
                     transition: "background 0.2s",
                   }}
-                  onMouseEnter={e => { if (!isOpen) (e.currentTarget as HTMLDivElement).style.background = "#232330"; }}
-                  onMouseLeave={e => { if (!isOpen) (e.currentTarget as HTMLDivElement).style.background = "#1C1C28"; }}
+                  onMouseEnter={(e) => {
+                    if (!isOpen)
+                      (e.currentTarget as HTMLDivElement).style.background =
+                        "#232330";
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isOpen)
+                      (e.currentTarget as HTMLDivElement).style.background =
+                        "#1C1C28";
+                  }}
                 >
                   <div
                     onClick={() => setOpen(isOpen ? null : i)}
-                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "22px 28px", cursor: "pointer", userSelect: "none", gap: 20 }}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "22px 28px",
+                      cursor: "pointer",
+                      userSelect: "none",
+                      gap: 20,
+                    }}
                   >
-                    <span style={{ fontFamily: "var(--font-hero)", fontWeight: 500, letterSpacing: 0, fontSize: 15 }}>{question}</span>
-                    <div style={{ width: 28, height: 28, background: isOpen ? "#7B2FFF" : "#232330", border: `1px solid ${isOpen ? "#7B2FFF" : "rgba(255,255,255,0.07)"}`, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, color: isOpen ? "white" : "#9A98AA", flexShrink: 0, transition: "all 0.3s", transform: isOpen ? "rotate(45deg)" : "none" }}>+</div>
+                    <span
+                      style={{
+                        fontFamily: "var(--font-hero)",
+                        fontWeight: 500,
+                        letterSpacing: 0,
+                        fontSize: 15,
+                      }}
+                    >
+                      {question}
+                    </span>
+                    <div
+                      style={{
+                        width: 28,
+                        height: 28,
+                        background: isOpen ? "#7B2FFF" : "#232330",
+                        border: `1px solid ${isOpen ? "#7B2FFF" : "rgba(255,255,255,0.07)"}`,
+                        borderRadius: 8,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 14,
+                        color: isOpen ? "white" : "#9A98AA",
+                        flexShrink: 0,
+                        transition: "all 0.3s",
+                        transform: isOpen ? "rotate(45deg)" : "none",
+                      }}
+                    >
+                      +
+                    </div>
                   </div>
-                  <div style={{ maxHeight: isOpen ? 300 : 0, overflow: "hidden", transition: "max-height 0.4s ease", padding: "0 28px" }}>
-                    <p style={{ fontFamily: "var(--font-sans)", fontWeight: 400, fontSize: 13, lineHeight: "21px", color: "#9A98AA", paddingBottom: 22 }}>{answer}</p>
+                  <div
+                    style={{
+                      maxHeight: isOpen ? 300 : 0,
+                      overflow: "hidden",
+                      transition: "max-height 0.4s ease",
+                      padding: "0 28px",
+                    }}
+                  >
+                    <p
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontWeight: 400,
+                        fontSize: 13,
+                        lineHeight: "21px",
+                        color: "#9A98AA",
+                        paddingBottom: 22,
+                      }}
+                    >
+                      {answer}
+                    </p>
                   </div>
                 </div>
               );

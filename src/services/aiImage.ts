@@ -12,8 +12,8 @@ export interface GenerateImageParams {
 export interface GeneratedImage {
   id: string;
   name: string;
-  url: string;   // original replicate delivery URL — used for save-to-gallery
-  path: string;  // R2 CDN URL — used for display
+  url: string; // original replicate delivery URL — used for save-to-gallery
+  path: string; // R2 CDN URL — used for display
   thumbnail: string | null;
   alt: string | null;
 }
@@ -41,7 +41,10 @@ export interface GalleryParams {
   q?: string;
 }
 
-export const galleryUrl = (page: number, params?: Omit<GalleryParams, "page">) => {
+export const galleryUrl = (
+  page: number,
+  params?: Omit<GalleryParams, "page">,
+) => {
   const qs = new URLSearchParams({ page: String(page) });
   if (params?.limit) qs.set("limit", String(params.limit));
   if (params?.type && params.type !== "all") qs.set("type", params.type);
@@ -49,7 +52,9 @@ export const galleryUrl = (page: number, params?: Omit<GalleryParams, "page">) =
   return `/media?${qs.toString()}`;
 };
 
-export async function saveGeneratedImages(paths: string[]): Promise<GeneratedImage[]> {
+export async function saveGeneratedImages(
+  paths: string[],
+): Promise<GeneratedImage[]> {
   const data = paths.length === 1 ? { url: paths[0] } : { urls: paths };
   return apiRequest<GeneratedImage[]>({
     url: "/media/replicate/save-generated",
@@ -58,7 +63,9 @@ export async function saveGeneratedImages(paths: string[]): Promise<GeneratedIma
   });
 }
 
-export async function generateImage(params: GenerateImageParams): Promise<GeneratedImage[]> {
+export async function generateImage(
+  params: GenerateImageParams,
+): Promise<GeneratedImage[]> {
   const response = await apiRequest<{ urls: string[] }>({
     url: "/media/replicate/generate-image",
     method: "POST",

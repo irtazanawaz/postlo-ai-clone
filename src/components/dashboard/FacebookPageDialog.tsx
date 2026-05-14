@@ -45,7 +45,10 @@ function PageTile({
         boxShadow: selected ? "0 0 0 3px #7B2FFF22" : "none",
       }}
     >
-      <div className="relative w-full" style={{ aspectRatio: "1 / 1", background: "#252538" }}>
+      <div
+        className="relative w-full"
+        style={{ aspectRatio: "1 / 1", background: "#252538" }}
+      >
         {hasImage ? (
           <Image
             src={imageUrl!}
@@ -66,7 +69,12 @@ function PageTile({
       <div className="px-2 py-2.5 text-center">
         <p
           className="truncate"
-          style={{ fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, color: "#F0EEF8" }}
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 12,
+            fontWeight: 600,
+            color: "#F0EEF8",
+          }}
           title={page.name}
         >
           {page.name}
@@ -76,7 +84,13 @@ function PageTile({
   );
 }
 
-export default function FacebookPageDialog({ open, tmpId, provider, onClose, onConnected }: Props) {
+export default function FacebookPageDialog({
+  open,
+  tmpId,
+  provider,
+  onClose,
+  onConnected,
+}: Props) {
   const [pages, setPages] = useState<ProviderPage[]>([]);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -90,7 +104,9 @@ export default function FacebookPageDialog({ open, tmpId, provider, onClose, onC
     getProviderPages(tmpId)
       .then(setPages)
       .catch((err: unknown) => {
-        toast.error(err instanceof ApiError ? err.message : "Failed to load pages");
+        toast.error(
+          err instanceof ApiError ? err.message : "Failed to load pages",
+        );
       })
       .finally(() => setLoading(false));
   }, [open, tmpId]);
@@ -104,16 +120,29 @@ export default function FacebookPageDialog({ open, tmpId, provider, onClose, onC
       onConnected();
       onClose();
     } catch (err: unknown) {
-      toast.error(err instanceof ApiError ? err.message : "Failed to connect page");
+      toast.error(
+        err instanceof ApiError ? err.message : "Failed to connect page",
+      );
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <Dialog open={open} onClose={onClose} title="Configure Channel" maxWidth={520}>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title="Configure Channel"
+      maxWidth={520}
+    >
       <div className="flex flex-col gap-5">
-        <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0" }}>
+        <p
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 13,
+            color: "#8A88A0",
+          }}
+        >
           {SELECT_LABEL[provider] ?? "Select Account:"}
         </p>
 
@@ -130,7 +159,11 @@ export default function FacebookPageDialog({ open, tmpId, provider, onClose, onC
         ) : pages.length === 0 ? (
           <p
             className="text-center py-8"
-            style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0" }}
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 13,
+              color: "#8A88A0",
+            }}
           >
             No pages found for this account.
           </p>

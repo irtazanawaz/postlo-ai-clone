@@ -1,7 +1,11 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { PortalPopover, stopPropagation, useAnchoredPopover } from "@/components/ui/AnchoredPopover";
+import {
+  PortalPopover,
+  stopPropagation,
+  useAnchoredPopover,
+} from "@/components/ui/AnchoredPopover";
 import type { ScheduleMode } from "@/types/publish";
 
 interface ModeDropdownProps {
@@ -10,7 +14,15 @@ interface ModeDropdownProps {
 }
 
 export default function ModeDropdown({ mode, onChange }: ModeDropdownProps) {
-  const { open, setOpen, mounted, buttonRect, buttonRef, popoverRef, toggleOpen } = useAnchoredPopover();
+  const {
+    open,
+    setOpen,
+    mounted,
+    buttonRect,
+    buttonRef,
+    popoverRef,
+    toggleOpen,
+  } = useAnchoredPopover();
 
   return (
     <div className="relative shrink-0" onClick={stopPropagation}>

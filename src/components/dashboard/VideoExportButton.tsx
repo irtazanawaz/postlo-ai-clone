@@ -9,7 +9,10 @@ export interface VideoExportButtonProps {
   filename?: string;
 }
 
-export default function VideoExportButton({ videoUrl, filename = "postlo-4k-export.mp4" }: VideoExportButtonProps) {
+export default function VideoExportButton({
+  videoUrl,
+  filename = "postlo-4k-export.mp4",
+}: VideoExportButtonProps) {
   const [isExporting, setIsExporting] = useState(false);
 
   const handleExport = async () => {
@@ -44,7 +47,13 @@ export default function VideoExportButton({ videoUrl, filename = "postlo-4k-expo
       onClick={handleExport}
       disabled={!videoUrl || isExporting}
       className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
-      style={{ fontFamily: "var(--font-sans)", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "#7A7890" }}>
+      style={{
+        fontFamily: "var(--font-sans)",
+        background: "rgba(255,255,255,0.04)",
+        border: "1px solid rgba(255,255,255,0.1)",
+        color: "#7A7890",
+      }}
+    >
       <MonitorDown size={13} />
       {isExporting ? "Exporting…" : "4K Export"}
     </button>

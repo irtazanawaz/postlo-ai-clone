@@ -25,30 +25,50 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
   const router = useRouter();
   const draft = useDraftPostStore();
   const editGroupId = draft.editGroupId;
-  const initialSelectedAccounts = draft.editSelectedAccounts.length > 0
-    ? draft.editSelectedAccounts.reduce<Record<string, Set<string>>>((acc, { platformId, accountId }) => {
-        const set = acc[platformId] ?? new Set<string>();
-        set.add(accountId);
-        return { ...acc, [platformId]: set };
-      }, {})
-    : undefined;
-  const setPendingMedia = useMediaTransferStore(s => s.setPendingMedia);
+  const initialSelectedAccounts =
+    draft.editSelectedAccounts.length > 0
+      ? draft.editSelectedAccounts.reduce<Record<string, Set<string>>>(
+          (acc, { platformId, accountId }) => {
+            const set = acc[platformId] ?? new Set<string>();
+            set.add(accountId);
+            return { ...acc, [platformId]: set };
+          },
+          {},
+        )
+      : undefined;
+  const setPendingMedia = useMediaTransferStore((s) => s.setPendingMedia);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  useEffect(() => { setPendingMedia([]); }, [setPendingMedia]);
+  useEffect(() => {
+    setPendingMedia([]);
+  }, [setPendingMedia]);
 
   const {
-    caption, selectedAccounts,
+    caption,
+    selectedAccounts,
     accountScheduleSettings,
     uploadedMedia,
     setIsMediaUploading,
-    isPublishing, mediaKey, validationErrors,
+    isPublishing,
+    mediaKey,
+    validationErrors,
     isCaptionLimitReached,
-    platforms, firstUsername, extraCount,
-    toggleAccount, setAccountScheduleMode, setAccountScheduledAt, handlePublish, handleCaptionChange, handleMediaChange, clearForm,
+    platforms,
+    firstUsername,
+    extraCount,
+    toggleAccount,
+    setAccountScheduleMode,
+    setAccountScheduledAt,
+    handlePublish,
+    handleCaptionChange,
+    handleMediaChange,
+    clearForm,
   } = usePostForm({
     initialCaption: draft.caption || initialCaption,
-    initialMedia: draft.uploadedMedia.length > 0 ? draft.uploadedMedia : useMediaTransferStore.getState().pendingMedia,
+    initialMedia:
+      draft.uploadedMedia.length > 0
+        ? draft.uploadedMedia
+        : useMediaTransferStore.getState().pendingMedia,
     editGroupId,
     initialSelectedAccounts,
     onSyncDraft: (c, m) => {
@@ -62,24 +82,68 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
   });
 
   return (
-    <div className="p-3 sm:p-4 lg:p-6 min-h-full" style={{ background: "#12121a" }}>
+    <div
+      className="p-3 sm:p-4 lg:p-6 min-h-full"
+      style={{ background: "#12121a" }}
+    >
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-4 items-start">
-
-        <div className="rounded-2xl border border-border overflow-visible" style={{ background: "#1E1E2E" }}>
-          <div className="flex items-center justify-between px-4 sm:px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-            <span style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 14, color: "#f0eef8" }}>
+        <div
+          className="rounded-2xl border border-border overflow-visible"
+          style={{ background: "#1E1E2E" }}
+        >
+          <div
+            className="flex items-center justify-between px-4 sm:px-5 py-4"
+            style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
+          >
+            <span
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontWeight: 600,
+                fontSize: 14,
+                color: "#f0eef8",
+              }}
+            >
               {editGroupId ? "Edit Post" : "Compose Post"}
             </span>
           </div>
 
           <div className="p-4 sm:p-5 flex flex-col gap-5">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between rounded-lg px-4 py-3.5 gap-3"
-              style={{ background: "linear-gradient(92.46deg,rgba(0,212,200,0.08) 0%,rgba(123,47,255,0.1) 100%)", border: "1px solid #00D4C82E" }}>
+            <div
+              className="flex flex-col sm:flex-row sm:items-center sm:justify-between rounded-lg px-4 py-3.5 gap-3"
+              style={{
+                background:
+                  "linear-gradient(92.46deg,rgba(0,212,200,0.08) 0%,rgba(123,47,255,0.1) 100%)",
+                border: "1px solid #00D4C82E",
+              }}
+            >
               <div className="flex items-center gap-3">
-                <Image src="/icons/✍️.png" alt="AI Post Writer" width={22} height={22} className="shrink-0" />
+                <Image
+                  src="/icons/✍️.png"
+                  alt="AI Post Writer"
+                  width={22}
+                  height={22}
+                  className="shrink-0"
+                />
                 <div>
-                  <p style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 13, color: "#00D4C8" }}>AI Post Writer</p>
-                  <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#8A88A0" }}>Describe your idea — AI writes the full caption</p>
+                  <p
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontWeight: 600,
+                      fontSize: 13,
+                      color: "#00D4C8",
+                    }}
+                  >
+                    AI Post Writer
+                  </p>
+                  <p
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontSize: 11,
+                      color: "#8A88A0",
+                    }}
+                  >
+                    Describe your idea — AI writes the full caption
+                  </p>
                 </div>
               </div>
               <button
@@ -88,12 +152,23 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                     useDraftAIPostStore.getState().setIdea(caption.trim());
                     useDraftAIPostStore.getState().setAiCaption("");
                   }
-                  useDraftAIPostStore.getState().setUploadedMedia(uploadedMedia);
+                  useDraftAIPostStore
+                    .getState()
+                    .setUploadedMedia(uploadedMedia);
                   router.push("/ai-post-writer");
                 }}
                 className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
-                style={{ background: "linear-gradient(106.06deg,#00D4C8 0%,#3B8BFF 100%)", fontFamily: "var(--font-sans)" }}>
-                <span style={{ color: "#0A0A0F", fontSize: 11, fontWeight: 700 }}>Generate →</span>
+                style={{
+                  background:
+                    "linear-gradient(106.06deg,#00D4C8 0%,#3B8BFF 100%)",
+                  fontFamily: "var(--font-sans)",
+                }}
+              >
+                <span
+                  style={{ color: "#0A0A0F", fontSize: 11, fontWeight: 700 }}
+                >
+                  Generate →
+                </span>
               </button>
             </div>
 
@@ -101,22 +176,32 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               className="rounded-lg p-4 transition-colors"
               style={{
                 background: "#232330",
-                border: validationErrors.caption ? "1px solid #EF4444" : "1px solid rgba(255,255,255,0.07)",
+                border: validationErrors.caption
+                  ? "1px solid #EF4444"
+                  : "1px solid rgba(255,255,255,0.07)",
               }}
             >
               <textarea
                 ref={textareaRef}
                 value={caption}
-                onChange={e => handleCaptionChange(e.target.value)}
+                onChange={(e) => handleCaptionChange(e.target.value)}
                 rows={7}
                 maxLength={MAX_CAPTION_LENGTH}
                 placeholder="What do you want to share today? Write your caption here..."
                 className="w-full bg-transparent outline-none resize-none placeholder:text-[#5A5870]"
-                style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "#f0eef8", lineHeight: 1.7 }}
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 14,
+                  color: "#f0eef8",
+                  lineHeight: 1.7,
+                }}
               />
             </div>
             {validationErrors.caption && (
-              <p className="text-[12px]" style={{ color: "#F87171", fontFamily: "var(--font-sans)" }}>
+              <p
+                className="text-[12px]"
+                style={{ color: "#F87171", fontFamily: "var(--font-sans)" }}
+              >
                 {validationErrors.caption}
               </p>
             )}
@@ -128,20 +213,36 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                   value={caption}
                   onChange={handleCaptionChange}
                 />
-                <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: isCaptionLimitReached ? "#F59E0B" : "#6B6880" }}>
+                <span
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: 11,
+                    color: isCaptionLimitReached ? "#F59E0B" : "#6B6880",
+                  }}
+                >
                   {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
                 </span>
               </div>
               <button
-                onClick={() => { clearForm(); draft.clearDraft(); }}
+                onClick={() => {
+                  clearForm();
+                  draft.clearDraft();
+                }}
                 className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-white/5"
-                style={{ fontFamily: "var(--font-sans)", color: "#8A88A0", border: "1px solid rgba(255,255,255,0.07)" }}
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  color: "#8A88A0",
+                  border: "1px solid rgba(255,255,255,0.07)",
+                }}
               >
                 Clear
               </button>
             </div>
             {isCaptionLimitReached && !validationErrors.caption && (
-              <p className="text-[12px] -mt-3" style={{ color: "#F59E0B", fontFamily: "var(--font-sans)" }}>
+              <p
+                className="text-[12px] -mt-3"
+                style={{ color: "#F59E0B", fontFamily: "var(--font-sans)" }}
+              >
                 Maximum 2200 characters reached.
               </p>
             )}
@@ -159,7 +260,9 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}
               mediaKey={mediaKey}
-              initialMedia={uploadedMedia.length > 0 ? uploadedMedia : undefined}
+              initialMedia={
+                uploadedMedia.length > 0 ? uploadedMedia : undefined
+              }
             />
           </div>
         </div>
@@ -181,32 +284,49 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const router = useRouter();
   const draft = useDraftPostStore();
   const editGroupId = draft.editGroupId;
-  const needsFetch = !!editGroupId && !draft.caption && draft.uploadedMedia.length === 0 && draft.editSelectedAccounts.length === 0;
+  const needsFetch =
+    !!editGroupId &&
+    !draft.caption &&
+    draft.uploadedMedia.length === 0 &&
+    draft.editSelectedAccounts.length === 0;
 
-  const { data: groupData, error: groupError } = useApiQuery<PostDetailResponse>(
-    needsFetch ? `/posts/group/${editGroupId}` : null
-  );
+  const { data: groupData, error: groupError } =
+    useApiQuery<PostDetailResponse>(
+      needsFetch ? `/posts/group/${editGroupId}` : null,
+    );
 
   useEffect(() => {
     if (!groupData) return;
 
     const firstPost = groupData.posts[0];
-    if (!firstPost) { router.push("/recent-posts"); return; }
+    if (!firstPost) {
+      router.push("/recent-posts");
+      return;
+    }
 
-    const media: MediaItem[] = (firstPost.image ?? []).map(img => ({
+    const media: MediaItem[] = (firstPost.image ?? []).map((img) => ({
       id: img.id,
       path: img.url || img.path,
       alt: img.alt ?? "",
       thumbnail: img.thumbnail ?? "",
       thumbnailTimestamp: 0,
-      type: (img.type === "video" ? "video" : img.type === "document" ? "document" : "image") as MediaItem["type"],
+      type: (img.type === "video"
+        ? "video"
+        : img.type === "document"
+          ? "document"
+          : "image") as MediaItem["type"],
     }));
 
     useDraftPostStore.getState().setCaption(firstPost.content);
     useDraftPostStore.getState().setUploadedMedia(media);
-    useDraftPostStore.getState().setEditSelectedAccounts(
-      groupData.posts.map(p => ({ platformId: p.integration.providerIdentifier, accountId: p.integration.id }))
-    );
+    useDraftPostStore
+      .getState()
+      .setEditSelectedAccounts(
+        groupData.posts.map((p) => ({
+          platformId: p.integration.providerIdentifier,
+          accountId: p.integration.id,
+        })),
+      );
   }, [groupData, router]);
 
   useEffect(() => {
@@ -217,10 +337,21 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
 
   if (needsFetch) {
     return (
-      <div className="min-h-full flex items-center justify-center" style={{ background: "#12121a" }}>
+      <div
+        className="min-h-full flex items-center justify-center"
+        style={{ background: "#12121a" }}
+      >
         <div className="flex flex-col items-center gap-3">
           <div className="size-8 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "#8A88A0" }}>Loading post…</p>
+          <p
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 13,
+              color: "#8A88A0",
+            }}
+          >
+            Loading post…
+          </p>
         </div>
       </div>
     );
@@ -229,4 +360,8 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   return <CreatePostForm initialCaption={initialCaption} />;
 };
 
-export default withPageTitle("Create Post", CreatePost, "Write & generate your post");
+export default withPageTitle(
+  "Create Post",
+  CreatePost,
+  "Write & generate your post",
+);

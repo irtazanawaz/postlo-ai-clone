@@ -38,15 +38,24 @@ function groupPostsByPlatform(posts: ScheduledPost[]): GroupedPosts[] {
   return Array.from(map.values());
 }
 
-export default function CalendarDayTooltip({ posts, anchor, onClose, onPostClick }: Props) {
+export default function CalendarDayTooltip({
+  posts,
+  anchor,
+  onClose,
+  onPostClick,
+}: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const [expandedPlatforms, setExpandedPlatforms] = useState<Set<string>>(new Set());
+  const [expandedPlatforms, setExpandedPlatforms] = useState<Set<string>>(
+    new Set(),
+  );
 
   useEffect(() => {
     const onMouseDown = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) onClose();
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
     document.addEventListener("mousedown", onMouseDown);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -56,7 +65,7 @@ export default function CalendarDayTooltip({ posts, anchor, onClose, onPostClick
   }, [onClose]);
 
   const togglePlatform = (platform: string) => {
-    setExpandedPlatforms(prev => {
+    setExpandedPlatforms((prev) => {
       const next = new Set(prev);
       if (next.has(platform)) {
         next.delete(platform);
@@ -92,13 +101,16 @@ export default function CalendarDayTooltip({ posts, anchor, onClose, onPostClick
       {/* Arrow */}
       <div
         className="absolute left-1/2 -translate-x-1/2"
-        style={{ [above ? "bottom" : "top"]: -14, transform: `translateX(-50%) ${above ? "rotate(180deg)" : ""}` }}
+        style={{
+          [above ? "bottom" : "top"]: -14,
+          transform: `translateX(-50%) ${above ? "rotate(180deg)" : ""}`,
+        }}
       >
         <Image src="/images/tooltip-icon.png" alt="" width={20} height={10} />
       </div>
 
       <div className="p-2 flex flex-col gap-1.5 max-h-60 overflow-y-auto">
-        {groupedPosts.map(group => {
+        {groupedPosts.map((group) => {
           const isExpanded = expandedPlatforms.has(group.platform);
           const hasMultiple = group.posts.length > 1;
 
@@ -116,13 +128,32 @@ export default function CalendarDayTooltip({ posts, anchor, onClose, onPostClick
                   }
                 }}
               >
-                <span className="rounded-full shrink-0" style={{ width: 5, height: 5, background: group.dot }} />
-                <span className="flex-1" style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: "#F0EEF8" }}>
+                <span
+                  className="rounded-full shrink-0"
+                  style={{ width: 5, height: 5, background: group.dot }}
+                />
+                <span
+                  className="flex-1"
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: 11,
+                    fontWeight: 600,
+                    color: "#F0EEF8",
+                  }}
+                >
                   {group.platform}
                 </span>
                 {hasMultiple && (
                   <>
-                    <span style={{ fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 600, color: "#F0EEF8", opacity: 0.7 }}>
+                    <span
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: 10,
+                        fontWeight: 600,
+                        color: "#F0EEF8",
+                        opacity: 0.7,
+                      }}
+                    >
                       {group.posts.length}
                     </span>
                     {isExpanded ? (
@@ -144,8 +175,19 @@ export default function CalendarDayTooltip({ posts, anchor, onClose, onPostClick
                       style={{ background: "rgba(255,255,255,0.05)" }}
                       onClick={() => onPostClick?.(post.id)}
                     >
-                      <span className="rounded-full shrink-0" style={{ width: 4, height: 4, background: group.dot }} />
-                      <span className="truncate capitalize " style={{ fontFamily: "var(--font-sans)", fontSize: 10, fontWeight: 500, color: "#B8B6C8" }}>
+                      <span
+                        className="rounded-full shrink-0"
+                        style={{ width: 4, height: 4, background: group.dot }}
+                      />
+                      <span
+                        className="truncate capitalize "
+                        style={{
+                          fontFamily: "var(--font-sans)",
+                          fontSize: 10,
+                          fontWeight: 500,
+                          color: "#B8B6C8",
+                        }}
+                      >
                         {(post.title.startsWith(`${group.platform} — `)
                           ? post.title.slice(group.platform.length + 3)
                           : post.title) || `Post ${index + 1}`}
@@ -159,7 +201,6 @@ export default function CalendarDayTooltip({ posts, anchor, onClose, onPostClick
         })}
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }
-

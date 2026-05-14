@@ -16,15 +16,22 @@ export interface DropdownProps {
   isActive?: boolean;
 }
 
-export default function Dropdown({ options, value, onChange, placeholder, isActive = false }: DropdownProps) {
+export default function Dropdown({
+  options,
+  value,
+  onChange,
+  placeholder,
+  isActive = false,
+}: DropdownProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  const selected = options.find(o => o.value === value);
+  const selected = options.find((o) => o.value === value);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node))
+        setOpen(false);
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
@@ -33,28 +40,52 @@ export default function Dropdown({ options, value, onChange, placeholder, isActi
   return (
     <div ref={ref} className="relative w-full">
       <button
-        onClick={() => setOpen(p => !p)}
+        onClick={() => setOpen((p) => !p)}
         className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[11px] font-medium cursor-pointer transition-all"
         style={{
           background: isActive ? "rgba(123,47,255,0.15)" : "#252538",
           border: `1px solid ${open ? "#7B2FFF" : isActive ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.07)"}`,
           color: isActive ? "#B78FFF" : "#8A88A0",
           fontFamily: "var(--font-sans)",
-        }}>
+        }}
+      >
         <span>{selected?.label ?? placeholder ?? "Select…"}</span>
-        <ChevronDown size={14} style={{ color: "#8A88A0", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
+        <ChevronDown
+          size={14}
+          style={{
+            color: "#8A88A0",
+            transform: open ? "rotate(180deg)" : "none",
+            transition: "transform 0.2s",
+          }}
+        />
       </button>
 
       {open && (
-        <div className="absolute top-full mt-1 w-full rounded-xl overflow-hidden z-50"
-          style={{ background: "#2A2A3E", border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 8px 32px rgba(0,0,0,0.45)" }}>
-          {options.map(opt => (
-            <button key={opt.value}
-              onClick={() => { onChange(opt.value); setOpen(false); }}
+        <div
+          className="absolute top-full mt-1 w-full rounded-xl overflow-hidden z-50"
+          style={{
+            background: "#2A2A3E",
+            border: "1px solid rgba(255,255,255,0.1)",
+            boxShadow: "0 8px 32px rgba(0,0,0,0.45)",
+          }}
+        >
+          {options.map((opt) => (
+            <button
+              key={opt.value}
+              onClick={() => {
+                onChange(opt.value);
+                setOpen(false);
+              }}
               className="w-full whitespace-nowrap flex items-center justify-between p-2.5 text-[12px] cursor-pointer transition-colors hover:bg-white/5"
-              style={{ fontFamily: "var(--font-sans)", color: opt.value === value ? "#B78FFF" : "#F0EEF8" }}>
+              style={{
+                fontFamily: "var(--font-sans)",
+                color: opt.value === value ? "#B78FFF" : "#F0EEF8",
+              }}
+            >
               {opt.label}
-              {opt.value === value && <Check size={13} style={{ color: "#B78FFF" }} />}
+              {opt.value === value && (
+                <Check size={13} style={{ color: "#B78FFF" }} />
+              )}
             </button>
           ))}
         </div>

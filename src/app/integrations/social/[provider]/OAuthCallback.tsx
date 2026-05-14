@@ -20,12 +20,12 @@ export default function OAuthCallback() {
     if (error || !code || !state) {
       window.opener.postMessage(
         { type: "oauth_callback", provider, error: error ?? "missing_params" },
-        window.location.origin
+        window.location.origin,
       );
     } else {
       window.opener.postMessage(
         { type: "oauth_callback", provider, code, state },
-        window.location.origin
+        window.location.origin,
       );
     }
 
@@ -33,8 +33,17 @@ export default function OAuthCallback() {
   }, [provider, searchParams]);
 
   return (
-    <div className="flex h-screen items-center justify-center" style={{ background: "#12121a" }}>
-      <p style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "#8A88A0" }}>
+    <div
+      className="flex h-screen items-center justify-center"
+      style={{ background: "#12121a" }}
+    >
+      <p
+        style={{
+          fontFamily: "var(--font-sans)",
+          fontSize: 14,
+          color: "#8A88A0",
+        }}
+      >
         Completing connection…
       </p>
     </div>

@@ -11,17 +11,27 @@ interface DialogProps {
   maxWidth?: number;
 }
 
-export default function Dialog({ open, onClose, title, children, maxWidth = 560 }: DialogProps) {
+export default function Dialog({
+  open,
+  onClose,
+  title,
+  children,
+  maxWidth = 560,
+}: DialogProps) {
   useEffect(() => {
     if (!open) return;
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [open, onClose]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   if (!open) return null;
@@ -36,24 +46,35 @@ export default function Dialog({ open, onClose, title, children, maxWidth = 560 
 
       <div
         className="relative w-full flex flex-col py-5 max-h-[95vh]"
-        style={{ maxWidth, background: "#161622", borderRadius: 12, padding: "28px 28px 24px", boxShadow: "0px 24px 64px rgba(0,0,0,0.6)" }}
+        style={{
+          maxWidth,
+          background: "#161622",
+          borderRadius: 12,
+          padding: "28px 28px 24px",
+          boxShadow: "0px 24px 64px rgba(0,0,0,0.6)",
+        }}
       >
         <div className="flex items-center justify-between mb-5">
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: 20, fontWeight: 600, color: "#FFFFFF" }}>
+          <p
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 20,
+              fontWeight: 600,
+              color: "#FFFFFF",
+            }}
+          >
             {title}
           </p>
           <button
             onClick={onClose}
             className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-all hover:opacity-70"
-            style={{ color: "#FFFFFF"}}
+            style={{ color: "#FFFFFF" }}
           >
             <X size={20} />
           </button>
         </div>
 
-        <div className="overflow-y-auto flex-1">
-          {children}
-        </div>
+        <div className="overflow-y-auto flex-1">{children}</div>
       </div>
     </div>
   );

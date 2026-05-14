@@ -26,17 +26,33 @@ export default function Header() {
           <button
             onClick={onBack}
             className="flex items-center gap-1.5 text-[13px] font-semibold cursor-pointer transition-all hover:opacity-70"
-            style={{ fontFamily: "var(--font-sans)", color: "#F0EEF8" }}>
+            style={{ fontFamily: "var(--font-sans)", color: "#F0EEF8" }}
+          >
             <ArrowLeft size={16} />
             Back
           </button>
         ) : (
           <div>
-            <h1 style={{ fontFamily: "var(--font-hero)", fontWeight: 500, fontSize: 18, color: "#F0EEF8", lineHeight: 1.2 }}>
+            <h1
+              style={{
+                fontFamily: "var(--font-hero)",
+                fontWeight: 500,
+                fontSize: 18,
+                color: "#F0EEF8",
+                lineHeight: 1.2,
+              }}
+            >
               {pageName}
             </h1>
             {subtitle && (
-              <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "#6b6880", lineHeight: 1.3 }}>
+              <p
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 12,
+                  color: "#6b6880",
+                  lineHeight: 1.3,
+                }}
+              >
                 {subtitle}
               </p>
             )}
@@ -44,25 +60,41 @@ export default function Header() {
         )}
       </div>
 
-      {!onBack && <div className="flex items-center gap-2">
-        <Link href="/create-post"
-          className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-slate-300 bg-[#1E1E2E] cursor-pointer transition-all duration-200 hover:bg-[rgba(123,47,255,0.1)] hover:text-white hover:border-[rgba(123,47,255,0.35)]"
-          style={{ border: "1px solid rgba(255,255,255,0.1)", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 500, borderRadius: 10 }}
-        >
-          <Plus className="size-4" />
-          New Post
-        </Link>
+      {!onBack && (
+        <div className="flex items-center gap-2">
+          <Link
+            href="/create-post"
+            className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-slate-300 bg-[#1E1E2E] cursor-pointer transition-all duration-200 hover:bg-[rgba(123,47,255,0.1)] hover:text-white hover:border-[rgba(123,47,255,0.35)]"
+            style={{
+              border: "1px solid rgba(255,255,255,0.1)",
+              fontSize: 13,
+              fontFamily: "var(--font-sans)",
+              fontWeight: 500,
+              borderRadius: 10,
+            }}
+          >
+            <Plus className="size-4" />
+            New Post
+          </Link>
 
-        <Link href="/ai-image-studio"
-          className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-white cursor-pointer transition-opacity hover:opacity-90"
-          style={{ background: "#7b2fff", fontSize: 13, fontFamily: "var(--font-sans)", fontWeight: 600, borderRadius: 10 }}
-        >
-          <Sparkles className="size-4" />
-          Generate
-        </Link>
+          <Link
+            href="/ai-image-studio"
+            className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-white cursor-pointer transition-opacity hover:opacity-90"
+            style={{
+              background: "#7b2fff",
+              fontSize: 13,
+              fontFamily: "var(--font-sans)",
+              fontWeight: 600,
+              borderRadius: 10,
+            }}
+          >
+            <Sparkles className="size-4" />
+            Generate
+          </Link>
 
-        <NotificationDropdown />
-      </div>}
+          <NotificationDropdown />
+        </div>
+      )}
     </header>
   );
 }

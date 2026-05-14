@@ -2,18 +2,23 @@
 
 import { useEffect, useRef } from "react";
 import { useAuth } from "@clerk/nextjs";
-import { setTokenGetter, setBackendJwt, clearBackendJwt, publicClient } from "@/lib/api/axios";
+import {
+  setTokenGetter,
+  setBackendJwt,
+  clearBackendJwt,
+  publicClient,
+} from "@/lib/api/axios";
 import { useAuthStore } from "@/lib/stores/authStore";
 import type { AuthTokenResponse } from "@/types/auth";
 
 const KEYS = {
   register: "postlo_auth_registered",
-  login:    "postlo_auth_logged_in",
-  jwt:      "postlo_backend_jwt",
+  login: "postlo_auth_logged_in",
+  jwt: "postlo_backend_jwt",
 } as const;
 
 let registering = false;
-let loggingIn   = false;
+let loggingIn = false;
 
 if (typeof window !== "undefined") {
   const jwt = localStorage.getItem(KEYS.jwt);
@@ -39,7 +44,7 @@ export default function AuthSync() {
         localStorage.removeItem(KEYS.login);
         localStorage.removeItem(KEYS.register);
         registering = false;
-        loggingIn   = false;
+        loggingIn = false;
       }
       return;
     }
@@ -48,23 +53,31 @@ export default function AuthSync() {
       registering = true;
       getToken()
         .then((providerToken) => {
-          if (!providerToken) { registering = false; return; }
+          if (!providerToken) {
+            registering = false;
+            return;
+          }
           return publicClient
             .post("/auth/register", { provider: "CLERK", providerToken })
             .then(() => localStorage.setItem(KEYS.register, "1"));
         })
-        .catch(() => { registering = false; });
+        .catch(() => {
+          registering = false;
+        });
     }
 
     if (!localStorage.getItem(KEYS.login) && !loggingIn) {
       loggingIn = true;
       getToken()
         .then((clerkToken) => {
-          if (!clerkToken) { loggingIn = false; return; }
+          if (!clerkToken) {
+            loggingIn = false;
+            return;
+          }
           return publicClient.post<AuthTokenResponse>(
             "/auth/clerk-login",
             {},
-            { headers: { Authorization: `Bearer ${clerkToken}` } }
+            { headers: { Authorization: `Bearer ${clerkToken}` } },
           );
         })
         .then((res) => {
@@ -76,7 +89,9 @@ export default function AuthSync() {
           localStorage.setItem(KEYS.login, "1");
           setReady(true);
         })
-        .catch(() => { loggingIn = false; });
+        .catch(() => {
+          loggingIn = false;
+        });
     } else if (localStorage.getItem(KEYS.login)) {
       setReady(true);
     }

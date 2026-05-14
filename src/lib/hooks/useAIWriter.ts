@@ -3,7 +3,13 @@
 import { useState, useEffect, useRef } from "react";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
-import { uploadImageForAI, generateAICaption, ApiError, type PostFormat, type PostTone } from "@/lib/api";
+import {
+  uploadImageForAI,
+  generateAICaption,
+  ApiError,
+  type PostFormat,
+  type PostTone,
+} from "@/lib/api";
 import toast from "react-hot-toast";
 
 export function useAIWriter() {
@@ -14,8 +20,12 @@ export function useAIWriter() {
   const [format, setFormat] = useState<PostFormat>(draft.format);
   const [aiCaption, setAiCaption] = useState(draft.aiCaption);
   const [generating, setGenerating] = useState(false);
-  const [contextImages, setContextImages] = useState<typeof draft.uploadedMedia>([]);
-  const [hoveredImageIndex, setHoveredImageIndex] = useState<number | null>(null);
+  const [contextImages, setContextImages] = useState<
+    typeof draft.uploadedMedia
+  >([]);
+  const [hoveredImageIndex, setHoveredImageIndex] = useState<number | null>(
+    null,
+  );
   const [imageUploading, setImageUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -41,7 +51,7 @@ export function useAIWriter() {
   };
 
   const removeContextImage = (index: number) => {
-    setContextImages(prev => prev.filter((_, i) => i !== index));
+    setContextImages((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -51,8 +61,12 @@ export function useAIWriter() {
     if (!toUpload.length) return;
     setImageUploading(true);
     try {
-      const uploaded = await Promise.all(toUpload.map(f => uploadImageForAI(f)));
-      setContextImages(prev => [...prev, ...uploaded].slice(0, MAX_CONTEXT_IMAGES));
+      const uploaded = await Promise.all(
+        toUpload.map((f) => uploadImageForAI(f)),
+      );
+      setContextImages((prev) =>
+        [...prev, ...uploaded].slice(0, MAX_CONTEXT_IMAGES),
+      );
     } catch (err) {
       const msg = err instanceof ApiError ? err.message : "";
       toast.error(msg || "Failed to upload image. Please try again.");
@@ -69,13 +83,13 @@ export function useAIWriter() {
     setGenerating(true);
     setAiCaption("");
     try {
-      const validImages = contextImages.filter(img => img.path);
-      const generated = await generateAICaption({ 
+      const validImages = contextImages.filter((img) => img.path);
+      const generated = await generateAICaption({
         research: idea.trim(),
-        tone, 
-        format, 
+        tone,
+        format,
         isPicture: validImages.length > 0,
-        images: validImages.map(img => img.path)
+        images: validImages.map((img) => img.path),
       });
       setAiCaption(generated);
       toast.success("Caption generated!");
@@ -94,13 +108,18 @@ export function useAIWriter() {
   };
 
   return {
-    idea, setIdea,
-    tone, setTone,
-    format, setFormat,
-    aiCaption, setAiCaption,
+    idea,
+    setIdea,
+    tone,
+    setTone,
+    format,
+    setFormat,
+    aiCaption,
+    setAiCaption,
     generating,
     contextImages,
-    hoveredImageIndex, setHoveredImageIndex,
+    hoveredImageIndex,
+    setHoveredImageIndex,
     imageUploading,
     fileInputRef,
     MAX_CONTEXT_IMAGES,

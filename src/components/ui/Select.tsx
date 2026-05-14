@@ -15,16 +15,24 @@ interface SelectProps {
   options: SelectOption[];
 }
 
-export default function Select({ label, value, onChange, options }: SelectProps) {
-  const [open, setOpen]   = useState(false);
-  const ref               = useRef<HTMLDivElement>(null);
-  const selected          = options.find(o => o.value === value);
+export default function Select({
+  label,
+  value,
+  onChange,
+  options,
+}: SelectProps) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const selected = options.find((o) => o.value === value);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node))
+        setOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
     document.addEventListener("mousedown", handler);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -36,7 +44,15 @@ export default function Select({ label, value, onChange, options }: SelectProps)
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <span style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 400, lineHeight: "22px", color: "#8A88A0" }}>
+        <span
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 15,
+            fontWeight: 400,
+            lineHeight: "22px",
+            color: "#8A88A0",
+          }}
+        >
           {label}
         </span>
       )}
@@ -44,10 +60,12 @@ export default function Select({ label, value, onChange, options }: SelectProps)
       <div ref={ref} className="relative w-full">
         <button
           type="button"
-          onClick={() => setOpen(v => !v)}
+          onClick={() => setOpen((v) => !v)}
           className="w-full flex items-center justify-between px-4 py-2.5 outline-none cursor-pointer transition-all"
           style={{
-            fontFamily: "var(--font-sans)", fontSize: 14, color: "#F0EEF8",
+            fontFamily: "var(--font-sans)",
+            fontSize: 14,
+            color: "#F0EEF8",
             background: "#252538",
             border: `1px solid ${open ? "#7B2FFF" : "#434968"}`,
             borderRadius: open ? "6px 6px 0 0" : 6,
@@ -56,7 +74,11 @@ export default function Select({ label, value, onChange, options }: SelectProps)
           <span>{selected?.label ?? "Select…"}</span>
           <ChevronDown
             size={15}
-            style={{ color: "#8A88A0", transition: "transform 0.2s ease", transform: open ? "rotate(180deg)" : "rotate(0deg)" }}
+            style={{
+              color: "#8A88A0",
+              transition: "transform 0.2s ease",
+              transform: open ? "rotate(180deg)" : "rotate(0deg)",
+            }}
           />
         </button>
 
@@ -75,21 +97,32 @@ export default function Select({ label, value, onChange, options }: SelectProps)
             pointerEvents: open ? "auto" : "none",
           }}
         >
-          {options.map(opt => {
+          {options.map((opt) => {
             const isActive = opt.value === value;
             return (
               <button
                 key={opt.value}
                 type="button"
-                onClick={() => { onChange(opt.value); setOpen(false); }}
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
                 className="w-full text-left px-4 py-2.5 text-[14px] cursor-pointer transition-all"
                 style={{
                   fontFamily: "var(--font-sans)",
                   color: isActive ? "#fff" : "#CFD3EC",
-                  background: isActive ? "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)" : "transparent",
+                  background: isActive
+                    ? "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)"
+                    : "transparent",
                 }}
-                onMouseEnter={e => { if (!isActive) e.currentTarget.style.background = "rgba(123,47,255,0.12)"; }}
-                onMouseLeave={e => { if (!isActive) e.currentTarget.style.background = "transparent"; }}
+                onMouseEnter={(e) => {
+                  if (!isActive)
+                    e.currentTarget.style.background = "rgba(123,47,255,0.12)";
+                }}
+                onMouseLeave={(e) => {
+                  if (!isActive)
+                    e.currentTarget.style.background = "transparent";
+                }}
               >
                 {opt.label}
               </button>

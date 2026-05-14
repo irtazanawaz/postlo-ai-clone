@@ -6,10 +6,10 @@ import type { Toast } from "react-hot-toast";
 
 const PROGRESS_COLOR: Record<string, string> = {
   success: "linear-gradient(90deg, #22D46B, #00D4C8)",
-  error:   "linear-gradient(90deg, #ef4444, #f97316)",
+  error: "linear-gradient(90deg, #ef4444, #f97316)",
   loading: "linear-gradient(90deg, #7B2FFF, #00D4C8)",
-  blank:   "linear-gradient(90deg, #7B2FFF, #00D4C8)",
-  custom:  "linear-gradient(90deg, #7B2FFF, #00D4C8)",
+  blank: "linear-gradient(90deg, #7B2FFF, #00D4C8)",
+  custom: "linear-gradient(90deg, #7B2FFF, #00D4C8)",
 };
 
 interface ToastItemProps {
@@ -23,9 +23,12 @@ function ToastItem({ t, offset, paused, onHeight }: ToastItemProps) {
   const duration = t.duration ?? 4000;
   const progressColor = PROGRESS_COLOR[t.type] ?? PROGRESS_COLOR.blank;
 
-  const ref = useCallback((el: HTMLDivElement | null) => {
-    if (el) onHeight(t.id, el.getBoundingClientRect().height);
-  }, [t.id, onHeight]);
+  const ref = useCallback(
+    (el: HTMLDivElement | null) => {
+      if (el) onHeight(t.id, el.getBoundingClientRect().height);
+    },
+    [t.id, onHeight],
+  );
 
   return (
     <div
@@ -98,7 +101,7 @@ export default function CustomToaster() {
   const { toasts, handlers } = useToaster({
     duration: 4000,
     success: { iconTheme: { primary: "#7b2fff", secondary: "#fff" } },
-    error:   { iconTheme: { primary: "#ef4444", secondary: "#fff" } },
+    error: { iconTheme: { primary: "#ef4444", secondary: "#fff" } },
   });
   const { startPause, endPause, calculateOffset, updateHeight } = handlers;
   const [paused, setPaused] = useState(false);
@@ -106,8 +109,14 @@ export default function CustomToaster() {
   return (
     <div
       style={{ position: "fixed", top: 16, right: 16, zIndex: 9999 }}
-      onMouseEnter={() => { setPaused(true); startPause(); }}
-      onMouseLeave={() => { setPaused(false); endPause(); }}
+      onMouseEnter={() => {
+        setPaused(true);
+        startPause();
+      }}
+      onMouseLeave={() => {
+        setPaused(false);
+        endPause();
+      }}
     >
       {toasts.map((t) => (
         <ToastItem

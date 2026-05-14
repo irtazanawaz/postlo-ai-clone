@@ -30,5 +30,13 @@ export const useDraftAIPostStore = create<DraftAIPostStore>()((set) => ({
   setFormat: (format) => set({ format }),
   setAiCaption: (aiCaption) => set({ aiCaption }),
   setUploadedMedia: (uploadedMedia) => set({ uploadedMedia }),
-  clearDraft: () => set({ caption: "", idea: "", tone: "excited", format: "one_short", aiCaption: "", uploadedMedia: [] }),
+  clearDraft: () =>
+    set({
+      caption: "",
+      idea: "",
+      tone: "excited",
+      format: "one_short",
+      aiCaption: "",
+      uploadedMedia: [],
+    }),
 }));

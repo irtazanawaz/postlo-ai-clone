@@ -14,7 +14,7 @@ type CreateMultipartUploadResponse = { uploadId: string; key: string };
 async function uploadMultipart(
   file: File,
   onProgress?: (percent: number) => void,
-  fileHash?: string
+  fileHash?: string,
 ): Promise<MediaItem> {
   const { key, uploadId } = await apiRequest<CreateMultipartUploadResponse>({
     url: "/media/create-multipart-upload",
@@ -43,11 +43,17 @@ async function uploadMultipart(
       const res = await fetch(url, { method: "PUT", body: chunk });
       if (!res.ok) throw new Error(`Part ${partNumber} upload failed`);
 
-      parts.push({ PartNumber: partNumber, ETag: res.headers.get("ETag") ?? "" });
+      parts.push({
+        PartNumber: partNumber,
+        ETag: res.headers.get("ETag") ?? "",
+      });
       onProgress?.(Math.round((partNumber / totalParts) * 90));
     }
 
-    const { saved } = await apiRequest<{ Location: string; saved: { id: string; path: string } }>({
+    const { saved } = await apiRequest<{
+      Location: string;
+      saved: { id: string; path: string };
+    }>({
       url: "/media/complete-multipart-upload",
       method: "POST",
       data: {
@@ -64,7 +70,13 @@ async function uploadMultipart(
     });
 
     onProgress?.(100);
-    return { id: saved.id, path: saved.path, alt: "", thumbnail: "", thumbnailTimestamp: 0 };
+    return {
+      id: saved.id,
+      path: saved.path,
+      alt: "",
+      thumbnail: "",
+      thumbnailTimestamp: 0,
+    };
   } catch (err) {
     await apiRequest({
       url: "/media/abort-multipart-upload",
@@ -75,7 +87,10 @@ async function uploadMultipart(
   }
 }
 
-export async function uploadImage(file: File, onProgress?: (percent: number) => void): Promise<MediaItem> {
+export async function uploadImage(
+  file: File,
+  onProgress?: (percent: number) => void,
+): Promise<MediaItem> {
   return uploadMultipart(file, onProgress);
 }
 
@@ -102,11 +117,17 @@ export async function uploadImageForAI(file: File): Promise<MediaItem> {
   };
 }
 
-export async function uploadVideo(file: File, onProgress?: (percent: number) => void): Promise<MediaItem> {
+export async function uploadVideo(
+  file: File,
+  onProgress?: (percent: number) => void,
+): Promise<MediaItem> {
   return uploadMultipart(file, onProgress);
 }
 
-export function uploadMedia(file: File, onProgress?: (percent: number) => void): Promise<MediaItem> {
+export function uploadMedia(
+  file: File,
+  onProgress?: (percent: number) => void,
+): Promise<MediaItem> {
   return uploadMultipart(file, onProgress);
 }
 
@@ -119,5 +140,12 @@ export async function uploadDocument(file: File): Promise<MediaItem> {
     data: formData,
     headers: { "Content-Type": "multipart/form-data" },
   });
-  return { id: "", path: result.path, alt: result.name ?? "", thumbnail: "", thumbnailTimestamp: 0, type: "document" };
+  return {
+    id: "",
+    path: result.path,
+    alt: result.name ?? "",
+    thumbnail: "",
+    thumbnailTimestamp: 0,
+    type: "document",
+  };
 }

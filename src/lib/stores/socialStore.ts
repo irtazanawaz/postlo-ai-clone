@@ -5,7 +5,10 @@ export type ConnectStatus = "idle" | "connecting" | "success" | "error";
 
 interface SocialStore {
   status: Record<SocialProviderIdentifier, ConnectStatus>;
-  setStatus: (provider: SocialProviderIdentifier, status: ConnectStatus) => void;
+  setStatus: (
+    provider: SocialProviderIdentifier,
+    status: ConnectStatus,
+  ) => void;
   reset: (provider: SocialProviderIdentifier) => void;
 }
 
