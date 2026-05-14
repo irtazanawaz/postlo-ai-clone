@@ -27,13 +27,6 @@ export async function updatePost(
   });
 }
 
-export async function getPostById(postId: string): Promise<PostDetailResponse> {
-  return apiRequest<PostDetailResponse>({
-    url: `/posts/${postId}`,
-    method: "GET",
-  });
-}
-
 export async function getPostGroup(
   groupId: string,
 ): Promise<PostDetailResponse> {

@@ -6,8 +6,7 @@ import { createPortal } from "react-dom";
 import CalendarDayTooltip from "./CalendarDayTooltip";
 import PostViewDialog from "./PostViewDialog";
 import type { PostViewPost } from "./PostViewDialog";
-import { getPostById } from "@/services/posts";
-import toast from "react-hot-toast";
+import type { ApiPost } from "@/types/posts";
 
 export type PostType =
   | "scheduled"
@@ -325,6 +324,7 @@ function DayCellPosts({
 
 interface ScheduleCalendarProps {
   posts: ScheduledPost[];
+  postById?: Map<string, ApiPost>;
   viewDate?: Date;
   onViewDateChange?: (date: Date) => void;
   initialDate?: Date;
@@ -333,6 +333,7 @@ interface ScheduleCalendarProps {
 
 export default function ScheduleCalendar({
   posts,
+  postById,
   viewDate: viewDateProp,
   onViewDateChange,
   initialDate,
@@ -342,34 +343,22 @@ export default function ScheduleCalendar({
   const viewDate = viewDateProp ?? internalDate;
   const setViewDate = onViewDateChange ?? setInternalDate;
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [postLoading, setPostLoading] = useState(false);
   const [fetchedPost, setFetchedPost] = useState<PostViewPost | null>(null);
 
-  const handlePostClick = async (id: string) => {
+  const handlePostClick = (id: string) => {
+    const p = postById?.get(id);
+    if (!p) return;
+    setFetchedPost({
+      id: p.id,
+      platform: p.integration.providerIdentifier,
+      accountName: p.integration.name,
+      accountPicture: p.integration.picture,
+      media: p.media.map((m) => m.path).filter(Boolean),
+      content: p.content,
+      state: p.state,
+      publishDate: p.publishDate,
+    });
     setDialogOpen(true);
-    setFetchedPost(null);
-    setPostLoading(true);
-    try {
-      const detail = await getPostById(id);
-      const p = detail.posts[0];
-      if (p) {
-        setFetchedPost({
-          id: p.id,
-          platform: p.integration.providerIdentifier,
-          accountName: p.integration.name,
-          accountPicture: p.integration.picture,
-          media: p.image.map((img) => img.url || img.path).filter(Boolean),
-          content: p.content,
-          state: p.state,
-          publishDate: p.publishDate,
-        });
-      }
-    } catch {
-      toast.error("Failed to load post details");
-      setDialogOpen(false);
-    } finally {
-      setPostLoading(false);
-    }
   };
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
@@ -520,7 +509,6 @@ export default function ScheduleCalendar({
           open={dialogOpen}
           onClose={() => setDialogOpen(false)}
           post={fetchedPost ?? undefined}
-          loading={postLoading}
         />
       </div>
     </>
