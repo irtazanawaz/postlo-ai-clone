@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useAuth } from "@clerk/nextjs";
 import Reveal from "@/components/marketing/Reveal";
@@ -22,7 +22,7 @@ export default function HowItWorksCta() {
                 fontWeight: 500,
                 textTransform: "uppercase",
                 letterSpacing: 0,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 marginBottom: 22,
               }}
             >
@@ -37,7 +37,7 @@ export default function HowItWorksCta() {
               fontWeight: 300,
               fontSize: 16,
               lineHeight: "27px",
-              color: "#9a98aa",
+              color: "var(--color-muted2)",
               marginBottom: 44,
             }}
           >
@@ -72,11 +72,11 @@ export default function HowItWorksCta() {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor =
                     "rgba(255,255,255,0.2)";
                   (e.currentTarget as HTMLAnchorElement).style.background =
-                    "rgba(255,255,255,0.05)";
+                    "var(--color-border)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                    "rgba(255,255,255,0.07)";
+                    "var(--color-border)";
                   (e.currentTarget as HTMLAnchorElement).style.background =
                     "transparent";
                 }}

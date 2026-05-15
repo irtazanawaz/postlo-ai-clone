@@ -1,4 +1,4 @@
-import { FEATURES } from "@/lib/landing-constants";
+﻿import { FEATURES } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
 
 export default function Features() {
@@ -16,7 +16,7 @@ export default function Features() {
                 fontFamily: "var(--font-hero)",
                 fontWeight: 500,
                 textTransform: "uppercase",
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 letterSpacing: 0,
                 marginBottom: 20,
               }}
@@ -30,7 +30,7 @@ export default function Features() {
                 fontWeight: 300,
                 fontSize: 16,
                 lineHeight: "27px",
-                color: "#9a98aa",
+                color: "var(--color-muted2)",
                 maxWidth: 600,
                 margin: "0 auto",
               }}
@@ -50,11 +50,11 @@ export default function Features() {
               delay={i % 3 === 0 ? 0 : i % 3 === 1 ? 100 : 200}
             >
               <div
-                className={`feat-card flex flex-col gap-5 group transition-all duration-200 ${i % 3 !== 2 ? "lg:[border-right:1px_solid_rgba(255,255,255,0.07)]" : ""}`}
+                className={`feat-card flex flex-col gap-5 group transition-all duration-200 ${i % 3 !== 2 ? "lg:[border-right:1px_solid_var(--color-border)]" : ""}`}
                 style={{
                   padding: "38px 34px",
                   borderBottom:
-                    i < 6 ? "1px solid rgba(255,255,255,0.07)" : "none",
+                    i < 6 ? "1px solid var(--color-border)" : "none",
                 }}
               >
                 <div
@@ -70,7 +70,7 @@ export default function Features() {
                       fontFamily: "var(--font-sans)",
                       fontWeight: 600,
                       fontSize: 15,
-                      color: "#f0eef8",
+                      color: "var(--color-off-white)",
                     }}
                   >
                     {title}
@@ -82,7 +82,7 @@ export default function Features() {
                       minHeight: 65,
                       fontSize: 13,
                       lineHeight: "21px",
-                      color: "#6b6880",
+                      color: "var(--color-muted)",
                     }}
                   >
                     {description}

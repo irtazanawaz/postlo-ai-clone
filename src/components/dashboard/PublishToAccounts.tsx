@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo } from "react";
 import AccountDropdown from "@/components/ui/AccountDropdown";
@@ -126,15 +126,15 @@ export default function PublishToAccounts({
             <div
               className="rounded-[12px] px-4 py-3"
               style={{
-                background: "#252538",
-                border: "1px solid rgba(255,255,255,0.06)",
+                background: "var(--color-dark4)",
+                border: "1px solid var(--color-border)",
               }}
             >
               <p
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 12,
-                  color: "#B8B5C9",
+                  color: "var(--color-text-soft)",
                 }}
               >
                 {immediateCount} account{immediateCount !== 1 ? "s" : ""} will
@@ -147,15 +147,15 @@ export default function PublishToAccounts({
             <div
               className="rounded-[12px] px-4 py-3"
               style={{
-                background: "#252538",
-                border: "1px solid rgba(255,255,255,0.06)",
+                background: "var(--color-dark4)",
+                border: "1px solid var(--color-border)",
               }}
             >
               <p
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 12,
-                  color: "#B8B5C9",
+                  color: "var(--color-text-soft)",
                 }}
               >
                 {scheduledCount} account{scheduledCount !== 1 ? "s" : ""}{" "}

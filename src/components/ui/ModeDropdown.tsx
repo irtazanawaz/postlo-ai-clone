@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ChevronDown } from "lucide-react";
 import {
@@ -32,12 +32,12 @@ export default function ModeDropdown({ mode, onChange }: ModeDropdownProps) {
         onClick={toggleOpen}
         className="flex items-center gap-1.5 px-3 py-2 rounded-[10px] cursor-pointer transition-colors hover:brightness-110"
         style={{
-          background: "#2A2840",
-          border: "1px solid rgba(255,255,255,0.1)",
+          background: "var(--color-input-bg)",
+          border: "1px solid var(--color-border2)",
           fontFamily: "var(--font-sans)",
           fontSize: 12,
           fontWeight: 600,
-          color: "#C8C6D8",
+          color: "var(--color-text-soft)",
         }}
       >
         {mode === "now" ? "Post Now" : "Schedule"}
@@ -46,7 +46,7 @@ export default function ModeDropdown({ mode, onChange }: ModeDropdownProps) {
           style={{
             transition: "transform 0.15s",
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
           }}
         />
       </button>
@@ -73,12 +73,12 @@ export default function ModeDropdown({ mode, onChange }: ModeDropdownProps) {
               onChange(nextMode);
               setOpen(false);
             }}
-            className="w-full text-left px-3 py-2 cursor-pointer hover:bg-white/5 transition-colors"
+            className="w-full text-left px-3 py-2 cursor-pointer transition-colors hover:bg-(--hover-subtle)"
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 12,
               fontWeight: 600,
-              color: nextMode === mode ? "#B78FFF" : "#8A88A0",
+              color: nextMode === mode ? "#B78FFF" : "var(--color-muted3)",
             }}
           >
             {nextMode === "now" ? "Post Now" : "Schedule"}

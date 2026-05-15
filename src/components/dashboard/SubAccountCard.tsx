@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import toast from "react-hot-toast";
@@ -26,12 +26,12 @@ export interface SubAccountCardProps {
 function Avatar({ sub }: { sub: SubAccount }) {
   const initial = sub.handle.replace("@", "").charAt(0).toUpperCase();
   const shared =
-    "shrink-0 rounded-full ring-2 ring-[#1E1E2E] shadow-[0_10px_26px_rgba(0,0,0,0.45)]";
+    "shrink-0 rounded-full ring-2 ring-[var(--color-surface-800)] shadow-[0_10px_26px_rgba(0,0,0,0.45)]";
 
   if (sub.avatarUrl === "/no-picture.jpg") {
     return (
       <div
-        className={`${shared} flex items-center justify-center bg-[#252538] text-[#8A88A0]`}
+        className={`${shared} flex items-center justify-center bg-[var(--color-dark4)] text-[var(--color-muted3)]`}
         style={{ width: 42, height: 42 }}
       >
         <UserCircle2 size={28} />
@@ -118,7 +118,7 @@ export default function SubAccountCard({
   return (
     <div
       className="rounded-xl flex flex-col font-(--font-sans)"
-      style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
+      style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
     >
       <div className="flex items-center gap-3 px-5 py-5">
         <Avatar sub={sub} />
@@ -126,10 +126,10 @@ export default function SubAccountCard({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <div className="min-w-0">
-              <p className="text-[14px] font-bold text-[#F0EEF8] leading-[1.3]">
+              <p className="text-[14px] font-bold text-[var(--color-off-white)] leading-[1.3]">
                 {sub.name}
               </p>
-              <p className="text-[11px] text-[#8A88A0] truncate">
+              <p className="text-[11px] text-[var(--color-muted3)] truncate">
                 {sub.handle}
               </p>
             </div>
@@ -230,7 +230,7 @@ export default function SubAccountCard({
             <div
               key={i}
               className="h-12 rounded-xl animate-pulse"
-              style={{ background: "#252538" }}
+              style={{ background: "var(--color-dark4)" }}
             />
           ))}
         </div>
@@ -242,18 +242,18 @@ export default function SubAccountCard({
               <div
                 key={s.label}
                 className="flex flex-col items-center justify-center py-2 rounded-xl"
-                style={{ background: "#252538" }}
+                style={{ background: "var(--color-dark4)" }}
               >
                 <span
                   className="text-[17px] font-bold"
                   style={{
                     color:
-                      i === 0 && s.value !== null ? accentColor : "#F0EEF8",
+                      i === 0 && s.value !== null ? accentColor : "var(--color-off-white)",
                   }}
                 >
                   {s.value ?? "—"}
                 </span>
-                <span className="text-[9px] text-[#8A88A0] mt-0.5">
+                <span className="text-[9px] text-[var(--color-muted3)] mt-0.5">
                   {s.label}
                 </span>
               </div>

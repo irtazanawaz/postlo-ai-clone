@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+﻿import { ReactNode } from "react";
 
 export interface Column<T> {
   key: string;
@@ -109,14 +109,14 @@ export default function Table<T>({
         <thead>
           <tr
             className="border-b border-white/5"
-            style={{ background: "#252538" }}
+            style={{ background: "var(--color-dark4)" }}
           >
             {columns.map((col) => (
               <th
                 key={col.key}
                 className={`px-4 py-3 text-${col.align || "left"} text-[11px] font-semibold uppercase tracking-wider`}
                 style={{
-                  color: "#5A5870",
+                  color: "var(--color-placeholder)",
                   fontFamily: "var(--font-sans)",
                   width: col.width,
                 }}
@@ -141,7 +141,7 @@ export default function Table<T>({
                     <div
                       className="text-center"
                       style={{
-                        color: "#8A88A0",
+                        color: "var(--color-muted3)",
                         fontFamily: "var(--font-sans)",
                       }}
                     >

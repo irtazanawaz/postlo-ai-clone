@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Empty from "@/components/ui/Empty";
 import { PLATFORM_ICON } from "@/lib/constants";
 import type { RecentPostItem } from "@/types/overview";
@@ -18,7 +18,7 @@ export default function RecentPosts({ posts, isLoading }: Props) {
   return (
     <div
       className="rounded-xl border border-border p-5 min-h-96 flex flex-col gap-4 transition-all duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
-      style={{ background: "#1c1c28" }}
+      style={{ background: "var(--color-dark3)" }}
     >
       <div className="flex items-center justify-between">
         <p
@@ -26,7 +26,7 @@ export default function RecentPosts({ posts, isLoading }: Props) {
             fontFamily: "var(--font-sans)",
             fontWeight: 600,
             fontSize: 14,
-            color: "#f0eef8",
+            color: "var(--color-off-white)",
           }}
         >
           Recent Posts
@@ -52,13 +52,13 @@ export default function RecentPosts({ posts, isLoading }: Props) {
             style={{
               borderBottom:
                 i < posts.length - 1
-                  ? "1px solid rgba(255,255,255,0.05)"
+                  ? "1px solid var(--color-border)"
                   : "none",
             }}
           >
             <div
-              className="size-10 rounded-md border border-[#FFFFFF0F] shrink-0 flex items-center justify-center overflow-hidden"
-              style={{ background: "#252538" }}
+              className="size-10 rounded-md border border-[var(--color-border)] shrink-0 flex items-center justify-center overflow-hidden"
+              style={{ background: "var(--color-dark4)" }}
             >
               {platforms.map((p) => {
                 const Icon = PLATFORM_ICON[p];
@@ -67,8 +67,8 @@ export default function RecentPosts({ posts, isLoading }: Props) {
                     key={p}
                     className="size-5"
                     style={{
-                      color: "#F0EEF8",
-                      background: "#252538",
+                      color: "var(--color-off-white)",
+                      background: "var(--color-dark4)",
                       borderRadius: "4px",
                     }}
                   />
@@ -79,7 +79,7 @@ export default function RecentPosts({ posts, isLoading }: Props) {
             <div className="flex-1 min-w-0">
               <p
                 className="text-[13px] leading-snug mb-2 line-clamp-2"
-                style={{ color: "#f0eef8", fontFamily: "var(--font-sans)" }}
+                style={{ color: "var(--color-off-white)", fontFamily: "var(--font-sans)" }}
               >
                 &ldquo;{caption}&rdquo;
               </p>
@@ -92,8 +92,8 @@ export default function RecentPosts({ posts, isLoading }: Props) {
                         key={p}
                         className="size-5"
                         style={{
-                          color: "#F0EEF8",
-                          background: "#252538",
+                          color: "var(--color-off-white)",
+                          background: "var(--color-dark4)",
                           borderRadius: "4px",
                           padding: "3px",
                         }}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef } from "react";
 import Image from "next/image";
@@ -73,7 +73,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
         fontSize: 11,
         fontWeight: 600,
         letterSpacing: "0.09em",
-        color: "#8A88A0",
+        color: "var(--color-muted3)",
       }}
     >
       {children}
@@ -128,9 +128,9 @@ const AIVideoGenerator = () => {
       <div
         className="shrink-0 rounded-xl flex flex-col lg:max-w-75 overflow-y-auto pb-2"
         style={{
-          border: "1px solid #FFFFFF0F",
+          border: "1px solid var(--color-border)",
           minWidth: 280,
-          background: "#1E1E2E",
+          background: "var(--color-surface-800)",
         }}
       >
         <div className="p-5 flex flex-col gap-5">
@@ -140,7 +140,7 @@ const AIVideoGenerator = () => {
                 fontFamily: "var(--font-sans)",
                 fontSize: 14,
                 fontWeight: 700,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
               }}
             >
               🎬 Video Generator
@@ -168,11 +168,11 @@ const AIVideoGenerator = () => {
               rows={4}
               className="w-full rounded-xl resize-none outline-none transition-all"
               style={{
-                background: "#252538",
-                border: "1px solid #FFFFFF0F",
+                background: "var(--color-dark4)",
+                border: "1px solid var(--color-border)",
                 fontFamily: "var(--font-sans)",
                 fontSize: 13,
-                color: "#F0EEF8",
+                color: "var(--color-off-white)",
                 lineHeight: 1.65,
                 padding: "10px 14px",
               }}
@@ -180,7 +180,7 @@ const AIVideoGenerator = () => {
                 (e.currentTarget.style.borderColor = "rgba(59,139,255,0.4)")
               }
               onBlur={(e) =>
-                (e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)")
+                (e.currentTarget.style.borderColor = "var(--color-border)")
               }
             />
           </div>
@@ -226,7 +226,7 @@ const AIVideoGenerator = () => {
             <div
               key={id}
               className="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all hover:bg-white/4"
-              style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ border: "1px solid var(--color-border)" }}
             >
               <div
                 className="shrink-0 rounded-lg flex items-center justify-center"
@@ -241,7 +241,7 @@ const AIVideoGenerator = () => {
                     fontFamily: "var(--font-sans)",
                     fontSize: 13,
                     fontWeight: 600,
-                    color: "#f0eef8",
+                    color: "var(--color-off-white)",
                   }}
                 >
                   {title}
@@ -250,7 +250,7 @@ const AIVideoGenerator = () => {
                   style={{
                     fontFamily: "var(--font-sans)",
                     fontSize: 11,
-                    color: "#6B6880",
+                    color: "var(--color-muted)",
                     marginTop: 3,
                   }}
                 >

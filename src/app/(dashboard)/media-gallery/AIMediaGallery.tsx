@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -64,10 +64,10 @@ const AIMediaGallery = () => {
   };
 
   return (
-    <div className="p-6 min-h-[calc(100vh-160px)]" style={{ background: "#12121a" }}>
+    <div className="p-6 min-h-[calc(100vh-160px)]" style={{ background: "var(--color-dark2)" }}>
 
       <div className="flex items-center justify-between sm:gap-3 gap-2 mb-4 text-sm sm:text-[16px]">
-        <h1 className="whitespace-nowrap" style={{ fontFamily: "var(--font-sans)", fontWeight: 700, color: "#F0EEF8" }}>
+        <h1 className="whitespace-nowrap" style={{ fontFamily: "var(--font-sans)", fontWeight: 700, color: "var(--color-off-white)" }}>
           Media Gallery
         </h1>
         <div className="flex gap-2 shrink-0">
@@ -77,9 +77,9 @@ const AIMediaGallery = () => {
           ].map(({ label, href }) => (
             <button key={label} onClick={() => router.push(href)}
               className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all"
-              style={{ fontFamily: "var(--font-sans)", background: "#1E1E2E", border: "1px solid rgba(255,255,255,0.12)", color: "#F0EEF8" }}
+              style={{ fontFamily: "var(--font-sans)", background: "var(--color-surface-800)", border: "1px solid var(--color-border2)", color: "var(--color-off-white)" }}
               onMouseEnter={e => { const b = e.currentTarget; b.style.background = "rgba(123,47,255,0.35)"; b.style.borderColor = "rgba(123,47,255,0.6)"; b.style.color = "#B78FFF"; }}
-              onMouseLeave={e => { const b = e.currentTarget; b.style.background = "#1E1E2E"; b.style.borderColor = "rgba(255,255,255,0.12)"; b.style.color = "#F0EEF8"; }}>
+              onMouseLeave={e => { const b = e.currentTarget; b.style.background = "var(--color-surface-800)"; b.style.borderColor = "var(--color-border2)"; b.style.color = "var(--color-off-white)"; }}>
               {label}
             </button>
           ))}
@@ -87,7 +87,7 @@ const AIMediaGallery = () => {
       </div>
 
       <div className="flex flex-wrap items-center gap-3 mb-6">
-        <div className="flex w-full sm:w-auto items-center gap-1 rounded-[11px] p-1" style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}>
+        <div className="flex w-full sm:w-auto items-center gap-1 rounded-[11px] p-1" style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}>
           {TABS.map(tab => {
             const isActive = filter === tab.key;
             return (
@@ -96,7 +96,7 @@ const AIMediaGallery = () => {
                   "flex flex-1 sm:flex-none items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-md text-[12px] font-semibold cursor-pointer transition-all whitespace-nowrap",
                   isActive
                     ? "bg-[#7B2FFF] text-white"
-                    : "bg-transparent text-[#8A88A0] hover:bg-[rgba(123,47,255,0.1)] hover:text-[#B78FFF]",
+                    : "bg-transparent text-[var(--color-muted3)] hover:bg-[rgba(123,47,255,0.1)] hover:text-[#B78FFF]",
                 ].join(" ")}
                 style={{ fontFamily: "var(--font-sans)" }}>
                 {tab.label}
@@ -110,7 +110,7 @@ const AIMediaGallery = () => {
         {isLoading ? (
           <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {Array.from({ length: PAGE_LIMIT }).map((_, i) => (
-              <div key={i} className="rounded-xl animate-pulse" style={{ aspectRatio: "1/1", background: "#1E1E2E" }} />
+              <div key={i} className="rounded-xl animate-pulse" style={{ aspectRatio: "1/1", background: "var(--color-surface-800)" }} />
             ))}
           </div>
         ) : items.length === 0 ? (

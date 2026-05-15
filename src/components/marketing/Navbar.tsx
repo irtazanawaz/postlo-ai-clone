@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/landing-constants";
 import { useAuth } from "@clerk/nextjs";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -27,12 +28,11 @@ export default function Navbar() {
 
   return (
     <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-white/[0.07]",
-        scrolled
-          ? "bg-[rgba(10,10,15,0.92)] backdrop-blur-[10px]"
-          : "bg-[rgba(10,10,15,0.75)] backdrop-blur-[10px]",
-      )}
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-[10px]"
+      style={{
+        background: scrolled ? "var(--navbar-bg-scrolled)" : "var(--navbar-bg-idle)",
+        borderBottom: "1px solid var(--color-border)",
+      }}
     >
       <div className="max-w-450 mx-auto px-6 md:px-10 lg:px-15 h-16.75 flex items-center justify-between">
         <Link href="/" className="shrink-0">
@@ -52,8 +52,8 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 className={cn(
-                  "text-[14px] font-medium whitespace-nowrap transition-colors hover:text-white cursor-pointer",
-                  pathname === href ? "text-white" : "text-muted2",
+                  "text-[14px] font-medium whitespace-nowrap transition-colors hover:text-off-white cursor-pointer",
+                  pathname === href ? "text-off-white" : "text-muted2",
                 )}
               >
                 {label}
@@ -62,7 +62,7 @@ export default function Navbar() {
               <a
                 key={href}
                 href={href}
-                className="text-[14px] font-medium whitespace-nowrap transition-colors text-muted2 hover:text-white cursor-pointer"
+                className="text-[14px] font-medium whitespace-nowrap transition-colors text-muted2 hover:text-off-white cursor-pointer"
               >
                 {label}
               </a>
@@ -71,8 +71,8 @@ export default function Navbar() {
           <Link
             href="/support"
             className={cn(
-              "text-[14px] font-medium whitespace-nowrap transition-colors hover:text-white cursor-pointer",
-              pathname === "/support" ? "text-white" : "text-muted2",
+              "text-[14px] font-medium whitespace-nowrap transition-colors hover:text-off-white cursor-pointer",
+              pathname === "/support" ? "text-off-white" : "text-muted2",
             )}
           >
             Support
@@ -84,11 +84,12 @@ export default function Navbar() {
           >
             Start Free →
           </Link>
+          {/* <ThemeToggle /> */}
         </nav>
 
         <button
-          className="md:hidden p-1 cursor-pointer transition-colors hover:text-white"
-          style={{ color: "#9a98aa" }}
+          className="md:hidden p-1 cursor-pointer transition-colors hover:text-off-white"
+          style={{ color: "var(--color-muted2)" }}
           onClick={() => setMobileOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -102,8 +103,8 @@ export default function Navbar() {
           mobileOpen ? "max-h-80" : "max-h-0",
         )}
         style={{
-          background: "#12121a",
-          borderTop: "1px solid rgba(255,255,255,0.07)",
+          background: "var(--color-dark2)",
+          borderTop: "1px solid var(--color-border)",
         }}
       >
         <div className="px-6 py-5 flex flex-col items-center gap-4">
@@ -114,8 +115,8 @@ export default function Navbar() {
                 href={href}
                 onClick={closeMobile}
                 className={cn(
-                  "text-[15px] font-medium py-1 transition-colors hover:text-white cursor-pointer text-center w-full",
-                  pathname === href ? "text-white" : "text-muted2",
+                  "text-[15px] font-medium py-1 transition-colors hover:text-off-white cursor-pointer text-center w-full",
+                  pathname === href ? "text-off-white" : "text-muted2",
                 )}
               >
                 {label}
@@ -125,7 +126,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 onClick={closeMobile}
-                className="text-[15px] font-medium py-1 transition-colors text-muted2 hover:text-white cursor-pointer text-center w-full"
+                className="text-[15px] font-medium py-1 transition-colors text-muted2 hover:text-off-white cursor-pointer text-center w-full"
               >
                 {label}
               </a>
@@ -135,8 +136,8 @@ export default function Navbar() {
             href="/support"
             onClick={closeMobile}
             className={cn(
-              "text-[15px] font-medium py-1 transition-colors hover:text-white cursor-pointer text-center w-full",
-              pathname === "/support" ? "text-white" : "text-muted2",
+              "text-[15px] font-medium py-1 transition-colors hover:text-off-white cursor-pointer text-center w-full",
+              pathname === "/support" ? "text-off-white" : "text-muted2",
             )}
           >
             Support
@@ -149,6 +150,7 @@ export default function Navbar() {
           >
             Start Free →
           </Link>
+          {/* <ThemeToggle /> */}
         </div>
       </div>
     </header>

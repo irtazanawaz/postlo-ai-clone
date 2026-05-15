@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
@@ -90,9 +90,9 @@ export default function TimeBadgePicker({
         onClick={toggleOpen}
         className="px-3 py-2 rounded-[10px] text-[12px] font-medium cursor-pointer hover:brightness-110 transition-all flex items-center gap-1"
         style={{
-          background: "#2A2840",
-          border: "1px solid rgba(255,255,255,0.08)",
-          color: "#C8C6D8",
+          background: "var(--color-input-bg)",
+          border: "1px solid var(--color-input-border)",
+          color: "var(--color-text-soft)",
           fontFamily: "var(--font-sans)",
         }}
       >
@@ -100,7 +100,7 @@ export default function TimeBadgePicker({
         <ChevronDown
           size={14}
           style={{
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
             transition: "transform 0.15s",
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
           }}
@@ -119,14 +119,14 @@ export default function TimeBadgePicker({
           <div
             className="flex items-center gap-1 rounded-[12px] px-3 py-3"
             style={{
-              background: "#252538",
-              border: `1px solid ${hourError || minuteError ? "#EF4444" : "rgba(255,255,255,0.08)"}`,
+              background: "var(--color-dark4)",
+              border: `1px solid ${hourError || minuteError ? "#EF4444" : "var(--color-input-border)"}`,
             }}
           >
             <button
               type="button"
-              className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8"
-              style={{ color: "#6B6880" }}
+              className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-(--hover-subtle)"
+              style={{ color: "var(--color-muted)" }}
               onClick={() => {
                 const next = parsedHour === 1 ? 12 : parsedHour - 1;
                 setHourInput(String(next).padStart(2, "0"));
@@ -161,15 +161,15 @@ export default function TimeBadgePicker({
                 fontFamily: "var(--font-sans)",
                 fontSize: 14,
                 fontWeight: 700,
-                color: "#F0EEF8",
+                color: "var(--color-off-white)",
                 letterSpacing: 1,
               }}
               maxLength={2}
             />
             <button
               type="button"
-              className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8"
-              style={{ color: "#6B6880" }}
+              className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-(--hover-subtle)"
+              style={{ color: "var(--color-muted)" }}
               onClick={() => {
                 const next = parsedHour === 12 ? 1 : parsedHour + 1;
                 setHourInput(String(next).padStart(2, "0"));
@@ -184,7 +184,7 @@ export default function TimeBadgePicker({
                 fontFamily: "var(--font-sans)",
                 fontSize: 18,
                 fontWeight: 800,
-                color: "#4A4860",
+                color: "var(--color-placeholder)",
                 margin: "0 2px",
               }}
             >
@@ -193,8 +193,8 @@ export default function TimeBadgePicker({
 
             <button
               type="button"
-              className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8"
-              style={{ color: "#6B6880" }}
+              className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-(--hover-subtle)"
+              style={{ color: "var(--color-muted)" }}
               onClick={() => {
                 const next = parsedMinute === 0 ? 59 : parsedMinute - 1;
                 setMinuteInput(String(next).padStart(2, "0"));
@@ -227,15 +227,15 @@ export default function TimeBadgePicker({
                 fontFamily: "var(--font-sans)",
                 fontSize: 14,
                 fontWeight: 700,
-                color: "#F0EEF8",
+                color: "var(--color-off-white)",
                 letterSpacing: 1,
               }}
               maxLength={2}
             />
             <button
               type="button"
-              className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8"
-              style={{ color: "#6B6880" }}
+              className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-(--hover-subtle)"
+              style={{ color: "var(--color-muted)" }}
               onClick={() => {
                 const next = parsedMinute === 59 ? 0 : parsedMinute + 1;
                 setMinuteInput(String(next).padStart(2, "0"));
@@ -249,8 +249,8 @@ export default function TimeBadgePicker({
           <div
             className="flex rounded-[10px] overflow-hidden"
             style={{
-              border: "1px solid rgba(255,255,255,0.08)",
-              background: "#252538",
+              border: "1px solid var(--color-input-border)",
+              background: "var(--color-dark4)",
             }}
           >
             {(["AM", "PM"] as const).map((nextPeriod) => (
@@ -266,13 +266,13 @@ export default function TimeBadgePicker({
                   fontFamily: "var(--font-sans)",
                   background:
                     period === nextPeriod
-                      ? "rgba(123,47,255,0.3)"
+                      ? "rgba(123,47,255,0.25)"
                       : "transparent",
                   borderRight:
                     nextPeriod === "AM"
-                      ? "1px solid rgba(255,255,255,0.08)"
+                      ? "1px solid var(--color-input-border)"
                       : "none",
-                  color: "#B78FFF",
+                  color: period === nextPeriod ? "#7B2FFF" : "var(--color-muted2)",
                 }}
               >
                 {nextPeriod}

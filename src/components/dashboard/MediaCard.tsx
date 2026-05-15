@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import DocPreview, { DOC_RE } from "@/components/dashboard/DocPreview";
@@ -40,7 +40,7 @@ export default function MediaCard({ item, onClick }: { item: GalleryItem; onClic
       onMouseLeave={() => setHovered(false)}
       className="rounded-xl overflow-hidden cursor-pointer flex flex-col transition-all duration-200 hover:brightness-110 border border-white/10 hover:border-purple-500/50 hover:shadow-[0_0_16px_rgba(123,47,255,0.3)]"
     >
-      <div className="relative" style={{ aspectRatio: "1 / 1", background: "#1a1a2e" }}>
+      <div className="relative" style={{ aspectRatio: "1 / 1", background: "var(--color-dark3)" }}>
         {isDoc ? (
           <div className="absolute inset-0">
             <DocPreview path={item.path ?? item.name ?? ""} />
@@ -107,9 +107,9 @@ export default function MediaCard({ item, onClick }: { item: GalleryItem; onClic
         </span>
       </div>
 
-      <div className="p-2.5" style={{ background: "#12121a" }}>
+      <div className="p-2.5" style={{ background: "var(--color-dark2)" }}>
         {formattedDate && (
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#F0EEF8", marginTop: 1 }}>
+          <p style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "var(--color-off-white)", marginTop: 1 }}>
             {formattedDate}
           </p>
         )}

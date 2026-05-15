@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -66,7 +66,7 @@ const STATE_STYLES: Record<
   PUBLISHED: { label: "Live", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
   QUEUE: { label: "Scheduled", color: "#3B8BFF", bg: "rgba(59,139,255,0.12)" },
   ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
-  DRAFT: { label: "Draft", color: "#8A88A0", bg: "rgba(138,136,160,0.12)" },
+  DRAFT: { label: "Draft", color: "var(--color-muted3)", bg: "rgba(138,136,160,0.12)" },
 };
 
 function formatDate(iso: string): string {
@@ -99,8 +99,8 @@ function PostPreviewCell({ post }: { post: Post }) {
     <div
       className="size-12 rounded-lg flex items-center justify-center shrink-0"
       style={{
-        background: "#252538",
-        border: "1px solid rgba(255,255,255,0.06)",
+        background: "var(--color-dark4)",
+        border: "1px solid var(--color-border)",
       }}
     >
       <svg
@@ -108,7 +108,7 @@ function PostPreviewCell({ post }: { post: Post }) {
         height="20"
         viewBox="0 0 24 24"
         fill="none"
-        stroke="#5A5870"
+        stroke="var(--color-placeholder)"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -127,8 +127,8 @@ function PostPreviewCell({ post }: { post: Post }) {
           <div
             className="size-12 rounded-lg flex flex-col items-center justify-center gap-0.5 shrink-0"
             style={{
-              background: "#252538",
-              border: "1px solid rgba(255,255,255,0.07)",
+              background: "var(--color-dark4)",
+              border: "1px solid var(--color-border)",
             }}
           >
             <span className="text-[18px] leading-none">
@@ -140,7 +140,7 @@ function PostPreviewCell({ post }: { post: Post }) {
             </span>
             <span
               className="text-[7px] font-bold uppercase"
-              style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}
+              style={{ color: "var(--color-muted3)", fontFamily: "var(--font-sans)" }}
             >
               {/\.pdf(\?|$)/i.test(thumbnail)
                 ? "PDF"
@@ -152,7 +152,7 @@ function PostPreviewCell({ post }: { post: Post }) {
         ) : isVideo ? (
           <div
             className="relative size-12 rounded-lg overflow-hidden shrink-0"
-            style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+            style={{ border: "1px solid var(--color-border)" }}
           >
             <video
               src={thumbnail}
@@ -178,7 +178,7 @@ function PostPreviewCell({ post }: { post: Post }) {
             src={thumbnail}
             alt="Post preview"
             className="size-12 rounded-lg object-cover shrink-0"
-            style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+            style={{ border: "1px solid var(--color-border)" }}
             onError={() => setMediaError(true)}
           />
         )
@@ -186,7 +186,7 @@ function PostPreviewCell({ post }: { post: Post }) {
         fallback
       )}
       <div className="flex-1 min-w-0 max-w-125">
-        <p className="text-[13px] font-medium text-[#F0EEF8] leading-[1.4] line-clamp-2 wrap-break">
+        <p className="text-[13px] font-medium text-[var(--color-off-white)] leading-[1.4] line-clamp-2 wrap-break">
           {post.title || "Untitled post"}
         </p>
       </div>
@@ -231,11 +231,11 @@ function AccountWithPlatform({ post }: { post: Post }) {
       <div className="flex-1 min-w-0">
         <p
           className="text-[13px] font-semibold whitespace-nowrap"
-          style={{ color: "#F0EEF8" }}
+          style={{ color: "var(--color-off-white)" }}
         >
           {post.integration.name}
         </p>
-        <p className="text-[11px]" style={{ color: "#8A88A0" }}>
+        <p className="text-[11px]" style={{ color: "var(--color-muted3)" }}>
           {platformMeta?.label || post.integration.providerIdentifier}
         </p>
       </div>
@@ -269,9 +269,9 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
         ref={btnRef}
         onClick={handleOpen}
         disabled={isDeleting}
-        className="p-1.5 rounded-md hover:bg-white/5 transition-colors disabled:opacity-40"
+        className="p-1.5 rounded-md hover:bg-(--hover-subtle) transition-colors disabled:opacity-40"
       >
-        <MoreVertical size={16} color="#8A88A0" />
+        <MoreVertical size={16} color="var(--color-muted3)" />
       </button>
 
       {isOpen && (
@@ -282,8 +282,8 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
             style={{
               top: menuPos.top,
               right: menuPos.right,
-              background: "#1E1E2E",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "var(--color-surface-800)",
+              border: "1px solid var(--color-input-border)",
               boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
             }}
           >
@@ -296,11 +296,11 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
                   e.stopPropagation();
                   close();
                 }}
-                className="flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
+                className="flex items-center gap-2 px-3 py-2 hover:bg-(--hover-subtle) transition-colors"
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 13,
-                  color: "#F0EEF8",
+                  color: "var(--color-off-white)",
                 }}
               >
                 <ExternalLink size={14} />
@@ -313,11 +313,11 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
                 onEdit();
                 close();
               }}
-              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
+              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-(--hover-subtle) transition-colors"
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 13,
-                color: "#F0EEF8",
+                color: "var(--color-off-white)",
               }}
             >
               <Edit size={14} />
@@ -329,12 +329,12 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
                 onDelete();
                 close();
               }}
-              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-white/5 transition-colors"
+              className="w-full flex items-center gap-2 px-3 py-2 hover:bg-(--hover-subtle) transition-colors"
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 13,
                 color: "#EF4444",
-                borderTop: "1px solid rgba(255,255,255,0.06)",
+                borderTop: "1px solid var(--color-border)",
               }}
             >
               <Trash2 size={14} />
@@ -466,7 +466,7 @@ function RecentPostsPage() {
         render: (post) => {
           const state = STATE_STYLES[post.state.toUpperCase()] ?? {
             label: post.state,
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
             bg: "rgba(138,136,160,0.12)",
           };
           return (
@@ -493,7 +493,7 @@ function RecentPostsPage() {
         render: (post) => (
           <p
             className="text-[13px] whitespace-nowrap"
-            style={{ color: "#F0EEF8" }}
+            style={{ color: "var(--color-off-white)" }}
           >
             {formatDate(post.publishDate)}
           </p>
@@ -520,19 +520,19 @@ function RecentPostsPage() {
   return (
     <div
       className="p-5 lg:p-6 flex flex-col gap-5 min-h-full"
-      style={{ background: "#0F0F17" }}
+      style={{ background: "var(--color-dark)" }}
     >
       <div className="w-full flex flex-col gap-5">
         <div>
           <h1
             className="text-2xl font-bold mb-1"
-            style={{ fontFamily: "var(--font-sans)", color: "#F0EEF8" }}
+            style={{ fontFamily: "var(--font-sans)", color: "var(--color-off-white)" }}
           >
             Recent Posts
           </h1>
           <p
             className="text-sm"
-            style={{ fontFamily: "var(--font-sans)", color: "#8A88A0" }}
+            style={{ fontFamily: "var(--font-sans)", color: "var(--color-muted3)" }}
           >
             Manage and review all your published posts
           </p>
@@ -540,7 +540,7 @@ function RecentPostsPage() {
 
         <div
           className="rounded-xl border overflow-hidden flex flex-col min-h-[calc(100vh-180px)]"
-          style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
+          style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
         >
           <div className="px-6 py-4 flex flex-wrap items-center gap-3 border-b border-white/5">
             <div className="flex items-center gap-2 flex-wrap">
@@ -554,9 +554,9 @@ function RecentPostsPage() {
                     background:
                       statusFilter === f.value
                         ? "rgba(123,47,255,0.2)"
-                        : "rgba(255,255,255,0.04)",
-                    color: statusFilter === f.value ? "#B78FFF" : "#8A88A0",
-                    border: `1px solid ${statusFilter === f.value ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.07)"}`,
+                        : "var(--color-border)",
+                    color: statusFilter === f.value ? "#B78FFF" : "var(--color-muted3)",
+                    border: `1px solid ${statusFilter === f.value ? "rgba(123,47,255,0.4)" : "var(--color-border)"}`,
                   }}
                 >
                   {f.label}
@@ -578,7 +578,7 @@ function RecentPostsPage() {
                 <Search
                   size={14}
                   className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                  style={{ color: "#5A5870" }}
+                  style={{ color: "var(--color-placeholder)" }}
                 />
                 <input
                   type="text"
@@ -588,9 +588,9 @@ function RecentPostsPage() {
                   className="w-full pl-8 pr-8 py-2 rounded-lg text-[12px] outline-none transition-all"
                   style={{
                     fontFamily: "var(--font-sans)",
-                    background: "#252538",
-                    border: "1px solid rgba(255,255,255,0.07)",
-                    color: "#F0EEF8",
+                    background: "var(--color-dark4)",
+                    border: "1px solid var(--color-border)",
+                    color: "var(--color-off-white)",
                   }}
                 />
                 {searchQuery && (
@@ -598,7 +598,7 @@ function RecentPostsPage() {
                     onClick={() => setSearchQuery("")}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 hover:opacity-70 transition-opacity"
                   >
-                    <X size={13} style={{ color: "#8A88A0" }} />
+                    <X size={13} style={{ color: "var(--color-muted3)" }} />
                   </button>
                 )}
               </div>
@@ -609,11 +609,11 @@ function RecentPostsPage() {
                 className="whitespace-nowrap px-3 py-2 rounded-lg text-[12px] font-semibold transition-all disabled:cursor-not-allowed"
                 style={{
                   fontFamily: "var(--font-sans)",
-                  color: hasActiveFilters ? "#EF4444" : "#8A88A0",
+                  color: hasActiveFilters ? "#EF4444" : "var(--color-muted3)",
                   border: `1px solid ${hasActiveFilters ? "rgba(239,68,68,0.25)" : "rgba(255,255,255,0.1)"}`,
                   background: hasActiveFilters
                     ? "rgba(239,68,68,0.08)"
-                    : "rgba(255,255,255,0.06)",
+                    : "var(--color-border)",
                 }}
               >
                 Clear

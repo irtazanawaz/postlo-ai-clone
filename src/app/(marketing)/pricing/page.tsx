@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import PricingHero from "@/components/marketing/pricing/PricingHero";
@@ -15,8 +15,8 @@ const PricingPage = () => {
   return (
     <main
       style={{
-        background: "#0A0A0F",
-        color: "#F0EEF8",
+        background: "var(--color-dark)",
+        color: "var(--color-off-white)",
         fontFamily: "var(--font-sans)",
         overflowX: "hidden",
       }}

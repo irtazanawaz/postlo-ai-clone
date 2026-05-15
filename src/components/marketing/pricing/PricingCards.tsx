@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { PRICING_PLANS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
@@ -30,7 +30,7 @@ export default function PricingCards({
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLDivElement).style.transform = "";
                 (e.currentTarget as HTMLDivElement).style.borderColor =
-                  "rgba(255,255,255,0.07)";
+                  "var(--color-border)";
               }}
             >
               <p className="text-[11px] font-semibold tracking-[2px] uppercase text-muted2 mb-3.5">
@@ -77,7 +77,7 @@ export default function PricingCards({
                   >
                     <span
                       className="shrink-0 mt-0.5"
-                      style={{ color: has ? "#22D46B" : "#6B6880" }}
+                      style={{ color: has ? "#22D46B" : "var(--color-muted)" }}
                     >
                       {tick as string}
                     </span>
@@ -90,7 +90,7 @@ export default function PricingCards({
                 className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer bg-transparent border border-white/12 text-off-white transition-all duration-300 no-underline"
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.background =
-                    "rgba(255,255,255,0.06)";
+                    "var(--color-border)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.background =
@@ -152,7 +152,7 @@ export default function PricingCards({
               </div>
               <p
                 className="text-xs mb-7"
-                style={{ color: yearly ? "#22D46B" : "#9A98AA" }}
+                style={{ color: yearly ? "#22D46B" : "var(--color-muted2)" }}
               >
                 {yearly ? "Billed $156/yr — save $72" : "Billed monthly"}
               </p>
@@ -179,7 +179,7 @@ export default function PricingCards({
                   >
                     <span
                       className="shrink-0 mt-0.5"
-                      style={{ color: has ? "#22D46B" : "#6B6880" }}
+                      style={{ color: has ? "#22D46B" : "var(--color-muted)" }}
                     >
                       {tick as string}
                     </span>
@@ -227,7 +227,7 @@ export default function PricingCards({
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLDivElement).style.transform = "";
                 (e.currentTarget as HTMLDivElement).style.borderColor =
-                  "rgba(255,255,255,0.07)";
+                  "var(--color-border)";
               }}
             >
               <p className="text-[11px] font-semibold tracking-[2px] uppercase text-muted2 mb-3.5">
@@ -253,7 +253,7 @@ export default function PricingCards({
               <p
                 style={{
                   fontSize: 12,
-                  color: yearly ? "#22D46B" : "#9A98AA",
+                  color: yearly ? "#22D46B" : "var(--color-muted2)",
                   marginBottom: 28,
                 }}
               >
@@ -297,7 +297,7 @@ export default function PricingCards({
                 className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer bg-transparent border border-white/12 text-off-white transition-all duration-300 no-underline"
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.background =
-                    "rgba(255,255,255,0.06)";
+                    "var(--color-border)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.background =

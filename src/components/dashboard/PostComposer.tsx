@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { Plug } from "lucide-react";
@@ -80,7 +80,7 @@ export default function PostComposer({
             fontSize: 10,
             letterSpacing: "1.5px",
             textTransform: "uppercase",
-            color: "#6B6880",
+            color: "var(--color-muted)",
           }}
         >
           Media
@@ -109,7 +109,7 @@ export default function PostComposer({
             fontSize: 10,
             letterSpacing: "1.5px",
             textTransform: "uppercase",
-            color: "#6B6880",
+            color: "var(--color-muted)",
           }}
         >
           Publish To
@@ -121,7 +121,7 @@ export default function PostComposer({
               <div
                 key={index}
                 className="h-11 rounded-[10px] animate-pulse"
-                style={{ background: "#252538" }}
+                style={{ background: "var(--color-dark4)" }}
               />
             ))}
           </div>

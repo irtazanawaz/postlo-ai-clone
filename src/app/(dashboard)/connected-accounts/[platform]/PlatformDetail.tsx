@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -32,18 +32,18 @@ export default function PlatformDetail({ platform }: Props) {
   return (
     <div
       className="p-6 h-full overflow-y-auto"
-      style={{ background: "#12121a" }}
+      style={{ background: "var(--color-dark2)" }}
     >
       <div className="mb-5 flex items-center gap-3">
         {account && (
           <>
-            <account.Icon size={22} color="#F0EEF8" />
+            <account.Icon size={22} color="var(--color-off-white)" />
             <h1
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 20,
                 fontWeight: 700,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
               }}
             >
               {account.platform}
@@ -58,7 +58,7 @@ export default function PlatformDetail({ platform }: Props) {
             <div
               key={i}
               className="h-20 rounded-2xl animate-pulse"
-              style={{ background: "#1c1c28" }}
+              style={{ background: "var(--color-dark3)" }}
             />
           ))}
         </div>

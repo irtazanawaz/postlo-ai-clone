@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useCallback } from "react";
 import { useToaster, ToastBar } from "react-hot-toast";
@@ -46,8 +46,8 @@ function ToastItem({ t, offset, paused, onHeight }: ToastItemProps) {
         style={{
           position: "relative",
           overflow: "hidden",
-          background: "#1c1c28",
-          color: "#f0eef8",
+          background: "var(--color-dark3)",
+          color: "var(--color-off-white)",
           padding: "8px 2px 8px 12px",
           border: "1.5px solid rgba(123,47,255,0.5)",
           borderRadius: "0.75rem",

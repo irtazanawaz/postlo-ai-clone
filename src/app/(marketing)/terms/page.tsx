@@ -1,10 +1,10 @@
-import Reveal from "@/components/marketing/Reveal";
+﻿import Reveal from "@/components/marketing/Reveal";
 
 const EFFECTIVE_DATE = "April 10, 2026";
 
 const TermsPage = () => {
   return (
-    <main className="bg-[#0A0A0F] text-off-white font-sans overflow-x-hidden">
+    <main className="bg-[var(--color-dark)] text-off-white font-sans overflow-x-hidden">
       <section className="relative overflow-hidden px-6 sm:px-16 pt-28 sm:pt-36 pb-10 sm:pb-14">
         <div className="absolute w-162.5 h-162.5 -left-35 -top-45 bg-purple opacity-12 blur-[60px] rounded-full pointer-events-none z-1" />
         <div className="absolute w-130 h-130 -right-30 -bottom-35 bg-coral opacity-10 blur-[60px] rounded-full pointer-events-none z-2" />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -45,12 +45,12 @@ function PlatformTile({
       onClick={() => onConnect(platform.identifier)}
       disabled={disabled}
       className="flex flex-col items-center justify-center gap-2 px-2 py-4 rounded-xl cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
-      style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
+      style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
       onMouseEnter={(e) => {
         if (!disabled) e.currentTarget.style.borderColor = color + "60";
       }}
       onMouseLeave={(e) => {
-        if (!disabled) e.currentTarget.style.borderColor = "#FFFFFF0F";
+        if (!disabled) e.currentTarget.style.borderColor = "var(--color-border)";
       }}
     >
       <div
@@ -71,7 +71,7 @@ function PlatformTile({
           fontFamily: "var(--font-sans)",
           fontSize: 11,
           fontWeight: 600,
-          color: "#F0EEF8",
+          color: "var(--color-off-white)",
           lineHeight: "1.3",
         }}
         title={platform.toolTip ?? platform.name}
@@ -152,7 +152,7 @@ export default function AddAccountDialog({
               <div
                 key={i}
                 className="h-24 rounded-xl animate-pulse"
-                style={{ background: "#252538" }}
+                style={{ background: "var(--color-dark4)" }}
               />
             ))}
           </div>

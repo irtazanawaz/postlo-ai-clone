@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
@@ -29,7 +29,7 @@ function BoardTile({
       onClick={onSelect}
       className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all focus:outline-none"
       style={{
-        background: selected ? "rgba(123,47,255,0.15)" : "#252538",
+        background: selected ? "rgba(123,47,255,0.15)" : "var(--color-dark4)",
         border: selected ? "1.5px solid #7B2FFF" : "1.5px solid transparent",
         boxShadow: selected ? "0 0 0 3px rgba(123,47,255,0.12)" : "none",
       }}
@@ -37,8 +37,8 @@ function BoardTile({
       <div
         className="size-8 rounded-lg flex items-center justify-center shrink-0 font-bold text-[13px]"
         style={{
-          background: selected ? "#7B2FFF33" : "#1E1E2E",
-          color: selected ? "#B78FFF" : "#6B6880",
+          background: selected ? "#7B2FFF33" : "var(--color-surface-800)",
+          color: selected ? "#B78FFF" : "var(--color-muted)",
         }}
       >
         {board.name.charAt(0).toUpperCase()}
@@ -49,7 +49,7 @@ function BoardTile({
           fontFamily: "var(--font-sans)",
           fontSize: 13,
           fontWeight: 500,
-          color: selected ? "#F0EEF8" : "#9A98AA",
+          color: selected ? "var(--color-off-white)" : "var(--color-muted2)",
         }}
       >
         {board.name}
@@ -115,7 +115,7 @@ export default function PinterestBoardDialog({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 13,
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
           }}
         >
           Choose the board this post will be published to.
@@ -127,7 +127,7 @@ export default function PinterestBoardDialog({
               <div
                 key={i}
                 className="h-12 rounded-xl animate-pulse"
-                style={{ background: "#252538" }}
+                style={{ background: "var(--color-dark4)" }}
               />
             ))}
           </div>
@@ -137,7 +137,7 @@ export default function PinterestBoardDialog({
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "#8A88A0",
+              color: "var(--color-muted3)",
             }}
           >
             No boards found for this account.
@@ -170,11 +170,11 @@ export default function PinterestBoardDialog({
           </button>
           <button
             onClick={onCancel}
-            className="px-5 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
+            className="px-5 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-(--hover-subtle)"
             style={{
               fontFamily: "var(--font-sans)",
-              color: "#8A88A0",
-              border: "1px solid rgba(255,255,255,0.08)",
+              color: "var(--color-muted3)",
+              border: "1px solid var(--color-input-border)",
             }}
           >
             Cancel

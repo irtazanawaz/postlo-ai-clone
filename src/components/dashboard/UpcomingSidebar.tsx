@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Plus } from "lucide-react";
 import { FaInstagram, FaLinkedin, FaTwitter, FaFacebook } from "react-icons/fa";
@@ -23,7 +23,7 @@ const BADGE_CFG: Record<
   published: { label: "Published", bg: "#22D46B1F", color: "#22D46B" },
   error: { label: "Failed", bg: "#EF44441F", color: "#EF4444" },
   "ai-draft": { label: "AI Draft", bg: "#00D4C81A", color: "#00D4C8" },
-  draft: { label: "Draft", bg: "#5A587033", color: "#8A88A0" },
+  draft: { label: "Draft", bg: "var(--color-placeholder)33", color: "var(--color-muted3)" },
   "ai-video": { label: "AI Video", bg: "#00D4C81A", color: "#00D4C8" },
 };
 
@@ -48,15 +48,15 @@ const UpcomingItem = ({ item }: { item: UpcomingPost }) => {
 
   return (
     <div
-      className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors hover:bg-white/5"
-      style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
+      className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors hover:bg-(--hover-subtle)"
+      style={{ borderBottom: "1px solid var(--color-border)" }}
     >
       <span
         className="shrink-0 pt-0.5"
         style={{
           fontFamily: "var(--font-sans)",
           fontSize: 10,
-          color: "#8A88A0",
+          color: "var(--color-muted3)",
           minWidth: 85,
           lineHeight: 1.4,
         }}
@@ -84,7 +84,7 @@ const UpcomingItem = ({ item }: { item: UpcomingPost }) => {
             fontFamily: "var(--font-sans)",
             fontSize: 11,
             fontWeight: 500,
-            color: "#F0EEF8",
+            color: "var(--color-off-white)",
             lineHeight: 1.45,
           }}
         >
@@ -117,15 +117,15 @@ export default function UpcomingSidebar({
   return (
     <div
       className="shrink-0 w-full flex flex-col rounded-xl h-full overflow-y-auto"
-      style={{ background: "#1E1E2E" }}
+      style={{ background: "var(--color-surface-800)" }}
     >
       <div
         className="flex items-center justify-end px-4 py-3 shrink-0"
-        style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}
+        style={{ borderBottom: "1px solid var(--color-border)" }}
       >
         <button
           onClick={onAdd}
-          className="flex items-center gap-1 px-2 py-1 rounded-lg cursor-pointer hover:bg-white/5 transition-colors text-[11px] font-semibold"
+          className="flex items-center gap-1 px-2 py-1 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors text-[11px] font-semibold"
           style={{ fontFamily: "var(--font-sans)", color: "#7B2FFF" }}
         >
           <Plus size={11} /> Add

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect } from "react";
 import { X } from "lucide-react";
@@ -48,7 +48,7 @@ export default function Dialog({
         className="relative w-full flex flex-col py-5 max-h-[95vh]"
         style={{
           maxWidth,
-          background: "#161622",
+          background: "var(--color-dark3)",
           borderRadius: 12,
           padding: "28px 28px 24px",
           boxShadow: "0px 24px 64px rgba(0,0,0,0.6)",

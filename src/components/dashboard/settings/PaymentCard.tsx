@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 
@@ -66,7 +66,7 @@ export default function PaymentCard({
             className="px-3 py-1.5 rounded text-[12px] font-semibold cursor-pointer transition-all hover:opacity-80"
             style={{
               background: "rgba(168,170,174,0.16)",
-              color: "#8A88A0",
+              color: "var(--color-muted3)",
               fontFamily: "var(--font-sans)",
             }}
           >
@@ -81,7 +81,7 @@ export default function PaymentCard({
             fontFamily: "var(--font-sans)",
             fontSize: 13,
             fontWeight: 500,
-            color: "#F0EEF8",
+            color: "var(--color-off-white)",
           }}
         >
           {name}
@@ -101,7 +101,7 @@ export default function PaymentCard({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 12,
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
           }}
         >
           •••• •••• •••• {last4}
@@ -110,7 +110,7 @@ export default function PaymentCard({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 12,
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
           }}
         >
           Card expires at {expiry}

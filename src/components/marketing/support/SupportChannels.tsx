@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import toast from "react-hot-toast";
@@ -34,7 +34,7 @@ export default function SupportChannels() {
               fontWeight: 500,
               textTransform: "uppercase",
               letterSpacing: 0,
-              color: "#f0eef8",
+              color: "var(--color-off-white)",
             }}
           >
             Choose how to reach us
@@ -51,10 +51,10 @@ export default function SupportChannels() {
                 style={{
                   background: ch.primary
                     ? "linear-gradient(160deg,rgba(123,47,255,0.1),rgba(255,107,74,0.05))"
-                    : "#1C1C28",
+                    : "var(--color-dark3)",
                   border: ch.primary
                     ? "1px solid rgba(123,47,255,0.3)"
-                    : "1px solid rgba(255,255,255,0.07)",
+                    : "1px solid var(--color-border)",
                   borderRadius: 22,
                   padding: "36px 28px",
                   textAlign: "center",
@@ -74,7 +74,7 @@ export default function SupportChannels() {
                   (e.currentTarget as HTMLDivElement).style.borderColor =
                     ch.primary
                       ? "rgba(123,47,255,0.3)"
-                      : "rgba(255,255,255,0.07)";
+                      : "var(--color-border)";
                 }}
               >
                 {ch.primary && (
@@ -109,7 +109,7 @@ export default function SupportChannels() {
                     fontFamily: "var(--font-sans)",
                     fontWeight: 600,
                     fontSize: 15,
-                    color: "#f0eef8",
+                    color: "var(--color-off-white)",
                     marginBottom: 8,
                   }}
                 >
@@ -122,7 +122,7 @@ export default function SupportChannels() {
                     fontWeight: 400,
                     fontSize: 13,
                     lineHeight: "21px",
-                    color: "#9A98AA",
+                    color: "var(--color-muted2)",
                     marginBottom: 20,
                     minHeight: 63,
                   }}

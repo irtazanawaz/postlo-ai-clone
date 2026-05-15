@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import toast from "react-hot-toast";
@@ -99,12 +99,12 @@ function AvatarStack({
           ) : (
             <div
               className="absolute inset-0"
-              style={{ background: "#252538B2" }}
+              style={{ background: "var(--color-dark4)B2" }}
             />
           )}
           <div
             className="absolute inset-0"
-            style={{ background: "#252538B2" }}
+            style={{ background: "var(--color-dark4)B2" }}
           />
           <div
             className="relative w-full h-full flex items-center justify-center"
@@ -162,18 +162,18 @@ export default function AccountCard({
   return (
     <div
       className="rounded-xl flex flex-col"
-      style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
+      style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
     >
       <div className="flex items-center justify-between px-5 pt-5 pb-4">
         <div className="flex items-center gap-3">
-          <Icon size={28} color="#F0EEF8" />
+          <Icon size={28} color="var(--color-off-white)" />
           <div>
             <p
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 15,
                 fontWeight: 700,
-                color: "#F0EEF8",
+                color: "var(--color-off-white)",
                 lineHeight: 1.3,
               }}
             >
@@ -183,7 +183,7 @@ export default function AccountCard({
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 11,
-                color: "#8A88A0",
+                color: "var(--color-muted3)",
               }}
             >
               {primary.handle}
@@ -218,7 +218,7 @@ export default function AccountCard({
             <div
               key={i}
               className="h-14 rounded-xl animate-pulse"
-              style={{ background: "#252538" }}
+              style={{ background: "var(--color-dark4)" }}
             />
           ))}
         </div>
@@ -235,14 +235,14 @@ export default function AccountCard({
             <div
               key={s.label}
               className="flex flex-col items-center justify-center py-2 rounded-xl"
-              style={{ background: "#252538" }}
+              style={{ background: "var(--color-dark4)" }}
             >
               <span
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 17,
                   fontWeight: 700,
-                  color: i === 0 && s.value !== null ? accentColor : "#F0EEF8",
+                  color: i === 0 && s.value !== null ? accentColor : "var(--color-off-white)",
                 }}
               >
                 {s.value ?? "—"}
@@ -251,7 +251,7 @@ export default function AccountCard({
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 10,
-                  color: "#8A88A0",
+                  color: "var(--color-muted3)",
                   marginTop: 2,
                 }}
               >
@@ -266,11 +266,11 @@ export default function AccountCard({
         <div className="flex gap-2">
           <button
             onClick={() => onViewAll(account)}
-            className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
+            className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-(--hover-subtle)"
             style={{
               fontFamily: "var(--font-sans)",
               border: "1px solid #FFFFFF1C",
-              color: "#9A98AA",
+              color: "var(--color-muted2)",
             }}
           >
             View
