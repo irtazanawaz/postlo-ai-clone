@@ -5,7 +5,6 @@ import { ArrowLeft, Menu, Plus, Sparkles } from "lucide-react";
 import { useSidebarStore } from "@/lib/stores/sidebarStore";
 import { useHeaderStore } from "@/lib/stores/headerStore";
 import NotificationDropdown from "./NotificationDropdown";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export default function Header() {
   const toggle = useSidebarStore((s) => s.toggle);
@@ -93,7 +92,7 @@ export default function Header() {
             Generate
           </Link>
 
-          {/* <ThemeToggle /> */}
+          {/* ThemeToggle  */}
           <NotificationDropdown />
         </div>
       )}

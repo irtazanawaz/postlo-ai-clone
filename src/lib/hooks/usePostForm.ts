@@ -139,7 +139,7 @@ export function usePostForm({
   );
   const isCaptionLimitReached = caption.length >= MAX_CAPTION_LENGTH;
 
-  const { platforms, firstUsername, extraCount, boardByAccountId } =
+  const { platforms, firstUsername, extraCount, boardByAccountId, previewAccounts } =
     usePostPreview(selectedAccounts);
   const { mutate: globalMutate } = useSWRConfig();
 
@@ -439,6 +439,7 @@ export function usePostForm({
     platforms,
     firstUsername,
     extraCount,
+    previewAccounts,
     toggleAccount,
     setAccountScheduleMode,
     setAccountScheduledAt,

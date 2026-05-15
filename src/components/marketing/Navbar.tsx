@@ -8,7 +8,6 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/landing-constants";
 import { useAuth } from "@clerk/nextjs";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -150,7 +149,7 @@ export default function Navbar() {
           >
             Start Free →
           </Link>
-          {/* <ThemeToggle /> */}
+          {/* ThemeToggle  */}
         </div>
       </div>
     </header>
