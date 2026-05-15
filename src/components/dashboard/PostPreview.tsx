@@ -51,6 +51,7 @@ export default function PostPreview({
     username: activeEntry?.username ?? "username",
     avatarUrl: activeEntry?.avatarUrl ?? null,
     accentColor: activeEntry?.color ?? "#7B2FFF",
+    expandable: true,
   };
 
   return (

@@ -1,13 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { Heart, MessageCircle, Bookmark, Share2, Music2 } from "lucide-react";
-import {
-  isVideo,
-  mediaSrc,
-  VideoPlayer,
-  Avatar,
-  type LayoutProps,
-} from "./shared";
+import { isVideo, mediaSrc, Avatar, type LayoutProps } from "./shared";
+import type { MediaItem } from "@/types/media";
 
 const SIDEBAR_ACTIONS = [
   { Icon: Heart, label: "1.2K" },
@@ -16,6 +12,96 @@ const SIDEBAR_ACTIONS = [
   { Icon: Share2, label: "Share" },
 ];
 
+function getFilename(path: string): string {
+  const name = path.split("/").pop()?.split("?")[0] ?? "";
+  const dot = name.lastIndexOf(".");
+  return (dot > 0 ? name.slice(0, dot) : name) || "—";
+}
+
+function getFormat(path: string): string {
+  const name = path.split("/").pop()?.split("?")[0] ?? "";
+  const dot = name.lastIndexOf(".");
+  return dot > 0 ? name.slice(dot + 1).toUpperCase() : "—";
+}
+
+interface MetaCell {
+  label: string;
+  value: string;
+}
+
+function MediaFooter({
+  media,
+  resolution,
+}: {
+  media: MediaItem;
+  resolution: string;
+}) {
+  const cells: MetaCell[] = [
+    { label: "Filename", value: getFilename(media.path) },
+    { label: "Format", value: getFormat(media.path) },
+    { label: "Resolution", value: resolution },
+    {
+      label: "Type",
+      value:
+        (media.type ?? "image").charAt(0).toUpperCase() +
+        (media.type ?? "image").slice(1),
+    },
+  ];
+
+  return (
+    <div
+      className="w-full"
+      style={{
+        background: "var(--color-dark4)",
+        border: "1px solid var(--color-border)",
+        borderTop: "none",
+        borderRadius: "0 0 12px 12px",
+      }}
+    >
+      <div style={{ height: 1, background: "var(--color-border)" }} />
+      <div className="grid grid-cols-4">
+        {cells.map(({ label, value }, i) => (
+          <div
+            key={label}
+            className="flex flex-col gap-0.5 px-3 py-2.5"
+            style={{
+              borderRight:
+                i < cells.length - 1 ? "1px solid var(--color-border)" : "none",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 9,
+                color: "var(--color-muted)",
+                textTransform: "uppercase",
+                letterSpacing: "0.6px",
+                fontWeight: 600,
+              }}
+            >
+              {label}
+            </span>
+            <span
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 11,
+                color: "var(--color-off-white)",
+                fontWeight: 500,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+              title={value}
+            >
+              {value}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function TikTokLayout({
   caption,
   uploadedMedia,
@@ -23,183 +109,213 @@ export default function TikTokLayout({
   avatarUrl,
 }: LayoutProps) {
   const firstMedia = uploadedMedia[0];
+  const [resolution, setResolution] = useState("—");
 
   return (
-    <div
-      className="relative overflow-hidden rounded-xl select-none"
-      style={{ aspectRatio: "9/16", maxHeight: 400, background: "#0a0a0a" }}
-    >
-      {firstMedia ? (
-        isVideo(firstMedia) ? (
-          <VideoPlayer
-            src={firstMedia.path}
-            className="w-full h-full object-cover"
-          />
+    <div className="w-full flex flex-col">
+      <div
+        className="relative overflow-hidden select-none w-full"
+        style={{
+          aspectRatio: "9/16",
+          background: "#0a0a0a",
+          borderRadius: firstMedia ? "12px 12px 0 0" : 12,
+        }}
+      >
+        {firstMedia ? (
+          isVideo(firstMedia) ? (
+            <video
+              src={firstMedia.path}
+              className="w-full h-full object-cover"
+              controls
+              muted
+              playsInline
+              preload="metadata"
+              onLoadedMetadata={(e) => {
+                const v = e.currentTarget;
+                if (v.videoWidth && v.videoHeight) {
+                  setResolution(`${v.videoWidth}×${v.videoHeight}`);
+                }
+              }}
+            />
+          ) : (
+            <img
+              src={mediaSrc(firstMedia)}
+              alt=""
+              className="w-full h-full object-cover"
+              draggable={false}
+              onLoad={(e) => {
+                const img = e.currentTarget;
+                if (img.naturalWidth && img.naturalHeight) {
+                  setResolution(`${img.naturalWidth}×${img.naturalHeight}`);
+                }
+              }}
+            />
+          )
         ) : (
-          <img
-            src={mediaSrc(firstMedia)}
-            alt=""
-            className="w-full h-full object-cover"
-            draggable={false}
-          />
-        )
-      ) : (
-        <div
-          className="w-full h-full flex flex-col items-center justify-center gap-3"
-          style={{
-            background:
-              "linear-gradient(160deg,#1a0a1e 0%,#0d0d14 50%,#0a1a14 100%)",
-          }}
-        >
           <div
-            className="flex items-center justify-center rounded-full"
+            className="w-full h-full flex flex-col items-center justify-center gap-3"
             style={{
-              width: 56,
-              height: 56,
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(255,255,255,0.1)",
+              background:
+                "linear-gradient(160deg,#1a0a1e 0%,#0d0d14 50%,#0a1a14 100%)",
             }}
           >
-            <Music2 size={26} color="rgba(255,255,255,0.35)" />
+            <div
+              className="flex items-center justify-center rounded-full"
+              style={{
+                width: 56,
+                height: 56,
+                background: "rgba(255,255,255,0.06)",
+                border: "1px solid rgba(255,255,255,0.1)",
+              }}
+            >
+              <Music2 size={26} color="rgba(255,255,255,0.35)" />
+            </div>
+            <p
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 11,
+                color: "rgba(255,255,255,0.25)",
+              }}
+            >
+              Upload a video or image
+            </p>
           </div>
+        )}
+
+        <div
+          className="absolute inset-x-0 bottom-0"
+          style={{
+            height: "55%",
+            background:
+              "linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.5) 50%, transparent 100%)",
+            pointerEvents: "none",
+          }}
+        />
+
+        {/* Right sidebar */}
+        <div className="absolute right-2 bottom-14 flex flex-col items-center gap-4">
+          <div
+            className="flex flex-col items-center"
+            style={{ marginBottom: 4 }}
+          >
+            <div className="relative">
+              <Avatar url={avatarUrl} name={username} size={36} />
+              <div
+                className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center justify-center rounded-full"
+                style={{
+                  width: 18,
+                  height: 18,
+                  background: "#EE1D52",
+                  border: "1.5px solid #0a0a0a",
+                  fontSize: 11,
+                  color: "#fff",
+                  fontWeight: 700,
+                  lineHeight: 1,
+                }}
+              >
+                +
+              </div>
+            </div>
+          </div>
+
+          {SIDEBAR_ACTIONS.map(({ Icon, label }) => (
+            <div key={label} className="flex flex-col items-center gap-0.5">
+              <div
+                className="flex items-center justify-center rounded-full"
+                style={{
+                  width: 36,
+                  height: 36,
+                  background: "rgba(255,255,255,0.12)",
+                }}
+              >
+                <Icon size={18} color="#fff" strokeWidth={2} />
+              </div>
+              <span
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 10,
+                  color: "#fff",
+                  fontWeight: 500,
+                }}
+              >
+                {label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom info */}
+        <div
+          className="absolute inset-x-0 bottom-0 px-3 pb-3"
+          style={{ paddingRight: 56 }}
+        >
+          <p
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 12,
+              fontWeight: 700,
+              color: "#fff",
+              marginBottom: 3,
+            }}
+          >
+            @{username}
+          </p>
           <p
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 11,
-              color: "rgba(255,255,255,0.25)",
+              color: "rgba(255,255,255,0.88)",
+              lineHeight: 1.45,
+              display: "-webkit-box",
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: "vertical",
+              overflow: "hidden",
+              marginBottom: 8,
             }}
           >
-            Upload a video or image
+            {caption || "Your caption will appear here…"}
           </p>
-        </div>
-      )}
-
-      {/* Bottom gradient */}
-      <div
-        className="absolute inset-x-0 bottom-0"
-        style={{
-          height: "55%",
-          background:
-            "linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.5) 50%, transparent 100%)",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* Right sidebar */}
-      <div className="absolute right-2 bottom-14 flex flex-col items-center gap-4">
-        {/* Avatar + follow */}
-        <div className="flex flex-col items-center" style={{ marginBottom: 4 }}>
-          <div className="relative">
-            <Avatar url={avatarUrl} name={username} size={36} />
+          <div className="flex items-center gap-2">
             <div
-              className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center justify-center rounded-full"
+              className="shrink-0 rounded-full flex items-center justify-center"
               style={{
-                width: 18,
-                height: 18,
-                background: "#EE1D52",
-                border: "1.5px solid #0a0a0a",
-                fontSize: 11,
-                color: "#fff",
-                fontWeight: 700,
-                lineHeight: 1,
+                width: 22,
+                height: 22,
+                background: "linear-gradient(135deg,#333,#111)",
+                border: "2px solid rgba(255,255,255,0.15)",
+                animation: "tiktok-spin 4s linear infinite",
               }}
             >
-              +
+              <div
+                className="rounded-full"
+                style={{
+                  width: 7,
+                  height: 7,
+                  background: "#fff",
+                  opacity: 0.8,
+                }}
+              />
             </div>
-          </div>
-        </div>
-
-        {SIDEBAR_ACTIONS.map(({ Icon, label }) => (
-          <div key={label} className="flex flex-col items-center gap-0.5">
-            <div
-              className="flex items-center justify-center rounded-full"
-              style={{
-                width: 36,
-                height: 36,
-                background: "rgba(255,255,255,0.12)",
-              }}
-            >
-              <Icon size={18} color="#fff" strokeWidth={2} />
-            </div>
-            <span
+            <p
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 10,
-                color: "#fff",
-                fontWeight: 500,
+                color: "rgba(255,255,255,0.65)",
+                overflow: "hidden",
+                whiteSpace: "nowrap",
+                textOverflow: "ellipsis",
               }}
             >
-              {label}
-            </span>
+              Original sound – {username}
+            </p>
           </div>
-        ))}
-      </div>
-
-      <div
-        className="absolute inset-x-0 bottom-0 px-3 pb-3"
-        style={{ paddingRight: 56 }}
-      >
-        <p
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: 12,
-            fontWeight: 700,
-            color: "#fff",
-            marginBottom: 3,
-          }}
-        >
-          @{username}
-        </p>
-        <p
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: 11,
-            color: "rgba(255,255,255,0.88)",
-            lineHeight: 1.45,
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-            marginBottom: 8,
-          }}
-        >
-          {caption || "Your caption will appear here…"}
-        </p>
-
-        {/* Music bar */}
-        <div className="flex items-center gap-2">
-          {/* Spinning disc */}
-          <div
-            className="shrink-0 rounded-full flex items-center justify-center"
-            style={{
-              width: 22,
-              height: 22,
-              background: "linear-gradient(135deg,#333,#111)",
-              border: "2px solid rgba(255,255,255,0.15)",
-              animation: "spin 4s linear infinite",
-            }}
-          >
-            <div
-              className="rounded-full"
-              style={{ width: 7, height: 7, background: "#fff", opacity: 0.8 }}
-            />
-          </div>
-          <p
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 10,
-              color: "rgba(255,255,255,0.65)",
-              overflow: "hidden",
-              whiteSpace: "nowrap",
-              textOverflow: "ellipsis",
-            }}
-          >
-            Original sound – {username}
-          </p>
         </div>
+
+        <style>{`@keyframes tiktok-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
       </div>
 
-      <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
+      {/* Media footer */}
+      {firstMedia && <MediaFooter media={firstMedia} resolution={resolution} />}
     </div>
   );
 }
