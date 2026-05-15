@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 
@@ -28,7 +28,7 @@ export default function ProgressBar({
   return (
     <div
       className="rounded-full overflow-hidden w-full"
-      style={{ height, background: "rgba(255,255,255,0.06)" }}
+      style={{ height, background: "var(--color-border)" }}
     >
       <div
         className="h-full rounded-full"

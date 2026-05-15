@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Reveal from "@/components/marketing/Reveal";
@@ -40,7 +40,7 @@ export default function FaqSection({
                 fontWeight: 500,
                 textTransform: "uppercase",
                 letterSpacing: 0,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
               }}
             >
               {heading}
@@ -57,8 +57,8 @@ export default function FaqSection({
                 <div
                   key={i}
                   style={{
-                    background: isOpen ? "#232330" : "#1C1C28",
-                    border: "1px solid rgba(255,255,255,0.07)",
+                    background: isOpen ? "var(--color-dark4)" : "var(--color-dark3)",
+                    border: "1px solid var(--color-border)",
                     overflow: "hidden",
                     borderRadius: isFirst
                       ? "16px 16px 0 0"
@@ -70,12 +70,12 @@ export default function FaqSection({
                   onMouseEnter={(e) => {
                     if (!isOpen)
                       (e.currentTarget as HTMLDivElement).style.background =
-                        "#232330";
+                        "var(--color-dark4)";
                   }}
                   onMouseLeave={(e) => {
                     if (!isOpen)
                       (e.currentTarget as HTMLDivElement).style.background =
-                        "#1C1C28";
+                        "var(--color-dark3)";
                   }}
                 >
                   <div
@@ -104,14 +104,14 @@ export default function FaqSection({
                       style={{
                         width: 28,
                         height: 28,
-                        background: isOpen ? "#7B2FFF" : "#232330",
-                        border: `1px solid ${isOpen ? "#7B2FFF" : "rgba(255,255,255,0.07)"}`,
+                        background: isOpen ? "#7B2FFF" : "var(--color-dark4)",
+                        border: `1px solid ${isOpen ? "#7B2FFF" : "var(--color-border)"}`,
                         borderRadius: 8,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
                         fontSize: 14,
-                        color: isOpen ? "white" : "#9A98AA",
+                        color: isOpen ? "white" : "var(--color-muted2)",
                         flexShrink: 0,
                         transition: "all 0.3s",
                         transform: isOpen ? "rotate(45deg)" : "none",
@@ -134,7 +134,7 @@ export default function FaqSection({
                         fontWeight: 400,
                         fontSize: 13,
                         lineHeight: "21px",
-                        color: "#9A98AA",
+                        color: "var(--color-muted2)",
                         paddingBottom: 22,
                       }}
                     >

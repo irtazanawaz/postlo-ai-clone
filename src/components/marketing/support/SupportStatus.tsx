@@ -1,4 +1,4 @@
-import Reveal from "@/components/marketing/Reveal";
+﻿import Reveal from "@/components/marketing/Reveal";
 
 export default function SupportStatus() {
   return (
@@ -6,9 +6,9 @@ export default function SupportStatus() {
       <div
         className="px-6 sm:px-16 py-7"
         style={{
-          background: "#1C1C28",
-          borderTop: "1px solid rgba(255,255,255,0.07)",
-          borderBottom: "1px solid rgba(255,255,255,0.07)",
+          background: "var(--color-dark3)",
+          borderTop: "1px solid var(--color-border)",
+          borderBottom: "1px solid var(--color-border)",
         }}
       >
         <div
@@ -58,7 +58,7 @@ export default function SupportStatus() {
                   alignItems: "center",
                   gap: 6,
                   fontSize: 12,
-                  color: "#9A98AA",
+                  color: "var(--color-muted2)",
                 }}
               >
                 <span
@@ -74,7 +74,7 @@ export default function SupportStatus() {
               </div>
             ))}
           </div>
-          <div style={{ fontSize: 12, color: "#6B6880" }}>
+          <div style={{ fontSize: 12, color: "var(--color-muted)" }}>
             Last checked: 2 min ago ·{" "}
             <span style={{ color: "#7B2FFF", textDecoration: "none" }}>
               View status page →

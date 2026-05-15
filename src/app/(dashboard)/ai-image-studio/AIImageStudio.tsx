@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useSWRConfig } from "swr";
@@ -30,7 +30,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
         fontSize: 11,
         fontWeight: 600,
         letterSpacing: "0.09em",
-        color: "#8A88A0",
+        color: "var(--color-muted3)",
       }}
     >
       {children}
@@ -53,9 +53,9 @@ function SelectPill({
       className="flex-1 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all"
       style={{
         fontFamily: "var(--font-sans)",
-        background: active ? "#7B2FFF1F" : "#252538",
-        border: active ? "1px solid #7B2FFF4D" : "1px solid #FFFFFF0F",
-        color: active ? "#B78FFF" : "#8A88A0",
+        background: active ? "#7B2FFF1F" : "var(--color-dark4)",
+        border: active ? "1px solid #7B2FFF4D" : "1px solid var(--color-border)",
+        color: active ? "#B78FFF" : "var(--color-muted3)",
       }}
     >
       {children}
@@ -111,7 +111,7 @@ const AIImageStudio = () => {
     <div className="ai-page-layout">
       <div
         className="shrink-0 rounded-xl flex flex-col overflow-y-auto pb-2 min-w-[320px] w-full max-w-full xl:max-w-[320px]"
-        style={{ border: "1px solid #FFFFFF0F", background: "#1E1E2E" }}
+        style={{ border: "1px solid var(--color-border)", background: "var(--color-surface-800)" }}
       >
         <div className="p-5 flex flex-col gap-5">
           <div className="flex items-center justify-between">
@@ -120,7 +120,7 @@ const AIImageStudio = () => {
                 fontFamily: "var(--font-sans)",
                 fontSize: 14,
                 fontWeight: 700,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
               }}
             >
               🎨 Image Studio
@@ -148,11 +148,11 @@ const AIImageStudio = () => {
               rows={4}
               className="w-full rounded-xl resize-none outline-none transition-all"
               style={{
-                background: "#252538",
-                border: "1px solid #FFFFFF0F",
+                background: "var(--color-dark4)",
+                border: "1px solid var(--color-border)",
                 fontFamily: "var(--font-sans)",
                 fontSize: 13,
-                color: "#F0EEF8",
+                color: "var(--color-off-white)",
                 lineHeight: 1.65,
                 padding: "10px 14px",
               }}
@@ -160,7 +160,7 @@ const AIImageStudio = () => {
                 (e.currentTarget.style.borderColor = "rgba(0,212,200,0.4)")
               }
               onBlur={(e) =>
-                (e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)")
+                (e.currentTarget.style.borderColor = "var(--color-border)")
               }
             />
           </div>
@@ -203,7 +203,7 @@ const AIImageStudio = () => {
               background: "linear-gradient(99.54deg, #00D4C8 0%, #3B8BFF 100%)",
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "#0A0A0F",
+              color: "var(--color-dark)",
             }}
           >
             ✨ Generate Image
@@ -218,7 +218,7 @@ const AIImageStudio = () => {
                 <div
                   key={i}
                   className="rounded-xl animate-pulse"
-                  style={{ aspectRatio: "1/1", background: "#252538" }}
+                  style={{ aspectRatio: "1/1", background: "var(--color-dark4)" }}
                 />
               ))}
             </div>
@@ -227,7 +227,7 @@ const AIImageStudio = () => {
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 11,
-                color: "#4A4860",
+                color: "var(--color-placeholder)",
               }}
             >
               No generations yet
@@ -240,7 +240,7 @@ const AIImageStudio = () => {
                   className="relative rounded-xl overflow-hidden cursor-pointer transition-all duration-200 hover:scale-[1.03]"
                   style={{
                     aspectRatio: "1/1",
-                    border: "1px solid rgba(255,255,255,0.07)",
+                    border: "1px solid var(--color-border)",
                   }}
                 >
                   {img.type === "video" ? (

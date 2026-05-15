@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import Reveal from "@/components/marketing/Reveal";
@@ -10,7 +10,7 @@ export default function CTA() {
   return (
     <section
       className="relative overflow-hidden"
-      style={{ background: "#0f0f0f", padding: "80px 24px" }}
+      style={{ background: "var(--color-dark)", padding: "80px 24px" }}
     >
       <div
         style={{
@@ -51,7 +51,7 @@ export default function CTA() {
                 fontFamily: "var(--font-hero)",
                 fontWeight: 500,
                 textTransform: "uppercase",
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 letterSpacing: 0,
                 marginBottom: 24,
               }}
@@ -66,7 +66,7 @@ export default function CTA() {
               fontWeight: 300,
               fontSize: 17,
               lineHeight: "27px",
-              color: "#9a98aa",
+              color: "var(--color-muted2)",
               maxWidth: 480,
               margin: "0 auto 44px",
             }}
@@ -95,13 +95,13 @@ export default function CTA() {
                 href="/pricing"
                 style={{
                   background: "transparent",
-                  color: "#F0EEF8",
+                  color: "var(--color-off-white)",
                   padding: "16px 36px",
                   borderRadius: 100,
                   fontSize: 15,
                   fontWeight: 500,
                   textDecoration: "none",
-                  border: "1px solid rgba(255,255,255,0.07)",
+                  border: "1px solid var(--color-border)",
                   display: "inline-block",
                   fontFamily: "var(--font-sans)",
                   transition: "all 0.3s",
@@ -110,11 +110,11 @@ export default function CTA() {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor =
                     "rgba(255,255,255,0.2)";
                   (e.currentTarget as HTMLAnchorElement).style.background =
-                    "rgba(255,255,255,0.05)";
+                    "var(--color-border)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                    "rgba(255,255,255,0.07)";
+                    "var(--color-border)";
                   (e.currentTarget as HTMLAnchorElement).style.background =
                     "transparent";
                 }}

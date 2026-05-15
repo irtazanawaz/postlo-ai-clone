@@ -1,4 +1,4 @@
-import type { ElementType } from "react";
+﻿import type { ElementType } from "react";
 import { Inbox } from "lucide-react";
 
 interface EmptyProps {
@@ -25,11 +25,11 @@ export default function Empty({
         style={{
           width: 56,
           height: 56,
-          background: "#1c1c28",
-          border: "1px solid #FFFFFF0F",
+          background: "var(--color-dark3)",
+          border: "1px solid var(--color-border)",
         }}
       >
-        <Icon size={24} color="#8A88A0" />
+        <Icon size={24} color="var(--color-muted3)" />
       </div>
       <div className="flex flex-col gap-1">
         <p
@@ -37,7 +37,7 @@ export default function Empty({
             fontFamily: "var(--font-sans)",
             fontSize: 15,
             fontWeight: 600,
-            color: "#F0EEF8",
+            color: "var(--color-off-white)",
           }}
         >
           {title}
@@ -47,7 +47,7 @@ export default function Empty({
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "#8A88A0",
+              color: "var(--color-muted3)",
             }}
           >
             {description}

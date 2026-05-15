@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
@@ -148,7 +148,7 @@ export default function ProfileUpload() {
               padding: "8px 16px 7px",
               background: "rgba(168,170,174,0.16)",
               borderRadius: 6,
-              color: "#F0EEF8",
+              color: "var(--color-off-white)",
             }}
           >
             Reset
@@ -160,7 +160,7 @@ export default function ProfileUpload() {
             fontWeight: 400,
             fontSize: 15,
             lineHeight: "22px",
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
           }}
         >
           Allowed JPG, GIF or PNG. Max size of 800K

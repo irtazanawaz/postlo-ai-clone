@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -50,8 +50,8 @@ export default function SupportContact() {
         <Reveal>
           <div
             style={{
-              background: "#1C1C28",
-              border: "1px solid rgba(255,255,255,0.07)",
+              background: "var(--color-dark3)",
+              border: "1px solid var(--color-border)",
               borderRadius: 24,
               overflow: "hidden",
             }}
@@ -59,7 +59,7 @@ export default function SupportContact() {
             <div
               style={{
                 padding: "28px 32px",
-                borderBottom: "1px solid rgba(255,255,255,0.07)",
+                borderBottom: "1px solid var(--color-border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -71,7 +71,7 @@ export default function SupportContact() {
                     fontFamily: "var(--font-sans)",
                     fontWeight: 600,
                     fontSize: 15,
-                    color: "#f0eef8",
+                    color: "var(--color-off-white)",
                   }}
                 >
                   Send us a message
@@ -82,7 +82,7 @@ export default function SupportContact() {
                     fontWeight: 400,
                     fontSize: 13,
                     lineHeight: "21px",
-                    color: "#6b6880",
+                    color: "var(--color-muted)",
                     marginTop: 4,
                   }}
                 >
@@ -123,7 +123,7 @@ export default function SupportContact() {
                     fontFamily: "var(--font-sans)",
                     fontWeight: 600,
                     fontSize: 15,
-                    color: "#f0eef8",
+                    color: "var(--color-off-white)",
                     marginBottom: 10,
                   }}
                 >
@@ -135,7 +135,7 @@ export default function SupportContact() {
                     fontWeight: 400,
                     fontSize: 13,
                     lineHeight: "21px",
-                    color: "#6b6880",
+                    color: "var(--color-muted)",
                   }}
                 >
                   Our team will reply within 2 hours.
@@ -157,7 +157,7 @@ export default function SupportContact() {
                           fontSize: 12,
                           fontWeight: 600,
                           letterSpacing: 0.5,
-                          color: "#9A98AA",
+                          color: "var(--color-muted2)",
                           textTransform: "uppercase",
                           marginBottom: 8,
                           display: "block",
@@ -174,11 +174,11 @@ export default function SupportContact() {
                         }
                         style={{
                           width: "100%",
-                          background: "#232330",
-                          border: "1px solid rgba(255,255,255,0.07)",
+                          background: "var(--color-dark4)",
+                          border: "1px solid var(--color-border)",
                           borderRadius: 12,
                           padding: "13px 16px",
-                          color: "#F0EEF8",
+                          color: "var(--color-off-white)",
                           fontFamily: "var(--font-sans)",
                           fontSize: 14,
                           outline: "none",
@@ -194,7 +194,7 @@ export default function SupportContact() {
                       fontSize: 12,
                       fontWeight: 600,
                       letterSpacing: 0.5,
-                      color: "#9A98AA",
+                      color: "var(--color-muted2)",
                       textTransform: "uppercase",
                       marginBottom: 8,
                       display: "block",
@@ -211,11 +211,11 @@ export default function SupportContact() {
                     }
                     style={{
                       width: "100%",
-                      background: "#232330",
-                      border: "1px solid rgba(255,255,255,0.07)",
+                      background: "var(--color-dark4)",
+                      border: "1px solid var(--color-border)",
                       borderRadius: 12,
                       padding: "13px 16px",
-                      color: "#F0EEF8",
+                      color: "var(--color-off-white)",
                       fontFamily: "var(--font-sans)",
                       fontSize: 14,
                       outline: "none",
@@ -229,7 +229,7 @@ export default function SupportContact() {
                       fontSize: 12,
                       fontWeight: 600,
                       letterSpacing: 0.5,
-                      color: "#9A98AA",
+                      color: "var(--color-muted2)",
                       textTransform: "uppercase",
                       marginBottom: 8,
                       display: "block",
@@ -244,11 +244,11 @@ export default function SupportContact() {
                     }
                     style={{
                       width: "100%",
-                      background: "#232330",
-                      border: "1px solid rgba(255,255,255,0.07)",
+                      background: "var(--color-dark4)",
+                      border: "1px solid var(--color-border)",
                       borderRadius: 12,
                       padding: "13px 16px",
-                      color: form.topic ? "#F0EEF8" : "#6B6880",
+                      color: form.topic ? "var(--color-off-white)" : "var(--color-muted)",
                       fontFamily: "var(--font-sans)",
                       fontSize: 14,
                       outline: "none",
@@ -270,7 +270,7 @@ export default function SupportContact() {
                       fontSize: 12,
                       fontWeight: 600,
                       letterSpacing: 0.5,
-                      color: "#9A98AA",
+                      color: "var(--color-muted2)",
                       textTransform: "uppercase",
                       marginBottom: 8,
                       display: "block",
@@ -289,14 +289,14 @@ export default function SupportContact() {
                           background:
                             priority === p
                               ? "rgba(123,47,255,0.12)"
-                              : "#232330",
-                          border: `1px solid ${priority === p ? "#7B2FFF" : "rgba(255,255,255,0.07)"}`,
+                              : "var(--color-dark4)",
+                          border: `1px solid ${priority === p ? "#7B2FFF" : "var(--color-border)"}`,
                           borderRadius: 10,
                           textAlign: "center",
                           cursor: "pointer",
                           fontSize: 12,
                           fontWeight: 500,
-                          color: priority === p ? "#B78FFF" : "#9A98AA",
+                          color: priority === p ? "#B78FFF" : "var(--color-muted2)",
                           transition: "all 0.2s",
                         }}
                       >
@@ -312,7 +312,7 @@ export default function SupportContact() {
                       fontSize: 12,
                       fontWeight: 600,
                       letterSpacing: 0.5,
-                      color: "#9A98AA",
+                      color: "var(--color-muted2)",
                       textTransform: "uppercase",
                       marginBottom: 8,
                       display: "block",
@@ -328,11 +328,11 @@ export default function SupportContact() {
                     }
                     style={{
                       width: "100%",
-                      background: "#232330",
-                      border: "1px solid rgba(255,255,255,0.07)",
+                      background: "var(--color-dark4)",
+                      border: "1px solid var(--color-border)",
                       borderRadius: 12,
                       padding: "13px 16px",
-                      color: "#F0EEF8",
+                      color: "var(--color-off-white)",
                       fontFamily: "var(--font-sans)",
                       fontSize: 14,
                       outline: "none",
@@ -419,7 +419,7 @@ export default function SupportContact() {
                 <div style={{ fontSize: 13, fontWeight: 600 }}>
                   Live Chat Available
                 </div>
-                <div style={{ fontSize: 11, color: "#9A98AA", marginTop: 2 }}>
+                <div style={{ fontSize: 11, color: "var(--color-muted2)", marginTop: 2 }}>
                   3 agents online right now
                 </div>
               </div>
@@ -428,8 +428,8 @@ export default function SupportContact() {
 
             <div
               style={{
-                background: "#1C1C28",
-                border: "1px solid rgba(255,255,255,0.07)",
+                background: "var(--color-dark3)",
+                border: "1px solid var(--color-border)",
                 borderRadius: 20,
                 padding: 26,
               }}
@@ -439,7 +439,7 @@ export default function SupportContact() {
                   fontFamily: "var(--font-sans)",
                   fontWeight: 600,
                   fontSize: 15,
-                  color: "#f0eef8",
+                  color: "var(--color-off-white)",
                   marginBottom: 16,
                 }}
               >
@@ -455,12 +455,12 @@ export default function SupportContact() {
                       alignItems: "center",
                       gap: 12,
                       padding: "12px 14px",
-                      background: "#232330",
-                      border: "1px solid rgba(255,255,255,0.07)",
+                      background: "var(--color-dark4)",
+                      border: "1px solid var(--color-border)",
                       borderRadius: 12,
                       cursor: "pointer",
                       textDecoration: "none",
-                      color: "#F0EEF8",
+                      color: "var(--color-off-white)",
                       transition: "all 0.2s",
                     }}
                     onMouseEnter={(e) => {
@@ -471,9 +471,9 @@ export default function SupportContact() {
                     }}
                     onMouseLeave={(e) => {
                       (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                        "rgba(255,255,255,0.07)";
+                        "var(--color-border)";
                       (e.currentTarget as HTMLAnchorElement).style.background =
-                        "#232330";
+                        "var(--color-dark4)";
                     }}
                   >
                     <span
@@ -486,7 +486,7 @@ export default function SupportContact() {
                         fontFamily: "var(--font-sans)",
                         fontWeight: 600,
                         fontSize: 15,
-                        color: "#f0eef8",
+                        color: "var(--color-off-white)",
                       }}
                     >
                       {text}
@@ -494,7 +494,7 @@ export default function SupportContact() {
                     <span
                       style={{
                         marginLeft: "auto",
-                        color: "#6B6880",
+                        color: "var(--color-muted)",
                         fontSize: 12,
                       }}
                     >
@@ -507,8 +507,8 @@ export default function SupportContact() {
 
             <div
               style={{
-                background: "#1C1C28",
-                border: "1px solid rgba(255,255,255,0.07)",
+                background: "var(--color-dark3)",
+                border: "1px solid var(--color-border)",
                 borderRadius: 20,
                 padding: 26,
               }}
@@ -518,7 +518,7 @@ export default function SupportContact() {
                   fontFamily: "var(--font-sans)",
                   fontWeight: 600,
                   fontSize: 15,
-                  color: "#f0eef8",
+                  color: "var(--color-off-white)",
                   marginBottom: 16,
                 }}
               >
@@ -537,7 +537,7 @@ export default function SupportContact() {
                         alignItems: "center",
                         justifyContent: "space-between",
                         padding: "10px 0",
-                        borderBottom: "1px solid rgba(255,255,255,0.07)",
+                        borderBottom: "1px solid var(--color-border)",
                       }}
                     >
                       <div
@@ -571,8 +571,8 @@ export default function SupportContact() {
 
             <div
               style={{
-                background: "#1C1C28",
-                border: "1px solid rgba(255,255,255,0.07)",
+                background: "var(--color-dark3)",
+                border: "1px solid var(--color-border)",
                 borderRadius: 20,
                 padding: 26,
               }}
@@ -582,7 +582,7 @@ export default function SupportContact() {
                   fontFamily: "var(--font-sans)",
                   fontWeight: 600,
                   fontSize: 15,
-                  color: "#f0eef8",
+                  color: "var(--color-off-white)",
                   marginBottom: 16,
                 }}
               >
@@ -596,7 +596,7 @@ export default function SupportContact() {
                     fontSize: 13,
                   }}
                 >
-                  <span style={{ color: "#9A98AA" }}>Monday – Friday</span>
+                  <span style={{ color: "var(--color-muted2)" }}>Monday – Friday</span>
                   <span style={{ fontWeight: 500 }}>
                     9 AM – 10 PM PKT{" "}
                     <span
@@ -621,7 +621,7 @@ export default function SupportContact() {
                     fontSize: 13,
                   }}
                 >
-                  <span style={{ color: "#9A98AA" }}>Saturday</span>
+                  <span style={{ color: "var(--color-muted2)" }}>Saturday</span>
                   <span style={{ fontWeight: 500 }}>10 AM – 6 PM PKT</span>
                 </div>
                 <div
@@ -631,8 +631,8 @@ export default function SupportContact() {
                     fontSize: 13,
                   }}
                 >
-                  <span style={{ color: "#9A98AA" }}>Sunday</span>
-                  <span style={{ color: "#6B6880", fontStyle: "italic" }}>
+                  <span style={{ color: "var(--color-muted2)" }}>Sunday</span>
+                  <span style={{ color: "var(--color-muted)", fontStyle: "italic" }}>
                     Closed
                   </span>
                 </div>
@@ -640,14 +640,14 @@ export default function SupportContact() {
                   style={{
                     marginTop: 14,
                     paddingTop: 14,
-                    borderTop: "1px solid rgba(255,255,255,0.07)",
+                    borderTop: "1px solid var(--color-border)",
                     fontSize: 12,
-                    color: "#9A98AA",
+                    color: "var(--color-muted2)",
                     lineHeight: 1.6,
                   }}
                 >
                   Agency plan customers get{" "}
-                  <strong style={{ color: "#F0EEF8" }}>
+                  <strong style={{ color: "var(--color-off-white)" }}>
                     24/7 priority support
                   </strong>{" "}
                   with a dedicated account manager.

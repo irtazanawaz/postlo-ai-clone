@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 import Image from "next/image";
@@ -66,7 +66,7 @@ export default function AuthSlider() {
   return (
     <div
       className="hidden lg:flex flex-col h-full min-h-screen relative overflow-hidden"
-      style={{ background: "#1E1E2E" }}
+      style={{ background: "var(--color-surface-800)" }}
     >
       {/* Orbs */}
       <div

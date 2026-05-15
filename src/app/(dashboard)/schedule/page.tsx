@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -17,7 +17,7 @@ function SchedulePage() {
   );
 
   return (
-    <div className="flex flex-col gap-4 p-5" style={{ background: "#12121a" }}>
+    <div className="flex flex-col gap-4 p-5" style={{ background: "var(--color-dark2)" }}>
       <div className="flex justify-end">
         <button
           onClick={() => setUpcomingOpen(true)}

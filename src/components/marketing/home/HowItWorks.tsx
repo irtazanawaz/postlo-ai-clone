@@ -1,4 +1,4 @@
-import { HOW_IT_WORKS_STEPS } from "@/lib/landing-constants";
+﻿import { HOW_IT_WORKS_STEPS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
 
 export default function HowItWorks() {
@@ -16,7 +16,7 @@ export default function HowItWorks() {
                 fontFamily: "var(--font-hero)",
                 fontWeight: 500,
                 textTransform: "uppercase",
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 letterSpacing: 0,
               }}
             >
@@ -38,7 +38,7 @@ export default function HowItWorks() {
                       fontWeight: 700,
                       fontSize: 20,
                       lineHeight: "27px",
-                      color: "#f0eef8",
+                      color: "var(--color-off-white)",
                     }}
                   >
                     {number}
@@ -50,7 +50,7 @@ export default function HowItWorks() {
                     fontWeight: 500,
                     fontSize: 20,
                     lineHeight: "27px",
-                    color: "#f0eef8",
+                    color: "var(--color-off-white)",
                     minHeight: 52,
                   }}
                 >
@@ -62,7 +62,7 @@ export default function HowItWorks() {
                     fontWeight: 300,
                     fontSize: 13,
                     lineHeight: "22px",
-                    color: "#9a98aa",
+                    color: "var(--color-muted2)",
                   }}
                 >
                   {description}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -41,13 +41,13 @@ function PageTile({
       className="flex flex-col rounded-xl overflow-hidden cursor-pointer transition-all focus:outline-none"
       style={{
         border: selected ? "2px solid #7B2FFF" : "2px solid transparent",
-        background: "#1E1E2E",
+        background: "var(--color-surface-800)",
         boxShadow: selected ? "0 0 0 3px #7B2FFF22" : "none",
       }}
     >
       <div
         className="relative w-full"
-        style={{ aspectRatio: "1 / 1", background: "#252538" }}
+        style={{ aspectRatio: "1 / 1", background: "var(--color-dark4)" }}
       >
         {hasImage ? (
           <Image
@@ -73,7 +73,7 @@ function PageTile({
             fontFamily: "var(--font-sans)",
             fontSize: 12,
             fontWeight: 600,
-            color: "#F0EEF8",
+            color: "var(--color-off-white)",
           }}
           title={page.name}
         >
@@ -140,7 +140,7 @@ export default function FacebookPageDialog({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 13,
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
           }}
         >
           {SELECT_LABEL[provider] ?? "Select Account:"}
@@ -152,7 +152,7 @@ export default function FacebookPageDialog({
               <div
                 key={i}
                 className="rounded-xl animate-pulse"
-                style={{ background: "#252538", aspectRatio: "1 / 1" }}
+                style={{ background: "var(--color-dark4)", aspectRatio: "1 / 1" }}
               />
             ))}
           </div>
@@ -162,7 +162,7 @@ export default function FacebookPageDialog({
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "#8A88A0",
+              color: "var(--color-muted3)",
             }}
           >
             No pages found for this account.

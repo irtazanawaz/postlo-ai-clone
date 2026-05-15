@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Pencil, UserMinus } from "lucide-react";
@@ -54,7 +54,7 @@ const ROLE_STYLES: Record<Role, { color: string; bg: string }> = {
   Admin: { color: "#7367F0", bg: "#7367F029" },
   Editor: { color: "#28C76F", bg: "#28C76F29" },
   Publisher: { color: "#FF9F43", bg: "#FF9F4329" },
-  Viewer: { color: "#8A88A0", bg: "rgba(138,136,160,0.16)" },
+  Viewer: { color: "var(--color-muted3)", bg: "rgba(138,136,160,0.16)" },
 };
 
 function Avatar({ member }: { member: TeamMember }) {
@@ -165,14 +165,14 @@ export default function TeamsTab() {
       <div
         className="overflow-hidden"
         style={{
-          background: "#1E1E2E",
+          background: "var(--color-surface-800)",
           boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
           borderRadius: 6,
         }}
       >
         <div
           className="flex justify-end px-6 py-5"
-          style={{ borderBottom: "1px solid #434968" }}
+          style={{ borderBottom: "1px solid var(--color-border2)" }}
         >
           <button
             onClick={() => {
@@ -199,11 +199,11 @@ export default function TeamsTab() {
         >
           <div style={{ minWidth: 560 }}>
             <div
-              className="grid items-center px-6 py-3 bg-[#252538]"
+              className="grid items-center px-6 py-3 bg-[var(--color-dark4)]"
               style={{
                 gridTemplateColumns: "1fr 120px 140px 72px",
                 gap: 16,
-                borderBottom: "1px solid #434968",
+                borderBottom: "1px solid var(--color-border2)",
               }}
             >
               <p
@@ -211,7 +211,7 @@ export default function TeamsTab() {
                   fontFamily: "var(--font-sans)",
                   fontSize: 15,
                   fontWeight: 500,
-                  color: "#CFD3EC",
+                  color: "var(--color-text-soft)",
                   textTransform: "capitalize",
                   letterSpacing: "0.5px",
                 }}
@@ -224,7 +224,7 @@ export default function TeamsTab() {
                   fontFamily: "var(--font-sans)",
                   fontSize: 15,
                   fontWeight: 500,
-                  color: "#8A88A0",
+                  color: "var(--color-muted3)",
                   textTransform: "capitalize",
                   letterSpacing: "0.5px",
                 }}
@@ -237,7 +237,7 @@ export default function TeamsTab() {
                   fontFamily: "var(--font-sans)",
                   fontSize: 15,
                   fontWeight: 500,
-                  color: "#8A88A0",
+                  color: "var(--color-muted3)",
                   textTransform: "capitalize",
                   letterSpacing: "0.5px",
                 }}
@@ -250,7 +250,7 @@ export default function TeamsTab() {
                   fontFamily: "var(--font-sans)",
                   fontSize: 15,
                   fontWeight: 500,
-                  color: "#8A88A0",
+                  color: "var(--color-muted3)",
                   textTransform: "capitalize",
                   letterSpacing: "0.5px",
                 }}
@@ -267,7 +267,7 @@ export default function TeamsTab() {
                   gridTemplateColumns: "1fr 120px 140px 72px",
                   gap: 16,
                   borderBottom:
-                    i < members.length - 1 ? "1px solid #434968" : "none",
+                    i < members.length - 1 ? "1px solid var(--color-border2)" : "none",
                 }}
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -279,7 +279,7 @@ export default function TeamsTab() {
                         fontFamily: "var(--font-sans)",
                         fontSize: 14,
                         fontWeight: 500,
-                        color: "#CFD3EC",
+                        color: "var(--color-text-soft)",
                       }}
                     >
                       {member.name}
@@ -307,7 +307,7 @@ export default function TeamsTab() {
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontSize: 13,
-                      color: "#CFD3EC",
+                      color: "var(--color-text-soft)",
                     }}
                   >
                     {member.issuedDate}
@@ -319,7 +319,7 @@ export default function TeamsTab() {
                     items={[
                       {
                         label: "Edit role",
-                        icon: <Pencil size={15} style={{ color: "#8A88A0" }} />,
+                        icon: <Pencil size={15} style={{ color: "var(--color-muted3)" }} />,
                         onClick: () => handleEditRole(member),
                       },
                       {

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import { FOOTER_NAV, FOOTER_SOCIALS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
@@ -7,8 +7,8 @@ export default function Footer() {
   return (
     <footer
       style={{
-        background: "#12121A",
-        borderTop: "1px solid rgba(255,255,255,0.07)",
+        background: "var(--color-dark2)",
+        borderTop: "1px solid var(--color-border)",
         padding: "54px 24px 40px",
       }}
     >
@@ -31,7 +31,7 @@ export default function Footer() {
                   fontWeight: 300,
                   fontSize: 13,
                   lineHeight: "21px",
-                  color: "#9a98aa",
+                  color: "var(--color-muted2)",
                   marginTop: 14,
                 }}
               >
@@ -51,7 +51,7 @@ export default function Footer() {
                       lineHeight: "14px",
                       letterSpacing: "1.5px",
                       textTransform: "uppercase",
-                      color: "#6b6880",
+                      color: "var(--color-muted)",
                       marginBottom: 18,
                     }}
                   >
@@ -68,7 +68,7 @@ export default function Footer() {
                       <li key={item.label}>
                         <Link
                           href={item.href}
-                          className="transition-colors text-muted2 hover:text-white"
+                          className="transition-colors text-muted2 hover:text-off-white"
                           style={{
                             fontFamily: "var(--font-sans)",
                             fontWeight: 300,
@@ -90,7 +90,7 @@ export default function Footer() {
             className="flex flex-col sm:flex-row items-center justify-between gap-4"
             style={{
               paddingTop: 28,
-              borderTop: "1px solid rgba(255,255,255,0.07)",
+              borderTop: "1px solid var(--color-border)",
             }}
           >
             <p
@@ -99,7 +99,7 @@ export default function Footer() {
                 fontWeight: 400,
                 fontSize: 13,
                 lineHeight: "17px",
-                color: "#6b6880",
+                color: "var(--color-muted)",
               }}
             >
               &copy; {new Date().getFullYear()} Postlo.ai — Post Once. Reach
@@ -114,12 +114,12 @@ export default function Footer() {
                   style={{
                     width: 34,
                     height: 34,
-                    background: "#1c1c28",
-                    border: "1px solid rgba(255,255,255,0.07)",
+                    background: "var(--color-dark3)",
+                    border: "1px solid var(--color-border)",
                     borderRadius: 8,
                   }}
                 >
-                  <Icon color="#FFFFFF" size={14} />
+                  <Icon color="var(--color-off-white)" size={14} />
                 </a>
               ))}
             </div>

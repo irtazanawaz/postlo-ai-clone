@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
@@ -202,7 +202,7 @@ function DayCellPosts({
                   fontFamily: "var(--font-sans)",
                   fontSize: 10,
                   fontWeight: 500,
-                  color: "#F0EEF8",
+                  color: "var(--color-off-white)",
                 }}
               >
                 {g.label}
@@ -214,7 +214,7 @@ function DayCellPosts({
                       fontFamily: "var(--font-sans)",
                       fontSize: 9,
                       fontWeight: 700,
-                      color: "#F0EEF8",
+                      color: "var(--color-off-white)",
                       opacity: 0.8,
                     }}
                   >
@@ -223,13 +223,13 @@ function DayCellPosts({
                   {isExpanded ? (
                     <ChevronDown
                       size={10}
-                      color="#F0EEF8"
+                      color="var(--color-off-white)"
                       style={{ flexShrink: 0 }}
                     />
                   ) : (
                     <ChevronRight
                       size={10}
-                      color="#F0EEF8"
+                      color="var(--color-off-white)"
                       style={{ flexShrink: 0 }}
                     />
                   )}
@@ -249,7 +249,7 @@ function DayCellPosts({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 10,
-            color: "#8a88a0",
+            color: "var(--color-muted3)",
           }}
         >
           {hiddenGroups.length} more{" "}
@@ -278,8 +278,8 @@ function DayCellPosts({
               minWidth: Math.max(expandedAnchor.rect.width, 120),
               maxWidth: 160,
               maxHeight: 155,
-              background: "#1E1E2E",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: "var(--color-surface-800)",
+              border: "1px solid var(--color-input-border)",
               boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
               zIndex: 100,
             }}
@@ -294,7 +294,7 @@ function DayCellPosts({
                   onPostClick(post.id);
                 }}
                 className="flex items-center gap-1 px-1.5 rounded-[4px] cursor-pointer hover:brightness-125 transition-all"
-                style={{ background: "rgba(255,255,255,0.05)", height: 16 }}
+                style={{ background: "var(--color-border)", height: 16 }}
               >
                 <span
                   className="rounded-full shrink-0"
@@ -306,7 +306,7 @@ function DayCellPosts({
                     fontFamily: "var(--font-sans)",
                     fontSize: 9,
                     fontWeight: 500,
-                    color: "#B8B6C8",
+                    color: "var(--color-text-soft)",
                   }}
                 >
                   {post.title.startsWith(`${expandedGroup.label} — `)
@@ -386,14 +386,14 @@ export default function ScheduleCalendar({
       `}</style>
       <div
         className="flex-1 rounded-xl overflow-hidden min-w-0"
-        style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
+        style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
       >
         {/* Month navigation */}
         <div className="flex items-center justify-between px-5 py-4 shrink-0">
           <button
             onClick={() => setViewDate(new Date(year, month - 1, 1))}
-            className="flex items-center justify-center border border-[#FFFFFF0F] bg-[#252538] size-10 rounded-lg cursor-pointer hover:bg-white/5 transition-colors"
-            style={{ color: "#F0EEF8" }}
+            className="flex items-center justify-center border border-[var(--color-border)] bg-[var(--color-dark4)] size-10 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors"
+            style={{ color: "var(--color-off-white)" }}
           >
             <ChevronLeft size={18} />
           </button>
@@ -402,15 +402,15 @@ export default function ScheduleCalendar({
               fontFamily: "var(--font-sans)",
               fontWeight: 700,
               fontSize: 15,
-              color: "#F0EEF8",
+              color: "var(--color-off-white)",
             }}
           >
             {MONTH_NAMES[month]} {year}
           </span>
           <button
             onClick={() => setViewDate(new Date(year, month + 1, 1))}
-            className="flex items-center justify-center border border-[#FFFFFF0F] bg-[#252538] size-10 rounded-lg cursor-pointer hover:bg-white/5 transition-colors"
-            style={{ color: "#F0EEF8" }}
+            className="flex items-center justify-center border border-[var(--color-border)] bg-[var(--color-dark4)] size-10 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors"
+            style={{ color: "var(--color-off-white)" }}
           >
             <ChevronRight size={18} />
           </button>
@@ -425,7 +425,7 @@ export default function ScheduleCalendar({
                 fontFamily: "var(--font-sans)",
                 fontSize: 11,
                 fontWeight: 600,
-                color: "#5A5870",
+                color: "var(--color-placeholder)",
               }}
             >
               {d}
@@ -449,7 +449,7 @@ export default function ScheduleCalendar({
                     key={di}
                     className="flex flex-col gap-0.5 p-1.5 overflow-hidden rounded-lg cursor-pointer transition-all hover:brightness-90"
                     style={{
-                      background: cell.isCurrentMonth ? "#252538" : "#1A1A2A",
+                      background: cell.isCurrentMonth ? "var(--color-dark4)" : "var(--color-dark3)",
                       border: "1px solid #00000000",
                     }}
                   >
@@ -457,7 +457,7 @@ export default function ScheduleCalendar({
                       className="self-start flex items-center justify-center size-6 rounded-full text-[12px] font-medium mb-0.5"
                       style={{
                         fontFamily: "var(--font-sans)",
-                        color: cell.isCurrentMonth ? "#F0EEF8" : "#5A5870",
+                        color: cell.isCurrentMonth ? "var(--color-off-white)" : "var(--color-placeholder)",
                         background: "transparent",
                         flexShrink: 0,
                       }}

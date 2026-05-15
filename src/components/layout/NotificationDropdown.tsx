@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -82,7 +82,7 @@ function NotificationItem({ item }: { item: Notification }) {
   return (
     <div
       className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-all hover:bg-white/3"
-      style={{ borderBottom: "1px solid #1E1E2E" }}
+      style={{ borderBottom: "1px solid var(--color-surface-800)" }}
     >
       <div
         className="shrink-0 flex items-center justify-center rounded-full mt-0.5"
@@ -98,7 +98,7 @@ function NotificationItem({ item }: { item: Notification }) {
               fontFamily: "var(--font-sans)",
               fontSize: 13,
               fontWeight: 600,
-              color: "#F0EEF8",
+              color: "var(--color-off-white)",
             }}
           >
             {item.title}
@@ -108,7 +108,7 @@ function NotificationItem({ item }: { item: Notification }) {
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 11,
-              color: "#6B6880",
+              color: "var(--color-muted)",
             }}
           >
             {item.time}
@@ -118,7 +118,7 @@ function NotificationItem({ item }: { item: Notification }) {
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 12,
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
             lineHeight: "18px",
             marginTop: 2,
           }}
@@ -173,14 +173,14 @@ export default function NotificationDropdown() {
             ? "rgba(123,47,255,0.12)"
             : hovered
               ? "rgba(123,47,255,0.08)"
-              : "#1E1E2E",
-          border: `1px solid ${isOpen ? "rgba(123,47,255,0.3)" : hovered ? "rgba(123,47,255,0.2)" : "rgba(255,255,255,0.06)"}`,
+              : "var(--color-surface-800)",
+          border: `1px solid ${isOpen ? "rgba(123,47,255,0.3)" : hovered ? "rgba(123,47,255,0.2)" : "var(--color-border)"}`,
         }}
       >
         <Bell
           className="size-4"
           style={{
-            color: isOpen || hovered ? "#B78FFF" : "#9A98AA",
+            color: isOpen || hovered ? "#B78FFF" : "var(--color-muted2)",
             transition: "color 0.15s ease",
           }}
         />
@@ -193,8 +193,8 @@ export default function NotificationDropdown() {
         <div
           className="absolute right-0 top-11 flex flex-col overflow-hidden w-[calc(100vw-32px)] sm:w-90"
           style={{
-            background: "#12121A",
-            border: "1px solid #252538",
+            background: "var(--color-dark2)",
+            border: "1px solid var(--color-dark4)",
             borderRadius: 12,
             boxShadow: "0 24px 64px rgba(0,0,0,0.6)",
             zIndex: 50,
@@ -203,7 +203,7 @@ export default function NotificationDropdown() {
         >
           <div
             className="flex items-center justify-between px-4 py-3.5"
-            style={{ borderBottom: "1px solid #1E1E2E" }}
+            style={{ borderBottom: "1px solid var(--color-surface-800)" }}
           >
             <div className="flex items-center gap-2">
               <p
@@ -211,7 +211,7 @@ export default function NotificationDropdown() {
                   fontFamily: "var(--font-sans)",
                   fontSize: 15,
                   fontWeight: 600,
-                  color: "#F0EEF8",
+                  color: "var(--color-off-white)",
                 }}
               >
                 Notifications

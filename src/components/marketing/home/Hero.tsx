@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { HERO_PLATFORMS } from "@/lib/landing-constants";
@@ -12,7 +12,7 @@ export default function Hero() {
   return (
     <section
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
-      style={{ background: "#0a0a0f", paddingTop: 174, paddingBottom: 0 }}
+      style={{ background: "var(--color-dark)", paddingTop: 174, paddingBottom: 0 }}
     >
       <div
         style={{
@@ -107,7 +107,7 @@ export default function Hero() {
               marginBottom: 28,
             }}
           >
-            <span style={{ display: "block", color: "#f0eef8" }}>
+            <span style={{ display: "block", color: "var(--color-off-white)" }}>
               CREATE CONTENT FASTER.
             </span>
             <span
@@ -141,7 +141,7 @@ export default function Hero() {
               fontWeight: 300,
               fontSize: 19,
               lineHeight: "32px",
-              color: "#9a98aa",
+              color: "var(--color-muted2)",
               textAlign: "center",
               maxWidth: 700,
               margin: "0 auto 40px",
@@ -149,7 +149,7 @@ export default function Hero() {
           >
             Postlo is an all-in-one AI content creation and social media
             publishing platform for creators, personal brands, and teams.{" "}
-            <span style={{ color: "#f0eef8" }}>
+            <span style={{ color: "var(--color-off-white)" }}>
               Write captions, generate images and videos
             </span>
             , and publish across multiple social media platforms with one click.
@@ -178,8 +178,8 @@ export default function Hero() {
       <div
         className="relative z-10 w-full mt-10"
         style={{
-          background: "#12121a",
-          borderTop: "1px solid rgba(255,255,255,0.07)",
+          background: "var(--color-dark2)",
+          borderTop: "1px solid var(--color-border)",
         }}
       >
         <Reveal>
@@ -209,7 +209,7 @@ export default function Hero() {
                 fontWeight: 400,
                 fontSize: 13,
                 lineHeight: "20px",
-                color: "#f0eef890",
+                color: "var(--color-off-white)90",
                 textAlign: "center",
                 maxWidth: 560,
               }}
@@ -225,19 +225,19 @@ export default function Hero() {
                   style={{
                     padding: "8px 18px",
                     gap: 8,
-                    background: "#1c1c28",
-                    border: "1px solid rgba(255,255,255,0.07)",
+                    background: "var(--color-dark3)",
+                    border: "1px solid var(--color-border)",
                     borderRadius: 100,
                   }}
                 >
-                  <Icon size={14} color="#f0eef8" />
+                  <Icon size={14} color="var(--color-off-white)" />
                   <span
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontWeight: 500,
                       fontSize: 13,
                       lineHeight: "17px",
-                      color: "#f0eef8",
+                      color: "var(--color-off-white)",
                     }}
                   >
                     {label}

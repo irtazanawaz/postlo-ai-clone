@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -154,14 +154,15 @@ export default function Sidebar() {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-30 flex flex-col border-r border-white/5 bg-surface-900",
+          "fixed inset-y-0 left-0 z-30 flex flex-col",
           "transition-all duration-300 ease-in-out",
           "lg:static lg:z-auto lg:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full",
           isCollapsed ? "lg:w-16" : "w-60 lg:w-60",
         )}
+        style={{ background: "var(--color-surface-900)", borderRight: "1px solid var(--color-border)" }}
       >
-        <div className="h-16 flex items-center justify-between px-4 shrink-0 border-b border-white/5">
+        <div className="h-16 flex items-center justify-between px-4 shrink-0" style={{ borderBottom: "1px solid var(--color-border)" }}>
           {!isCollapsed && (
             <a href="/" className="flex items-center gap-1.5">
               <Image
@@ -180,20 +181,21 @@ export default function Sidebar() {
               toggleCollapse();
             }}
             className={cn(
-              "p-1.5 rounded-md transition-colors cursor-pointer border border-white/10 lg:flex hidden hover:bg-white/5 text-muted",
+              "p-1.5 rounded-md transition-colors cursor-pointer lg:flex hidden hover:bg-(--hover-subtle) text-muted",
+              "border border-(--color-border2)",
               isCollapsed && "mx-auto",
             )}
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {isCollapsed ? (
-              <ChevronRight className="size-5 text-[#F0EEF8]" />
+              <ChevronRight className="size-5 text-[var(--color-off-white)]" />
             ) : (
-              <ChevronLeft className="size-5 text-[#F0EEF8]" />
+              <ChevronLeft className="size-5 text-[var(--color-off-white)]" />
             )}
           </button>
           <button
             onClick={close}
-            className="p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer lg:hidden text-muted"
+            className="p-1.5 rounded-lg hover:bg-(--hover-subtle) transition-colors cursor-pointer lg:hidden text-muted"
           >
             <X className="size-4" />
           </button>
@@ -219,8 +221,8 @@ export default function Sidebar() {
                       className={cn(
                         "flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors text-[13px] border",
                         active
-                          ? "bg-[#7B2FFF]/15 border-[#7B2FFF]/20 text-[#F0EEF8] font-medium"
-                          : "border-transparent text-[#8A88A0] font-normal hover:bg-white/5",
+                          ? "bg-[#7B2FFF]/15 border-[#7B2FFF]/20 text-[var(--color-off-white)] font-medium"
+                          : "border-transparent text-[var(--color-muted3)] font-normal hover:bg-(--hover-subtle)",
                         isCollapsed && "lg:justify-center lg:px-0",
                       )}
                     >
@@ -253,7 +255,7 @@ export default function Sidebar() {
         </nav>
 
         {/* <div className="sm:hidden px-2.5 flex flex-col gap-2">
-          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] transition-colors hover:bg-white/5 cursor-pointer border border-white/10 text-[13px] font-medium text-off-white">
+          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] transition-colors hover:bg-(--hover-subtle) cursor-pointer border border-white/10 text-[13px] font-medium text-off-white">
             <Plus className="size-4" /> New Post
           </button>
           <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] cursor-pointer transition-opacity hover:opacity-90 bg-purple text-[13px] font-semibold text-white">
@@ -263,7 +265,8 @@ export default function Sidebar() {
 
         <div
           ref={menuRef}
-          className="shrink-0 p-3 flex flex-col gap-3 border-t border-white/5"
+          className="shrink-0 p-3 flex flex-col gap-3"
+          style={{ borderTop: "1px solid var(--color-border)" }}
         >
           {!isCollapsed && (
             <div>
@@ -282,7 +285,7 @@ export default function Sidebar() {
               />
             </div>
           )}
-          <div className="bg-[#161622] border border-[#FFFFFF0F] rounded-lg p-1">
+          <div className="bg-[var(--color-dark3)] border border-[var(--color-border)] rounded-lg p-1">
             <button
               onClick={() => setMenuOpen((v) => !v)}
               className={cn(
@@ -325,7 +328,7 @@ export default function Sidebar() {
               {!isCollapsed && (
                 <ChevronUp
                   size={14}
-                  className="text-[#8A88A0] shrink-0"
+                  className="text-[var(--color-muted3)] shrink-0"
                   style={{
                     transform: menuOpen ? "rotate(180deg)" : "rotate(0deg)",
                     transition: "transform 0.45s cubic-bezier(0.4,0,0.2,1)",
@@ -350,28 +353,28 @@ export default function Sidebar() {
                   router.push("/settings");
                 }}
                 className={cn(
-                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8A88A0] hover:text-[#FFFFFF] hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]",
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-[#FFFFFF] hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
                 )}
                 title={isCollapsed ? "Settings" : undefined}
               >
                 <Settings
                   size={18}
-                  className="text-[#8A88A0] group-hover:text-[#FFFFFF] shrink-0"
+                  className="text-[var(--color-muted3)] group-hover:text-[#FFFFFF] shrink-0"
                 />
                 {!isCollapsed && "Settings"}
               </button>
               <button
                 onClick={() => signOut(() => router.push("/sign-in"))}
                 className={cn(
-                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#8A88A0] hover:text-white hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]",
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-white hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
                 )}
                 title={isCollapsed ? "Logout" : undefined}
               >
                 <LogOut
                   size={18}
-                  className="text-[#8A88A0] group-hover:text-white shrink-0"
+                  className="text-[var(--color-muted3)] group-hover:text-white shrink-0"
                 />
                 {!isCollapsed && "Logout"}
               </button>

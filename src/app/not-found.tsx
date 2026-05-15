@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -16,8 +16,8 @@ export default function NotFound() {
     <div
       className="relative min-h-screen flex flex-col items-center justify-center text-center overflow-hidden px-6 py-5"
       style={{
-        background: "#0A0A0F",
-        color: "#F0EEF8",
+        background: "var(--color-dark)",
+        color: "var(--color-off-white)",
         fontFamily: "var(--font-sans)",
       }}
     >
@@ -102,7 +102,7 @@ export default function NotFound() {
             fontFamily: "var(--font-hero)",
             fontSize: "clamp(3rem,10vw,96px)",
             letterSpacing: "-2px",
-            background: "linear-gradient(135deg, #F0EEF8 40%, #7B2FFF)",
+            background: "linear-gradient(135deg, var(--color-off-white) 40%, #7B2FFF)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             backgroundClip: "text",
@@ -117,7 +117,7 @@ export default function NotFound() {
             fontFamily: "var(--font-hero)",
             fontSize: "clamp(1.1rem,3vw,22px)",
             letterSpacing: "1px",
-            color: "#9a98aa",
+            color: "var(--color-muted2)",
           }}
         >
           This page doesn&apos;t exist
@@ -125,7 +125,7 @@ export default function NotFound() {
 
         <p
           className="text-[15px] leading-[26px] mx-auto max-w-[400px] mb-12"
-          style={{ color: "#66647a" }}
+          style={{ color: "var(--color-muted)" }}
         >
           Looks like you wandered off the feed. Head back home and keep
           creating.
@@ -143,15 +143,15 @@ export default function NotFound() {
             href="/overview"
             className="inline-block px-8 py-3.5 rounded-full text-[14px] font-medium"
             style={{
-              color: "#F0EEF8",
-              border: "1px solid rgba(255,255,255,0.07)",
+              color: "var(--color-off-white)",
+              border: "1px solid var(--color-border)",
             }}
           >
             Go to Dashboard
           </Link>
         </div>
 
-        <p className="mt-16 text-[12px]" style={{ color: "#44424f" }}>
+        <p className="mt-16 text-[12px]" style={{ color: "var(--color-muted)" }}>
           © {new Date().getFullYear()} Postlo.ai — All rights reserved
         </p>
       </div>

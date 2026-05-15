@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
@@ -34,7 +34,7 @@ export default function CommonInput({
   const resolvedType =
     isPassword && showToggle ? (visible ? "text" : "password") : type;
 
-  const borderColor = error ? "#EF4444" : warn ? "#F5A623" : "#434968";
+  const borderColor = error ? "#EF4444" : warn ? "#F5A623" : "var(--color-border2)";
   const focusBorderColor = error ? "#EF4444" : warn ? "#F5A623" : "#7B2FFF";
 
   return (
@@ -45,7 +45,7 @@ export default function CommonInput({
           fontSize: 13,
           fontWeight: 400,
           lineHeight: "22px",
-          color: "#CFD3EC",
+          color: "var(--color-text-soft)",
         }}
       >
         {label}
@@ -58,12 +58,12 @@ export default function CommonInput({
           placeholder={placeholder}
           autoComplete="new-password"
           disabled={disabled}
-          className="w-full px-4 py-3 outline-none transition-all placeholder:text-[#5e5c76] box-border [&:-webkit-autofill]:bg-[#252538]! [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_#252538] [&:-webkit-autofill]:filter-none [&:-webkit-autofill]:text-[#F0EEF8] [&:-webkit-autofill]:[-webkit-text-fill-color:#F0EEF8]"
+          className="w-full px-4 py-3 outline-none transition-all placeholder:text-[#5e5c76] box-border [&:-webkit-autofill]:bg-[var(--color-dark4)]! [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_var(--color-dark4)] [&:-webkit-autofill]:filter-none [&:-webkit-autofill]:text-[var(--color-off-white)] [&:-webkit-autofill]:[-webkit-text-fill-color:var(--color-off-white)]"
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 13,
-            color: "#F0EEF8",
-            background: disabled ? "rgba(37,37,56,0.5)" : "#252538",
+            color: "var(--color-off-white)",
+            background: disabled ? "rgba(37,37,56,0.5)" : "var(--color-dark4)",
             border: `1px solid ${borderColor}`,
             borderRadius: 6,
             cursor: disabled ? "not-allowed" : "text",
@@ -83,7 +83,7 @@ export default function CommonInput({
             onClick={() => setVisible((v) => !v)}
             className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center transition-opacity hover:opacity-80"
             style={{
-              color: "#8A88A0",
+              color: "var(--color-muted3)",
               background: "none",
               border: "none",
               cursor: "pointer",
@@ -122,7 +122,7 @@ export default function CommonInput({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 11,
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
           }}
         >
           {hint}

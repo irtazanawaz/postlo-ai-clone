@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { X, Check } from "lucide-react";
@@ -82,7 +82,7 @@ function GridItem({
       }`}
       style={{
         aspectRatio: "1 / 1",
-        background: "#1a1a2e",
+        background: "var(--color-dark3)",
         outline: selected
           ? "2.5px solid #7B2FFF"
           : "2.5px solid transparent",
@@ -96,14 +96,14 @@ function GridItem({
       {isDoc ? (
         <div
           className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-2"
-          style={{ background: "#1E1E2E" }}
+          style={{ background: "var(--color-surface-800)" }}
         >
           <span className="text-3xl">
             {(item.name ?? "").toLowerCase().includes(".pdf") ? "📄" : "📝"}
           </span>
           <span
             className="text-[9px] text-center leading-tight line-clamp-2 w-full"
-            style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}
+            style={{ color: "var(--color-muted3)", fontFamily: "var(--font-sans)" }}
           >
             {item.name}
           </span>
@@ -291,18 +291,18 @@ export default function MediaPickerDialog({
       <div
         className="relative flex flex-col w-full rounded-2xl overflow-hidden"
         style={{
-          background: "#161622",
-          border: "1px solid rgba(255,255,255,0.08)",
+          background: "var(--color-dark3)",
+          border: "1px solid var(--color-input-border)",
           maxWidth: 880,
           maxHeight: "94vh",
           boxShadow:
-            "0 24px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04)",
+            "0 24px 80px rgba(0,0,0,0.7), 0 0 0 1px var(--color-border)",
         }}
       >
         {/* Header */}
         <div
           className="flex items-center justify-between px-5 py-4 shrink-0"
-          style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
+          style={{ borderBottom: "1px solid var(--color-border)" }}
         >
           <div className="flex items-center gap-3">
             <div
@@ -322,7 +322,7 @@ export default function MediaPickerDialog({
                   fontFamily: "var(--font-sans)",
                   fontWeight: 700,
                   fontSize: 14,
-                  color: "#F0EEF8",
+                  color: "var(--color-off-white)",
                 }}
               >
                 Media Gallery
@@ -331,7 +331,7 @@ export default function MediaPickerDialog({
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 11,
-                  color: "#8A88A0",
+                  color: "var(--color-muted3)",
                   marginTop: 1,
                 }}
               >
@@ -356,8 +356,8 @@ export default function MediaPickerDialog({
             )}
             <button
               onClick={onClose}
-              className="flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors"
-              style={{ width: 30, height: 30, color: "#8A88A0" }}
+              className="flex items-center justify-center rounded-lg hover:bg-(--hover-subtle) transition-colors"
+              style={{ width: 30, height: 30, color: "var(--color-muted3)" }}
             >
               <X size={16} />
             </button>
@@ -368,7 +368,7 @@ export default function MediaPickerDialog({
         <div className="px-5 pt-3.5 pb-3 shrink-0">
           <div
             className="flex items-center gap-1 rounded-[11px] p-1 w-full"
-            style={{ background: "#1E1E2E", border: "1px solid #FFFFFF0F" }}
+            style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
           >
             {TABS.map((tab) => {
               const isActive = filter === tab.key;
@@ -380,7 +380,7 @@ export default function MediaPickerDialog({
                   style={{
                     fontFamily: "var(--font-sans)",
                     background: isActive ? "#7B2FFF" : "transparent",
-                    color: isActive ? "#fff" : "#8A88A0",
+                    color: isActive ? "#fff" : "var(--color-muted3)",
                   }}
                 >
                   <span>{tab.icon}</span>
@@ -399,7 +399,7 @@ export default function MediaPickerDialog({
                 <div
                   key={i}
                   className="rounded-xl animate-pulse"
-                  style={{ aspectRatio: "1/1", background: "#1E1E2E" }}
+                  style={{ aspectRatio: "1/1", background: "var(--color-surface-800)" }}
                 />
               ))}
             </div>
@@ -412,7 +412,7 @@ export default function MediaPickerDialog({
                     fontFamily: "var(--font-sans)",
                     fontSize: 14,
                     fontWeight: 600,
-                    color: "#F0EEF8",
+                    color: "var(--color-off-white)",
                     marginBottom: 4,
                   }}
                 >
@@ -422,7 +422,7 @@ export default function MediaPickerDialog({
                   style={{
                     fontFamily: "var(--font-sans)",
                     fontSize: 12,
-                    color: "#5A5870",
+                    color: "var(--color-placeholder)",
                   }}
                 >
                   {empty.desc}
@@ -452,7 +452,7 @@ export default function MediaPickerDialog({
         {/* Footer */}
         <div
           className="flex items-center justify-between gap-4 px-5 py-3 shrink-0"
-          style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
+          style={{ borderTop: "1px solid var(--color-border)" }}
         >
           {/* Inline pagination */}
           <div className="flex items-center gap-1.5">
@@ -461,29 +461,29 @@ export default function MediaPickerDialog({
                 <button
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/5"
+                  className="px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-(--hover-subtle)"
                   style={{
                     fontFamily: "var(--font-sans)",
-                    color: "#8A88A0",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    color: "var(--color-muted3)",
+                    border: "1px solid var(--color-input-border)",
                   }}
                 >
                   ← Prev
                 </button>
                 <span
                   className="px-2 text-[12px]"
-                  style={{ color: "#5A5870", fontFamily: "var(--font-sans)" }}
+                  style={{ color: "var(--color-placeholder)", fontFamily: "var(--font-sans)" }}
                 >
                   {page} / {totalPages}
                 </span>
                 <button
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
-                  className="px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/5"
+                  className="px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-(--hover-subtle)"
                   style={{
                     fontFamily: "var(--font-sans)",
-                    color: "#8A88A0",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    color: "var(--color-muted3)",
+                    border: "1px solid var(--color-input-border)",
                   }}
                 >
                   Next →
@@ -497,11 +497,11 @@ export default function MediaPickerDialog({
             {selected.size > 0 && (
               <button
                 onClick={() => setSelected(new Map())}
-                className="px-3 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer hover:bg-white/5 transition-all"
+                className="px-3 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer hover:bg-(--hover-subtle) transition-all"
                 style={{
                   fontFamily: "var(--font-sans)",
-                  color: "#8A88A0",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  color: "var(--color-muted3)",
+                  border: "1px solid var(--color-input-border)",
                 }}
               >
                 Clear
@@ -525,8 +525,8 @@ export default function MediaPickerDialog({
                 background:
                   selected.size > 0
                     ? "linear-gradient(135deg,#7B2FFF 0%,#9B4FFF 100%)"
-                    : "#2A2A3E",
-                color: selected.size > 0 ? "#fff" : "#5A5870",
+                    : "var(--color-input-bg)",
+                color: selected.size > 0 ? "#fff" : "var(--color-placeholder)",
                 boxShadow:
                   selected.size > 0
                     ? "0 2px 16px rgba(123,47,255,0.4)"

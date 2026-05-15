@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
@@ -287,7 +287,7 @@ export default function MediaUploader({
               type === "image"
                 ? "linear-gradient(135deg,rgba(123,47,255,0.25) 0%,rgba(255,107,74,0.2) 100%)"
                 : "linear-gradient(135deg,rgba(0,212,200,0.2) 0%,rgba(59,139,255,0.2) 100%)",
-            border: "1px solid rgba(255,255,255,0.06)",
+            border: "1px solid var(--color-border)",
             padding: "14px 0px 12px",
           }}
         >
@@ -298,7 +298,7 @@ export default function MediaUploader({
               background: "rgba(0,212,200,0.85)",
               borderRadius: 3,
               padding: "1px 4px",
-              color: "#0A0A0F",
+              color: "var(--color-dark)",
             }}
           >
             AI
@@ -333,17 +333,17 @@ export default function MediaUploader({
       >
         <button
           onClick={() => setPickerOpen(true)}
-          className="size-15 rounded-[10px] flex items-center justify-center cursor-pointer hover:bg-white/5"
-          style={{ border: "1px dashed #FFFFFF0F", color: "#8A88A0" }}
+          className="size-15 rounded-[10px] flex items-center justify-center cursor-pointer hover:bg-(--hover-subtle)"
+          style={{ border: "1px dashed var(--color-border)", color: "var(--color-muted3)" }}
         >
           📂
         </button>
         <span
           className="pointer-events-none absolute top-full mt-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md p-1 text-[11px] font-medium z-50 transition-opacity duration-150"
           style={{
-            background: "#2E2C45",
-            border: "1px solid rgba(255,255,255,0.08)",
-            color: "#f0eef8",
+            background: "var(--color-input-bg)",
+            border: "1px solid var(--color-input-border)",
+            color: "var(--color-off-white)",
             opacity: galleryHovered ? 1 : 0,
           }}
         >
@@ -370,7 +370,7 @@ export default function MediaUploader({
             ) ? (
               <div
                 className="w-full h-full flex flex-col items-center justify-center gap-1 px-1"
-                style={{ background: "#1E1E2E" }}
+                style={{ background: "var(--color-surface-800)" }}
               >
                 <span className="text-[18px]">
                   {(file?.name ?? previewUrl).toLowerCase().includes(".pdf")
@@ -379,7 +379,7 @@ export default function MediaUploader({
                 </span>
                 <span
                   className="text-[8px] text-center leading-tight truncate w-full"
-                  style={{ color: "#8A88A0", fontFamily: "var(--font-sans)" }}
+                  style={{ color: "var(--color-muted3)", fontFamily: "var(--font-sans)" }}
                 >
                   {file?.name ?? "Document"}
                 </span>
@@ -466,7 +466,7 @@ export default function MediaUploader({
           ) ? (
             <div
               className="w-full h-full flex items-center justify-center"
-              style={{ background: "#1E1E2E" }}
+              style={{ background: "var(--color-surface-800)" }}
             >
               <span className="text-[20px]">
                 {overflowFile.previewUrl.toLowerCase().includes(".pdf")
@@ -523,8 +523,8 @@ export default function MediaUploader({
       <button
         onClick={() => fileInputRef.current?.click()}
         disabled={hasDocInFiles}
-        className="size-15 rounded-[10px] flex items-center justify-center cursor-pointer hover:bg-white/5 transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
-        style={{ border: "1px dashed #FFFFFF0F", color: "#8A88A0" }}
+        className="size-15 rounded-[10px] flex items-center justify-center cursor-pointer hover:bg-(--hover-subtle) transition-opacity disabled:opacity-30 disabled:cursor-not-allowed"
+        style={{ border: "1px dashed var(--color-border)", color: "var(--color-muted3)" }}
       >
         <Plus size={18} />
       </button>

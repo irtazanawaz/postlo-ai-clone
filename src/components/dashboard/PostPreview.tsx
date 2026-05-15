@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 import Image from "next/image";
@@ -33,14 +33,14 @@ export default function PostPreview({
   const isLast = currentIndex === uploadedMedia.length - 1;
 
   const btnStyle = (disabled: boolean) => ({
-    background: disabled ? "#252538" : "#7B2FFF",
+    background: disabled ? "var(--color-dark4)" : "#7B2FFF",
     transition: "background 0.2s ease, transform 0.1s ease, filter 0.15s ease",
   });
 
   return (
     <div
       className="rounded-2xl border border-border pb-2"
-      style={{ background: "#1E1E2E" }}
+      style={{ background: "var(--color-surface-800)" }}
     >
       <div className="px-4 py-3.5">
         <span
@@ -48,7 +48,7 @@ export default function PostPreview({
             fontFamily: "var(--font-sans)",
             fontWeight: 600,
             fontSize: 13,
-            color: "#F0EEF8",
+            color: "var(--color-off-white)",
           }}
         >
           Post Preview
@@ -69,7 +69,7 @@ export default function PostPreview({
               fontFamily: "var(--font-sans)",
               fontSize: 12,
               fontWeight: 600,
-              color: "#f0eef8",
+              color: "var(--color-off-white)",
             }}
           >
             @{firstUsername ?? "username"}
@@ -97,7 +97,7 @@ export default function PostPreview({
                 uploadedMedia.length === 0
                   ? "linear-gradient(135deg, rgba(123,47,255,0.2) 0%, rgba(255,107,74,0.15) 100%)"
                   : "none",
-              border: "1px solid rgba(255,255,255,0.07)",
+              border: "1px solid var(--color-border)",
             }}
           >
             {uploadedMedia.length > 0 ? (
@@ -153,7 +153,7 @@ export default function PostPreview({
                 <ArrowLeft
                   size={15}
                   strokeWidth={2.5}
-                  color={isFirst ? "#5D5D5D" : "#F0EEF8"}
+                  color={isFirst ? "var(--color-muted)" : "var(--color-off-white)"}
                 />
               </button>
               <button
@@ -165,7 +165,7 @@ export default function PostPreview({
                 <ArrowRight
                   size={15}
                   strokeWidth={2.5}
-                  color={isLast ? "#5D5D5D" : "#F0EEF8"}
+                  color={isLast ? "var(--color-muted)" : "var(--color-off-white)"}
                 />
               </button>
 
@@ -194,12 +194,12 @@ export default function PostPreview({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 11,
-            color: "#9A98AA",
+            color: "var(--color-muted2)",
             lineHeight: 1.6,
             whiteSpace: "pre-line",
           }}
         >
-          <span style={{ color: "#f0eef8", fontWeight: 600 }}>
+          <span style={{ color: "var(--color-off-white)", fontWeight: 600 }}>
             {firstUsername ?? "username"}
           </span>{" "}
           {caption.slice(0, 120)}

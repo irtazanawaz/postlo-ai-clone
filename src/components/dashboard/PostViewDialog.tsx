@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 import {
@@ -48,7 +48,7 @@ const STATE_STYLES: Record<
   },
   QUEUE: { label: "Scheduled", color: "#7B2FFF", bg: "rgba(123,47,255,0.15)" },
   ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
-  DRAFT: { label: "Draft", color: "#8A88A0", bg: "rgba(138,136,160,0.12)" },
+  DRAFT: { label: "Draft", color: "var(--color-muted3)", bg: "rgba(138,136,160,0.12)" },
 };
 
 const POST_ACTIONS = [
@@ -75,7 +75,7 @@ const POST_ACTIONS = [
 function StateBadge({ state }: { state: string }) {
   const s = STATE_STYLES[state] ?? {
     label: state,
-    color: "#8A88A0",
+    color: "var(--color-muted3)",
     bg: "rgba(138,136,160,0.12)",
   };
   return (
@@ -123,7 +123,7 @@ function MediaSlider({ media }: { media: string[] }) {
   const isLast = currentIndex === media.length - 1;
 
   const btnStyle = (disabled: boolean) => ({
-    background: disabled ? "#252538" : "#7B2FFF",
+    background: disabled ? "var(--color-dark4)" : "#7B2FFF",
     transition: "background 0.2s ease",
   });
 
@@ -133,7 +133,7 @@ function MediaSlider({ media }: { media: string[] }) {
     <div className="relative w-full" style={{ aspectRatio: "1" }}>
       <div
         className="absolute inset-0 rounded-[10px] overflow-hidden"
-        style={{ border: "1px solid rgba(255,255,255,0.07)" }}
+        style={{ border: "1px solid var(--color-border)" }}
       >
         <Swiper
           onSwiper={(s) => {
@@ -177,7 +177,7 @@ function MediaSlider({ media }: { media: string[] }) {
             <ArrowLeft
               size={15}
               strokeWidth={2.5}
-              color={isFirst ? "#5D5D5D" : "#F0EEF8"}
+              color={isFirst ? "var(--color-muted)" : "var(--color-off-white)"}
             />
           </button>
           <button
@@ -189,7 +189,7 @@ function MediaSlider({ media }: { media: string[] }) {
             <ArrowRight
               size={15}
               strokeWidth={2.5}
-              color={isLast ? "#5D5D5D" : "#F0EEF8"}
+              color={isLast ? "var(--color-muted)" : "var(--color-off-white)"}
             />
           </button>
 
@@ -225,7 +225,7 @@ function PostContent({ content }: { content: string }) {
         style={{
           fontFamily: "var(--font-sans)",
           fontSize: 13,
-          color: "#F0EEF8",
+          color: "var(--color-off-white)",
           lineHeight: 1.6,
           whiteSpace: "pre-line",
           ...(isExpanded
@@ -247,7 +247,7 @@ function PostContent({ content }: { content: string }) {
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 13,
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
             fontWeight: 500,
           }}
         >
@@ -267,9 +267,9 @@ function PostActions() {
           <button
             key={index}
             className={`flex items-center gap-1.5 transition-colors group`}
-            style={{ color: "#8A88A0" }}
+            style={{ color: "var(--color-muted3)" }}
             onMouseEnter={(e) => (e.currentTarget.style.color = hoverColor)}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#8A88A0")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--color-muted3)")}
           >
             <Icon
               size={20}
@@ -320,7 +320,7 @@ export default function PostViewDialog({
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 12,
-                color: "#8A88A0",
+                color: "var(--color-muted3)",
               }}
             >
               Loading post...
@@ -331,11 +331,11 @@ export default function PostViewDialog({
         <div className="flex flex-col gap-4">
           <div
             className="rounded-2xl border border-border"
-            style={{ background: "#1E1E2E" }}
+            style={{ background: "var(--color-surface-800)" }}
           >
             <div
               className="px-4 py-3 flex items-center justify-between"
-              style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
+              style={{ borderBottom: "1px solid var(--color-border)" }}
             >
               <div className="flex items-center gap-2">
                 {PlatformIcon && (
@@ -350,7 +350,7 @@ export default function PostViewDialog({
                   >
                     <PlatformIcon
                       size={16}
-                      style={{ color: platformMeta?.color ?? "#F0EEF8" }}
+                      style={{ color: platformMeta?.color ?? "var(--color-off-white)" }}
                     />
                   </div>
                 )}
@@ -359,7 +359,7 @@ export default function PostViewDialog({
                     fontFamily: "var(--font-sans)",
                     fontSize: 13,
                     fontWeight: 600,
-                    color: "#F0EEF8",
+                    color: "var(--color-off-white)",
                   }}
                 >
                   {platformLabel}
@@ -379,7 +379,7 @@ export default function PostViewDialog({
                     fontFamily: "var(--font-sans)",
                     fontSize: 13,
                     fontWeight: 600,
-                    color: "#F0EEF8",
+                    color: "var(--color-off-white)",
                   }}
                 >
                   {post.accountName}
@@ -394,12 +394,12 @@ export default function PostViewDialog({
 
               {post.publishDate && (
                 <div className="flex items-center gap-1.5">
-                  <Calendar size={12} color="#5A5870" />
+                  <Calendar size={12} color="var(--color-placeholder)" />
                   <span
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontSize: 11,
-                      color: "#5A5870",
+                      color: "var(--color-placeholder)",
                     }}
                   >
                     {formatDate(post.publishDate)}

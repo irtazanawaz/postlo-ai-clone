@@ -1,4 +1,4 @@
-interface PaginationProps {
+﻿interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
@@ -33,11 +33,11 @@ export default function Pagination({
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-[12px] font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/5 shrink-0"
+        className="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-[12px] font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-(--hover-subtle) shrink-0"
         style={{
           fontFamily: "var(--font-sans)",
-          color: "#8A88A0",
-          border: "1px solid rgba(255,255,255,0.08)",
+          color: "var(--color-muted3)",
+          border: "1px solid var(--color-input-border)",
         }}
       >
         <span>←</span>
@@ -53,7 +53,7 @@ export default function Pagination({
               style={{
                 width: 32,
                 fontSize: 13,
-                color: "#5A5870",
+                color: "var(--color-placeholder)",
                 letterSpacing: "0.05em",
               }}
             >
@@ -63,13 +63,13 @@ export default function Pagination({
             <button
               key={p}
               onClick={() => onPageChange(p as number)}
-              className="flex items-center justify-center rounded-lg text-[12px] font-semibold transition-all hover:bg-white/5"
+              className="flex items-center justify-center rounded-lg text-[12px] font-semibold transition-all hover:bg-(--hover-subtle)"
               style={{
                 width: 32,
                 height: 32,
                 fontFamily: "var(--font-sans)",
                 background: currentPage === p ? "#7B2FFF" : "transparent",
-                color: currentPage === p ? "#fff" : "#8A88A0",
+                color: currentPage === p ? "#fff" : "var(--color-muted3)",
                 border:
                   currentPage === p
                     ? "1px solid #7B2FFF"
@@ -89,11 +89,11 @@ export default function Pagination({
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-[12px] font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/5 shrink-0"
+        className="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-[12px] font-semibold transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-(--hover-subtle) shrink-0"
         style={{
           fontFamily: "var(--font-sans)",
-          color: "#8A88A0",
-          border: "1px solid rgba(255,255,255,0.08)",
+          color: "var(--color-muted3)",
+          border: "1px solid var(--color-input-border)",
         }}
       >
         <span className="hidden sm:inline">Next</span>
