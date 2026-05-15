@@ -24,6 +24,15 @@ function getFormat(path: string): string {
   return dot > 0 ? name.slice(dot + 1).toUpperCase() : "—";
 }
 
+function formatSize(bytes?: number): string {
+  if (!bytes) return "—";
+  if (bytes >= 1024 * 1024 * 1024)
+    return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)}GB`;
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)}MB`;
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)}KB`;
+  return `${bytes}B`;
+}
+
 interface MetaCell {
   label: string;
   value: string;
@@ -40,12 +49,7 @@ function MediaFooter({
     { label: "Filename", value: getFilename(media.path) },
     { label: "Format", value: getFormat(media.path) },
     { label: "Resolution", value: resolution },
-    {
-      label: "Type",
-      value:
-        (media.type ?? "image").charAt(0).toUpperCase() +
-        (media.type ?? "image").slice(1),
-    },
+    { label: "Size", value: formatSize(media.size) },
   ];
 
   return (
@@ -63,7 +67,7 @@ function MediaFooter({
         {cells.map(({ label, value }, i) => (
           <div
             key={label}
-            className="flex flex-col gap-0.5 px-3 py-2.5"
+            className="flex flex-col gap-0.5 px-1.5 py-2.5"
             style={{
               borderRight:
                 i < cells.length - 1 ? "1px solid var(--color-border)" : "none",
@@ -127,7 +131,6 @@ export default function TikTokLayout({
               src={firstMedia.path}
               className="w-full h-full object-cover"
               controls
-              muted
               playsInline
               preload="metadata"
               onLoadedMetadata={(e) => {
@@ -187,12 +190,11 @@ export default function TikTokLayout({
           style={{
             height: "55%",
             background:
-              "linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.5) 50%, transparent 100%)",
+              "linear-gradient(to top, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.22) 55%, transparent 100%)",
             pointerEvents: "none",
           }}
         />
 
-        {/* Right sidebar */}
         <div className="absolute right-2 bottom-14 flex flex-col items-center gap-4">
           <div
             className="flex flex-col items-center"
@@ -244,7 +246,6 @@ export default function TikTokLayout({
           ))}
         </div>
 
-        {/* Bottom info */}
         <div
           className="absolute inset-x-0 bottom-0 px-3 pb-3"
           style={{ paddingRight: 56 }}
