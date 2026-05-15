@@ -1,5 +1,27 @@
 export type ScheduleMode = "now" | "schedule";
 
+export type TikTokPrivacyLevel = "PUBLIC_TO_EVERYONE" | "MUTUAL_FOLLOW_FRIENDS" | "FOLLOWER_OF_CREATOR" | "SELF_ONLY";
+
+export interface TikTokSettings {
+  privacyLevel: TikTokPrivacyLevel | "";
+  allowComment: boolean;
+  allowDuet: boolean;
+  allowStitch: boolean;
+  commercialDisclosure: boolean;
+  yourBrand: boolean;
+  brandedContent: boolean;
+}
+
+export const DEFAULT_TIKTOK_SETTINGS: TikTokSettings = {
+  privacyLevel: "",
+  allowComment: false,
+  allowDuet: false,
+  allowStitch: false,
+  commercialDisclosure: false,
+  yourBrand: false,
+  brandedContent: false,
+};
+
 export interface AccountScheduleSetting {
   mode: ScheduleMode;
   scheduledAt: string;

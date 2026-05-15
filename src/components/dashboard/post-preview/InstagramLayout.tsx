@@ -3,7 +3,7 @@
 import { Heart, MessageCircle, Send, Bookmark } from "lucide-react";
 import { Avatar, MediaSlider, Caption, EmptyMedia, type LayoutProps } from "./shared";
 
-export default function InstagramLayout({ caption, uploadedMedia, username, avatarUrl }: LayoutProps) {
+export default function InstagramLayout({ caption, uploadedMedia, username, avatarUrl, expandable }: LayoutProps) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
@@ -11,7 +11,7 @@ export default function InstagramLayout({ caption, uploadedMedia, username, avat
         <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: "var(--color-off-white)" }}>
           @{username}
         </span>
-        <span style={{ marginLeft: "auto", fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-muted3)", letterSpacing: 1 }}>•••</span>
+
       </div>
 
       {uploadedMedia.length > 0 ? <MediaSlider media={uploadedMedia} aspectRatio="1/1" /> : <EmptyMedia />}
@@ -23,7 +23,7 @@ export default function InstagramLayout({ caption, uploadedMedia, username, avat
         <Bookmark size={17} color="var(--color-off-white)" style={{ marginLeft: "auto" }} />
       </div>
 
-      <Caption text={caption} username={username} hashtagColor="#3B8BFF" lines={3} />
+      <Caption text={caption} username={username} hashtagColor="#3B8BFF" expandable={expandable} />
     </div>
   );
 }

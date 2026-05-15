@@ -124,6 +124,7 @@ export default function PostViewDialog({ open, onClose, post, loading }: PostVie
                 username={post.accountName}
                 avatarUrl={post.accountPicture || null}
                 accentColor={platformMeta?.color ?? "#7B2FFF"}
+                expandable
               />
 
               {post.publishDate && (

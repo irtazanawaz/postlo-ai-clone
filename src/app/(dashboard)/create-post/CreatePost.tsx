@@ -66,6 +66,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     setAccountScheduleMode,
     setAccountScheduledAt,
     handlePublish,
+    handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
@@ -281,6 +282,8 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
+              onTikTokPublish={handleTikTokPublish}
+              uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}
               mediaKey={mediaKey}

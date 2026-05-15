@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
@@ -25,6 +25,7 @@ export interface LayoutProps {
   username: string;
   avatarUrl: string | null;
   accentColor: string;
+  expandable?: boolean;
 }
 
 export function VideoPlayer({ src, className }: { src: string; className?: string }) {
@@ -172,14 +173,26 @@ export function MediaSlider({
 export function Caption({
   text,
   username,
-  lines = 3,
+  lines = 8,
   hashtagColor = "#7B2FFF",
+  expandable = false,
 }: {
   text: string;
   username?: string;
   lines?: number;
   hashtagColor?: string;
+  expandable?: boolean;
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+  const textRef = useRef<HTMLParagraphElement>(null);
+
+  useLayoutEffect(() => {
+    if (!expandable || expanded) return;
+    const el = textRef.current;
+    if (el) setOverflows(el.scrollHeight > el.clientHeight + 1);
+  }, [text, expandable, expanded]);
+
   if (!text && !username) return null;
 
   const hashtags = text.match(/#\w+/g) ?? [];
@@ -188,16 +201,16 @@ export function Caption({
   return (
     <div>
       <p
+        ref={textRef}
         style={{
           fontFamily: "var(--font-sans)",
           fontSize: 10.5,
-          color: "var(--color-muted2)",
+          color: "rgba(255,255,255,0.75)",
           lineHeight: 1.55,
-          display: "-webkit-box",
-          WebkitLineClamp: lines,
-          WebkitBoxOrient: "vertical",
-          overflow: "hidden",
           whiteSpace: "pre-line",
+          ...(expandable && !expanded
+            ? { display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical" as const, overflow: "hidden" }
+            : {}),
         }}
       >
         {username && (
@@ -207,6 +220,25 @@ export function Caption({
         )}
         {body}
       </p>
+      {expandable && overflows && (
+        <button
+          type="button"
+          onClick={() => setExpanded((e) => !e)}
+          className="mt-0.5 transition-colors"
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 10,
+            fontWeight: 500,
+            color: "rgba(255,255,255,0.55)",
+            cursor: "pointer",
+            letterSpacing: "0.1px",
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.9)")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.55)")}
+        >
+          {expanded ? "See less" : "See more"}
+        </button>
+      )}
       {hashtags.length > 0 && (
         <p
           className="mt-0.5"

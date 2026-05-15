@@ -88,6 +88,7 @@ const AIPostWriter = () => {
     setAccountScheduleMode,
     setAccountScheduledAt,
     handlePublish,
+    handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
@@ -261,6 +262,8 @@ const AIPostWriter = () => {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
+              onTikTokPublish={handleTikTokPublish}
+              uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}
               mediaKey={mediaKey}
