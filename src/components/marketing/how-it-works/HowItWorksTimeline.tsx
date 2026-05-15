@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -43,7 +43,7 @@ export default function HowItWorksTimeline() {
                 fontWeight: 500,
                 textTransform: "uppercase",
                 letterSpacing: 0,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 marginBottom: 18,
               }}
             >
@@ -55,7 +55,7 @@ export default function HowItWorksTimeline() {
                 fontWeight: 300,
                 fontSize: 16,
                 lineHeight: "27px",
-                color: "#9a98aa",
+                color: "var(--color-muted2)",
                 maxWidth: 520,
                 margin: "0 auto",
               }}
@@ -98,8 +98,8 @@ export default function HowItWorksTimeline() {
                         width: 75,
                         height: 75,
                         borderRadius: "50%",
-                        border: `1px solid ${hoveredStep === num ? "#7B2FFF" : "rgba(255,255,255,0.12)"}`,
-                        background: hoveredStep === num ? "#7B2FFF" : "#1C1C28",
+                        border: `1px solid ${hoveredStep === num ? "#7B2FFF" : "var(--color-border2)"}`,
+                        background: hoveredStep === num ? "#7B2FFF" : "var(--color-dark3)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -143,7 +143,7 @@ export default function HowItWorksTimeline() {
                         fontWeight: 300,
                         fontSize: 16,
                         lineHeight: "27px",
-                        color: "#9a98aa",
+                        color: "var(--color-muted2)",
                         marginBottom: 20,
                         maxWidth: 580,
                       }}

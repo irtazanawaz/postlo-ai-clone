@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useAuth } from "@clerk/nextjs";
 import Reveal from "@/components/marketing/Reveal";
@@ -103,7 +103,7 @@ export default function HowItWorksHero() {
                 lineHeight: 0.92,
                 letterSpacing: 0,
                 textTransform: "uppercase",
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 marginBottom: 24,
               }}
             >
@@ -130,7 +130,7 @@ export default function HowItWorksHero() {
                 fontWeight: 300,
                 fontSize: 16,
                 lineHeight: "27px",
-                color: "#9a98aa",
+                color: "var(--color-muted2)",
                 maxWidth: 540,
                 margin: "0 auto 48px",
               }}
@@ -181,13 +181,13 @@ export default function HowItWorksHero() {
                 href="#steps"
                 style={{
                   background: "transparent",
-                  color: "#F0EEF8",
+                  color: "var(--color-off-white)",
                   padding: "16px 36px",
                   borderRadius: 100,
                   fontSize: 15,
                   fontWeight: 500,
                   textDecoration: "none",
-                  border: "1px solid rgba(255,255,255,0.07)",
+                  border: "1px solid var(--color-border)",
                   display: "inline-block",
                   fontFamily: "var(--font-sans)",
                   transition: "all 0.3s",
@@ -196,11 +196,11 @@ export default function HowItWorksHero() {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor =
                     "rgba(255,255,255,0.2)";
                   (e.currentTarget as HTMLAnchorElement).style.background =
-                    "rgba(255,255,255,0.05)";
+                    "var(--color-border)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                    "rgba(255,255,255,0.07)";
+                    "var(--color-border)";
                   (e.currentTarget as HTMLAnchorElement).style.background =
                     "transparent";
                 }}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
@@ -142,7 +142,7 @@ export default function AccountTab() {
       <div
         className="overflow-hidden"
         style={{
-          background: "#1E1E2E",
+          background: "var(--color-surface-800)",
           boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
           borderRadius: 6,
         }}
@@ -154,7 +154,7 @@ export default function AccountTab() {
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 13,
-                color: "#8A88A0",
+                color: "var(--color-muted3)",
               }}
             >
               Loading account details...
@@ -169,19 +169,19 @@ export default function AccountTab() {
     <div
       className="overflow-hidden"
       style={{
-        background: "#1E1E2E",
+        background: "var(--color-surface-800)",
         boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
         borderRadius: 6,
       }}
     >
-      <div className="px-6 py-6" style={{ borderBottom: "1px solid #434968" }}>
+      <div className="px-6 py-6" style={{ borderBottom: "1px solid var(--color-border2)" }}>
         <p
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 18,
             fontWeight: 500,
             lineHeight: "24px",
-            color: "#FFFFFF99",
+            color: "var(--color-muted2)",
             marginBottom: 20,
           }}
         >

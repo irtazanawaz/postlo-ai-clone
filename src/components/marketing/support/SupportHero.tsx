@@ -1,4 +1,4 @@
-import Reveal from "@/components/marketing/Reveal";
+﻿import Reveal from "@/components/marketing/Reveal";
 
 export default function SupportHero() {
   return (
@@ -95,7 +95,7 @@ export default function SupportHero() {
                 lineHeight: 0.92,
                 letterSpacing: 0,
                 textTransform: "uppercase",
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 marginBottom: 24,
               }}
             >
@@ -118,7 +118,7 @@ export default function SupportHero() {
                 fontWeight: 300,
                 fontSize: 16,
                 lineHeight: "27px",
-                color: "#9a98aa",
+                color: "var(--color-muted2)",
                 maxWidth: 500,
                 margin: "0 auto",
               }}

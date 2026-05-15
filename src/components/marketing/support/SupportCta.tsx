@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Reveal from "@/components/marketing/Reveal";
 
@@ -25,7 +25,7 @@ export default function SupportCta() {
                 fontWeight: 500,
                 textTransform: "uppercase",
                 letterSpacing: 0,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 marginBottom: 22,
               }}
             >
@@ -38,7 +38,7 @@ export default function SupportCta() {
               fontWeight: 300,
               fontSize: 16,
               lineHeight: "27px",
-              color: "#9a98aa",
+              color: "var(--color-muted2)",
               marginBottom: 44,
             }}
           >

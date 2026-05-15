@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { PRICING_ADDONS } from "@/lib/landing-constants";
@@ -20,7 +20,7 @@ export default function PricingAddons() {
                 fontWeight: 500,
                 textTransform: "uppercase",
                 letterSpacing: 0,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 marginBottom: 18,
               }}
             >
@@ -32,7 +32,7 @@ export default function PricingAddons() {
                 fontWeight: 300,
                 fontSize: 16,
                 lineHeight: "27px",
-                color: "#9a98aa",
+                color: "var(--color-muted2)",
                 maxWidth: 440,
                 margin: "0 auto",
               }}
@@ -55,7 +55,7 @@ export default function PricingAddons() {
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLDivElement).style.borderColor =
-                    "rgba(255,255,255,0.07)";
+                    "var(--color-border)";
                   (e.currentTarget as HTMLDivElement).style.transform = "";
                 }}
               >
@@ -73,7 +73,7 @@ export default function PricingAddons() {
                     fontFamily: "var(--font-sans)",
                     fontWeight: 600,
                     fontSize: 15,
-                    color: "#f0eef8",
+                    color: "var(--color-off-white)",
                     marginBottom: 6,
                   }}
                 >
@@ -96,7 +96,7 @@ export default function PricingAddons() {
                     fontWeight: 400,
                     fontSize: 13,
                     lineHeight: "21px",
-                    color: "#9A98AA",
+                    color: "var(--color-muted2)",
                   }}
                 >
                   {desc}

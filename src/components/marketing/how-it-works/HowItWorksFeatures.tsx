@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import {
@@ -39,8 +39,8 @@ export function PlatformsVisual() {
           onMouseEnter={() => setHovered(name)}
           onMouseLeave={() => setHovered(null)}
           style={{
-            background: hovered === name ? "rgba(123,47,255,0.08)" : "#232330",
-            border: `1px solid ${hovered === name ? "rgba(123,47,255,0.3)" : "rgba(255,255,255,0.07)"}`,
+            background: hovered === name ? "rgba(123,47,255,0.08)" : "var(--color-dark4)",
+            border: `1px solid ${hovered === name ? "rgba(123,47,255,0.3)" : "var(--color-border)"}`,
             borderRadius: 16,
             padding: "20px 12px",
             display: "flex",
@@ -54,10 +54,10 @@ export function PlatformsVisual() {
         >
           <Icon
             size={34}
-            color={hovered === name ? "#B78FFF" : "#F0EEF8"}
+            color={hovered === name ? "#B78FFF" : "var(--color-off-white)"}
             style={{ transition: "color 0.3s" }}
           />
-          <span style={{ fontSize: 12, fontWeight: 500, color: "#f0eef8" }}>
+          <span style={{ fontSize: 12, fontWeight: 500, color: "var(--color-off-white)" }}>
             {name}
           </span>
           <span
@@ -68,9 +68,9 @@ export function PlatformsVisual() {
               borderRadius: 100,
               background: on
                 ? "rgba(34,212,107,0.12)"
-                : "rgba(255,255,255,0.06)",
-              color: on ? "#22D46B" : "#6B6880",
-              border: `1px solid ${on ? "rgba(34,212,107,0.2)" : "rgba(255,255,255,0.08)"}`,
+                : "var(--color-border)",
+              color: on ? "#22D46B" : "var(--color-muted)",
+              border: `1px solid ${on ? "rgba(34,212,107,0.2)" : "var(--color-input-border)"}`,
             }}
           >
             {on ? "Live" : "Connect"}
@@ -85,16 +85,16 @@ function ComposeVisual() {
   return (
     <div
       style={{
-        background: "#232330",
+        background: "var(--color-dark4)",
         borderRadius: 14,
-        border: "1px solid rgba(255,255,255,0.07)",
+        border: "1px solid var(--color-border)",
         overflow: "hidden",
       }}
     >
       <div
         style={{
           padding: "14px 18px",
-          borderBottom: "1px solid rgba(255,255,255,0.07)",
+          borderBottom: "1px solid var(--color-border)",
           display: "flex",
           gap: 6,
         }}
@@ -115,7 +115,7 @@ function ComposeVisual() {
         <div
           style={{
             fontSize: 13,
-            color: "#F0EEF8",
+            color: "var(--color-off-white)",
             lineHeight: 1.6,
             marginBottom: 14,
           }}
@@ -153,9 +153,9 @@ function ComposeVisual() {
                 borderRadius: 100,
                 fontSize: 10,
                 fontWeight: 600,
-                background: on ? "#7B2FFF" : "#1C1C28",
-                color: on ? "white" : "#6B6880",
-                border: on ? "none" : "1px solid rgba(255,255,255,0.07)",
+                background: on ? "#7B2FFF" : "var(--color-dark3)",
+                color: on ? "white" : "var(--color-muted)",
+                border: on ? "none" : "1px solid var(--color-border)",
               }}
             >
               {label}
@@ -206,8 +206,8 @@ function ScheduleVisual() {
             display: "flex",
             alignItems: "center",
             gap: 14,
-            background: "#232330",
-            border: `1px solid ${hovered === time ? "rgba(123,47,255,0.2)" : "rgba(255,255,255,0.07)"}`,
+            background: "var(--color-dark4)",
+            border: `1px solid ${hovered === time ? "rgba(123,47,255,0.2)" : "var(--color-border)"}`,
             borderRadius: 12,
             padding: "14px 16px",
             transition: "all 0.3s",
@@ -218,7 +218,7 @@ function ScheduleVisual() {
               fontFamily: "var(--font-hero)",
               fontSize: 13,
               fontWeight: 700,
-              color: "#9A98AA",
+              color: "var(--color-muted2)",
               minWidth: 60,
             }}
           >
@@ -276,7 +276,7 @@ export default function HowItWorksFeatures() {
                   fontWeight: 500,
                   textTransform: "uppercase",
                   letterSpacing: 0,
-                  color: "#f0eef8",
+                  color: "var(--color-off-white)",
                 }}
               >
                 Everything Built for the Modern Content Workflow
@@ -288,7 +288,7 @@ export default function HowItWorksFeatures() {
                 fontWeight: 300,
                 fontSize: 16,
                 lineHeight: "27px",
-                color: "#9a98aa",
+                color: "var(--color-muted2)",
                 maxWidth: 560,
               }}
             >
@@ -368,7 +368,7 @@ export default function HowItWorksFeatures() {
                       fontWeight: 800,
                       letterSpacing: -4,
                       lineHeight: 1,
-                      color: "#232330",
+                      color: "var(--color-dark4)",
                       marginBottom: 4,
                       userSelect: "none",
                     }}
@@ -443,7 +443,7 @@ export default function HowItWorksFeatures() {
                       fontWeight: 300,
                       fontSize: 16,
                       lineHeight: "27px",
-                      color: "#9a98aa",
+                      color: "var(--color-muted2)",
                       marginBottom: 24,
                     }}
                   >
@@ -466,7 +466,7 @@ export default function HowItWorksFeatures() {
                           fontFamily: "var(--font-sans)",
                           fontWeight: 400,
                           fontSize: 14,
-                          color: "#9a98aa",
+                          color: "var(--color-muted2)",
                         }}
                       >
                         <span

@@ -1,4 +1,4 @@
-import AuthSlider from "@/components/auth/AuthSlider";
+﻿import AuthSlider from "@/components/auth/AuthSlider";
 
 export default function AuthLayout({
   children,
@@ -12,7 +12,7 @@ export default function AuthLayout({
       </div>
       <div
         className="flex-1 flex items-center justify-center px-6 py-10 min-h-screen"
-        style={{ background: "#0D0D17" }}
+        style={{ background: "var(--color-dark)" }}
       >
         {children}
       </div>

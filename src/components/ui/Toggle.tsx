@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 interface ToggleProps {
   checked: boolean;
@@ -46,7 +46,7 @@ export default function Toggle({
       {label && (
         <span
           className="text-[13px] md:text-[15px]"
-          style={{ fontFamily: "var(--font-sans)", color: "#CFD3EC" }}
+          style={{ fontFamily: "var(--font-sans)", color: "var(--color-text-soft)" }}
         >
           {label}
         </span>

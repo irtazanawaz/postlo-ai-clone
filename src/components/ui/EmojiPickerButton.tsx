@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -74,8 +74,8 @@ export default function EmojiPickerButton({
       <button
         ref={buttonRef}
         onClick={toggle}
-        className="flex items-center justify-center size-7 rounded-full cursor-pointer transition-colors hover:bg-white/8"
-        style={{ color: open ? "#B78FFF" : "#6B6880" }}
+        className="flex items-center justify-center size-7 rounded-full cursor-pointer transition-colors hover:bg-(--hover-subtle)"
+        style={{ color: open ? "#B78FFF" : "var(--color-muted)" }}
         title="Insert emoji"
       >
         <Smile size={16} />

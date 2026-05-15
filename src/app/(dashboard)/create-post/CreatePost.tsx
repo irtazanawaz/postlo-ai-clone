@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -100,23 +100,23 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
   return (
     <div
       className="p-3 sm:p-4 lg:p-6 min-h-full"
-      style={{ background: "#12121a" }}
+      style={{ background: "var(--color-dark2)" }}
     >
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-4 items-start">
         <div
           className="rounded-2xl border border-border overflow-visible"
-          style={{ background: "#1E1E2E" }}
+          style={{ background: "var(--color-surface-800)" }}
         >
           <div
             className="flex items-center justify-between px-4 sm:px-5 py-4"
-            style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
+            style={{ borderBottom: "1px solid var(--color-border)" }}
           >
             <span
               style={{
                 fontFamily: "var(--font-sans)",
                 fontWeight: 600,
                 fontSize: 14,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
               }}
             >
               {editGroupId ? "Edit Post" : "Compose Post"}
@@ -155,7 +155,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontSize: 11,
-                      color: "#8A88A0",
+                      color: "var(--color-muted3)",
                     }}
                   >
                     Describe your idea — AI writes the full caption
@@ -190,7 +190,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                 }}
               >
                 <span
-                  style={{ color: "#0A0A0F", fontSize: 11, fontWeight: 700 }}
+                  style={{ color: "var(--color-dark)", fontSize: 11, fontWeight: 700 }}
                 >
                   Generate →
                 </span>
@@ -200,10 +200,10 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
             <div
               className="rounded-lg p-4 transition-colors"
               style={{
-                background: "#232330",
+                background: "var(--color-dark4)",
                 border: validationErrors.caption
                   ? "1px solid #EF4444"
-                  : "1px solid rgba(255,255,255,0.07)",
+                  : "1px solid var(--color-border)",
               }}
             >
               <textarea
@@ -213,11 +213,11 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                 rows={7}
                 maxLength={MAX_CAPTION_LENGTH}
                 placeholder="What do you want to share today? Write your caption here..."
-                className="w-full bg-transparent outline-none resize-none placeholder:text-[#5A5870]"
+                className="w-full bg-transparent outline-none resize-none placeholder:text-[var(--color-placeholder)]"
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 14,
-                  color: "#f0eef8",
+                  color: "var(--color-off-white)",
                   lineHeight: 1.7,
                 }}
               />
@@ -242,7 +242,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                   style={{
                     fontFamily: "var(--font-sans)",
                     fontSize: 11,
-                    color: isCaptionLimitReached ? "#F59E0B" : "#6B6880",
+                    color: isCaptionLimitReached ? "#F59E0B" : "var(--color-muted)",
                   }}
                 >
                   {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
@@ -253,11 +253,11 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                   clearForm();
                   draft.clearDraft();
                 }}
-                className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-white/5"
+                className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-(--hover-subtle)"
                 style={{
                   fontFamily: "var(--font-sans)",
-                  color: "#8A88A0",
-                  border: "1px solid rgba(255,255,255,0.07)",
+                  color: "var(--color-muted3)",
+                  border: "1px solid var(--color-border)",
                 }}
               >
                 Clear
@@ -364,7 +364,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     return (
       <div
         className="min-h-full flex items-center justify-center"
-        style={{ background: "#12121a" }}
+        style={{ background: "var(--color-dark2)" }}
       >
         <div className="flex flex-col items-center gap-3">
           <div className="size-8 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
@@ -372,7 +372,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "#8A88A0",
+              color: "var(--color-muted3)",
             }}
           >
             Loading post…

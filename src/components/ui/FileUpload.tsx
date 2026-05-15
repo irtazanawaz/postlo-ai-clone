@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState, useCallback, useEffect } from "react";
 import Image from "next/image";
@@ -84,7 +84,7 @@ export default function FileUpload({
         onDrop={onDrop}
         className="relative rounded-lg overflow-hidden cursor-pointer transition-all duration-300"
         style={{
-          border: `1px dashed ${dragging ? "#7B2FFF" : uploaded ? "rgba(123,47,255,0.3)" : "rgba(255,255,255,0.12)"}`,
+          border: `1px dashed ${dragging ? "#7B2FFF" : uploaded ? "rgba(123,47,255,0.3)" : "var(--color-border2)"}`,
           background: dragging ? "rgba(123,47,255,0.06)" : "transparent",
           minHeight: uploaded?.preview ? 125 : "auto",
         }}
@@ -98,7 +98,7 @@ export default function FileUpload({
         onMouseLeave={(e) => {
           if (!uploaded?.preview) {
             (e.currentTarget as HTMLDivElement).style.borderColor =
-              "rgba(255,255,255,0.12)";
+              "var(--color-border2)";
             (e.currentTarget as HTMLDivElement).style.background =
               "transparent";
           }
@@ -129,7 +129,7 @@ export default function FileUpload({
             <div
               style={{
                 fontSize: 13,
-                color: "#9A98AA",
+                color: "var(--color-muted2)",
                 fontFamily: "var(--font-sans)",
               }}
             >
@@ -141,7 +141,7 @@ export default function FileUpload({
             <div
               style={{
                 fontSize: 11,
-                color: "#6B6880",
+                color: "var(--color-muted)",
                 marginTop: 4,
                 fontFamily: "var(--font-sans)",
               }}

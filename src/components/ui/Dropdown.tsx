@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check } from "lucide-react";
@@ -43,9 +43,9 @@ export default function Dropdown({
         onClick={() => setOpen((p) => !p)}
         className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[11px] font-medium cursor-pointer transition-all"
         style={{
-          background: isActive ? "rgba(123,47,255,0.15)" : "#252538",
-          border: `1px solid ${open ? "#7B2FFF" : isActive ? "rgba(123,47,255,0.4)" : "rgba(255,255,255,0.07)"}`,
-          color: isActive ? "#B78FFF" : "#8A88A0",
+          background: isActive ? "rgba(123,47,255,0.15)" : "var(--color-dark4)",
+          border: `1px solid ${open ? "#7B2FFF" : isActive ? "rgba(123,47,255,0.4)" : "var(--color-border)"}`,
+          color: isActive ? "#B78FFF" : "var(--color-muted3)",
           fontFamily: "var(--font-sans)",
         }}
       >
@@ -53,7 +53,7 @@ export default function Dropdown({
         <ChevronDown
           size={14}
           style={{
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
             transform: open ? "rotate(180deg)" : "none",
             transition: "transform 0.2s",
           }}
@@ -64,7 +64,7 @@ export default function Dropdown({
         <div
           className="absolute top-full mt-1 w-full rounded-xl overflow-hidden z-50"
           style={{
-            background: "#2A2A3E",
+            background: "var(--color-input-bg)",
             border: "1px solid rgba(255,255,255,0.1)",
             boxShadow: "0 8px 32px rgba(0,0,0,0.45)",
           }}
@@ -76,10 +76,10 @@ export default function Dropdown({
                 onChange(opt.value);
                 setOpen(false);
               }}
-              className="w-full whitespace-nowrap flex items-center justify-between p-2.5 text-[12px] cursor-pointer transition-colors hover:bg-white/5"
+              className="w-full whitespace-nowrap flex items-center justify-between p-2.5 text-[12px] cursor-pointer transition-colors hover:bg-(--hover-subtle)"
               style={{
                 fontFamily: "var(--font-sans)",
-                color: opt.value === value ? "#B78FFF" : "#F0EEF8",
+                color: opt.value === value ? "#B78FFF" : "var(--color-off-white)",
               }}
             >
               {opt.label}

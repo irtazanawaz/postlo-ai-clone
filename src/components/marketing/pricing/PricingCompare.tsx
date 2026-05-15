@@ -1,4 +1,4 @@
-import { PRICING_COMPARE_ROWS } from "@/lib/landing-constants";
+﻿import { PRICING_COMPARE_ROWS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
 
 function CellVal({
@@ -11,7 +11,7 @@ function CellVal({
   if (val === true)
     return <span style={{ color: "#22D46B", fontSize: 16 }}>✓</span>;
   if (val === false)
-    return <span style={{ color: "#6B6880", fontSize: 16 }}>—</span>;
+    return <span style={{ color: "var(--color-muted)", fontSize: 16 }}>—</span>;
   return (
     <span
       style={{
@@ -42,7 +42,7 @@ export default function PricingCompare() {
                 fontWeight: 500,
                 textTransform: "uppercase",
                 letterSpacing: 0,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
               }}
             >
               Compare all features
@@ -67,7 +67,7 @@ export default function PricingCompare() {
                       fontFamily: "var(--font-sans)",
                       fontWeight: 600,
                       fontSize: 15,
-                      color: "#f0eef8",
+                      color: "var(--color-off-white)",
                       padding: "16px 24px 20px",
                       borderBottom: "1px solid #FFFFFF12",
                     }}
@@ -79,7 +79,7 @@ export default function PricingCompare() {
                       fontFamily: "var(--font-sans)",
                       fontWeight: 600,
                       fontSize: 15,
-                      color: "#f0eef8",
+                      color: "var(--color-off-white)",
                       padding: "16px 24px 20px",
                       textAlign: "center",
                       borderBottom: "1px solid #FFFFFF12",
@@ -105,7 +105,7 @@ export default function PricingCompare() {
                       fontFamily: "var(--font-sans)",
                       fontWeight: 600,
                       fontSize: 15,
-                      color: "#f0eef8",
+                      color: "var(--color-off-white)",
                       padding: "16px 24px 20px",
                       textAlign: "center",
                       borderBottom: "1px solid #FFFFFF12",
@@ -143,7 +143,7 @@ export default function PricingCompare() {
                           fontFamily: "var(--font-sans)",
                           fontWeight: 400,
                           fontSize: 14,
-                          color: "#9a98aa",
+                          color: "var(--color-muted2)",
                           borderBottom: "1px solid #FFFFFF12",
                         }}
                       >

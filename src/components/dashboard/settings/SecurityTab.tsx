@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useUser } from "@clerk/nextjs";
@@ -122,7 +122,7 @@ export default function SecurityTab() {
       <div
         className="overflow-hidden"
         style={{
-          background: "#1E1E2E",
+          background: "var(--color-surface-800)",
           boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
           borderRadius: 6,
         }}
@@ -134,7 +134,7 @@ export default function SecurityTab() {
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 13,
-                color: "#8A88A0",
+                color: "var(--color-muted3)",
               }}
             >
               Loading security settings...
@@ -149,7 +149,7 @@ export default function SecurityTab() {
     <div
       className="overflow-hidden"
       style={{
-        background: "#1E1E2E",
+        background: "var(--color-surface-800)",
         boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
         borderRadius: 6,
       }}
@@ -161,7 +161,7 @@ export default function SecurityTab() {
             fontSize: 18,
             fontWeight: 500,
             lineHeight: "24px",
-            color: "#CFD3EC",
+            color: "var(--color-text-soft)",
             marginBottom: 20,
           }}
         >
@@ -213,7 +213,7 @@ export default function SecurityTab() {
                 fontFamily: "var(--font-sans)",
                 fontSize: 13,
                 fontWeight: 600,
-                color: "#CFD3EC",
+                color: "var(--color-text-soft)",
                 marginBottom: 8,
               }}
             >
@@ -227,10 +227,10 @@ export default function SecurityTab() {
                   style={{
                     fontFamily: "var(--font-sans)",
                     fontSize: 13,
-                    color: "#CFD3EC",
+                    color: "var(--color-text-soft)",
                   }}
                 >
-                  <span style={{ color: "#8A88A0", marginTop: 1 }}>•</span>
+                  <span style={{ color: "var(--color-muted3)", marginTop: 1 }}>•</span>
                   {req}
                 </li>
               ))}
@@ -262,7 +262,7 @@ export default function SecurityTab() {
                 padding: "8px 16px 7px",
                 background: "rgba(168,170,174,0.16)",
                 borderRadius: 6,
-                color: "#F0EEF8",
+                color: "var(--color-off-white)",
               }}
             >
               Cancel

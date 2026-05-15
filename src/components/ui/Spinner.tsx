@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+﻿import { cn } from "@/lib/utils";
 
 type SpinnerSize = "sm" | "md" | "lg";
 
@@ -33,7 +33,7 @@ export function SpinnerOverlay({ label }: SpinnerOverlayProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 w-full h-full min-h-50">
       <Spinner size="lg" />
-      {label && <p className="text-[13px] text-[#8A88A0]">{label}</p>}
+      {label && <p className="text-[13px] text-[var(--color-muted3)]">{label}</p>}
     </div>
   );
 }

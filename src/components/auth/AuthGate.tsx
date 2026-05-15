@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useAuth } from "@clerk/nextjs";
@@ -36,7 +36,7 @@ export default function AuthGate() {
     <div
       className="fixed inset-0 z-9999 flex flex-col items-center justify-center gap-4 pointer-events-none"
       style={{
-        background: "#0D0D17",
+        background: "var(--color-dark)",
         opacity: show ? 1 : 0,
         transition: show ? "none" : "opacity 0.35s ease",
         pointerEvents: show ? "all" : "none",

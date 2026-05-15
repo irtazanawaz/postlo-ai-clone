@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useCallback } from "react";
 import { Plus } from "lucide-react";
@@ -47,7 +47,7 @@ const ConnectedAccounts = () => {
   return (
     <div
       className="p-5 lg:p-6 h-full overflow-y-auto"
-      style={{ background: "#12121a" }}
+      style={{ background: "var(--color-dark2)" }}
     >
       <div className="flex items-center justify-end mb-5">
         <button
@@ -72,7 +72,7 @@ const ConnectedAccounts = () => {
             <div
               key={i}
               className="h-34 rounded-2xl animate-pulse"
-              style={{ background: "#1c1c28" }}
+              style={{ background: "var(--color-dark3)" }}
             />
           ))}
         </div>

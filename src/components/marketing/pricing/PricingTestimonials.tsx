@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { PRICING_TESTIMONIALS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
@@ -19,7 +19,7 @@ export default function PricingTestimonials() {
                 fontWeight: 500,
                 textTransform: "uppercase",
                 letterSpacing: 0,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
               }}
             >
               Worth every penny
@@ -41,7 +41,7 @@ export default function PricingTestimonials() {
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLDivElement).style.transform = "";
                     (e.currentTarget as HTMLDivElement).style.borderColor =
-                      "rgba(255,255,255,0.07)";
+                      "var(--color-border)";
                   }}
                 >
                   <div
@@ -62,7 +62,7 @@ export default function PricingTestimonials() {
                       fontSize: 13,
                       minHeight: 84,
                       lineHeight: "21px",
-                      color: "#F0EEF8",
+                      color: "var(--color-off-white)",
                       marginBottom: 20,
                       fontStyle: "italic",
                     }}
@@ -96,7 +96,7 @@ export default function PricingTestimonials() {
                           fontFamily: "var(--font-sans)",
                           fontWeight: 600,
                           fontSize: 15,
-                          color: "#f0eef8",
+                          color: "var(--color-off-white)",
                         }}
                       >
                         {name}
@@ -107,7 +107,7 @@ export default function PricingTestimonials() {
                           fontWeight: 400,
                           fontSize: 13,
                           lineHeight: "21px",
-                          color: "#6b6880",
+                          color: "var(--color-muted)",
                         }}
                       >
                         {handle}

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -52,8 +52,8 @@ function CalendarCaption({ calendarMonth }: MonthCaptionProps) {
         type="button"
         onClick={() => previousMonth && goToMonth(previousMonth)}
         disabled={!previousMonth}
-        className="flex items-center justify-center size-8 rounded-full transition-colors cursor-pointer hover:bg-white/5 disabled:opacity-30 disabled:cursor-not-allowed"
-        style={{ color: "#8A88A0" }}
+        className="flex items-center justify-center size-8 rounded-full transition-colors cursor-pointer hover:bg-(--hover-subtle) disabled:opacity-30 disabled:cursor-not-allowed"
+        style={{ color: "var(--color-muted3)" }}
       >
         <ChevronLeft size={18} />
       </button>
@@ -62,7 +62,7 @@ function CalendarCaption({ calendarMonth }: MonthCaptionProps) {
           fontFamily: "var(--font-sans)",
           fontWeight: 700,
           fontSize: 14,
-          color: "#F0EEF8",
+          color: "var(--color-off-white)",
         }}
       >
         {label}
@@ -71,8 +71,8 @@ function CalendarCaption({ calendarMonth }: MonthCaptionProps) {
         type="button"
         onClick={() => nextMonth && goToMonth(nextMonth)}
         disabled={!nextMonth}
-        className="flex items-center justify-center size-8 rounded-full transition-colors cursor-pointer hover:bg-white/5 disabled:opacity-30 disabled:cursor-not-allowed"
-        style={{ color: "#8A88A0" }}
+        className="flex items-center justify-center size-8 rounded-full transition-colors cursor-pointer hover:bg-(--hover-subtle) disabled:opacity-30 disabled:cursor-not-allowed"
+        style={{ color: "var(--color-muted3)" }}
       >
         <ChevronRight size={18} />
       </button>
@@ -105,9 +105,9 @@ export default function DateBadgePicker({
         onClick={toggleOpen}
         className="px-3 py-2 rounded-[10px] text-[12px] font-medium cursor-pointer hover:brightness-110 transition-all flex items-center gap-1"
         style={{
-          background: "#2A2840",
-          border: "1px solid rgba(255,255,255,0.08)",
-          color: "#C8C6D8",
+          background: "var(--color-input-bg)",
+          border: "1px solid var(--color-input-border)",
+          color: "var(--color-text-soft)",
           fontFamily: "var(--font-sans)",
         }}
       >
@@ -115,7 +115,7 @@ export default function DateBadgePicker({
         <ChevronDown
           size={14}
           style={{
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
             transition: "transform 0.15s",
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
           }}
@@ -151,15 +151,15 @@ export default function DateBadgePicker({
               week: "flex",
               day: "flex-1 flex items-center justify-center px-1 py-0.5",
               day_button:
-                "size-[1.875rem] min-w-[1.875rem] min-h-[1.875rem] flex items-center justify-center rounded-full text-[13px] font-medium cursor-pointer transition-all duration-150 hover:bg-white/8",
+                "size-[1.875rem] min-w-[1.875rem] min-h-[1.875rem] flex items-center justify-center rounded-full text-[13px] font-medium cursor-pointer transition-all duration-150 hover:bg-(--hover-subtle)",
               selected: "themed-rdp-selected",
               today: "themed-rdp-today",
               disabled: "themed-rdp-disabled",
               outside: "opacity-25",
             }}
             styles={{
-              root: { fontFamily: "var(--font-sans)", color: "#F0EEF8" },
-              weekday: { color: "#8A88A0" },
+              root: { fontFamily: "var(--font-sans)", color: "var(--color-off-white)" },
+              weekday: { color: "var(--color-muted3)" },
               day_button: { minHeight: "1.875rem", minWidth: "1.875rem" },
             }}
           />
