@@ -1,15 +1,17 @@
 ﻿"use client";
 
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Plug } from "lucide-react";
 import MediaUploader from "@/components/dashboard/MediaUploader";
 import PublishToAccounts, {
   type PlatformEntry,
 } from "@/components/dashboard/PublishToAccounts";
+import TikTokPublishDialog from "@/components/dashboard/TikTokPublishDialog";
 import Empty from "@/components/ui/Empty";
 import { usePublishPlatforms } from "@/lib/hooks/usePublishPlatforms";
 import type { MediaItem } from "@/types/media";
-import type { AccountScheduleSettings, ScheduleMode } from "@/types/publish";
+import type { AccountScheduleSettings, ScheduleMode, TikTokSettings } from "@/types/publish";
 
 export interface PostComposerProps {
   platforms?: PlatformEntry[];
@@ -27,6 +29,7 @@ export interface PostComposerProps {
     value: string,
   ) => void;
   onPublish: () => void;
+  onTikTokPublish?: (settings: TikTokSettings) => Promise<void>;
   onMediaChange?: (media: MediaItem[]) => void;
   onUploadStateChange?: (isUploading: boolean) => void;
   isPublishing?: boolean;
@@ -43,6 +46,7 @@ export default function PostComposer({
   onAccountScheduleModeChange,
   onAccountScheduledAtChange,
   onPublish,
+  onTikTokPublish,
   onMediaChange,
   onUploadStateChange,
   isPublishing = false,
@@ -52,6 +56,7 @@ export default function PostComposer({
 }: PostComposerProps) {
   const { platforms: fetchedPlatforms, isLoading } = usePublishPlatforms();
   const platforms = platformsProp ?? fetchedPlatforms;
+  const [tikTokDialogOpen, setTikTokDialogOpen] = useState(false);
 
   const selectedAccountCount = Object.values(selectedAccounts).reduce(
     (sum, set) => sum + set.size,
@@ -64,6 +69,21 @@ export default function PostComposer({
       ([platformId, accountIds]) =>
         accountIds.size === 0 || platformId.toLowerCase().includes("linkedin"),
     );
+
+  const hasTikTok = Object.keys(selectedAccounts).some((id) => id === "tiktok");
+
+  const tikTokAccountId = useMemo(() => {
+    const ids = selectedAccounts["tiktok"];
+    return ids ? [...ids][0] : undefined;
+  }, [selectedAccounts]);
+
+  const handlePublishClick = () => {
+    if (hasTikTok && onTikTokPublish && tikTokAccountId) {
+      setTikTokDialogOpen(true);
+    } else {
+      onPublish();
+    }
+  };
 
   return (
     <>
@@ -157,7 +177,8 @@ export default function PostComposer({
       </div>
 
       <button
-        onClick={onPublish}
+        type="button"
+        onClick={handlePublishClick}
         disabled={isPublishing}
         className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
         style={{
@@ -173,6 +194,18 @@ export default function PostComposer({
             ? "Update Post"
             : `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}
       </button>
+
+      {hasTikTok && tikTokAccountId && onTikTokPublish && (
+        <TikTokPublishDialog
+          open={tikTokDialogOpen}
+          onClose={() => setTikTokDialogOpen(false)}
+          integrationId={tikTokAccountId}
+          onPublish={async (settings) => {
+            await onTikTokPublish(settings);
+            setTikTokDialogOpen(false);
+          }}
+        />
+      )}
     </>
   );
 }

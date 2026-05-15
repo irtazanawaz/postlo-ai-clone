@@ -56,6 +56,13 @@ export interface PostSettings {
   board?: string;
   link?: string;
   dominant_color?: string;
+  // TikTok
+  privacy_level?: "PUBLIC_TO_EVERYONE" | "MUTUAL_FOLLOW_FRIENDS" | "SELF_ONLY";
+  disable_comment?: boolean;
+  disable_duet?: boolean;
+  disable_stitch?: boolean;
+  brand_content_toggle?: boolean;
+  brand_organic_toggle?: boolean;
 }
 
 export interface PostItem {
