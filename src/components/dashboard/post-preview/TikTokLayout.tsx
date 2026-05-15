@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Heart, MessageCircle, Bookmark, Share2, Music2 } from "lucide-react";
+import { useState, useRef } from "react";
+import { Heart, MessageCircle, Bookmark, Share2, Music2, Play, Pause, Maximize } from "lucide-react";
 import { isVideo, mediaSrc, Avatar, type LayoutProps } from "./shared";
 import type { MediaItem } from "@/types/media";
 
@@ -31,6 +31,12 @@ function formatSize(bytes?: number): string {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)}MB`;
   if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)}KB`;
   return `${bytes}B`;
+}
+
+function formatDuration(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
 interface MetaCell {
@@ -114,6 +120,29 @@ export default function TikTokLayout({
 }: LayoutProps) {
   const firstMedia = uploadedMedia[0];
   const [resolution, setResolution] = useState("—");
+  const [duration, setDuration] = useState("—");
+  const [totalSecs, setTotalSecs] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  function togglePlay() {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) { v.play(); setIsPlaying(true); }
+    else { v.pause(); setIsPlaying(false); }
+  }
+
+  function handleSeek(e: React.ChangeEvent<HTMLInputElement>) {
+    const v = videoRef.current;
+    if (!v) return;
+    v.currentTime = Number(e.target.value);
+    setCurrentTime(Number(e.target.value));
+  }
+
+  function handleFullscreen() {
+    videoRef.current?.requestFullscreen?.();
+  }
 
   return (
     <div className="w-full flex flex-col">
@@ -127,19 +156,58 @@ export default function TikTokLayout({
       >
         {firstMedia ? (
           isVideo(firstMedia) ? (
-            <video
-              src={firstMedia.path}
-              className="w-full h-full object-cover"
-              controls
-              playsInline
-              preload="metadata"
-              onLoadedMetadata={(e) => {
-                const v = e.currentTarget;
-                if (v.videoWidth && v.videoHeight) {
-                  setResolution(`${v.videoWidth}×${v.videoHeight}`);
-                }
-              }}
-            />
+            <>
+              <video
+                ref={videoRef}
+                src={firstMedia.path}
+                className="w-full h-full object-cover"
+                playsInline
+                preload="metadata"
+                onLoadedMetadata={(e) => {
+                  const v = e.currentTarget;
+                  if (v.videoWidth && v.videoHeight) {
+                    setResolution(`${v.videoWidth}×${v.videoHeight}`);
+                  }
+                  if (v.duration && isFinite(v.duration)) {
+                    setDuration(formatDuration(v.duration));
+                    setTotalSecs(v.duration);
+                  }
+                }}
+                onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+              />
+              {/* Custom player bar */}
+              <div
+                className="absolute inset-x-0 bottom-0 flex flex-col"
+                style={{ background: "rgba(0,0,0,0.55)", paddingBottom: 6 }}
+              >
+                {/* Progress bar */}
+                <input
+                  type="range"
+                  min={0}
+                  max={totalSecs || 1}
+                  step={0.1}
+                  value={currentTime}
+                  onChange={handleSeek}
+                  className="w-full"
+                  style={{ height: 3, accentColor: "#fff", cursor: "pointer", marginBottom: 4 }}
+                />
+                <div className="flex items-center justify-between px-2">
+                  <div className="flex items-center gap-2">
+                    <button onClick={togglePlay} style={{ color: "#fff", lineHeight: 0 }}>
+                      {isPlaying ? <Pause size={14} fill="#fff" strokeWidth={0} /> : <Play size={14} fill="#fff" strokeWidth={0} />}
+                    </button>
+                    <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#fff", fontWeight: 600, letterSpacing: "0.3px" }}>
+                      {formatDuration(currentTime)}&nbsp;<span style={{ opacity: 0.5 }}>|</span>&nbsp;{duration}
+                    </span>
+                  </div>
+                  <button onClick={handleFullscreen} style={{ color: "#fff", lineHeight: 0 }}>
+                    <Maximize size={13} strokeWidth={2} />
+                  </button>
+                </div>
+              </div>
+            </>
           ) : (
             <img
               src={mediaSrc(firstMedia)}
@@ -190,7 +258,7 @@ export default function TikTokLayout({
           style={{
             height: "55%",
             background:
-              "linear-gradient(to top, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.22) 55%, transparent 100%)",
+              "linear-gradient(to top, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.22) 65%, transparent 100%)",
             pointerEvents: "none",
           }}
         />
@@ -246,7 +314,7 @@ export default function TikTokLayout({
           ))}
         </div>
 
-        <div
+        {/* <div
           className="absolute inset-x-0 bottom-0 px-3 pb-3"
           style={{ paddingRight: 56 }}
         >
@@ -310,7 +378,7 @@ export default function TikTokLayout({
               Original sound – {username}
             </p>
           </div>
-        </div>
+        </div> */}
 
         <style>{`@keyframes tiktok-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
       </div>

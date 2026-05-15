@@ -1,6 +1,6 @@
 export type ScheduleMode = "now" | "schedule";
 
-export type TikTokPrivacyLevel = "PUBLIC_TO_EVERYONE" | "MUTUAL_FOLLOW_FRIENDS" | "SELF_ONLY";
+export type TikTokPrivacyLevel = "PUBLIC_TO_EVERYONE" | "MUTUAL_FOLLOW_FRIENDS" | "FOLLOWER_OF_CREATOR" | "SELF_ONLY";
 
 export interface TikTokSettings {
   privacyLevel: TikTokPrivacyLevel | "";

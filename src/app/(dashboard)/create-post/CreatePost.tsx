@@ -283,6 +283,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               onTikTokPublish={handleTikTokPublish}
+              uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}
               mediaKey={mediaKey}

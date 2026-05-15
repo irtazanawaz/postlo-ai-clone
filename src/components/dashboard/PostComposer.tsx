@@ -30,6 +30,7 @@ export interface PostComposerProps {
   ) => void;
   onPublish: () => void;
   onTikTokPublish?: (settings: TikTokSettings) => Promise<void>;
+  uploadedMedia?: MediaItem[];
   onMediaChange?: (media: MediaItem[]) => void;
   onUploadStateChange?: (isUploading: boolean) => void;
   isPublishing?: boolean;
@@ -47,6 +48,7 @@ export default function PostComposer({
   onAccountScheduledAtChange,
   onPublish,
   onTikTokPublish,
+  uploadedMedia = [],
   onMediaChange,
   onUploadStateChange,
   isPublishing = false,
@@ -200,6 +202,7 @@ export default function PostComposer({
           open={tikTokDialogOpen}
           onClose={() => setTikTokDialogOpen(false)}
           integrationId={tikTokAccountId}
+          uploadedMedia={uploadedMedia}
           onPublish={async (settings) => {
             await onTikTokPublish(settings);
             setTikTokDialogOpen(false);

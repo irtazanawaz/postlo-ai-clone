@@ -6,7 +6,9 @@ import type { TikTokSettings } from "@/types/publish";
 export interface TikTokCreatorInfo {
   creatorNickname: string;
   creatorAvatarUrl: string;
+  creatorUsername: string;
   videoCreationCapReached: boolean;
+  maxVideoDurationSec: number;
   privacyLevelOptions: string[];
   commentDisabled: boolean;
   duetDisabled: boolean;
@@ -57,6 +59,8 @@ export function buildTikTokPayload(
             settings.commercialDisclosure && settings.brandedContent,
           brand_organic_toggle:
             settings.commercialDisclosure && settings.yourBrand,
+          brand_content_flag:
+            settings.commercialDisclosure && settings.brandedContent,
           video_made_with_ai: false,
           autoAddMusic: "no",
         },
