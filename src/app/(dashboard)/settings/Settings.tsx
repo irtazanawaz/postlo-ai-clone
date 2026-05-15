@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { UserCheck, Lock, FileText, Users2 } from "lucide-react";
@@ -21,21 +21,21 @@ const Settings = () => {
   const [tab, setTab] = useState<Tab>("account");
 
   return (
-    <div className="p-5 lg:p-8 min-h-full" style={{ background: "#12121a" }}>
+    <div className="p-5 lg:p-8 min-h-full" style={{ background: "var(--color-dark2)" }}>
       <div>
         <div className="flex items-center gap-1 mb-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TABS.map(({ key, label, icon: Icon }) => (
             <button
               key={key}
               onClick={() => setTab(key)}
-              className="shrink-0 flex items-center gap-1.5 px-3 py-2 sm:px-5 sm:py-2.5 rounded-[9px] text-[12px] sm:text-[13px] font-semibold cursor-pointer transition-all whitespace-nowrap hover:text-[#F0EEF8]"
+              className="shrink-0 flex items-center gap-1.5 px-3 py-2 sm:px-5 sm:py-2.5 rounded-[9px] text-[12px] sm:text-[13px] font-semibold cursor-pointer transition-all whitespace-nowrap hover:text-[var(--color-off-white)]"
               style={{
                 fontFamily: "var(--font-sans)",
                 background:
                   tab === key
                     ? "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)"
                     : "transparent",
-                color: tab === key ? "#FFFFFF" : "#8A88A0",
+                color: tab === key ? "#FFFFFF" : "var(--color-muted3)",
                 boxShadow:
                   tab === key ? "0 4px 18px rgba(123,47,255,0.35)" : "none",
               }}

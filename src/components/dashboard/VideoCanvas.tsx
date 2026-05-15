@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -23,13 +23,13 @@ function CanvasIdle() {
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="size-16 rounded-2xl flex items-center justify-center">
-        <Play size={40} style={{ color: "#8A88A0" }} />
+        <Play size={40} style={{ color: "var(--color-muted3)" }} />
       </div>
       <p
         style={{
           fontFamily: "var(--font-sans)",
           fontSize: 13,
-          color: "#8A88A0",
+          color: "var(--color-muted3)",
         }}
       >
         Describe your video and hit Generate
@@ -74,7 +74,7 @@ function CanvasLoading() {
           fontFamily: "var(--font-sans)",
           fontSize: 13,
           fontWeight: 500,
-          color: "#6B6880",
+          color: "var(--color-muted)",
         }}
       >
         Generating with Runway…
@@ -84,7 +84,7 @@ function CanvasLoading() {
         style={{
           width: "100%",
           height: 3,
-          background: "rgba(255,255,255,0.05)",
+          background: "var(--color-border)",
         }}
       >
         <div
@@ -130,7 +130,7 @@ function CanvasResult({
           maxHeight: "calc(100% - 80px)",
           background:
             "linear-gradient(135deg, #0d1b4b 0%, #1e1b69 50%, #0a1832 100%)",
-          border: "1px solid rgba(255,255,255,0.09)",
+          border: "1px solid var(--color-border2)",
           boxShadow: "0 4px 32px rgba(59,139,255,0.2)",
         }}
       >
@@ -156,7 +156,7 @@ function CanvasResult({
             fontFamily: "var(--font-sans)",
             fontSize: 13,
             fontWeight: 600,
-            color: "#f0eef8",
+            color: "var(--color-off-white)",
           }}
         >
           {title}…
@@ -165,7 +165,7 @@ function CanvasResult({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 11,
-            color: "#6B6880",
+            color: "var(--color-muted)",
           }}
         >
           {duration} · {format} · Cinematic · 4K
@@ -176,7 +176,7 @@ function CanvasResult({
         style={{
           maxWidth: 320,
           height: 3,
-          background: "rgba(255,255,255,0.07)",
+          background: "var(--color-border)",
         }}
       >
         <div
@@ -227,7 +227,7 @@ export default function VideoCanvas({
 
   return (
     <div
-      className="flex-1 flex flex-col overflow-hidden bg-[#1E1E2E] rounded-xl border border-[#FFFFFF0F] px-4"
+      className="flex-1 flex flex-col overflow-hidden bg-[var(--color-surface-800)] rounded-xl border border-[var(--color-border)] px-4"
       style={{ scrollPaddingBlock: "16px" }}
     >
       <div className="flex items-center justify-between py-3.5">
@@ -236,7 +236,7 @@ export default function VideoCanvas({
             fontFamily: "var(--font-sans)",
             fontSize: 14,
             fontWeight: 600,
-            color: "#f0eef8",
+            color: "var(--color-off-white)",
           }}
         >
           Video Preview
@@ -254,8 +254,8 @@ export default function VideoCanvas({
       </div>
 
       <div
-        className="flex-1 min-h-0 overflow-hidden rounded-xl border border-[#FFFFFF0F] flex items-center justify-center py-2"
-        style={{ background: "#252538", marginBottom: 16 }}
+        className="flex-1 min-h-0 overflow-hidden rounded-xl border border-[var(--color-border)] flex items-center justify-center py-2"
+        style={{ background: "var(--color-dark4)", marginBottom: 16 }}
       >
         {canvasState === "idle" && <CanvasIdle />}
         {canvasState === "loading" && <CanvasLoading />}
@@ -268,12 +268,12 @@ export default function VideoCanvas({
         <div className="shrink-0 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center justify-center gap-2.5 py-4">
           <button
             onClick={onRegenerate}
-            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-(--hover-subtle)"
             style={{
               fontFamily: "var(--font-sans)",
-              background: "rgba(255,255,255,0.04)",
+              background: "var(--color-border)",
               border: "1px solid rgba(255,255,255,0.1)",
-              color: "#7A7890",
+              color: "var(--color-muted2)",
             }}
           >
             <RefreshCw size={13} /> Regenerate

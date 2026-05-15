@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Dialog from "@/components/ui/Dialog";
 
@@ -24,7 +24,7 @@ export default function DeleteConfirmDialog({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 14,
-            color: "#9A98AA",
+            color: "var(--color-muted2)",
             lineHeight: 1.6,
           }}
         >
@@ -34,10 +34,10 @@ export default function DeleteConfirmDialog({
         <div className="flex items-center justify-end gap-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-[13px] font-semibold transition-colors hover:bg-white/5"
+            className="px-4 py-2 rounded-lg text-[13px] font-semibold transition-colors hover:bg-(--hover-subtle)"
             style={{
               fontFamily: "var(--font-sans)",
-              color: "#8A88A0",
+              color: "var(--color-muted3)",
               border: "1px solid rgba(255,255,255,0.1)",
             }}
           >

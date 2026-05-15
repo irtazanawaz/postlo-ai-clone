@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { MonitorDown } from "lucide-react";
@@ -46,12 +46,12 @@ export default function VideoExportButton({
     <button
       onClick={handleExport}
       disabled={!videoUrl || isExporting}
-      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
+      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-(--hover-subtle)"
       style={{
         fontFamily: "var(--font-sans)",
-        background: "rgba(255,255,255,0.04)",
+        background: "var(--color-border)",
         border: "1px solid rgba(255,255,255,0.1)",
-        color: "#7A7890",
+        color: "var(--color-muted2)",
       }}
     >
       <MonitorDown size={13} />

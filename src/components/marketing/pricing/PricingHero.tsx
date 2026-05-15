@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Reveal from "@/components/marketing/Reveal";
 import Toggle from "@/components/ui/Toggle";
@@ -97,7 +97,7 @@ export default function PricingHero({ yearly, setYearly }: PricingHeroProps) {
               lineHeight: 0.92,
               letterSpacing: 0,
               textTransform: "uppercase",
-              color: "#f0eef8",
+              color: "var(--color-off-white)",
               marginBottom: 24,
             }}
           >
@@ -123,7 +123,7 @@ export default function PricingHero({ yearly, setYearly }: PricingHeroProps) {
               fontWeight: 300,
               fontSize: 16,
               lineHeight: "27px",
-              color: "#9a98aa",
+              color: "var(--color-muted2)",
               maxWidth: 500,
               margin: "0 auto 48px",
             }}
@@ -145,7 +145,7 @@ export default function PricingHero({ yearly, setYearly }: PricingHeroProps) {
               style={{
                 fontSize: 14,
                 fontWeight: 500,
-                color: yearly ? "#6B6880" : "#F0EEF8",
+                color: yearly ? "var(--color-muted)" : "var(--color-off-white)",
                 transition: "color 0.2s",
               }}
             >
@@ -161,7 +161,7 @@ export default function PricingHero({ yearly, setYearly }: PricingHeroProps) {
               style={{
                 fontSize: 14,
                 fontWeight: 500,
-                color: yearly ? "#F0EEF8" : "#6B6880",
+                color: yearly ? "var(--color-off-white)" : "var(--color-muted)",
                 transition: "color 0.2s",
               }}
             >

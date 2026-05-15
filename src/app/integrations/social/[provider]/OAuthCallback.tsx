@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect } from "react";
 import { useParams, useSearchParams } from "next/navigation";
@@ -35,13 +35,13 @@ export default function OAuthCallback() {
   return (
     <div
       className="flex h-screen items-center justify-center"
-      style={{ background: "#12121a" }}
+      style={{ background: "var(--color-dark2)" }}
     >
       <p
         style={{
           fontFamily: "var(--font-sans)",
           fontSize: 14,
-          color: "#8A88A0",
+          color: "var(--color-muted3)",
         }}
       >
         Completing connection…

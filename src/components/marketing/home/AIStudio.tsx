@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -24,8 +24,8 @@ export const TitleBar = ({ label, icon, gradient }: TitleBarProps) => (
       className="flex items-center justify-between"
       style={{
         padding: "10px 14px",
-        background: "#1e1e2c",
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
+        background: "var(--color-surface-800)",
+        borderBottom: "1px solid var(--color-border)",
       }}
     >
       <div className="flex items-center gap-2">
@@ -35,7 +35,7 @@ export const TitleBar = ({ label, icon, gradient }: TitleBarProps) => (
             fontFamily: "var(--font-sans)",
             fontWeight: 500,
             fontSize: 12,
-            color: "#9A98AA",
+            color: "var(--color-muted2)",
           }}
         >
           {label}
@@ -56,8 +56,8 @@ export const TitleBar = ({ label, icon, gradient }: TitleBarProps) => (
 );
 
 export const mockupShell: React.CSSProperties = {
-  background: "#1c1c28",
-  border: "1px solid rgba(255,255,255,0.08)",
+  background: "var(--color-dark3)",
+  border: "1px solid var(--color-input-border)",
   borderRadius: 16,
   overflow: "hidden",
 };
@@ -95,8 +95,8 @@ export const PostWriterMockup = () => {
     <div
       style={{
         ...mockupShell,
-        background: "#13131e",
-        border: "1px solid rgba(255,255,255,0.08)",
+        background: "var(--color-surface-900)",
+        border: "1px solid var(--color-input-border)",
       }}
     >
       <TitleBar
@@ -107,8 +107,8 @@ export const PostWriterMockup = () => {
       <div className="p-4 space-y-3">
         <div
           style={{
-            background: "#1c1c2a",
-            border: "1px solid rgba(255,255,255,0.07)",
+            background: "var(--color-dark3)",
+            border: "1px solid var(--color-border)",
             borderRadius: 10,
             padding: "10px 12px",
           }}
@@ -134,14 +134,14 @@ export const PostWriterMockup = () => {
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 12,
-              color: "#9a98aa",
+              color: "var(--color-muted2)",
               lineHeight: 1.6,
             }}
           />
         </div>
         <div
           style={{
-            background: "#232330",
+            background: "var(--color-dark4)",
             border: "1px solid #7B2FFF40",
             borderRadius: 10,
             padding: "10px 12px",
@@ -175,7 +175,7 @@ export const PostWriterMockup = () => {
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 12,
-              color: "#f0eef8",
+              color: "var(--color-off-white)",
               lineHeight: 1.6,
             }}
           >
@@ -209,9 +209,9 @@ export const PostWriterMockup = () => {
                     fontSize: 10,
                     fontFamily: "var(--font-sans)",
                     fontWeight: 500,
-                    background: active ? "#7b2fff" : "rgba(255,255,255,0.05)",
-                    border: `1px solid ${active ? "#7b2fff" : "rgba(255,255,255,0.07)"}`,
-                    color: active ? "#fff" : "#6b6880",
+                    background: active ? "#7b2fff" : "var(--color-border)",
+                    border: `1px solid ${active ? "#7b2fff" : "var(--color-border)"}`,
+                    color: active ? "#fff" : "var(--color-muted)",
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -249,11 +249,11 @@ export const PostWriterMockup = () => {
               }}
               className="py-2 cursor-pointer transition-opacity hover:opacity-80 flex items-center justify-center gap-1.5"
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.1)",
+                background: "var(--color-border)",
+                border: "1px solid var(--color-border)",
                 fontFamily: "var(--font-sans)",
                 fontSize: 11,
-                color: "#9a98aa",
+                color: "var(--color-muted2)",
                 borderRadius: 7,
                 maxWidth: 100,
                 width: "100%",
@@ -333,8 +333,8 @@ export const ImageGenMockup = () => {
                   background: active ? "rgba(255,107,74,0.12)" : "transparent",
                   border: active
                     ? "1px solid #FF6B4A"
-                    : "1px solid rgba(255,255,255,0.07)",
-                  color: active ? "#FF6B4A" : "#6b6880",
+                    : "1px solid var(--color-border)",
+                  color: active ? "#FF6B4A" : "var(--color-muted)",
                 }}
               >
                 {label}
@@ -346,8 +346,8 @@ export const ImageGenMockup = () => {
           <div
             className="flex-1"
             style={{
-              background: "#232330",
-              border: "1px solid rgba(255,255,255,0.07)",
+              background: "var(--color-dark4)",
+              border: "1px solid var(--color-border)",
               borderRadius: 10,
               padding: "8px 10px",
             }}
@@ -360,7 +360,7 @@ export const ImageGenMockup = () => {
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 11,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
               }}
             />
           </div>
@@ -396,7 +396,7 @@ export const ImageGenMockup = () => {
                 border:
                   i === selectedImg
                     ? "2px solid #FF6B4A"
-                    : "1px solid rgba(255,255,255,0.06)",
+                    : "1px solid var(--color-border)",
               }}
             >
               <Icon size={22} color="rgba(255,255,255,0.7)" strokeWidth={1.5} />
@@ -451,8 +451,8 @@ export const VideoGenMockup = () => {
       <div className="p-4 space-y-3">
         <div
           style={{
-            background: "#232330",
-            border: "1px solid rgba(255,255,255,0.07)",
+            background: "var(--color-dark4)",
+            border: "1px solid var(--color-border)",
             borderRadius: 10,
             padding: "10px 12px",
           }}
@@ -479,7 +479,7 @@ export const VideoGenMockup = () => {
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 12,
-              color: "#9a98aa",
+              color: "var(--color-muted2)",
               lineHeight: 1.5,
             }}
           />
@@ -489,8 +489,8 @@ export const VideoGenMockup = () => {
             <div
               key={label}
               style={{
-                background: "#232330",
-                border: "1px solid rgba(255,255,255,0.07)",
+                background: "var(--color-dark4)",
+                border: "1px solid var(--color-border)",
                 borderRadius: 8,
                 padding: "7px 10px",
               }}
@@ -499,7 +499,7 @@ export const VideoGenMockup = () => {
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 9,
-                  color: "#6b6880",
+                  color: "var(--color-muted)",
                   textTransform: "uppercase",
                   letterSpacing: "0.1em",
                   fontWeight: 600,
@@ -512,7 +512,7 @@ export const VideoGenMockup = () => {
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 11,
-                  color: "#f0eef8",
+                  color: "var(--color-off-white)",
                   fontWeight: 500,
                 }}
               >
@@ -527,7 +527,7 @@ export const VideoGenMockup = () => {
             style={{
               background:
                 "linear-gradient(102.6deg, rgba(59, 139, 255, 0.14) 0%, rgba(123, 47, 255, 0.09) 100%)",
-              border: "1px solid rgba(255,255,255,0.07)",
+              border: "1px solid var(--color-border)",
               minHeight: 120,
               paddingBottom: 0,
             }}
@@ -539,8 +539,8 @@ export const VideoGenMockup = () => {
                   width: 40,
                   height: 40,
                   borderRadius: "50%",
-                  background: "rgba(255,255,255,0.12)",
-                  border: "1px solid rgba(255,255,255,0.18)",
+                  background: "var(--color-border2)",
+                  border: "1px solid var(--color-border2)",
                 }}
               >
                 <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
@@ -569,7 +569,7 @@ export const VideoGenMockup = () => {
                 left: 0,
                 right: 0,
                 height: 3,
-                background: "rgba(255,255,255,0.06)",
+                background: "var(--color-border)",
               }}
             >
               <div
@@ -605,7 +605,7 @@ export default function AIStudio() {
   return (
     <section
       id="ai-studio"
-      style={{ background: "#0a0a0f", padding: "60px 24px" }}
+      style={{ background: "var(--color-dark)", padding: "60px 24px" }}
       className="lg:py-25!"
     >
       <div className="max-w-6xl mx-auto">
@@ -631,7 +631,7 @@ export default function AIStudio() {
                 fontFamily: "var(--font-hero)",
                 fontWeight: 500,
                 textTransform: "uppercase",
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 letterSpacing: 0,
                 marginBottom: 20,
               }}
@@ -644,7 +644,7 @@ export default function AIStudio() {
                 fontWeight: 300,
                 fontSize: 16,
                 lineHeight: "27px",
-                color: "#9a98aa",
+                color: "var(--color-muted2)",
                 maxWidth: 600,
                 margin: "0 auto",
               }}
@@ -685,7 +685,7 @@ export default function AIStudio() {
                             fontSize: 100,
                             lineHeight: "80px",
                             letterSpacing: "-5px",
-                            color: "#1c1c28",
+                            color: "var(--color-dark3)",
                             userSelect: "none",
                             pointerEvents: "none",
                             zIndex: 0,
@@ -742,7 +742,7 @@ export default function AIStudio() {
                           fontSize: "clamp(1.4rem,2.8vw,28px)",
                           lineHeight: "36px",
                           textTransform: "uppercase",
-                          color: "#f0eef8",
+                          color: "var(--color-off-white)",
                           marginBottom: 6,
                         }}
                       >
@@ -754,7 +754,7 @@ export default function AIStudio() {
                           fontWeight: 300,
                           fontSize: 14,
                           lineHeight: "25px",
-                          color: "#9a98aa",
+                          color: "var(--color-muted2)",
                           marginBottom: 10,
                         }}
                       >
@@ -781,7 +781,7 @@ export default function AIStudio() {
                                 fontWeight: 300,
                                 fontSize: 13,
                                 lineHeight: "21px",
-                                color: "#9a98aa",
+                                color: "var(--color-muted2)",
                               }}
                             >
                               {b}

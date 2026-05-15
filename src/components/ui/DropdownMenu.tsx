@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -96,8 +96,8 @@ export default function DropdownMenu({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex items-center justify-center size-8 rounded-lg cursor-pointer transition-all hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B2FFF]/60"
-        style={{ color: "#8A88A0" }}
+        className="flex items-center justify-center size-8 rounded-lg cursor-pointer transition-all hover:bg-(--hover-subtle) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B2FFF]/60"
+        style={{ color: "var(--color-muted3)" }}
       >
         <MoreVertical size={16} />
       </button>
@@ -117,8 +117,8 @@ export default function DropdownMenu({
               bottom: pos.bottom,
               left: pos.left,
               width: menuWidth,
-              background: "#1E1E2E",
-              border: "1px solid rgba(255,255,255,0.10)",
+              background: "var(--color-surface-800)",
+              border: "1px solid var(--color-border2)",
               boxShadow: "0 14px 40px rgba(0,0,0,0.55)",
             }}
           >
@@ -127,7 +127,7 @@ export default function DropdownMenu({
                 {item.dividerAbove && (
                   <div
                     className="my-1 h-px"
-                    style={{ background: "rgba(255,255,255,0.08)" }}
+                    style={{ background: "var(--color-input-border)" }}
                   />
                 )}
                 <button
@@ -141,11 +141,11 @@ export default function DropdownMenu({
                   className={`w-full flex items-center gap-2 text-left px-3 py-2 rounded-lg text-[13px] cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 ${
                     item.variant === "danger"
                       ? "hover:bg-[#FF4C51]/10 focus-visible:ring-[#FF4C51]/40"
-                      : "hover:bg-white/5 focus-visible:ring-[#7B2FFF]/50"
+                      : "hover:bg-(--hover-subtle) focus-visible:ring-[#7B2FFF]/50"
                   }`}
                   style={{
                     fontFamily: "var(--font-sans)",
-                    color: item.variant === "danger" ? "#FF4C51" : "#CFD3EC",
+                    color: item.variant === "danger" ? "#FF4C51" : "var(--color-text-soft)",
                   }}
                 >
                   {item.icon}

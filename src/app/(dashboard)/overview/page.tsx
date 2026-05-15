@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo } from "react";
 import Link from "next/link";
@@ -11,9 +11,9 @@ import AICreditsCard from "@/components/dashboard/overview/AICreditsCard";
 const StatSkeleton = () => (
   <div
     className="rounded-xl overflow-hidden border border-border flex flex-col animate-pulse"
-    style={{ background: "#1E1E2E" }}
+    style={{ background: "var(--color-surface-800)" }}
   >
-    <div style={{ height: 2, background: "rgba(255,255,255,0.06)" }} />
+    <div style={{ height: 2, background: "var(--color-border)" }} />
     <div className="p-5 flex flex-col gap-2.5">
       <div className="size-4 rounded bg-white/10" />
       <div className="h-3 w-24 rounded bg-white/10" />
@@ -41,7 +41,7 @@ const OverviewPage = () => {
   return (
     <div
       className="p-5 lg:p-6 flex flex-col gap-5 min-h-full"
-      style={{ background: "#12121a" }}
+      style={{ background: "var(--color-dark2)" }}
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {isLoading
@@ -50,7 +50,7 @@ const OverviewPage = () => {
               <div
                 key={label}
                 className="rounded-xl overflow-hidden border border-border flex flex-col transition-all duration-200 hover:border-white/10 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
-                style={{ background: "#1E1E2E" }}
+                style={{ background: "var(--color-surface-800)" }}
               >
                 <div style={{ height: 2, background: gradient }} />
                 <div className="p-5 flex flex-col gap-2.5 flex-1">
@@ -59,14 +59,14 @@ const OverviewPage = () => {
                     <img src={iconSrc} alt={label} width={16} height={16} />
                   ) : (
                     Icon && (
-                      <Icon className="size-4" style={{ color: "#f0eef8" }} />
+                      <Icon className="size-4" style={{ color: "var(--color-off-white)" }} />
                     )
                   )}
                   <span
                     style={{
                       fontSize: 13,
                       fontFamily: "var(--font-sans)",
-                      color: "#8A88A0",
+                      color: "var(--color-muted3)",
                       fontWeight: 500,
                     }}
                   >
@@ -77,7 +77,7 @@ const OverviewPage = () => {
                       fontFamily: "var(--font-hero)",
                       fontWeight: 500,
                       fontSize: 36,
-                      color: "#f0eef8",
+                      color: "var(--color-off-white)",
                       lineHeight: 1,
                     }}
                   >
@@ -101,14 +101,14 @@ const OverviewPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-4">
         <div
           className="rounded-xl border border-border p-5 flex flex-col gap-4 transition-all duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
-          style={{ background: "#1c1c28" }}
+          style={{ background: "var(--color-dark3)" }}
         >
           <p
             style={{
               fontFamily: "var(--font-sans)",
               fontWeight: 600,
               fontSize: 14,
-              color: "#f0eef8",
+              color: "var(--color-off-white)",
             }}
           >
             Quick Actions
@@ -119,7 +119,7 @@ const OverviewPage = () => {
                 key={label}
                 href={href}
                 className="rounded-lg p-5 flex flex-col items-center justify-center gap-3 border border-border transition-all duration-200 hover:border-white/15 hover:-translate-y-0.5 text-center"
-                style={{ background: "#232330", minHeight: 120 }}
+                style={{ background: "var(--color-dark4)", minHeight: 120 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={iconSrc} alt={label} width={22} height={22} />
@@ -129,7 +129,7 @@ const OverviewPage = () => {
                       fontFamily: "var(--font-sans)",
                       fontWeight: 600,
                       fontSize: 13,
-                      color: "#f0eef8",
+                      color: "var(--color-off-white)",
                     }}
                   >
                     {label}
@@ -138,7 +138,7 @@ const OverviewPage = () => {
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontSize: 11,
-                      color: "#8A88A0",
+                      color: "var(--color-muted3)",
                     }}
                   >
                     {sub}

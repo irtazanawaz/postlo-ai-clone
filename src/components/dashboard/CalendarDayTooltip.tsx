@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -93,8 +93,8 @@ export default function CalendarDayTooltip({
         left,
         zIndex: 10,
         transform: above ? "translateY(-100%)" : undefined,
-        background: "#1E1E2E",
-        border: "1px solid rgba(255,255,255,0.08)",
+        background: "var(--color-surface-800)",
+        border: "1px solid var(--color-input-border)",
         boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
       }}
     >
@@ -138,7 +138,7 @@ export default function CalendarDayTooltip({
                     fontFamily: "var(--font-sans)",
                     fontSize: 11,
                     fontWeight: 600,
-                    color: "#F0EEF8",
+                    color: "var(--color-off-white)",
                   }}
                 >
                   {group.platform}
@@ -150,16 +150,16 @@ export default function CalendarDayTooltip({
                         fontFamily: "var(--font-sans)",
                         fontSize: 10,
                         fontWeight: 600,
-                        color: "#F0EEF8",
+                        color: "var(--color-off-white)",
                         opacity: 0.7,
                       }}
                     >
                       {group.posts.length}
                     </span>
                     {isExpanded ? (
-                      <ChevronDown size={14} style={{ color: "#F0EEF8" }} />
+                      <ChevronDown size={14} style={{ color: "var(--color-off-white)" }} />
                     ) : (
-                      <ChevronRight size={14} style={{ color: "#F0EEF8" }} />
+                      <ChevronRight size={14} style={{ color: "var(--color-off-white)" }} />
                     )}
                   </>
                 )}
@@ -172,7 +172,7 @@ export default function CalendarDayTooltip({
                     <div
                       key={post.id}
                       className="flex items-center gap-1.5 px-2 py-1 rounded-[6px] cursor-pointer hover:brightness-110 transition-all"
-                      style={{ background: "rgba(255,255,255,0.05)" }}
+                      style={{ background: "var(--color-border)" }}
                       onClick={() => onPostClick?.(post.id)}
                     >
                       <span
@@ -185,7 +185,7 @@ export default function CalendarDayTooltip({
                           fontFamily: "var(--font-sans)",
                           fontSize: 10,
                           fontWeight: 500,
-                          color: "#B8B6C8",
+                          color: "var(--color-text-soft)",
                         }}
                       >
                         {(post.title.startsWith(`${group.platform} — `)

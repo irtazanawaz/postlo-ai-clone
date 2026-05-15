@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 interface CheckboxProps {
   checked: boolean;
@@ -19,7 +19,7 @@ export default function Checkbox({ checked, onChange, label }: CheckboxProps) {
           height: 18,
           borderRadius: 4,
           background: checked ? "#7B2FFF" : "transparent",
-          border: `2px solid ${checked ? "#7B2FFF" : "#434968"}`,
+          border: `2px solid ${checked ? "#7B2FFF" : "var(--color-border2)"}`,
         }}
       >
         {checked && (
@@ -39,7 +39,7 @@ export default function Checkbox({ checked, onChange, label }: CheckboxProps) {
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 14,
-            color: "#CFD3EC",
+            color: "var(--color-text-soft)",
           }}
         >
           {label}

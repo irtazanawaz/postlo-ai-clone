@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -89,7 +89,7 @@ function AccountItem({
   return (
     <div
       className="flex items-center gap-2.5 px-3 py-2.5 flex-wrap"
-      style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
+      style={{ borderBottom: "1px solid var(--color-border)" }}
     >
       <div
         onClick={(event) => {
@@ -99,7 +99,7 @@ function AccountItem({
         className="w-[22px] h-[22px] rounded-[6px] shrink-0 flex items-center justify-center cursor-pointer transition-all border-2"
         style={{
           background: checked ? "#7B2FFF" : "transparent",
-          borderColor: checked ? "#7B2FFF" : "#3E3E56",
+          borderColor: checked ? "#7B2FFF" : "var(--color-checkbox-border)",
         }}
       >
         {checked && <CheckIcon />}
@@ -108,7 +108,7 @@ function AccountItem({
       <ItemAvatar item={item} />
 
       <span
-        className="flex-1 min-w-0 truncate text-[12px] text-[#E0DEF0]"
+        className="flex-1 min-w-0 truncate text-[12px] text-[var(--color-text-soft)]"
         style={{ fontFamily: "var(--font-sans)", fontWeight: 500 }}
       >
         @{item.username}
@@ -193,33 +193,41 @@ export default function AccountDropdown({
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className={[
-          "flex items-center gap-2 w-full px-4 py-3 cursor-pointer transition-colors",
-          open
-            ? "rounded-t-[10px] bg-[#292047] border-[1.5px] border-[#7B2FFF4D] border-b-white/[0.06]"
-            : "rounded-[10px] bg-[#252538] border-[1.5px] border-white/[0.07]",
-        ].join(" ")}
+        className="flex items-center gap-2 w-full px-4 py-3 cursor-pointer transition-colors rounded-t-[10px]"
+        style={{
+          background: "var(--color-accent-surface)",
+          border: "1.5px solid rgba(123,47,255,0.3)",
+          borderBottom: open ? "1.5px solid var(--color-border)" : "1.5px solid rgba(123,47,255,0.3)",
+          borderRadius: open ? "10px 10px 0 0" : "10px",
+        }}
       >
         <Icon
           size={20}
-          className={`shrink-0 ${active ? "text-[#B78FFF]" : "text-[#9A98AA]"}`}
-          color={active ? "#B78FFF" : "#FFFFFF"}
+          className={`shrink-0 ${active ? "text-[#B78FFF]" : "text-[var(--color-muted2)]"}`}
+          color={active ? "#B78FFF" : "var(--color-muted2)"}
         />
         <span
-          className={`flex-1 text-left truncate text-[13px] ${active ? "text-[#f0eef8]" : "text-[#9A98AA]"}`}
+          className={`flex-1 text-left truncate text-[13px] ${active ? "text-[var(--color-off-white)]" : "text-[var(--color-muted2)]"}`}
         >
           @ {displayName}
         </span>
         <ChevronDown
           size={18}
-          className={`shrink-0 text-[#9A98AA] transition-transform duration-200 ${open ? "rotate-180" : "rotate-0"}`}
+          className={`shrink-0 text-[var(--color-muted2)] transition-transform duration-200 ${open ? "rotate-180" : "rotate-0"}`}
         />
       </button>
 
       {open && items.length > 0 && (
         <div
-          className="absolute left-0 right-0 z-50 rounded-b-[10px] bg-[#292047] border-x-[1.5px] border-b-[1.5px] border-x-[#7B2FFF4D] border-b-[#7B2FFF4D] shadow-[0_12px_32px_rgba(0,0,0,0.55)] overflow-hidden"
-          style={{ top: "100%", marginTop: -1.5 }}
+          className="absolute left-0 right-0 z-50 rounded-b-[10px] overflow-hidden"
+          style={{
+            top: "100%",
+            marginTop: -1.5,
+            background: "var(--color-accent-surface)",
+            border: "1.5px solid rgba(123,47,255,0.3)",
+            borderTop: "none",
+            boxShadow: "var(--shadow-popover)",
+          }}
         >
           {items.map((item) => (
             <AccountItem

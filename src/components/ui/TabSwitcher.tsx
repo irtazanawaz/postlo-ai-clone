@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 type Tab = { key: string; label: string };
 
@@ -30,8 +30,8 @@ export default function TabSwitcher({
               background: isActive ? "#7b2fff" : "transparent",
               border: isActive
                 ? "1px solid #7b2fff"
-                : "1px solid rgba(255,255,255,0.07)",
-              color: isActive ? "#ffffff" : "#9a98aa",
+                : "1px solid var(--color-border)",
+              color: isActive ? "#ffffff" : "var(--color-muted2)",
             }}
             onMouseEnter={(e) => {
               if (isActive) {
@@ -40,7 +40,7 @@ export default function TabSwitcher({
               } else {
                 e.currentTarget.style.background = "rgba(123,47,255,0.1)";
                 e.currentTarget.style.borderColor = "rgba(123,47,255,0.3)";
-                e.currentTarget.style.color = "#f0eef8";
+                e.currentTarget.style.color = "var(--color-off-white)";
               }
             }}
             onMouseLeave={(e) => {
@@ -48,8 +48,8 @@ export default function TabSwitcher({
                 e.currentTarget.style.boxShadow = "none";
               } else {
                 e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)";
-                e.currentTarget.style.color = "#9a98aa";
+                e.currentTarget.style.borderColor = "var(--color-border)";
+                e.currentTarget.style.color = "var(--color-muted2)";
               }
             }}
           >

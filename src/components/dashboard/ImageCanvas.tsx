@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -31,13 +31,13 @@ function CanvasIdle() {
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="size-16 rounded-2xl flex items-center justify-center">
-        <Palette size={40} style={{ color: "#8A88A0" }} />
+        <Palette size={40} style={{ color: "var(--color-muted3)" }} />
       </div>
       <p
         style={{
           fontFamily: "var(--font-sans)",
           fontSize: 13,
-          color: "#8A88A0",
+          color: "var(--color-muted3)",
         }}
       >
         Describe your image and hit Generate
@@ -82,7 +82,7 @@ function CanvasLoading() {
           fontFamily: "var(--font-sans)",
           fontSize: 13,
           fontWeight: 500,
-          color: "#6B6880",
+          color: "var(--color-muted)",
         }}
       >
         Generating your image...
@@ -92,7 +92,7 @@ function CanvasLoading() {
         style={{
           width: "100%",
           height: 3,
-          background: "rgba(255,255,255,0.05)",
+          background: "var(--color-border)",
         }}
       >
         <div
@@ -133,7 +133,7 @@ function CanvasResultImage({
           className="rounded-xl overflow-hidden"
           style={{
             aspectRatio: `${w} / ${h}`,
-            border: "1px solid rgba(255,255,255,0.09)",
+            border: "1px solid var(--color-border2)",
             boxShadow: "0 4px 24px rgba(123,47,255,0.2)",
           }}
         >
@@ -189,7 +189,7 @@ export default function ImageCanvas({
 
   return (
     <div
-      className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#1E1E2E] rounded-xl border border-[#FFFFFF0F] px-4"
+      className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[var(--color-surface-800)] rounded-xl border border-[var(--color-border)] px-4"
       style={{ paddingBottom: "16px" }}
     >
       <div className="flex items-center justify-between py-3.5">
@@ -198,7 +198,7 @@ export default function ImageCanvas({
             fontFamily: "var(--font-sans)",
             fontSize: 14,
             fontWeight: 600,
-            color: "#f0eef8",
+            color: "var(--color-off-white)",
           }}
         >
           Canvas
@@ -216,10 +216,10 @@ export default function ImageCanvas({
       </div>
 
       <div
-        className={`flex-1 min-h-0 rounded-xl py-2 border border-[#FFFFFF0F] flex justify-center overflow-auto ${
+        className={`flex-1 min-h-0 rounded-xl py-2 border border-[var(--color-border)] flex justify-center overflow-auto ${
           shouldTopAlignResult ? "items-start pt-4" : "items-center"
         }`}
-        style={{ background: "#252538" }}
+        style={{ background: "var(--color-dark4)" }}
       >
         {canvasState === "idle" && <CanvasIdle />}
         {canvasState === "loading" && <CanvasLoading />}
@@ -232,12 +232,12 @@ export default function ImageCanvas({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center justify-center gap-2.5 pt-4">
           <button
             onClick={onRegenerate}
-            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-white/5"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-(--hover-subtle)"
             style={{
               fontFamily: "var(--font-sans)",
-              background: "rgba(255,255,255,0.04)",
+              background: "var(--color-border)",
               border: "1px solid rgba(255,255,255,0.1)",
-              color: "#7A7890",
+              color: "var(--color-muted2)",
             }}
           >
             <RefreshCw size={13} />

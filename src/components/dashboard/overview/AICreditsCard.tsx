@@ -1,4 +1,4 @@
-import ProgressBar from "@/components/ui/ProgressBar";
+﻿import ProgressBar from "@/components/ui/ProgressBar";
 import type { CreditItem } from "@/types/overview";
 
 interface Props {
@@ -9,7 +9,7 @@ export default function AICreditsCard({ credits }: Props) {
   return (
     <div
       className="relative rounded-xl border border-border p-5 flex flex-col gap-4 overflow-hidden"
-      style={{ background: "#1c1c28" }}
+      style={{ background: "var(--color-dark3)" }}
     >
       <div className="flex items-center justify-between">
         <p
@@ -17,7 +17,7 @@ export default function AICreditsCard({ credits }: Props) {
             fontFamily: "var(--font-sans)",
             fontWeight: 600,
             fontSize: 14,
-            color: "#f0eef8",
+            color: "var(--color-off-white)",
           }}
         >
           AI Credits Usage
@@ -42,7 +42,7 @@ export default function AICreditsCard({ credits }: Props) {
                 <span
                   className="flex items-center gap-1.5 text-[13px]"
                   style={{
-                    color: "#f0eef8",
+                    color: "var(--color-off-white)",
                     fontFamily: "var(--font-sans)",
                     fontWeight: 500,
                   }}
@@ -79,7 +79,7 @@ export default function AICreditsCard({ credits }: Props) {
           style={{
             fontFamily: "var(--font-sans)",
             fontWeight: 700,
-            color: "#f0eef8",
+            color: "var(--color-off-white)",
           }}
         >
           Coming Soon

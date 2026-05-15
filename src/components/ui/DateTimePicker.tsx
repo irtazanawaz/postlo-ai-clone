@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -24,8 +24,8 @@ function CustomCaption({ calendarMonth }: MonthCaptionProps) {
       <button
         onClick={() => previousMonth && goToMonth(previousMonth)}
         disabled={!previousMonth}
-        className="flex items-center justify-center size-8 transition-colors cursor-pointer hover:bg-white/5 disabled:opacity-30 disabled:cursor-not-allowed"
-        style={{ color: "#8A88A0" }}
+        className="flex items-center justify-center size-8 transition-colors cursor-pointer hover:bg-(--hover-subtle) disabled:opacity-30 disabled:cursor-not-allowed"
+        style={{ color: "var(--color-muted3)" }}
       >
         <ChevronLeft size={20} />
       </button>
@@ -34,7 +34,7 @@ function CustomCaption({ calendarMonth }: MonthCaptionProps) {
           fontFamily: "var(--font-sans)",
           fontWeight: 700,
           fontSize: 14,
-          color: "#f0eef8",
+          color: "var(--color-off-white)",
         }}
       >
         {label}
@@ -42,8 +42,8 @@ function CustomCaption({ calendarMonth }: MonthCaptionProps) {
       <button
         onClick={() => nextMonth && goToMonth(nextMonth)}
         disabled={!nextMonth}
-        className="flex items-center justify-center size-8 rounded-full transition-colors cursor-pointer hover:bg-white/5 disabled:opacity-30 disabled:cursor-not-allowed"
-        style={{ color: "#8A88A0" }}
+        className="flex items-center justify-center size-8 rounded-full transition-colors cursor-pointer hover:bg-(--hover-subtle) disabled:opacity-30 disabled:cursor-not-allowed"
+        style={{ color: "var(--color-muted3)" }}
       >
         <ChevronRight size={20} />
       </button>
@@ -85,8 +85,8 @@ export default function DateTimePicker({ onChange }: DateTimePickerProps) {
     <div
       className="rounded-xl"
       style={{
-        background: "#252538",
-        border: "1px solid rgba(255,255,255,0.07)",
+        background: "var(--color-dark4)",
+        border: "1px solid var(--color-border)",
       }}
     >
       <DayPicker
@@ -104,16 +104,16 @@ export default function DateTimePicker({ onChange }: DateTimePickerProps) {
           week: "flex",
           day: "flex-1 flex items-center justify-center px-1 py-0.5",
           day_button:
-            "size-[1.875rem] min-w-[1.875rem] min-h-[1.875rem] flex items-center justify-center rounded-full text-[13px] font-medium cursor-pointer transition-all duration-150 hover:bg-white/8",
+            "size-[1.875rem] min-w-[1.875rem] min-h-[1.875rem] flex items-center justify-center rounded-full text-[13px] font-medium cursor-pointer transition-all duration-150 hover:bg-(--hover-subtle)",
           selected: "rdp-selected",
           today: "rdp-today",
           disabled: "rdp-disabled",
           outside: "opacity-25",
         }}
         styles={{
-          root: { fontFamily: "var(--font-sans)", color: "#f0eef8" },
-          caption_label: { color: "#f0eef8" },
-          weekday: { color: "#8A88A0" },
+          root: { fontFamily: "var(--font-sans)", color: "var(--color-off-white)" },
+          caption_label: { color: "var(--color-off-white)" },
+          weekday: { color: "var(--color-muted3)" },
           day_button: { minHeight: "1.875rem", minWidth: "1.875rem" },
         }}
       />
@@ -150,7 +150,7 @@ export default function DateTimePicker({ onChange }: DateTimePickerProps) {
                 month: "short",
                 day: "numeric",
               })}
-              <span style={{ color: "#4A4860" }}> · </span>
+              <span style={{ color: "var(--color-placeholder)" }}> · </span>
               <span style={{ color: "#00D4C8" }}>
                 {(() => {
                   const h24 = Number(selectedTime.split(":")[0]);
@@ -277,7 +277,7 @@ function TimePicker({ value, onChange }: TimePickerProps) {
   };
 
   const spin =
-    "flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-white/8";
+    "flex items-center justify-center size-7 rounded-lg cursor-pointer transition-colors hover:bg-(--hover-subtle)";
 
   return (
     <div className="px-4 py-3 flex flex-col gap-2">
@@ -285,13 +285,13 @@ function TimePicker({ value, onChange }: TimePickerProps) {
         <div
           className="flex items-center gap-1 rounded-lg px-3 py-2 flex-1"
           style={{
-            background: "#252538",
-            border: `1px solid ${hourError || minuteError ? "#EF4444" : "rgba(255,255,255,0.08)"}`,
+            background: "var(--color-dark4)",
+            border: `1px solid ${hourError || minuteError ? "#EF4444" : "var(--color-input-border)"}`,
           }}
         >
           <button
             className={spin}
-            style={{ color: "#6B6880" }}
+            style={{ color: "var(--color-muted)" }}
             onClick={() => updateTime(h12 === 1 ? 12 : h12 - 1, m, period)}
           >
             <ChevronLeft size={18} />
@@ -308,7 +308,7 @@ function TimePicker({ value, onChange }: TimePickerProps) {
               fontFamily: "var(--font-sans)",
               fontSize: 14,
               fontWeight: 700,
-              color: "#f0eef8",
+              color: "var(--color-off-white)",
               letterSpacing: 1,
             }}
             maxLength={2}
@@ -316,7 +316,7 @@ function TimePicker({ value, onChange }: TimePickerProps) {
           />
           <button
             className={spin}
-            style={{ color: "#6B6880" }}
+            style={{ color: "var(--color-muted)" }}
             onClick={() => updateTime(h12 === 12 ? 1 : h12 + 1, m, period)}
           >
             <ChevronRight size={18} />
@@ -327,7 +327,7 @@ function TimePicker({ value, onChange }: TimePickerProps) {
               fontFamily: "var(--font-sans)",
               fontSize: 18,
               fontWeight: 800,
-              color: "#4A4860",
+              color: "var(--color-placeholder)",
               margin: "0 2px",
             }}
           >
@@ -336,7 +336,7 @@ function TimePicker({ value, onChange }: TimePickerProps) {
 
           <button
             className={spin}
-            style={{ color: "#6B6880" }}
+            style={{ color: "var(--color-muted)" }}
             onClick={() => updateTime(h12, m === 0 ? 59 : m - 1, period)}
           >
             <ChevronLeft size={18} />
@@ -353,7 +353,7 @@ function TimePicker({ value, onChange }: TimePickerProps) {
               fontFamily: "var(--font-sans)",
               fontSize: 14,
               fontWeight: 700,
-              color: "#f0eef8",
+              color: "var(--color-off-white)",
               letterSpacing: 1,
             }}
             maxLength={2}
@@ -361,7 +361,7 @@ function TimePicker({ value, onChange }: TimePickerProps) {
           />
           <button
             className={spin}
-            style={{ color: "#6B6880" }}
+            style={{ color: "var(--color-muted)" }}
             onClick={() => updateTime(h12, m === 59 ? 0 : m + 1, period)}
           >
             <ChevronRight size={18} />
@@ -371,8 +371,8 @@ function TimePicker({ value, onChange }: TimePickerProps) {
         <div
           className="flex rounded-lg overflow-hidden shrink-0"
           style={{
-            border: "1px solid rgba(255,255,255,0.08)",
-            background: "#252538",
+            border: "1px solid var(--color-input-border)",
+            background: "var(--color-dark4)",
           }}
         >
           {(["AM", "PM"] as const).map((p) => (
@@ -385,7 +385,7 @@ function TimePicker({ value, onChange }: TimePickerProps) {
                 background:
                   period === p ? "rgba(123,47,255,0.3)" : "transparent",
                 borderRight:
-                  p === "AM" ? "1px solid rgba(255,255,255,0.08)" : "none",
+                  p === "AM" ? "1px solid var(--color-input-border)" : "none",
                 color: "#B78FFF",
               }}
             >

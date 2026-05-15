@@ -36,6 +36,19 @@
   --color-surface-900: #13131f;
   --color-surface-925: #12121a;
   --color-surface-950: #0a0a0f;
+  --color-muted3: #8a88a0;
+
+  /* Input / UI element tokens */
+  --color-text-soft: #cfd3ec;
+  --color-placeholder: #5a5870;
+  --color-input-bg: #2a2840;
+  --color-input-border: rgba(255, 255, 255, 0.08);
+  --color-accent-surface: #292047;
+  --color-checkbox-border: #3e3e56;
+  --hover-subtle: rgba(255, 255, 255, 0.05);
+  --shadow-popover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --navbar-bg-idle: rgba(10, 10, 15, 0.75);
+  --navbar-bg-scrolled: rgba(10, 10, 15, 0.92);
 
   /* Fonts */
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -45,6 +58,42 @@
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
+}
+
+/* ── Light theme overrides ────────────────────────────── */
+[data-theme="light"] {
+  /* Surfaces */
+  --color-dark:         #edeaf8;
+  --color-dark2:        #f4f2fb;
+  --color-dark3:        #e8e5f5;
+  --color-dark4:        #dddae8;
+  --color-surface-800:  #ffffff;
+  --color-surface-900:  #f0edf9;
+  --color-surface-925:  #f4f2fb;
+  --color-surface-950:  #edeaf8;
+  /* Text */
+  --color-off-white:    #0d0c14;
+  --color-muted:        #5a5870;
+  --color-muted2:       #7a7888;
+  --color-muted3:       #6a6878;
+  /* Borders */
+  --color-border:       rgba(0, 0, 0, 0.07);
+  --color-border2:      rgba(0, 0, 0, 0.12);
+  /* Input / UI */
+  --color-text-soft:      #2c2a3c;
+  --color-placeholder:    #9a98b0;
+  --color-input-bg:       #ececf8;
+  --color-input-border:   rgba(0, 0, 0, 0.1);
+  --color-accent-surface: #f0eaff;
+  --color-checkbox-border: rgba(0, 0, 0, 0.2);
+  --hover-subtle:          rgba(0, 0, 0, 0.05);
+  --shadow-popover:        0 8px 24px rgba(0, 0, 0, 0.12);
+  --navbar-bg-idle:        rgba(240, 239, 248, 0.82);
+  --navbar-bg-scrolled:    rgba(240, 239, 248, 0.97);
+
+  .feat-icon {
+    background: #ede8ff;
+  }
 }
 
 /* ── Animations ───────────────────────────────────────── */
@@ -124,8 +173,8 @@
   }
 
   body {
-    background: #0a0a0f;
-    color: #f0eef8;
+    background: var(--color-dark);
+    color: var(--color-off-white);
     font-family: var(--font-sans);
   }
 

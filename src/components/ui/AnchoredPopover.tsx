@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { createPortal } from "react-dom";
 import {
@@ -126,15 +126,15 @@ export function PortalPopover({
     <div
       ref={popoverRef}
       {...{ [ACCOUNT_POPOVER_ATTR]: "true" }}
-      className="fixed rounded-[16px] overflow-hidden"
+      className="fixed rounded-xl overflow-hidden"
       style={{
         top,
         left,
         width: popoverWidth,
         maxHeight,
-        background: "#1E1E2E",
+        background: "var(--color-surface-800)",
         border: "1px solid rgba(123,47,255,0.28)",
-        boxShadow: "0 18px 40px rgba(0,0,0,0.58)",
+        boxShadow: "var(--shadow-popover)",
         zIndex: 999999,
       }}
       onClick={stopPropagation}

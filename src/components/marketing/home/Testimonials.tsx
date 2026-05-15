@@ -1,4 +1,4 @@
-import { TESTIMONIALS } from "@/lib/landing-constants";
+﻿import { TESTIMONIALS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
 
 export default function Testimonials() {
@@ -16,7 +16,7 @@ export default function Testimonials() {
                 fontFamily: "var(--font-hero)",
                 fontWeight: 500,
                 textTransform: "uppercase",
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
                 letterSpacing: 0,
               }}
             >
@@ -44,7 +44,7 @@ export default function Testimonials() {
                       fontWeight: 500,
                       fontSize: 15,
                       lineHeight: "26px",
-                      color: "#f0eef8",
+                      color: "var(--color-off-white)",
                       flex: 1,
                     }}
                   >
@@ -52,7 +52,7 @@ export default function Testimonials() {
                   </p>
                   <div
                     className="flex items-center gap-3 pt-4"
-                    style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
+                    style={{ borderTop: "1px solid var(--color-border)" }}
                   >
                     <div
                       className="size-10 rounded-full flex items-center justify-center shrink-0"
@@ -73,7 +73,7 @@ export default function Testimonials() {
                           fontWeight: 600,
                           fontSize: 14,
                           lineHeight: "18px",
-                          color: "#f0eef8",
+                          color: "var(--color-off-white)",
                         }}
                       >
                         {name}
@@ -84,7 +84,7 @@ export default function Testimonials() {
                           fontWeight: 400,
                           fontSize: 12,
                           lineHeight: "16px",
-                          color: "rgba(255,255,255,0.8)",
+                          color: "var(--color-muted2)",
                         }}
                       >
                         {role}

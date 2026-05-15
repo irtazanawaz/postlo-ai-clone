@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import CommonInput from "./CommonInput";
@@ -64,7 +64,7 @@ const btnGhost: React.CSSProperties = {
   padding: "8px 16px 7px",
   background: "rgba(168,170,174,0.16)",
   borderRadius: 6,
-  color: "#F0EEF8",
+  color: "var(--color-off-white)",
 };
 
 const CurrentPlanPanel = () => {
@@ -75,7 +75,7 @@ const CurrentPlanPanel = () => {
     <div
       className="overflow-hidden flex flex-col"
       style={{
-        background: "#1E1E2E",
+        background: "var(--color-surface-800)",
         boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
         borderRadius: 6,
       }}
@@ -87,7 +87,7 @@ const CurrentPlanPanel = () => {
             fontSize: 18,
             fontWeight: 500,
             lineHeight: "24px",
-            color: "#CFD3EC",
+            color: "var(--color-text-soft)",
           }}
         >
           Current Plan
@@ -102,7 +102,7 @@ const CurrentPlanPanel = () => {
                 fontFamily: "var(--font-sans)",
                 fontSize: 15,
                 fontWeight: 600,
-                color: "#CFD3EC",
+                color: "var(--color-text-soft)",
               }}
             >
               Your Current Plan is {plan.label}
@@ -111,7 +111,7 @@ const CurrentPlanPanel = () => {
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 15,
-                color: "#CFD3EC",
+                color: "var(--color-text-soft)",
                 marginTop: 4,
               }}
             >
@@ -124,7 +124,7 @@ const CurrentPlanPanel = () => {
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 15,
-                color: "#CFD3EC",
+                color: "var(--color-text-soft)",
               }}
             >
               Active until Dec 09, 2026
@@ -133,7 +133,7 @@ const CurrentPlanPanel = () => {
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 15,
-                color: "#CFD3EC",
+                color: "var(--color-text-soft)",
                 marginTop: 3,
               }}
             >
@@ -147,7 +147,7 @@ const CurrentPlanPanel = () => {
                 fontFamily: "var(--font-sans)",
                 fontSize: 15,
                 fontWeight: 500,
-                color: "#CFD3EC",
+                color: "var(--color-text-soft)",
               }}
             >
               ${price} Per Month
@@ -169,7 +169,7 @@ const CurrentPlanPanel = () => {
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "#CFD3EC",
+              color: "var(--color-text-soft)",
             }}
           >
             {plan.period}
@@ -195,7 +195,7 @@ const CurrentPlanPanel = () => {
             </p>
           </div>
 
-          <div className="text-[#CFD3EC]">
+          <div className="text-[var(--color-text-soft)]">
             <div className="flex items-center justify-between mb-3">
               <p style={{ fontFamily: "var(--font-sans)", fontSize: 15 }}>
                 Days
@@ -206,7 +206,7 @@ const CurrentPlanPanel = () => {
             </div>
             <div
               className="h-1.5 overflow-hidden"
-              style={{ background: "rgba(255,255,255,0.08)", borderRadius: 30 }}
+              style={{ background: "var(--color-input-border)", borderRadius: 30 }}
             >
               <div
                 className="h-full"
@@ -264,9 +264,9 @@ const PaymentMethodsPanel = () => {
 
   return (
     <div
-      className="overflow-hidden border border-[#FFFFFF0F]"
+      className="overflow-hidden border border-[var(--color-border)]"
       style={{
-        background: "#1E1E2E",
+        background: "var(--color-surface-800)",
         boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
         borderRadius: 12,
       }}
@@ -278,7 +278,7 @@ const PaymentMethodsPanel = () => {
             fontSize: 18,
             fontWeight: 500,
             lineHeight: "24px",
-            color: "#CFD3EC",
+            color: "var(--color-text-soft)",
           }}
         >
           Payment Methods
@@ -291,7 +291,7 @@ const PaymentMethodsPanel = () => {
               fontFamily: "var(--font-sans)",
               fontSize: 15,
               fontWeight: 500,
-              color: "#CFD3EC",
+              color: "var(--color-text-soft)",
               marginBottom: 12,
             }}
           >
@@ -397,9 +397,9 @@ export default function BillingTab() {
             fontFamily: "var(--font-sans)",
             background: yearly
               ? "rgba(123,47,255,0.15)"
-              : "rgba(255,255,255,0.05)",
-            border: "1px solid rgba(255,255,255,0.08)",
-            color: yearly ? "#B78FFF" : "#8A88A0",
+              : "var(--color-border)",
+            border: "1px solid var(--color-input-border)",
+            color: yearly ? "#B78FFF" : "var(--color-muted3)",
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.background = yearly
@@ -407,13 +407,13 @@ export default function BillingTab() {
               : "rgba(255,255,255,0.1)";
             e.currentTarget.style.borderColor = yearly
               ? "rgba(123,47,255,0.4)"
-              : "rgba(255,255,255,0.18)";
+              : "var(--color-border2)";
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.background = yearly
               ? "rgba(123,47,255,0.15)"
-              : "rgba(255,255,255,0.05)";
-            e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
+              : "var(--color-border)";
+            e.currentTarget.style.borderColor = "var(--color-input-border)";
           }}
         >
           {yearly ? "Yearly billing" : "Monthly billing"}

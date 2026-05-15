@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Dialog from "@/components/ui/Dialog";
 
@@ -28,7 +28,7 @@ export default function RemoveAccountDialog({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 13,
-            color: "#B6B4C6",
+            color: "var(--color-text-soft)",
             lineHeight: 1.5,
           }}
         >
@@ -39,11 +39,11 @@ export default function RemoveAccountDialog({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="px-4 py-2 rounded-lg text-[13px] font-semibold transition-all hover:bg-white/5 disabled:opacity-50"
+            className="px-4 py-2 rounded-lg text-[13px] font-semibold transition-all hover:bg-(--hover-subtle) disabled:opacity-50"
             style={{
               fontFamily: "var(--font-sans)",
               border: "1px solid #FFFFFF12",
-              color: "#E8E6F3",
+              color: "var(--color-text-soft)",
             }}
           >
             Cancel

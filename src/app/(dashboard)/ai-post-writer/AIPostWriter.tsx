@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useEffect, useMemo } from "react";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
@@ -117,22 +117,22 @@ const AIPostWriter = () => {
   };
 
   return (
-    <div className="p-4 lg:p-6 min-h-full" style={{ background: "#12121a" }}>
+    <div className="p-4 lg:p-6 min-h-full" style={{ background: "var(--color-dark2)" }}>
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-4 items-start">
         <div
           className="rounded-2xl border border-border overflow-visible"
-          style={{ background: "#1E1E2E" }}
+          style={{ background: "var(--color-surface-800)" }}
         >
           <div
             className="flex items-center justify-between px-5 py-4"
-            style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}
+            style={{ borderBottom: "1px solid var(--color-border)" }}
           >
             <span
               style={{
                 fontFamily: "var(--font-sans)",
                 fontWeight: 600,
                 fontSize: 14,
-                color: "#f0eef8",
+                color: "var(--color-off-white)",
               }}
             >
               Compose Post
@@ -155,10 +155,10 @@ const AIPostWriter = () => {
             <div
               className="rounded-lg p-4 transition-colors"
               style={{
-                background: "#232330",
+                background: "var(--color-dark4)",
                 border: validationErrors.caption
                   ? "1px solid #EF4444"
-                  : "1px solid rgba(255,255,255,0.07)",
+                  : "1px solid var(--color-border)",
               }}
             >
               <textarea
@@ -168,11 +168,11 @@ const AIPostWriter = () => {
                 onChange={(e) => handleCaptionChange(e.target.value)}
                 rows={7}
                 maxLength={MAX_CAPTION_LENGTH}
-                className="w-full bg-transparent outline-none resize-none placeholder:text-[#5A5870]"
+                className="w-full bg-transparent outline-none resize-none placeholder:text-[var(--color-placeholder)]"
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 14,
-                  color: "#f0eef8",
+                  color: "var(--color-off-white)",
                   lineHeight: 1.7,
                 }}
               />
@@ -197,7 +197,7 @@ const AIPostWriter = () => {
                   style={{
                     fontFamily: "var(--font-sans)",
                     fontSize: 11,
-                    color: isCaptionLimitReached ? "#F59E0B" : "#6B6880",
+                    color: isCaptionLimitReached ? "#F59E0B" : "var(--color-muted)",
                   }}
                 >
                   {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
@@ -210,11 +210,11 @@ const AIPostWriter = () => {
                     clearAI();
                     draft.clearDraft();
                   }}
-                  className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-white/5"
+                  className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-(--hover-subtle)"
                   style={{
                     fontFamily: "var(--font-sans)",
-                    color: "#8A88A0",
-                    border: "1px solid rgba(255,255,255,0.07)",
+                    color: "var(--color-muted3)",
+                    border: "1px solid var(--color-border)",
                   }}
                 >
                   Clear
@@ -264,7 +264,7 @@ const AIPostWriter = () => {
         <div className="flex flex-col gap-4">
           <div
             className="rounded-2xl border border-border overflow-hidden"
-            style={{ background: "#1E1E2E" }}
+            style={{ background: "var(--color-surface-800)" }}
           >
             <div className="flex items-center justify-start gap-3 px-4 py-3.5">
               <span
@@ -272,7 +272,7 @@ const AIPostWriter = () => {
                   fontFamily: "var(--font-sans)",
                   fontWeight: 600,
                   fontSize: 13,
-                  color: "#f0eef8",
+                  color: "var(--color-off-white)",
                 }}
               >
                 ✍️ AI Post Writer
@@ -293,7 +293,7 @@ const AIPostWriter = () => {
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 11,
-                  color: "#8A88A0",
+                  color: "var(--color-muted3)",
                 }}
               >
                 Describe your content idea below
@@ -309,7 +309,7 @@ const AIPostWriter = () => {
               />
               <div
                 className="w-full rounded-[10px] px-3 py-2.5 flex flex-col gap-2.5"
-                style={{ background: "#252538", border: "1px solid #FFFFFF0F" }}
+                style={{ background: "var(--color-dark4)", border: "1px solid var(--color-border)" }}
               >
                 <textarea
                   value={idea}
@@ -321,11 +321,11 @@ const AIPostWriter = () => {
                       ? "Ask AI about these images or describe your content idea..."
                       : "e.g. Launching my personal finance course for Gen Z — excited, relatable, with a CTA"
                   }
-                  className="w-full outline-none resize-none bg-transparent placeholder:text-[#5A5870]"
+                  className="w-full outline-none resize-none bg-transparent placeholder:text-[var(--color-placeholder)]"
                   style={{
                     fontFamily: "var(--font-sans)",
                     fontSize: 12,
-                    color: "#F0EEF8",
+                    color: "var(--color-off-white)",
                     lineHeight: 1.6,
                   }}
                 />
@@ -337,18 +337,18 @@ const AIPostWriter = () => {
                       onClick={() => fileInputRef.current?.click()}
                       className="flex items-center gap-1.5 px-2.5 py-1.5 -ml-1.5 rounded-md shrink-0 cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
                       style={{
-                        background: "#1E1E2E",
-                        border: "1px solid rgba(255,255,255,0.08)",
+                        background: "var(--color-surface-800)",
+                        border: "1px solid var(--color-input-border)",
                       }}
                     >
                       {imageUploading ? (
                         <Loader
                           size={11}
-                          color="#8A88A0"
+                          color="var(--color-muted3)"
                           className="animate-spin"
                         />
                       ) : (
-                        <ImagePlus size={14} color="#8A88A0" />
+                        <ImagePlus size={14} color="var(--color-muted3)" />
                       )}
                     </button>
                   )}
@@ -400,8 +400,8 @@ const AIPostWriter = () => {
                     className="px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-all"
                     style={{
                       background: tone === t.value ? "#7B2FFF" : "transparent",
-                      border: `1px solid ${tone === t.value ? "#7B2FFF" : "rgba(255,255,255,0.07)"}`,
-                      color: tone === t.value ? "#F0EEF8" : "#8A88A0",
+                      border: `1px solid ${tone === t.value ? "#7B2FFF" : "var(--color-border)"}`,
+                      color: tone === t.value ? "var(--color-off-white)" : "var(--color-muted3)",
                       fontFamily: "var(--font-sans)",
                     }}
                   >
@@ -418,8 +418,8 @@ const AIPostWriter = () => {
                     style={{
                       background:
                         format === f.value ? "#7B2FFF" : "transparent",
-                      border: `1px solid ${format === f.value ? "#7B2FFF" : "rgba(255,255,255,0.07)"}`,
-                      color: format === f.value ? "#F0EEF8" : "#8A88A0",
+                      border: `1px solid ${format === f.value ? "#7B2FFF" : "var(--color-border)"}`,
+                      color: format === f.value ? "var(--color-off-white)" : "var(--color-muted3)",
                       fontFamily: "var(--font-sans)",
                     }}
                   >
@@ -441,14 +441,14 @@ const AIPostWriter = () => {
               </button>
               <div
                 className="rounded-[10px] p-3 min-h-20 flex items-center justify-center"
-                style={{ background: "#252538", border: "1px solid #FFFFFF0F" }}
+                style={{ background: "var(--color-dark4)", border: "1px solid var(--color-border)" }}
               >
                 {!generating && !aiCaption && (
                   <p
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontSize: 12,
-                      color: "#4A4860",
+                      color: "var(--color-placeholder)",
                       textAlign: "center",
                     }}
                   >
@@ -478,7 +478,7 @@ const AIPostWriter = () => {
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontSize: 12,
-                      color: "#F0EEF8",
+                      color: "var(--color-off-white)",
                       lineHeight: 1.65,
                       whiteSpace: "pre-line",
                     }}

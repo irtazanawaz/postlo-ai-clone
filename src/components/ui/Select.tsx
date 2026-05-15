@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
@@ -50,7 +50,7 @@ export default function Select({
             fontSize: 15,
             fontWeight: 400,
             lineHeight: "22px",
-            color: "#8A88A0",
+            color: "var(--color-muted3)",
           }}
         >
           {label}
@@ -65,9 +65,9 @@ export default function Select({
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 14,
-            color: "#F0EEF8",
-            background: "#252538",
-            border: `1px solid ${open ? "#7B2FFF" : "#434968"}`,
+            color: "var(--color-off-white)",
+            background: "var(--color-dark4)",
+            border: `1px solid ${open ? "#7B2FFF" : "var(--color-border2)"}`,
             borderRadius: open ? "6px 6px 0 0" : 6,
           }}
         >
@@ -75,7 +75,7 @@ export default function Select({
           <ChevronDown
             size={15}
             style={{
-              color: "#8A88A0",
+              color: "var(--color-muted3)",
               transition: "transform 0.2s ease",
               transform: open ? "rotate(180deg)" : "rotate(0deg)",
             }}
@@ -85,7 +85,7 @@ export default function Select({
         <div
           className="absolute left-0 right-0 z-50 overflow-hidden"
           style={{
-            background: "#252538",
+            background: "var(--color-dark4)",
             borderLeft: `1px solid ${open ? "#7B2FFF" : "transparent"}`,
             borderRight: `1px solid ${open ? "#7B2FFF" : "transparent"}`,
             borderBottom: `1px solid ${open ? "#7B2FFF" : "transparent"}`,
@@ -110,7 +110,7 @@ export default function Select({
                 className="w-full text-left px-4 py-2.5 text-[14px] cursor-pointer transition-all"
                 style={{
                   fontFamily: "var(--font-sans)",
-                  color: isActive ? "#fff" : "#CFD3EC",
+                  color: isActive ? "#fff" : "var(--color-text-soft)",
                   background: isActive
                     ? "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)"
                     : "transparent",

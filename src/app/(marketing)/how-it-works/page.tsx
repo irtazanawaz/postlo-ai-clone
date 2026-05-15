@@ -1,4 +1,4 @@
-import HowItWorksHero from "@/components/marketing/how-it-works/HowItWorksHero";
+﻿import HowItWorksHero from "@/components/marketing/how-it-works/HowItWorksHero";
 import HowItWorksTimeline from "@/components/marketing/how-it-works/HowItWorksTimeline";
 import HowItWorksFeatures from "@/components/marketing/how-it-works/HowItWorksFeatures";
 import HowItWorksFaq from "@/components/marketing/how-it-works/HowItWorksFaq";
@@ -8,8 +8,8 @@ const HowItWorksPage = () => {
   return (
     <main
       style={{
-        background: "#0A0A0F",
-        color: "#F0EEF8",
+        background: "var(--color-dark)",
+        color: "var(--color-off-white)",
         fontFamily: "var(--font-sans)",
         overflowX: "hidden",
       }}
