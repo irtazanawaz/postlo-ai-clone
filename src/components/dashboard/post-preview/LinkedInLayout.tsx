@@ -4,7 +4,7 @@ import { Avatar, MediaSlider, Caption, type LayoutProps } from "./shared";
 
 const ACTIONS = ["👍 Like", "💬 Comment", "↩ Repost", "↗ Send"];
 
-export default function LinkedInLayout({ caption, uploadedMedia, username, avatarUrl }: LayoutProps) {
+export default function LinkedInLayout({ caption, uploadedMedia, username, avatarUrl, expandable }: LayoutProps) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-start gap-2">
@@ -25,7 +25,7 @@ export default function LinkedInLayout({ caption, uploadedMedia, username, avata
         </button>
       </div>
 
-      <Caption text={caption} lines={4} hashtagColor="#0A66C2" />
+      <Caption text={caption} hashtagColor="#0A66C2" expandable={expandable} />
 
       {uploadedMedia.length > 0 && (
         <MediaSlider media={uploadedMedia} aspectRatio="1/1" borderRadius={0} />

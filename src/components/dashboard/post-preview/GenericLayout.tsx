@@ -2,7 +2,7 @@
 
 import { Avatar, MediaSlider, Caption, EmptyMedia, type LayoutProps } from "./shared";
 
-export default function GenericLayout({ caption, uploadedMedia, username, avatarUrl }: LayoutProps) {
+export default function GenericLayout({ caption, uploadedMedia, username, avatarUrl, expandable }: LayoutProps) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
@@ -12,7 +12,7 @@ export default function GenericLayout({ caption, uploadedMedia, username, avatar
         </span>
       </div>
       {uploadedMedia.length > 0 ? <MediaSlider media={uploadedMedia} aspectRatio="1/1" /> : <EmptyMedia />}
-      <Caption text={caption} username={username} lines={3} />
+      <Caption text={caption} username={username} expandable={expandable} />
     </div>
   );
 }

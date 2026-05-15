@@ -10,7 +10,7 @@ const ACTIONS = [
   { Icon: Send, name: "share" },
 ];
 
-export default function ThreadsLayout({ caption, uploadedMedia, username, avatarUrl }: LayoutProps) {
+export default function ThreadsLayout({ caption, uploadedMedia, username, avatarUrl, expandable }: LayoutProps) {
   return (
     <div className="flex gap-2.5">
       <div className="flex flex-col items-center shrink-0">
@@ -26,7 +26,7 @@ export default function ThreadsLayout({ caption, uploadedMedia, username, avatar
           </span>
           <span style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "var(--color-muted3)" }}>· 1h</span>
         </div>
-        <Caption text={caption} lines={4} hashtagColor="#7B2FFF" />
+        <Caption text={caption} hashtagColor="#7B2FFF" expandable={expandable} />
         {uploadedMedia.length > 0 && <MediaSlider media={uploadedMedia} aspectRatio="1/1" borderRadius={8} />}
         <div className="flex items-center gap-3.5 pt-0.5">
           {ACTIONS.map(({ Icon, name }) => (
