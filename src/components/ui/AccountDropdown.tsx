@@ -195,16 +195,20 @@ export default function AccountDropdown({
         onClick={() => setOpen((value) => !value)}
         className="flex items-center gap-2 w-full px-4 py-3 cursor-pointer transition-colors rounded-t-[10px]"
         style={{
-          background: "var(--color-accent-surface)",
-          border: "1.5px solid rgba(123,47,255,0.3)",
-          borderBottom: open ? "1.5px solid var(--color-border)" : "1.5px solid rgba(123,47,255,0.3)",
+          background: active ? "var(--color-accent-surface)" : "var(--color-input-bg)",
+          border: active ? "1.5px solid rgba(123,47,255,0.3)" : "1.5px solid var(--color-input-border)",
+          borderBottom: open
+            ? `1.5px solid var(--color-border)`
+            : active
+              ? "1.5px solid rgba(123,47,255,0.3)"
+              : "1.5px solid var(--color-input-border)",
           borderRadius: open ? "10px 10px 0 0" : "10px",
         }}
       >
         <Icon
           size={20}
-          className={`shrink-0 ${active ? "text-[#B78FFF]" : "text-[var(--color-muted2)]"}`}
-          color={active ? "#B78FFF" : "var(--color-muted2)"}
+          className={`shrink-0 ${active ? "text-[#B78FFF]" : "text-off-white"}`}
+          color={active ? "#B78FFF" : "var(--color-off-white)"}
         />
         <span
           className={`flex-1 text-left truncate text-[13px] ${active ? "text-[var(--color-off-white)]" : "text-[var(--color-muted2)]"}`}
