@@ -53,7 +53,10 @@ function Checkbox({ checked, onChange, label, disabled }: CheckboxProps) {
   return (
     <label
       className="flex items-center gap-2 cursor-pointer select-none"
-      style={{ opacity: disabled ? 0.4 : 1, pointerEvents: disabled ? "none" : "auto" }}
+      style={{
+        opacity: disabled ? 0.4 : 1,
+        pointerEvents: disabled ? "none" : "auto",
+      }}
     >
       <div
         onClick={() => !disabled && onChange(!checked)}
@@ -62,16 +65,30 @@ function Checkbox({ checked, onChange, label, disabled }: CheckboxProps) {
           width: 16,
           height: 16,
           background: checked ? "#EE1D52" : "transparent",
-          border: checked ? "1.5px solid #EE1D52" : "1.5px solid rgba(255,255,255,0.25)",
+          border: checked
+            ? "1.5px solid #EE1D52"
+            : "1.5px solid rgba(255,255,255,0.25)",
         }}
       >
         {checked && (
           <svg width="9" height="7" viewBox="0 0 9 7" fill="none">
-            <path d="M1 3.5L3.5 6L8 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M1 3.5L3.5 6L8 1"
+              stroke="white"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         )}
       </div>
-      <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--color-muted2)" }}>
+      <span
+        style={{
+          fontFamily: "var(--font-sans)",
+          fontSize: 12,
+          color: "var(--color-muted2)",
+        }}
+      >
         {label}
       </span>
     </label>
@@ -83,13 +100,20 @@ export interface TikTokDisclosureProps {
   onChange: (settings: TikTokSettings) => void;
 }
 
-export default function TikTokDisclosure({ settings, onChange }: TikTokDisclosureProps) {
-  const update = (patch: Partial<TikTokSettings>) => onChange({ ...settings, ...patch });
+export default function TikTokDisclosure({
+  settings,
+  onChange,
+}: TikTokDisclosureProps) {
+  const update = (patch: Partial<TikTokSettings>) =>
+    onChange({ ...settings, ...patch });
 
   const showBrandedContentError =
-    settings.commercialDisclosure && !settings.yourBrand && !settings.brandedContent;
+    settings.commercialDisclosure &&
+    !settings.yourBrand &&
+    !settings.brandedContent;
 
-  const consentHasBrandedContent = settings.commercialDisclosure && settings.brandedContent;
+  const consentHasBrandedContent =
+    settings.commercialDisclosure && settings.brandedContent;
 
   return (
     <div
@@ -102,16 +126,32 @@ export default function TikTokDisclosure({ settings, onChange }: TikTokDisclosur
       <div className="flex items-center gap-2">
         <div
           className="flex items-center justify-center rounded-md shrink-0"
-          style={{ width: 26, height: 26, background: "rgba(238,29,82,0.12)", border: "1px solid rgba(238,29,82,0.25)" }}
+          style={{
+            width: 26,
+            height: 26,
+            background: "rgba(238,29,82,0.12)",
+            border: "1px solid rgba(238,29,82,0.25)",
+          }}
         >
           <FaTiktok size={13} style={{ color: "#EE1D52" }} />
         </div>
-        <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, color: "var(--color-off-white)" }}>
+        <span
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 12,
+            fontWeight: 600,
+            color: "var(--color-off-white)",
+          }}
+        >
           TikTok Settings
         </span>
         <span
           className="ml-auto px-1.5 py-0.5 rounded text-[10px] font-medium"
-          style={{ background: "rgba(238,29,82,0.1)", color: "#EE1D52", border: "1px solid rgba(238,29,82,0.2)" }}
+          style={{
+            background: "rgba(238,29,82,0.1)",
+            color: "#EE1D52",
+            border: "1px solid rgba(238,29,82,0.2)",
+          }}
         >
           Required
         </span>
@@ -119,29 +159,56 @@ export default function TikTokDisclosure({ settings, onChange }: TikTokDisclosur
 
       {/* Privacy */}
       <div className="flex flex-col gap-1.5">
-        <label style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: "var(--color-muted)", letterSpacing: "0.8px", textTransform: "uppercase" }}>
+        <label
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 11,
+            fontWeight: 600,
+            color: "var(--color-muted)",
+            letterSpacing: "0.8px",
+            textTransform: "uppercase",
+          }}
+        >
           Who can view
         </label>
         <select
           value={settings.privacyLevel}
-          onChange={(e) => update({ privacyLevel: e.target.value as TikTokPrivacyLevel | "" })}
+          onChange={(e) =>
+            update({ privacyLevel: e.target.value as TikTokPrivacyLevel | "" })
+          }
           className="w-full rounded-lg px-3 outline-none appearance-none cursor-pointer"
           style={{
             height: 36,
             background: "var(--color-dark2)",
-            border: settings.privacyLevel === "" ? "1px solid rgba(238,29,82,0.5)" : "1px solid var(--color-border)",
+            border:
+              settings.privacyLevel === ""
+                ? "1px solid rgba(238,29,82,0.5)"
+                : "1px solid var(--color-border)",
             fontFamily: "var(--font-sans)",
             fontSize: 12,
-            color: settings.privacyLevel === "" ? "var(--color-placeholder)" : "var(--color-off-white)",
+            color:
+              settings.privacyLevel === ""
+                ? "var(--color-placeholder)"
+                : "var(--color-off-white)",
           }}
         >
-          <option value="" disabled>Select audience…</option>
+          <option value="" disabled>
+            Select audience…
+          </option>
           {PRIVACY_OPTIONS.map(({ value, label }) => (
-            <option key={value} value={value}>{label}</option>
+            <option key={value} value={value}>
+              {label}
+            </option>
           ))}
         </select>
         {settings.privacyLevel === "" && (
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: 10.5, color: "#EE1D52" }}>
+          <p
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 10.5,
+              color: "#EE1D52",
+            }}
+          >
             Privacy is required to publish to TikTok
           </p>
         )}
@@ -149,7 +216,16 @@ export default function TikTokDisclosure({ settings, onChange }: TikTokDisclosur
 
       {/* Interaction settings */}
       <div className="flex flex-col gap-2">
-        <label style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: "var(--color-muted)", letterSpacing: "0.8px", textTransform: "uppercase" }}>
+        <label
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 11,
+            fontWeight: 600,
+            color: "var(--color-muted)",
+            letterSpacing: "0.8px",
+            textTransform: "uppercase",
+          }}
+        >
           Allow
         </label>
         <div className="flex items-center gap-5">
@@ -175,23 +251,46 @@ export default function TikTokDisclosure({ settings, onChange }: TikTokDisclosur
       <div className="flex flex-col gap-2.5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex flex-col gap-0.5">
-            <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, color: "var(--color-off-white)" }}>
+            <span
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 12,
+                fontWeight: 600,
+                color: "var(--color-off-white)",
+              }}
+            >
               Disclose video content
             </span>
-            <span style={{ fontFamily: "var(--font-sans)", fontSize: 10.5, color: "var(--color-muted3)", lineHeight: 1.4 }}>
+            <span
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 10.5,
+                color: "var(--color-muted3)",
+                lineHeight: 1.4,
+              }}
+            >
               Turn on to disclose that this video promotes goods or services
             </span>
           </div>
           <Toggle
             checked={settings.commercialDisclosure}
-            onChange={(v) => update({ commercialDisclosure: v, yourBrand: false, brandedContent: false })}
+            onChange={(v) =>
+              update({
+                commercialDisclosure: v,
+                yourBrand: false,
+                brandedContent: false,
+              })
+            }
           />
         </div>
 
         {settings.commercialDisclosure && (
           <div
             className="flex flex-col gap-2 rounded-lg p-3"
-            style={{ background: "rgba(238,29,82,0.06)", border: "1px solid rgba(238,29,82,0.15)" }}
+            style={{
+              background: "rgba(238,29,82,0.06)",
+              border: "1px solid rgba(238,29,82,0.15)",
+            }}
           >
             <Checkbox
               checked={settings.yourBrand}
@@ -204,7 +303,13 @@ export default function TikTokDisclosure({ settings, onChange }: TikTokDisclosur
               label="Branded content — labels your post as 'Paid partnership'"
             />
             {showBrandedContentError && (
-              <p style={{ fontFamily: "var(--font-sans)", fontSize: 10.5, color: "#EE1D52" }}>
+              <p
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 10.5,
+                  color: "#EE1D52",
+                }}
+              >
                 Select at least one option to publish
               </p>
             )}
@@ -213,7 +318,14 @@ export default function TikTokDisclosure({ settings, onChange }: TikTokDisclosur
       </div>
 
       {/* Consent declaration */}
-      <p style={{ fontFamily: "var(--font-sans)", fontSize: 10.5, color: "var(--color-muted3)", lineHeight: 1.5 }}>
+      <p
+        style={{
+          fontFamily: "var(--font-sans)",
+          fontSize: 10.5,
+          color: "var(--color-muted3)",
+          lineHeight: 1.5,
+        }}
+      >
         By posting, you agree to TikTok&apos;s{" "}
         {consentHasBrandedContent && (
           <>
@@ -224,8 +336,8 @@ export default function TikTokDisclosure({ settings, onChange }: TikTokDisclosur
               style={{ color: "#EE1D52", textDecoration: "underline" }}
             >
               Branded Content Policy
-            </a>
-            {" "}and{" "}
+            </a>{" "}
+            and{" "}
           </>
         )}
         <a

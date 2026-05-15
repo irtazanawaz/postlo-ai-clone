@@ -1,7 +1,13 @@
 "use client";
 
-import { Heart, MessageCircle, Bookmark, Share2 } from "lucide-react";
-import { isVideo, mediaSrc, VideoPlayer, Avatar, type LayoutProps } from "./shared";
+import { Heart, MessageCircle, Bookmark, Share2, Music2 } from "lucide-react";
+import {
+  isVideo,
+  mediaSrc,
+  VideoPlayer,
+  Avatar,
+  type LayoutProps,
+} from "./shared";
 
 const SIDEBAR_ACTIONS = [
   { Icon: Heart, label: "1.2K" },
@@ -10,58 +16,190 @@ const SIDEBAR_ACTIONS = [
   { Icon: Share2, label: "Share" },
 ];
 
-export default function TikTokLayout({ caption, uploadedMedia, username, avatarUrl }: LayoutProps) {
+export default function TikTokLayout({
+  caption,
+  uploadedMedia,
+  username,
+  avatarUrl,
+}: LayoutProps) {
   const firstMedia = uploadedMedia[0];
 
   return (
-    <div className="relative overflow-hidden rounded-xl" style={{ aspectRatio: "9/16", maxHeight: 380, background: "#000" }}>
+    <div
+      className="relative overflow-hidden rounded-xl select-none"
+      style={{ aspectRatio: "9/16", maxHeight: 400, background: "#0a0a0a" }}
+    >
       {firstMedia ? (
         isVideo(firstMedia) ? (
-          <VideoPlayer src={firstMedia.path} />
+          <VideoPlayer
+            src={firstMedia.path}
+            className="w-full h-full object-cover"
+          />
         ) : (
-          <img src={mediaSrc(firstMedia)} alt="" className="w-full h-full object-cover" />
+          <img
+            src={mediaSrc(firstMedia)}
+            alt=""
+            className="w-full h-full object-cover"
+            draggable={false}
+          />
         )
       ) : (
-        <div className="w-full h-full flex items-center justify-center" style={{ background: "#111" }}>
-          <span style={{ fontSize: 40 }}>🎵</span>
+        <div
+          className="w-full h-full flex flex-col items-center justify-center gap-3"
+          style={{
+            background:
+              "linear-gradient(160deg,#1a0a1e 0%,#0d0d14 50%,#0a1a14 100%)",
+          }}
+        >
+          <div
+            className="flex items-center justify-center rounded-full"
+            style={{
+              width: 56,
+              height: 56,
+              background: "rgba(255,255,255,0.06)",
+              border: "1px solid rgba(255,255,255,0.1)",
+            }}
+          >
+            <Music2 size={26} color="rgba(255,255,255,0.35)" />
+          </div>
+          <p
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 11,
+              color: "rgba(255,255,255,0.25)",
+            }}
+          >
+            Upload a video or image
+          </p>
         </div>
       )}
 
-      <div className="absolute inset-x-0 bottom-0 h-2/5" style={{ background: "linear-gradient(to top,rgba(0,0,0,0.85),transparent)" }} />
+      {/* Bottom gradient */}
+      <div
+        className="absolute inset-x-0 bottom-0"
+        style={{
+          height: "55%",
+          background:
+            "linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.5) 50%, transparent 100%)",
+          pointerEvents: "none",
+        }}
+      />
 
-      <div className="absolute right-2.5 bottom-16 flex flex-col items-center gap-3.5">
-        <div className="flex flex-col items-center">
-          <Avatar url={avatarUrl} name={username} size={32} />
-          <div
-            className="size-4 rounded-full flex items-center justify-center -mt-2 z-10"
-            style={{ background: "#EE1D52", border: "1.5px solid #fff", fontSize: 9, color: "#fff", fontWeight: 700 }}
-          >+</div>
+      {/* Right sidebar */}
+      <div className="absolute right-2 bottom-14 flex flex-col items-center gap-4">
+        {/* Avatar + follow */}
+        <div className="flex flex-col items-center" style={{ marginBottom: 4 }}>
+          <div className="relative">
+            <Avatar url={avatarUrl} name={username} size={36} />
+            <div
+              className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center justify-center rounded-full"
+              style={{
+                width: 18,
+                height: 18,
+                background: "#EE1D52",
+                border: "1.5px solid #0a0a0a",
+                fontSize: 11,
+                color: "#fff",
+                fontWeight: 700,
+                lineHeight: 1,
+              }}
+            >
+              +
+            </div>
+          </div>
         </div>
+
         {SIDEBAR_ACTIONS.map(({ Icon, label }) => (
           <div key={label} className="flex flex-col items-center gap-0.5">
-            <Icon size={22} color="#fff" />
-            <span style={{ fontFamily: "var(--font-sans)", fontSize: 9, color: "#fff" }}>{label}</span>
+            <div
+              className="flex items-center justify-center rounded-full"
+              style={{
+                width: 36,
+                height: 36,
+                background: "rgba(255,255,255,0.12)",
+              }}
+            >
+              <Icon size={18} color="#fff" strokeWidth={2} />
+            </div>
+            <span
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: 10,
+                color: "#fff",
+                fontWeight: 500,
+              }}
+            >
+              {label}
+            </span>
           </div>
         ))}
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 px-3 pb-3 pr-12">
-        <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 700, color: "#fff", marginBottom: 2 }}>
+      <div
+        className="absolute inset-x-0 bottom-0 px-3 pb-3"
+        style={{ paddingRight: 56 }}
+      >
+        <p
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 12,
+            fontWeight: 700,
+            color: "#fff",
+            marginBottom: 3,
+          }}
+        >
           @{username}
         </p>
-        <p style={{
-          fontFamily: "var(--font-sans)", fontSize: 10, color: "rgba(255,255,255,0.9)", lineHeight: 1.45,
-          display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
-        }}>
-          {caption || "Caption will appear here…"}
+        <p
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 11,
+            color: "rgba(255,255,255,0.88)",
+            lineHeight: 1.45,
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+            marginBottom: 8,
+          }}
+        >
+          {caption || "Your caption will appear here…"}
         </p>
-        <div className="flex items-center gap-1.5 mt-1.5">
-          <div className="size-3.5 rounded-full" style={{ background: "#EE1D52" }} />
-          <span style={{ fontFamily: "var(--font-sans)", fontSize: 9, color: "rgba(255,255,255,0.7)" }}>
+
+        {/* Music bar */}
+        <div className="flex items-center gap-2">
+          {/* Spinning disc */}
+          <div
+            className="shrink-0 rounded-full flex items-center justify-center"
+            style={{
+              width: 22,
+              height: 22,
+              background: "linear-gradient(135deg,#333,#111)",
+              border: "2px solid rgba(255,255,255,0.15)",
+              animation: "spin 4s linear infinite",
+            }}
+          >
+            <div
+              className="rounded-full"
+              style={{ width: 7, height: 7, background: "#fff", opacity: 0.8 }}
+            />
+          </div>
+          <p
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: 10,
+              color: "rgba(255,255,255,0.65)",
+              overflow: "hidden",
+              whiteSpace: "nowrap",
+              textOverflow: "ellipsis",
+            }}
+          >
             Original sound – {username}
-          </span>
+          </p>
         </div>
       </div>
+
+      <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }

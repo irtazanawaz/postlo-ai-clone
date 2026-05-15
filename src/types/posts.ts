@@ -58,11 +58,14 @@ export interface PostSettings {
   dominant_color?: string;
   // TikTok
   privacy_level?: "PUBLIC_TO_EVERYONE" | "MUTUAL_FOLLOW_FRIENDS" | "SELF_ONLY";
-  disable_comment?: boolean;
-  disable_duet?: boolean;
-  disable_stitch?: boolean;
+  content_posting_method?: "DIRECT_POST";
+  comment?: boolean;
+  duet?: boolean;
+  stitch?: boolean;
   brand_content_toggle?: boolean;
   brand_organic_toggle?: boolean;
+  video_made_with_ai?: boolean;
+  autoAddMusic?: "yes" | "no";
 }
 
 export interface PostItem {

@@ -483,16 +483,6 @@ export function usePostForm({
         payloads.forEach((p) => tasks.push(createPost(p)));
       }
 
-      const tikTokMedia = uploadedMedia.map((m) => ({
-        type:
-          m.type === "video"
-            ? "video"
-            : m.type === "document"
-              ? "document"
-              : "image",
-        path: m.path,
-      }));
-
       for (const accountId of tikTokAccountIds) {
         const scheduleSetting =
           accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
@@ -502,7 +492,7 @@ export function usePostForm({
           mode === "schedule" ? scheduleSetting.scheduledAt : publishNowDate;
         tasks.push(
           publishTikTokPost(
-            buildTikTokPayload(accountId, caption, tikTokMedia, tikTokSettings, mode, date),
+            buildTikTokPayload(accountId, caption, uploadedMedia, tikTokSettings, mode, date),
           ),
         );
       }

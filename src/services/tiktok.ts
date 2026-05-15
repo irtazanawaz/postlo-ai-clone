@@ -1,4 +1,6 @@
 import { apiRequest } from "@/lib/api/request";
+import type { CreatePostPayload } from "@/types/posts";
+import type { MediaItem } from "@/types/media";
 import type { TikTokSettings } from "@/types/publish";
 
 export interface TikTokCreatorInfo {
@@ -9,37 +11,6 @@ export interface TikTokCreatorInfo {
   commentDisabled: boolean;
   duetDisabled: boolean;
   stitchDisabled: boolean;
-}
-
-interface TikTokPostMedia {
-  type: string;
-  path: string;
-}
-
-interface TikTokPostSettings {
-  title: string;
-  content_posting_method: "DIRECT_POST";
-  privacy_level: string;
-  comment: boolean;
-  duet: boolean;
-  stitch: boolean;
-  brand_content_toggle: boolean;
-  brand_organic_toggle: boolean;
-  video_made_with_ai: boolean;
-  autoAddMusic: "yes" | "no";
-}
-
-interface TikTokPostItem {
-  integration: { id: string };
-  message: string;
-  settings: TikTokPostSettings;
-  media: TikTokPostMedia[];
-}
-
-export interface TikTokPublishPayload {
-  type: "now" | "schedule";
-  date: string;
-  posts: TikTokPostItem[];
 }
 
 export async function getTikTokCreatorInfo(
@@ -54,11 +25,11 @@ export async function getTikTokCreatorInfo(
 export function buildTikTokPayload(
   accountId: string,
   caption: string,
-  media: TikTokPostMedia[],
+  media: MediaItem[],
   settings: TikTokSettings,
   mode: "now" | "schedule",
   date: string,
-): TikTokPublishPayload {
+): CreatePostPayload {
   const firstLine =
     caption
       .replace(/<[^>]+>/g, "")
@@ -68,15 +39,17 @@ export function buildTikTokPayload(
 
   return {
     type: mode,
+    shortLink: false,
     date,
+    tags: [],
     posts: [
       {
         integration: { id: accountId },
-        message: caption,
         settings: {
+          __type: "tiktok",
           title: firstLine.slice(0, 100) || "My Video",
           content_posting_method: "DIRECT_POST",
-          privacy_level: settings.privacyLevel,
+          privacy_level: settings.privacyLevel || undefined,
           comment: settings.allowComment,
           duet: settings.allowDuet,
           stitch: settings.allowStitch,
@@ -87,14 +60,14 @@ export function buildTikTokPayload(
           video_made_with_ai: false,
           autoAddMusic: "no",
         },
-        media,
+        value: [{ content: caption, image: media }],
       },
     ],
   };
 }
 
 export async function publishTikTokPost(
-  payload: TikTokPublishPayload,
+  payload: CreatePostPayload,
 ): Promise<void> {
   await apiRequest<unknown>({ url: "/posts", method: "POST", data: payload });
 }
