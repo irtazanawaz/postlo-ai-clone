@@ -83,8 +83,7 @@ const AIPostWriter = () => {
     validationErrors,
     isCaptionLimitReached,
     platforms,
-    firstUsername,
-    extraCount,
+    previewAccounts,
     toggleAccount,
     setAccountScheduleMode,
     setAccountScheduledAt,
@@ -516,9 +515,8 @@ const AIPostWriter = () => {
 
           <PostPreview
             caption={caption}
-            firstUsername={firstUsername}
-            extraCount={extraCount}
             uploadedMedia={uploadedMedia}
+            previewAccounts={previewAccounts}
           />
         </div>
       </div>

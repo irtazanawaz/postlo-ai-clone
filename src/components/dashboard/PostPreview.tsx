@@ -1,223 +1,141 @@
-﻿"use client";
+"use client";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import type { Swiper as SwiperType } from "swiper";
-import "swiper/css";
+import { useState, useEffect, useRef } from "react";
+import { ChevronDown } from "lucide-react";
 import type { MediaItem } from "@/types/media";
-import { DOC_RE } from "@/components/dashboard/DocPreview";
-import DocSlidePreview from "@/components/dashboard/DocSlidePreview";
+import type { PreviewEntry } from "@/lib/hooks/usePostPreview";
+import type { LayoutProps } from "./post-preview/shared";
+import PlatformLayout from "./post-preview/PlatformLayout";
+import GenericLayout from "./post-preview/GenericLayout";
 
 export interface PostPreviewProps {
   caption: string;
-  firstUsername?: string | null;
-  extraCount?: number;
   uploadedMedia?: MediaItem[];
+  previewAccounts?: PreviewEntry[];
 }
-
-const VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
 
 export default function PostPreview({
   caption,
-  firstUsername = null,
-  extraCount = 0,
   uploadedMedia = [],
+  previewAccounts = [],
 }: PostPreviewProps) {
-  const swiperRef = useRef<SwiperType | null>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedAccountId, setSelectedAccountId] = useState<string | null>(null);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const hasMultiple = uploadedMedia.length > 1;
-  const isFirst = currentIndex === 0;
-  const isLast = currentIndex === uploadedMedia.length - 1;
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const handler = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [dropdownOpen]);
 
-  const btnStyle = (disabled: boolean) => ({
-    background: disabled ? "var(--color-dark4)" : "#7B2FFF",
-    transition: "background 0.2s ease, transform 0.1s ease, filter 0.15s ease",
-  });
+  useEffect(() => {
+    if (selectedAccountId && !previewAccounts.find((a) => a.accountId === selectedAccountId)) {
+      setSelectedAccountId(null);
+    }
+  }, [previewAccounts, selectedAccountId]);
+
+  const activeEntry =
+    previewAccounts.find((a) => a.accountId === selectedAccountId) ??
+    previewAccounts[0] ??
+    null;
+
+  const layoutProps: LayoutProps = {
+    caption,
+    uploadedMedia,
+    username: activeEntry?.username ?? "username",
+    avatarUrl: activeEntry?.avatarUrl ?? null,
+    accentColor: activeEntry?.color ?? "#7B2FFF",
+  };
 
   return (
-    <div
-      className="rounded-2xl border border-border pb-2"
-      style={{ background: "var(--color-surface-800)" }}
-    >
-      <div className="px-4 py-3.5">
-        <span
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontWeight: 600,
-            fontSize: 13,
-            color: "var(--color-off-white)",
-          }}
-        >
+    <div className="rounded-2xl border border-border" style={{ background: "var(--color-surface-800)" }}>
+      <div
+        className="px-4 py-3.5 flex items-center justify-between"
+        style={{ borderBottom: "1px solid var(--color-border)" }}
+      >
+        <span style={{ fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: 13, color: "var(--color-off-white)" }}>
           Post Preview
         </span>
-      </div>
 
-      <div className="px-4">
-        {/* Account row */}
-        <div className="flex items-center gap-2 mb-3">
-          <div
-            className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
-            style={{ background: "linear-gradient(135deg,#7B2FFF,#FF6B4A)" }}
-          >
-            {firstUsername?.[0]?.toUpperCase() ?? "?"}
-          </div>
-          <span
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 12,
-              fontWeight: 600,
-              color: "var(--color-off-white)",
-            }}
-          >
-            @{firstUsername ?? "username"}
-          </span>
-          {extraCount > 0 && (
-            <span
-              className="min-w-6 min-h-6 flex items-center justify-center rounded-full text-[11px] font-semibold"
-              style={{
-                background: "rgba(123,47,255,0.2)",
-                color: "#B78FFF",
-                fontFamily: "var(--font-sans)",
-              }}
+        {activeEntry && (
+          <div className="relative" ref={dropdownRef}>
+            <button
+              type="button"
+              onClick={() => setDropdownOpen((o) => !o)}
+              className="flex items-center gap-1.5 px-2 py-1 rounded-md hover:bg-white/5 transition-colors"
+              style={{ border: "1px solid rgba(255,255,255,0.08)" }}
             >
-              +{extraCount}
-            </span>
-          )}
-        </div>
+              <activeEntry.Icon size={12} style={{ color: activeEntry.color, flexShrink: 0 }} />
+              <span style={{
+                fontFamily: "var(--font-sans)", fontSize: 10.5, color: "var(--color-off-white)",
+                maxWidth: 80, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+              }}>
+                {activeEntry.username}
+              </span>
+              <ChevronDown size={10} color="var(--color-muted3)" style={{ flexShrink: 0 }} />
+            </button>
 
-        {/* Media slider */}
-        <div className="relative w-full mb-3" style={{ aspectRatio: "1" }}>
-          <div
-            className="absolute inset-0 rounded-[10px] overflow-hidden"
-            style={{
-              background:
-                uploadedMedia.length === 0
-                  ? "linear-gradient(135deg, rgba(123,47,255,0.2) 0%, rgba(255,107,74,0.15) 100%)"
-                  : "none",
-              border: "1px solid var(--color-border)",
-            }}
-          >
-            {uploadedMedia.length > 0 ? (
-              <Swiper
-                onSwiper={(s) => {
-                  swiperRef.current = s;
+            {dropdownOpen && (
+              <div
+                className="absolute right-0 top-full mt-1.5 rounded-xl overflow-hidden z-30"
+                style={{
+                  background: "#1E1E2E",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
+                  minWidth: 160,
                 }}
-                onSlideChange={(s) => setCurrentIndex(s.activeIndex)}
-                style={{ width: "100%", height: "100%" }}
-                speed={320}
               >
-                {uploadedMedia.map((item, i) => (
-                  <SwiperSlide key={i}>
-                    {VIDEO_RE.test(item.path) ? (
-                      <video
-                        src={item.path}
-                        className="w-full h-full object-cover"
-                        controls
-                        playsInline
-                      />
-                    ) : item.type === "document" || DOC_RE.test(item.path) ? (
-                      <DocSlidePreview path={item.path} />
-                    ) : (
-                      <img
-                        src={item.path}
-                        alt="preview"
-                        className="w-full h-full object-cover"
-                      />
-                    )}
-                  </SwiperSlide>
-                ))}
-              </Swiper>
-            ) : (
-              <div className="w-full h-full flex items-center justify-center">
-                <Image
-                  src="/icons/💸.png"
-                  alt="preview"
-                  width={48}
-                  height={48}
-                />
+                {previewAccounts.map((entry) => {
+                  const isActive = entry.accountId === activeEntry?.accountId;
+                  return (
+                    <button
+                      key={entry.accountId}
+                      type="button"
+                      onClick={() => { setSelectedAccountId(entry.accountId); setDropdownOpen(false); }}
+                      className="w-full flex items-center gap-2 px-3 py-2 transition-colors hover:bg-white/5 text-left"
+                      style={{ background: isActive ? "rgba(123,47,255,0.12)" : "transparent" }}
+                    >
+                      <div
+                        className="flex items-center justify-center rounded-md shrink-0"
+                        style={{ width: 22, height: 22, background: `${entry.color}1A`, border: `1px solid ${entry.color}33` }}
+                      >
+                        <entry.Icon size={11} style={{ color: entry.color }} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p style={{
+                          fontFamily: "var(--font-sans)", fontSize: 11, color: "var(--color-off-white)",
+                          fontWeight: isActive ? 600 : 400,
+                          overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+                        }}>
+                          {entry.username}
+                        </p>
+                        <p style={{ fontFamily: "var(--font-sans)", fontSize: 9.5, color: "var(--color-muted3)" }}>
+                          {entry.label}
+                        </p>
+                      </div>
+                      {isActive && (
+                        <div className="size-1.5 rounded-full shrink-0" style={{ background: "#7B2FFF" }} />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
+        )}
+      </div>
 
-          {hasMultiple && (
-            <>
-              <button
-                onClick={() => swiperRef.current?.slidePrev()}
-                disabled={isFirst}
-                className="absolute -left-3 top-1/2 -translate-y-1/2 size-8 rounded-full flex items-center justify-center z-10 hover:brightness-110 active:scale-95 disabled:pointer-events-none"
-                style={btnStyle(isFirst)}
-              >
-                <ArrowLeft
-                  size={15}
-                  strokeWidth={2.5}
-                  color={isFirst ? "var(--color-muted)" : "var(--color-off-white)"}
-                />
-              </button>
-              <button
-                onClick={() => swiperRef.current?.slideNext()}
-                disabled={isLast}
-                className="absolute -right-3 top-1/2 -translate-y-1/2 size-8 rounded-full flex items-center justify-center z-10 hover:brightness-110 active:scale-95 disabled:pointer-events-none"
-                style={btnStyle(isLast)}
-              >
-                <ArrowRight
-                  size={15}
-                  strokeWidth={2.5}
-                  color={isLast ? "var(--color-muted)" : "var(--color-off-white)"}
-                />
-              </button>
-
-              <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
-                {uploadedMedia.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => swiperRef.current?.slideTo(i)}
-                    className="rounded-full"
-                    style={{
-                      width: currentIndex === i ? 8 : 6,
-                      height: currentIndex === i ? 8 : 6,
-                      background: currentIndex === i ? "#7B2FFF" : "#FFFFFF",
-                      transition: "all 0.2s ease",
-                    }}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* Caption preview */}
-        <p
-          className="line-clamp-4"
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: 11,
-            color: "var(--color-muted2)",
-            lineHeight: 1.6,
-            whiteSpace: "pre-line",
-          }}
-        >
-          <span style={{ color: "var(--color-off-white)", fontWeight: 600 }}>
-            {firstUsername ?? "username"}
-          </span>{" "}
-          {caption.slice(0, 120)}
-          {caption.length > 120 ? "…" : ""}
-        </p>
-
-        {/* Hashtags */}
-        {caption.match(/#\w+/g) && (
-          <p
-            className="mt-1.5"
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 11,
-              color: "#7B2FFF",
-            }}
-          >
-            {caption.match(/#\w+/g)?.join(" ")}
-          </p>
+      <div className="p-4">
+        {activeEntry ? (
+          <PlatformLayout platformId={activeEntry.platformId} {...layoutProps} />
+        ) : (
+          <GenericLayout {...layoutProps} />
         )}
       </div>
     </div>

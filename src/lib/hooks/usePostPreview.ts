@@ -1,5 +1,17 @@
 import { useMemo } from "react";
 import { usePublishPlatforms } from "./usePublishPlatforms";
+import { PLATFORM_META } from "@/components/dashboard/accountCards";
+import type React from "react";
+
+export interface PreviewEntry {
+  platformId: string;
+  accountId: string;
+  username: string;
+  avatarUrl: string | null;
+  label: string;
+  Icon: React.ElementType;
+  color: string;
+}
 
 export function usePostPreview(selectedAccounts: Record<string, Set<string>>) {
   const { platforms } = usePublishPlatforms();
@@ -38,5 +50,27 @@ export function usePostPreview(selectedAccounts: Record<string, Set<string>>) {
 
   const extraCount = Math.max(0, selectedIds.length - 1);
 
-  return { platforms, firstUsername, extraCount, boardByAccountId };
+  const previewAccounts = useMemo<PreviewEntry[]>(() => {
+    const result: PreviewEntry[] = [];
+    for (const [platformId, accountIdSet] of Object.entries(selectedAccounts)) {
+      const platform = platforms.find((p) => p.id === platformId);
+      if (!platform) continue;
+      for (const accountId of accountIdSet) {
+        const account = platform.accounts.find((a) => a.id === accountId);
+        if (!account) continue;
+        result.push({
+          platformId,
+          accountId,
+          username: account.username,
+          avatarUrl: account.avatarUrl ?? null,
+          label: platform.label,
+          Icon: platform.Icon,
+          color: PLATFORM_META[platformId]?.color ?? "#7B2FFF",
+        });
+      }
+    }
+    return result;
+  }, [selectedAccounts, platforms]);
+
+  return { platforms, firstUsername, extraCount, boardByAccountId, previewAccounts };
 }
