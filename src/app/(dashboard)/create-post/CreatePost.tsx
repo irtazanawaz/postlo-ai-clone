@@ -61,8 +61,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     validationErrors,
     isCaptionLimitReached,
     platforms,
-    firstUsername,
-    extraCount,
+    previewAccounts,
     toggleAccount,
     setAccountScheduleMode,
     setAccountScheduledAt,
@@ -295,9 +294,8 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
         <div className="flex flex-col gap-4">
           <PostPreview
             caption={caption}
-            firstUsername={firstUsername}
-            extraCount={extraCount}
             uploadedMedia={uploadedMedia}
+            previewAccounts={previewAccounts}
           />
         </div>
       </div>
