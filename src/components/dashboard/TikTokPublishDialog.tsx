@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { FaTiktok } from "react-icons/fa";
 import { X, CheckCircle2 } from "lucide-react";
 import Image from "next/image";
+import toast from "react-hot-toast";
 import {
   getTikTokCreatorInfo,
   type TikTokCreatorInfo,
@@ -223,6 +224,7 @@ export default function TikTokPublishDialog({
     try {
       await onPublish(settings);
       setPublished(true);
+      toast.success("Your content has been submitted. It may take a few minutes to appear on your TikTok profile");
       setTimeout(onClose, 2800);
     } finally {
       setIsPublishing(false);
