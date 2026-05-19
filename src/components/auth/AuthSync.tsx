@@ -61,14 +61,8 @@ export default function AuthSync() {
             .post("/auth/register", { provider: "CLERK", providerToken })
             .then(() => localStorage.setItem(KEYS.register, "1"));
         })
-        .catch((err) => {
-          const status = err?.response?.status;
-          const msg: string = err?.response?.data?.message ?? "";
-          if (status === 400 && msg.toLowerCase().includes("already exists")) {
-            localStorage.setItem(KEYS.register, "1");
-          } else {
-            registering = false;
-          }
+        .catch(() => {
+          registering = false;
         });
     }
 

@@ -33,6 +33,7 @@ interface UsePostFormOptions {
   initialSelectedAccounts?: Record<string, Set<string>>;
   onSyncDraft?: (caption: string, uploadedMedia: MediaItem[]) => void;
   onSuccess?: () => void;
+  onDraftSaved?: () => void;
 }
 
 type PostTimingType = "now" | "schedule";
@@ -112,6 +113,7 @@ export function usePostForm({
   initialSelectedAccounts,
   onSyncDraft,
   onSuccess,
+  onDraftSaved,
 }: UsePostFormOptions = {}) {
   const [caption, setCaption] = useState(initialCaption);
   const [selectedAccounts, setSelectedAccounts] = useState<
@@ -131,6 +133,7 @@ export function usePostForm({
   const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>(initialMedia);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
+  const [isSavingDraft, setIsSavingDraft] = useState(false);
   const [mediaKey, setMediaKey] = useState(0);
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>(
     {},
@@ -408,6 +411,65 @@ export function usePostForm({
     }
   };
 
+  const handleSaveDraft = async () => {
+    const accountIds = Object.values(selectedAccounts).flatMap((ids) => [...ids]);
+    if (accountIds.length === 0) {
+      toast.error("Select at least one account to save a draft.");
+      return;
+    }
+    if (!caption.trim() && uploadedMedia.length === 0) {
+      toast.error("Add a caption or media before saving as draft.");
+      return;
+    }
+
+    const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountIds]) =>
+      [...accountIds].map((accountId) => ({
+        integration: { id: accountId },
+        settings: buildSettings(platformId, accountId),
+        value: buildPostValue(caption, uploadedMedia),
+      })),
+    );
+
+    try {
+      setIsSavingDraft(true);
+
+      if (editGroupId) {
+        await updatePost(editGroupId, {
+          type: "draft",
+          shortLink: false,
+          date: new Date().toISOString(),
+          tags: [],
+          posts,
+        });
+      } else {
+        await createPost({
+          type: "draft",
+          shortLink: false,
+          date: new Date().toISOString(),
+          tags: [],
+          posts,
+        });
+      }
+
+      globalMutate(
+        (key) => typeof key === "string" && (key.startsWith("/overview") || key.startsWith("/posts")),
+      );
+
+      toast.success("Draft saved successfully!");
+      setCaption("");
+      setUploadedMedia([]);
+      setSelectedAccounts({});
+      setAccountScheduleSettings({});
+      setMediaKey((v) => v + 1);
+      onDraftSaved?.();
+    } catch (err) {
+      const message = err instanceof ApiError ? err.message : "";
+      toast.error(message || "Failed to save draft. Please try again.");
+    } finally {
+      setIsSavingDraft(false);
+    }
+  };
+
   const clearForm = useCallback(() => {
     setCaption("");
     setUploadedMedia([]);
@@ -572,9 +634,11 @@ export function usePostForm({
     setAccountScheduleMode,
     setAccountScheduledAt,
     handlePublish,
+    handleSaveDraft,
     handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
+    isSavingDraft,
   };
 }
