@@ -35,6 +35,12 @@ const NAV_SECTIONS = [
         icon: "/icons/✏️.png",
         badge: "new" as Badge,
       },
+      {
+        href: "/my-content",
+        label: "My Content",
+        icon: "/icons/✍️.png",
+        badge: null,
+      },
     ],
   },
   {

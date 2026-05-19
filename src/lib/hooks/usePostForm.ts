@@ -11,6 +11,7 @@ import {
   type PostSettings,
 } from "@/lib/api";
 import { updatePost } from "@/services/posts";
+import { buildTikTokPayload, publishTikTokPost } from "@/services/tiktok";
 import type { UpdatePostPayload } from "@/types/posts";
 import {
   validatePublishPost,
@@ -22,6 +23,7 @@ import {
   getDefaultScheduledAt,
   type AccountScheduleSettings,
   type ScheduleMode,
+  type TikTokSettings,
 } from "@/types/publish";
 
 interface UsePostFormOptions {
@@ -31,6 +33,7 @@ interface UsePostFormOptions {
   initialSelectedAccounts?: Record<string, Set<string>>;
   onSyncDraft?: (caption: string, uploadedMedia: MediaItem[]) => void;
   onSuccess?: () => void;
+  onDraftSaved?: () => void;
 }
 
 type PostTimingType = "now" | "schedule";
@@ -110,6 +113,7 @@ export function usePostForm({
   initialSelectedAccounts,
   onSyncDraft,
   onSuccess,
+  onDraftSaved,
 }: UsePostFormOptions = {}) {
   const [caption, setCaption] = useState(initialCaption);
   const [selectedAccounts, setSelectedAccounts] = useState<
@@ -129,6 +133,7 @@ export function usePostForm({
   const [uploadedMedia, setUploadedMedia] = useState<MediaItem[]>(initialMedia);
   const [isMediaUploading, setIsMediaUploading] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
+  const [isSavingDraft, setIsSavingDraft] = useState(false);
   const [mediaKey, setMediaKey] = useState(0);
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>(
     {},
@@ -139,7 +144,7 @@ export function usePostForm({
   );
   const isCaptionLimitReached = caption.length >= MAX_CAPTION_LENGTH;
 
-  const { platforms, firstUsername, extraCount, boardByAccountId } =
+  const { platforms, firstUsername, extraCount, boardByAccountId, previewAccounts } =
     usePostPreview(selectedAccounts);
   const { mutate: globalMutate } = useSWRConfig();
 
@@ -406,6 +411,65 @@ export function usePostForm({
     }
   };
 
+  const handleSaveDraft = async () => {
+    const accountIds = Object.values(selectedAccounts).flatMap((ids) => [...ids]);
+    if (accountIds.length === 0) {
+      toast.error("Select at least one account to save a draft.");
+      return;
+    }
+    if (!caption.trim() && uploadedMedia.length === 0) {
+      toast.error("Add a caption or media before saving as draft.");
+      return;
+    }
+
+    const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountIds]) =>
+      [...accountIds].map((accountId) => ({
+        integration: { id: accountId },
+        settings: buildSettings(platformId, accountId),
+        value: buildPostValue(caption, uploadedMedia),
+      })),
+    );
+
+    try {
+      setIsSavingDraft(true);
+
+      if (editGroupId) {
+        await updatePost(editGroupId, {
+          type: "draft",
+          shortLink: false,
+          date: new Date().toISOString(),
+          tags: [],
+          posts,
+        });
+      } else {
+        await createPost({
+          type: "draft",
+          shortLink: false,
+          date: new Date().toISOString(),
+          tags: [],
+          posts,
+        });
+      }
+
+      globalMutate(
+        (key) => typeof key === "string" && (key.startsWith("/overview") || key.startsWith("/posts")),
+      );
+
+      toast.success("Draft saved successfully!");
+      setCaption("");
+      setUploadedMedia([]);
+      setSelectedAccounts({});
+      setAccountScheduleSettings({});
+      setMediaKey((v) => v + 1);
+      onDraftSaved?.();
+    } catch (err) {
+      const message = err instanceof ApiError ? err.message : "";
+      toast.error(message || "Failed to save draft. Please try again.");
+    } finally {
+      setIsSavingDraft(false);
+    }
+  };
+
   const clearForm = useCallback(() => {
     setCaption("");
     setUploadedMedia([]);
@@ -424,6 +488,132 @@ export function usePostForm({
     if (media.length > 0 || captionRef.current.trim()) setValidationErrors({});
   }, []);
 
+  const handleTikTokPublish = async (tikTokSettings: TikTokSettings) => {
+    const validation = validatePublishPost({
+      caption,
+      uploadedMedia,
+      selectedAccounts,
+      accountScheduleSettings,
+      isMediaUploading,
+    });
+
+    if (!validation.ok) {
+      setValidationErrors(validation.errors ?? {});
+      toast.error(validation.toastMessage);
+      return;
+    }
+
+    setValidationErrors({});
+    const publishNowDate = new Date().toISOString();
+
+    const tikTokAccountIds: string[] = [];
+    const nonTikTokPrepared: PreparedPost[] = [];
+
+    for (const [platformId, accountIds] of Object.entries(selectedAccounts)) {
+      for (const accountId of accountIds) {
+        if (platformId === "tiktok") {
+          tikTokAccountIds.push(accountId);
+        } else {
+          const scheduleSetting =
+            accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
+          const type =
+            scheduleSetting.mode === "schedule" ? "schedule" : "now";
+          const date =
+            type === "schedule"
+              ? scheduleSetting.scheduledAt
+              : publishNowDate;
+          nonTikTokPrepared.push({
+            type,
+            date,
+            post: {
+              integration: { id: accountId },
+              settings: buildSettings(platformId, accountId),
+              value: buildPostValue(caption, uploadedMedia),
+            },
+          });
+        }
+      }
+    }
+
+    try {
+      setIsPublishing(true);
+
+      const tasks: Promise<unknown>[] = [];
+
+      if (nonTikTokPrepared.length > 0) {
+        const payloads = buildCreatePostPayloads(nonTikTokPrepared, publishNowDate);
+        payloads.forEach((p) => tasks.push(createPost(p)));
+      }
+
+      for (const accountId of tikTokAccountIds) {
+        const scheduleSetting =
+          accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
+        const mode =
+          scheduleSetting.mode === "schedule" ? "schedule" : "now";
+        const date =
+          mode === "schedule" ? scheduleSetting.scheduledAt : publishNowDate;
+        tasks.push(
+          publishTikTokPost(
+            buildTikTokPayload(accountId, caption, uploadedMedia, tikTokSettings, mode, date),
+          ),
+        );
+      }
+
+      const results = await Promise.allSettled(tasks);
+      const failed = results.filter(
+        (r): r is PromiseRejectedResult => r.status === "rejected",
+      );
+      const succeeded = results.length - failed.length;
+
+      if (failed.length > 0 && succeeded === 0) {
+        const err = failed[0].reason;
+        const message = err instanceof ApiError ? err.message : "";
+        const cleanMessage = message
+          .replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "")
+          .replace(/:$/, "")
+          .trim();
+        toast.error(cleanMessage || "Failed to publish. Please try again.");
+        return;
+      }
+
+      if (failed.length > 0) {
+        toast.error(
+          `${succeeded} post${succeeded > 1 ? "s" : ""} sent, ${failed.length} failed. Please retry the others.`,
+        );
+      } else {
+        const totalAccounts = tikTokAccountIds.length + nonTikTokPrepared.length;
+        const scheduledCount =
+          tikTokAccountIds.filter(
+            (id) => accountScheduleSettings[id]?.mode === "schedule",
+          ).length +
+          nonTikTokPrepared.filter((p) => p.type === "schedule").length;
+
+        if (scheduledCount === totalAccounts) {
+          toast.success("Posts scheduled!");
+        } else if (scheduledCount > 0) {
+          toast.success("Posts published and scheduled!");
+        } else {
+          toast.success("Posts published!");
+        }
+      }
+
+      globalMutate(
+        (key) =>
+          typeof key === "string" &&
+          (key.startsWith("/overview") || key.startsWith("/posts")),
+      );
+
+      setCaption("");
+      setUploadedMedia([]);
+      setSelectedAccounts({});
+      setAccountScheduleSettings({});
+      setMediaKey((value) => value + 1);
+      onSuccess?.();
+    } finally {
+      setIsPublishing(false);
+    }
+  };
+
   return {
     caption,
     selectedAccounts,
@@ -439,12 +629,16 @@ export function usePostForm({
     platforms,
     firstUsername,
     extraCount,
+    previewAccounts,
     toggleAccount,
     setAccountScheduleMode,
     setAccountScheduledAt,
     handlePublish,
+    handleSaveDraft,
+    handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
+    isSavingDraft,
   };
 }

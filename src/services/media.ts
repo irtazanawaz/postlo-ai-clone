@@ -76,6 +76,7 @@ async function uploadMultipart(
       alt: "",
       thumbnail: "",
       thumbnailTimestamp: 0,
+      size: file.size,
     };
   } catch (err) {
     await apiRequest({
@@ -147,5 +148,6 @@ export async function uploadDocument(file: File): Promise<MediaItem> {
     thumbnail: "",
     thumbnailTimestamp: 0,
     type: "document",
+    size: file.size,
   };
 }

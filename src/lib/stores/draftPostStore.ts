@@ -13,11 +13,13 @@ interface DraftPostStore {
   editGroupId: string | null;
   editSelectedAccounts: EditAccountEntry[];
   draftSelectedAccounts: EditAccountEntry[];
+  returnPath: string;
   setCaption: (caption: string) => void;
   setUploadedMedia: (media: MediaItem[]) => void;
   setEditGroupId: (id: string | null) => void;
   setEditSelectedAccounts: (accounts: EditAccountEntry[]) => void;
   setDraftSelectedAccounts: (accounts: EditAccountEntry[]) => void;
+  setReturnPath: (path: string) => void;
   clearDraft: () => void;
 }
 
@@ -29,6 +31,7 @@ export const useDraftPostStore = create<DraftPostStore>()(
       editGroupId: null,
       editSelectedAccounts: [],
       draftSelectedAccounts: [],
+      returnPath: "/recent-posts",
       setCaption: (caption) => set({ caption }),
       setUploadedMedia: (uploadedMedia) => set({ uploadedMedia }),
       setEditGroupId: (editGroupId) => set({ editGroupId }),
@@ -36,6 +39,7 @@ export const useDraftPostStore = create<DraftPostStore>()(
         set({ editSelectedAccounts }),
       setDraftSelectedAccounts: (draftSelectedAccounts) =>
         set({ draftSelectedAccounts }),
+      setReturnPath: (returnPath) => set({ returnPath }),
       clearDraft: () =>
         set({
           caption: "",
@@ -43,6 +47,7 @@ export const useDraftPostStore = create<DraftPostStore>()(
           editGroupId: null,
           editSelectedAccounts: [],
           draftSelectedAccounts: [],
+          returnPath: "/recent-posts",
         }),
     }),
     {

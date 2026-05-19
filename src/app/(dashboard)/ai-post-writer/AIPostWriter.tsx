@@ -1,14 +1,18 @@
 ﻿"use client";
 
 import { useRef, useEffect, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
 import { useAIWriter } from "@/lib/hooks/useAIWriter";
+import { useAIRewrite } from "@/lib/hooks/useAIRewrite";
 import { RefreshCw, X, ImagePlus, Loader } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
+import { AIRewriteButton, AIRewritePanel } from "@/components/ui/AIRewritePanel";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 import Image from "next/image";
 
@@ -26,7 +30,10 @@ const FORMATS = [
 ] as const;
 
 const AIPostWriter = () => {
+  const router = useRouter();
   const draft = useDraftAIPostStore();
+  const postDraft = useDraftPostStore();
+  const editGroupId = postDraft.editGroupId;
   const captionRef = useRef<HTMLTextAreaElement>(null);
 
   const initialSelectedAccounts = useMemo(
@@ -78,18 +85,21 @@ const AIPostWriter = () => {
     validationErrors,
     isCaptionLimitReached,
     platforms,
-    firstUsername,
-    extraCount,
+    previewAccounts,
     toggleAccount,
     setAccountScheduleMode,
     setAccountScheduledAt,
     handlePublish,
+    handleSaveDraft,
+    handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
+    isSavingDraft,
   } = usePostForm({
     initialCaption: draft.caption,
     initialMedia: draft.uploadedMedia,
+    editGroupId,
     initialSelectedAccounts,
     onSyncDraft: (c, m) => {
       draft.setCaption(c);
@@ -98,6 +108,18 @@ const AIPostWriter = () => {
     onSuccess: () => {
       clearAI();
       draft.clearDraft();
+      if (editGroupId) {
+        const returnPath = postDraft.returnPath;
+        postDraft.clearDraft();
+        router.push(returnPath);
+      }
+    },
+    onDraftSaved: () => {
+      clearAI();
+      draft.clearDraft();
+      const returnPath = postDraft.returnPath;
+      postDraft.clearDraft();
+      router.push(editGroupId ? returnPath : "/my-content");
     },
   });
 
@@ -111,6 +133,8 @@ const AIPostWriter = () => {
       ),
     );
   }, [selectedAccounts]);
+
+  const { isRewriting, suggestion: rewriteSuggestion, handleRewrite, clearSuggestion } = useAIRewrite(caption);
 
   const handleUseCaption = () => {
     handleCaptionChange(aiCaption);
@@ -135,7 +159,7 @@ const AIPostWriter = () => {
                 color: "var(--color-off-white)",
               }}
             >
-              Compose Post
+              {editGroupId ? "Edit Post" : "Compose Post"}
             </span>
             <span
               className="flex items-center gap-1.5 rounded-full text-[11px] font-semibold"
@@ -202,6 +226,7 @@ const AIPostWriter = () => {
                 >
                   {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
                 </span>
+                <AIRewriteButton isRewriting={isRewriting} onClick={handleRewrite} />
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -209,6 +234,7 @@ const AIPostWriter = () => {
                     clearForm();
                     clearAI();
                     draft.clearDraft();
+                    clearSuggestion();
                   }}
                   className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-(--hover-subtle)"
                   style={{
@@ -233,6 +259,13 @@ const AIPostWriter = () => {
                 </button>
               </div>
             </div>
+
+            <AIRewritePanel
+              open={!!rewriteSuggestion}
+              suggestion={rewriteSuggestion}
+              onUse={(text) => { handleCaptionChange(text); clearSuggestion(); }}
+              onDiscard={clearSuggestion}
+            />
             {isCaptionLimitReached && !validationErrors.caption && (
               <p
                 className="text-[12px] -mt-3"
@@ -252,7 +285,12 @@ const AIPostWriter = () => {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
+              onTikTokPublish={handleTikTokPublish}
+              onSaveDraft={handleSaveDraft}
+              isSavingDraft={isSavingDraft}
+              uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
+              isEditMode={!!editGroupId}
               mediaKey={mediaKey}
               initialMedia={
                 uploadedMedia.length > 0 ? uploadedMedia : undefined
@@ -505,9 +543,8 @@ const AIPostWriter = () => {
 
           <PostPreview
             caption={caption}
-            firstUsername={firstUsername}
-            extraCount={extraCount}
             uploadedMedia={uploadedMedia}
+            previewAccounts={previewAccounts}
           />
         </div>
       </div>
