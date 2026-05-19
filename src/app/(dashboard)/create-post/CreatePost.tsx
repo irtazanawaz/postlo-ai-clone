@@ -6,10 +6,12 @@ import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
+import { useAIRewrite } from "@/lib/hooks/useAIRewrite";
 import { getPostGroup } from "@/services/posts";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
+import { AIRewriteButton, AIRewritePanel } from "@/components/ui/AIRewritePanel";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 import Image from "next/image";
@@ -66,10 +68,12 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     setAccountScheduleMode,
     setAccountScheduledAt,
     handlePublish,
+    handleSaveDraft,
     handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
+    isSavingDraft,
   } = usePostForm({
     initialCaption: draft.caption || initialCaption,
     initialMedia:
@@ -83,8 +87,14 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
       draft.setUploadedMedia(m);
     },
     onSuccess: () => {
+      const returnPath = draft.returnPath;
       draft.clearDraft();
-      if (editGroupId) router.push("/recent-posts");
+      if (editGroupId) router.push(returnPath);
+    },
+    onDraftSaved: () => {
+      const returnPath = draft.returnPath;
+      draft.clearDraft();
+      router.push(editGroupId ? returnPath : "/my-content");
     },
   });
 
@@ -97,6 +107,8 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     );
   }, [selectedAccounts, editGroupId]);
 
+  const { isRewriting, suggestion: rewriteSuggestion, handleRewrite, clearSuggestion } = useAIRewrite(caption);
+
   return (
     <div
       className="p-3 sm:p-4 lg:p-6 min-h-full"
@@ -108,7 +120,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
           style={{ background: "var(--color-surface-800)" }}
         >
           <div
-            className="flex items-center justify-between px-4 sm:px-5 py-4"
+            className="flex items-center px-4 sm:px-5 py-4"
             style={{ borderBottom: "1px solid var(--color-border)" }}
           >
             <span
@@ -247,11 +259,13 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                 >
                   {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
                 </span>
+                <AIRewriteButton isRewriting={isRewriting} onClick={handleRewrite} />
               </div>
               <button
                 onClick={() => {
                   clearForm();
                   draft.clearDraft();
+                  clearSuggestion();
                 }}
                 className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-(--hover-subtle)"
                 style={{
@@ -263,6 +277,14 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                 Clear
               </button>
             </div>
+
+            <AIRewritePanel
+              open={!!rewriteSuggestion}
+              suggestion={rewriteSuggestion}
+              onUse={(text) => { handleCaptionChange(text); clearSuggestion(); }}
+              onDiscard={clearSuggestion}
+            />
+
             {isCaptionLimitReached && !validationErrors.caption && (
               <p
                 className="text-[12px] -mt-3"
@@ -283,6 +305,8 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               onTikTokPublish={handleTikTokPublish}
+              onSaveDraft={handleSaveDraft}
+              isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}
@@ -326,7 +350,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
         if (cancelled) return;
         const firstPost = data.posts[0];
         if (!firstPost) {
-          router.push("/recent-posts");
+          router.push(useDraftPostStore.getState().returnPath);
           return;
         }
         const media: MediaItem[] = (firstPost.image ?? []).map((img) => ({
@@ -353,7 +377,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       .catch(() => {
         if (cancelled) return;
         toast.error("Failed to load post for editing.");
-        router.push("/recent-posts");
+        router.push(useDraftPostStore.getState().returnPath);
       });
 
     return () => {

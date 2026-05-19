@@ -11,21 +11,23 @@ import type { UserProfile } from "@/services/userProfile";
 import { useApiQuery } from "@/lib/api/useApi";
 import { useAuthStore } from "@/lib/stores/authStore";
 
-const nameRegex = /^[a-zA-Z\s\-']{2,50}$/;
+const nameRegex = /^[a-zA-Z\s\-']{2,10}$/;
 const phoneRegex = /^[+\d][\d\s\-().]{6,19}$/;
 
 const accountSchema = z.object({
   firstName: z
     .string()
     .min(1, "First name is required")
+    .max(10, "First name must be 10 characters or less")
     .refine(
       (v) => nameRegex.test(v),
-      "Enter a valid name (letters only, 2–50 chars)",
+      "Enter a valid first name (letters only, 2–10 chars)",
     ),
   lastName: z
     .string()
     .min(1, "Last name is required")
-    .refine((v) => nameRegex.test(v), "Enter a valid last name"),
+    .max(10, "Last name must be 10 characters or less")
+    .refine((v) => nameRegex.test(v), "Enter a valid last name (letters only, 2–10 chars)"),
   email: z
     .string()
     .min(1, "Email is required")
@@ -198,6 +200,7 @@ export default function AccountTab() {
             onChange={set("firstName")}
             placeholder="First Name"
             error={errors.firstName}
+            maxLength={10}
           />
           <CommonInput
             label="Last Name"
@@ -205,6 +208,7 @@ export default function AccountTab() {
             onChange={set("lastName")}
             placeholder="Last Name"
             error={errors.lastName}
+            maxLength={10}
           />
           <CommonInput
             label="Email"

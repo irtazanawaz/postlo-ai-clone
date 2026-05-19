@@ -1,5 +1,14 @@
 import { apiRequest } from "@/lib/api/request";
 
+export async function rewriteCaption(content: string): Promise<string> {
+  const res = await apiRequest<{ rewritten: string }>({
+    url: "/posts/ai-rewrite",
+    method: "POST",
+    data: { content },
+  });
+  return res.rewritten;
+}
+
 export type PostFormat = "one_short" | "one_long";
 export type PostTone = "excited" | "pro" | "casual" | "funny" | "inspire";
 

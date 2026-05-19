@@ -14,6 +14,7 @@ interface CommonInputProps {
   warn?: string;
   hint?: string;
   showToggle?: boolean;
+  maxLength?: number;
 }
 
 export default function CommonInput({
@@ -27,6 +28,7 @@ export default function CommonInput({
   warn,
   hint,
   showToggle = false,
+  maxLength,
 }: CommonInputProps) {
   const [visible, setVisible] = useState(false);
 
@@ -58,6 +60,7 @@ export default function CommonInput({
           placeholder={placeholder}
           autoComplete="new-password"
           disabled={disabled}
+          maxLength={maxLength}
           className="w-full px-4 py-3 outline-none transition-all placeholder:text-[#5e5c76] box-border [&:-webkit-autofill]:bg-[var(--color-dark4)]! [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_var(--color-dark4)] [&:-webkit-autofill]:filter-none [&:-webkit-autofill]:text-[var(--color-off-white)] [&:-webkit-autofill]:[-webkit-text-fill-color:var(--color-off-white)]"
           style={{
             fontFamily: "var(--font-sans)",
