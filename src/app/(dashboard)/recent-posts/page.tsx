@@ -66,7 +66,11 @@ const STATE_STYLES: Record<
   PUBLISHED: { label: "Live", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
   QUEUE: { label: "Scheduled", color: "#3B8BFF", bg: "rgba(59,139,255,0.12)" },
   ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
-  DRAFT: { label: "Draft", color: "var(--color-muted3)", bg: "rgba(138,136,160,0.12)" },
+  DRAFT: {
+    label: "Draft",
+    color: "var(--color-muted3)",
+    bg: "rgba(138,136,160,0.12)",
+  },
 };
 
 function formatDate(iso: string): string {
@@ -140,7 +144,10 @@ function PostPreviewCell({ post }: { post: Post }) {
             </span>
             <span
               className="text-[7px] font-bold uppercase"
-              style={{ color: "var(--color-muted3)", fontFamily: "var(--font-sans)" }}
+              style={{
+                color: "var(--color-muted3)",
+                fontFamily: "var(--font-sans)",
+              }}
             >
               {/\.pdf(\?|$)/i.test(thumbnail)
                 ? "PDF"
@@ -352,7 +359,7 @@ function RecentPostsPage() {
   useBackButton(() => router.back());
   const { mutate: globalMutate } = useSWRConfig();
 
-  const [statusFilter, setStatusFilter] = useState<FilterValue>("all");
+  const [statusFilter, setStatusFilter] = useState<FilterValue>("active");
   const [platform, setPlatform] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -413,6 +420,7 @@ function RecentPostsPage() {
       if (!post.group) return;
       useDraftPostStore.getState().clearDraft();
       useDraftPostStore.getState().setEditGroupId(post.group);
+      useDraftPostStore.getState().setReturnPath("/recent-posts");
       router.push("/create-post");
     },
     [router],
@@ -439,14 +447,13 @@ function RecentPostsPage() {
   }, []);
 
   const handleClear = useCallback(() => {
-    setStatusFilter("all");
+    setStatusFilter("active");
     setPlatform("all");
     setSearchQuery("");
     setPage(1);
   }, []);
 
-  const hasActiveFilters =
-    statusFilter !== "all" || platform !== "all" || searchQuery !== "";
+  const hasActiveFilters = platform !== "all" || searchQuery !== "";
 
   const columns = useMemo<Column<Post>[]>(
     () => [
@@ -526,13 +533,19 @@ function RecentPostsPage() {
         <div>
           <h1
             className="text-2xl font-bold mb-1"
-            style={{ fontFamily: "var(--font-sans)", color: "var(--color-off-white)" }}
+            style={{
+              fontFamily: "var(--font-sans)",
+              color: "var(--color-off-white)",
+            }}
           >
             Recent Posts
           </h1>
           <p
             className="text-sm"
-            style={{ fontFamily: "var(--font-sans)", color: "var(--color-muted3)" }}
+            style={{
+              fontFamily: "var(--font-sans)",
+              color: "var(--color-muted3)",
+            }}
           >
             Manage and review all your published posts
           </p>
@@ -540,11 +553,14 @@ function RecentPostsPage() {
 
         <div
           className="rounded-xl border overflow-hidden flex flex-col min-h-[calc(100vh-180px)]"
-          style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
+          style={{
+            background: "var(--color-surface-800)",
+            border: "1px solid var(--color-border)",
+          }}
         >
           <div className="px-6 py-4 flex flex-wrap items-center gap-3 border-b border-white/5">
             <div className="flex items-center gap-2 flex-wrap">
-              {FILTERS.map((f) => (
+              {/* {FILTERS.map((f) => (
                 <button
                   key={f.value}
                   onClick={() => handleFilterChange(f.value)}
@@ -561,10 +577,7 @@ function RecentPostsPage() {
                 >
                   {f.label}
                 </button>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3 ml-auto w-full sm:w-auto flex-wrap sm:flex-nowrap">
+              ))} */}
               <div className="w-full sm:w-40">
                 <Dropdown
                   options={PLATFORM_OPTIONS}
@@ -602,7 +615,9 @@ function RecentPostsPage() {
                   </button>
                 )}
               </div>
+            </div>
 
+            <div className="flex items-center gap-3 ml-auto w-full sm:w-auto flex-wrap sm:flex-nowrap">
               <button
                 onClick={handleClear}
                 disabled={!hasActiveFilters}

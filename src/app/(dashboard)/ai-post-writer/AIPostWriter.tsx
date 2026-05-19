@@ -6,11 +6,13 @@ import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
 import { useAIWriter } from "@/lib/hooks/useAIWriter";
+import { useAIRewrite } from "@/lib/hooks/useAIRewrite";
 import { RefreshCw, X, ImagePlus, Loader } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
+import { AIRewriteButton, AIRewritePanel } from "@/components/ui/AIRewritePanel";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 import Image from "next/image";
 
@@ -88,10 +90,12 @@ const AIPostWriter = () => {
     setAccountScheduleMode,
     setAccountScheduledAt,
     handlePublish,
+    handleSaveDraft,
     handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
+    isSavingDraft,
   } = usePostForm({
     initialCaption: draft.caption,
     initialMedia: draft.uploadedMedia,
@@ -105,9 +109,17 @@ const AIPostWriter = () => {
       clearAI();
       draft.clearDraft();
       if (editGroupId) {
+        const returnPath = postDraft.returnPath;
         postDraft.clearDraft();
-        router.push("/recent-posts");
+        router.push(returnPath);
       }
+    },
+    onDraftSaved: () => {
+      clearAI();
+      draft.clearDraft();
+      const returnPath = postDraft.returnPath;
+      postDraft.clearDraft();
+      router.push(editGroupId ? returnPath : "/my-content");
     },
   });
 
@@ -121,6 +133,8 @@ const AIPostWriter = () => {
       ),
     );
   }, [selectedAccounts]);
+
+  const { isRewriting, suggestion: rewriteSuggestion, handleRewrite, clearSuggestion } = useAIRewrite(caption);
 
   const handleUseCaption = () => {
     handleCaptionChange(aiCaption);
@@ -212,6 +226,7 @@ const AIPostWriter = () => {
                 >
                   {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
                 </span>
+                <AIRewriteButton isRewriting={isRewriting} onClick={handleRewrite} />
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -219,6 +234,7 @@ const AIPostWriter = () => {
                     clearForm();
                     clearAI();
                     draft.clearDraft();
+                    clearSuggestion();
                   }}
                   className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-(--hover-subtle)"
                   style={{
@@ -243,6 +259,13 @@ const AIPostWriter = () => {
                 </button>
               </div>
             </div>
+
+            <AIRewritePanel
+              open={!!rewriteSuggestion}
+              suggestion={rewriteSuggestion}
+              onUse={(text) => { handleCaptionChange(text); clearSuggestion(); }}
+              onDiscard={clearSuggestion}
+            />
             {isCaptionLimitReached && !validationErrors.caption && (
               <p
                 className="text-[12px] -mt-3"
@@ -263,6 +286,8 @@ const AIPostWriter = () => {
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               onTikTokPublish={handleTikTokPublish}
+              onSaveDraft={handleSaveDraft}
+              isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}

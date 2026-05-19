@@ -11,7 +11,11 @@ import TikTokPublishDialog from "@/components/dashboard/TikTokPublishDialog";
 import Empty from "@/components/ui/Empty";
 import { usePublishPlatforms } from "@/lib/hooks/usePublishPlatforms";
 import type { MediaItem } from "@/types/media";
-import type { AccountScheduleSettings, ScheduleMode, TikTokSettings } from "@/types/publish";
+import type {
+  AccountScheduleSettings,
+  ScheduleMode,
+  TikTokSettings,
+} from "@/types/publish";
 
 export interface PostComposerProps {
   platforms?: PlatformEntry[];
@@ -30,6 +34,8 @@ export interface PostComposerProps {
   ) => void;
   onPublish: () => void;
   onTikTokPublish?: (settings: TikTokSettings) => Promise<void>;
+  onSaveDraft?: () => void;
+  isSavingDraft?: boolean;
   uploadedMedia?: MediaItem[];
   onMediaChange?: (media: MediaItem[]) => void;
   onUploadStateChange?: (isUploading: boolean) => void;
@@ -48,6 +54,8 @@ export default function PostComposer({
   onAccountScheduledAtChange,
   onPublish,
   onTikTokPublish,
+  onSaveDraft,
+  isSavingDraft = false,
   uploadedMedia = [],
   onMediaChange,
   onUploadStateChange,
@@ -178,24 +186,42 @@ export default function PostComposer({
         )}
       </div>
 
-      <button
-        type="button"
-        onClick={handlePublishClick}
-        disabled={isPublishing}
-        className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
-        style={{
-          background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)",
-          fontFamily: "var(--font-sans)",
-        }}
-      >
-        {isPublishing
-          ? isEditMode
-            ? "Updating..."
-            : "Publishing..."
-          : isEditMode
-            ? "Update Post"
-            : `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}
-      </button>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <button
+          type="button"
+          onClick={handlePublishClick}
+          disabled={isPublishing}
+          className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          style={{
+            background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)",
+            fontFamily: "var(--font-sans)",
+          }}
+        >
+          {isPublishing
+            ? isEditMode
+              ? "Updating..."
+              : "Publishing..."
+            : isEditMode
+              ? "Update Post"
+              : `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}
+        </button>
+        {onSaveDraft && (
+          <button
+            type="button"
+            onClick={onSaveDraft}
+            disabled={isSavingDraft || isPublishing}
+            className="shrink-0 px-4 py-3.5 w-full rounded-[14px] font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{
+              fontFamily: "var(--font-sans)",
+              color: "#9B5FFF",
+              border: "1px solid rgba(123,47,255,0.6)",
+              background: "rgba(123,47,255,0.12)",
+            }}
+          >
+            {isSavingDraft ? "Saving…" : "Save as Draft"}
+          </button>
+        )}
+      </div>
 
       {hasTikTok && tikTokAccountId && onTikTokPublish && (
         <TikTokPublishDialog

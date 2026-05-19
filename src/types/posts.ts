@@ -122,7 +122,7 @@ export type CreatePostPayload =
   | CreateDraftPostPayload;
 
 export interface UpdatePostPayload {
-  type: "now" | "schedule";
+  type: "now" | "schedule" | "draft";
   shortLink: boolean;
   date: string;
   tags: string[];
