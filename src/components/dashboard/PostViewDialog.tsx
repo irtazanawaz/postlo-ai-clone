@@ -31,10 +31,10 @@ export interface PostViewDialogProps {
 }
 
 const STATE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
-  PUBLISHED: { label: "Published", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
-  QUEUE: { label: "Scheduled", color: "#7B2FFF", bg: "rgba(123,47,255,0.15)" },
+  PUBLISHED: { label: "Live", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
+  QUEUE: { label: "Scheduled", color: "#3B8BFF", bg: "rgba(59,139,255,0.12)" },
   ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
-  DRAFT: { label: "Draft", color: "var(--color-muted3)", bg: "rgba(138,136,160,0.12)" },
+  DRAFT: { label: "Draft", color: "#F59E0B", bg: "rgba(245,158,11,0.10)" },
 };
 
 function StateBadge({ state }: { state: string }) {
