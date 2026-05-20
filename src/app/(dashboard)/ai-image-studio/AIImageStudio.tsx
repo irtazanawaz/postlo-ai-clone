@@ -17,6 +17,8 @@ import {
   type GalleryResponse,
 } from "@/lib/api";
 import Image from "next/image";
+import Empty from "@/components/ui/Empty";
+import { ImageIcon } from "lucide-react";
 
 const ASPECT_RATIOS: AspectRatio[] = ["1:1", "16:9", "9:16", "4:5"];
 const VARIATION_OPTIONS: Variations[] = [1, 2, 4];
@@ -223,15 +225,12 @@ const AIImageStudio = () => {
               ))}
             </div>
           ) : recentImages.length === 0 ? (
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 11,
-                color: "var(--color-placeholder)",
-              }}
-            >
-              No generations yet
-            </p>
+            <Empty
+              icon={ImageIcon}
+              title="No generations yet"
+              description="Generate your first image above"
+              py="py-6"
+            />
           ) : (
             <div className="grid grid-cols-2 gap-2 mt-1">
               {recentImages.map((img) => (
