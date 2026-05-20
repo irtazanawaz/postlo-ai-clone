@@ -286,7 +286,7 @@ const AIPostWriter = () => {
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               onTikTokPublish={handleTikTokPublish}
-              onSaveDraft={handleSaveDraft}
+              onSaveDraft={postDraft.editPostIsLive ? undefined : handleSaveDraft}
               isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}

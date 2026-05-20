@@ -305,7 +305,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               onTikTokPublish={handleTikTokPublish}
-              onSaveDraft={handleSaveDraft}
+              onSaveDraft={draft.editPostIsLive ? undefined : handleSaveDraft}
               isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}

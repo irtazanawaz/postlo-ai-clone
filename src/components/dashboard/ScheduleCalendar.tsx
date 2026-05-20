@@ -1,12 +1,14 @@
 ﻿"use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { createPortal } from "react-dom";
 import CalendarDayTooltip from "./CalendarDayTooltip";
 import PostViewDialog from "./PostViewDialog";
 import type { PostViewPost } from "./PostViewDialog";
 import type { ApiPost } from "@/types/posts";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 
 export type PostType =
   | "scheduled"
@@ -342,6 +344,7 @@ export default function ScheduleCalendar({
   const [internalDate, setInternalDate] = useState(initialDate ?? new Date());
   const viewDate = viewDateProp ?? internalDate;
   const setViewDate = onViewDateChange ?? setInternalDate;
+  const router = useRouter();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [fetchedPost, setFetchedPost] = useState<PostViewPost | null>(null);
 
@@ -350,6 +353,7 @@ export default function ScheduleCalendar({
     if (!p) return;
     setFetchedPost({
       id: p.id,
+      group: p.group,
       platform: p.integration.providerIdentifier,
       accountName: p.integration.name,
       accountPicture: p.integration.picture,
@@ -359,6 +363,15 @@ export default function ScheduleCalendar({
       publishDate: p.publishDate,
     });
     setDialogOpen(true);
+  };
+
+  const handleEdit = (post: PostViewPost) => {
+    if (!post.group) return;
+    useDraftPostStore.getState().clearDraft();
+    useDraftPostStore.getState().setEditGroupId(post.group);
+    useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "PUBLISHED");
+    useDraftPostStore.getState().setReturnPath("/schedule");
+    router.push("/create-post");
   };
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
@@ -509,6 +522,7 @@ export default function ScheduleCalendar({
           open={dialogOpen}
           onClose={() => setDialogOpen(false)}
           post={fetchedPost ?? undefined}
+          onEdit={handleEdit}
         />
       </div>
     </>
