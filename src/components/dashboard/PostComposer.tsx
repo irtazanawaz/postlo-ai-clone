@@ -186,7 +186,7 @@ export default function PostComposer({
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className={`grid gap-4 ${onSaveDraft ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"}`}>
         <button
           type="button"
           onClick={handlePublishClick}

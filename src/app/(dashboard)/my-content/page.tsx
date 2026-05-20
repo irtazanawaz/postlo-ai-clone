@@ -412,6 +412,7 @@ function MyContentPage() {
       if (!post.group) return;
       useDraftPostStore.getState().clearDraft();
       useDraftPostStore.getState().setEditGroupId(post.group);
+      useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "PUBLISHED");
       useDraftPostStore.getState().setReturnPath("/my-content");
       router.push("/create-post");
     },

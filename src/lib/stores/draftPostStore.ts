@@ -11,12 +11,14 @@ interface DraftPostStore {
   caption: string;
   uploadedMedia: MediaItem[];
   editGroupId: string | null;
+  editPostIsLive: boolean;
   editSelectedAccounts: EditAccountEntry[];
   draftSelectedAccounts: EditAccountEntry[];
   returnPath: string;
   setCaption: (caption: string) => void;
   setUploadedMedia: (media: MediaItem[]) => void;
   setEditGroupId: (id: string | null) => void;
+  setEditPostIsLive: (isLive: boolean) => void;
   setEditSelectedAccounts: (accounts: EditAccountEntry[]) => void;
   setDraftSelectedAccounts: (accounts: EditAccountEntry[]) => void;
   setReturnPath: (path: string) => void;
@@ -29,12 +31,14 @@ export const useDraftPostStore = create<DraftPostStore>()(
       caption: "",
       uploadedMedia: [],
       editGroupId: null,
+      editPostIsLive: false,
       editSelectedAccounts: [],
       draftSelectedAccounts: [],
       returnPath: "/recent-posts",
       setCaption: (caption) => set({ caption }),
       setUploadedMedia: (uploadedMedia) => set({ uploadedMedia }),
       setEditGroupId: (editGroupId) => set({ editGroupId }),
+      setEditPostIsLive: (editPostIsLive) => set({ editPostIsLive }),
       setEditSelectedAccounts: (editSelectedAccounts) =>
         set({ editSelectedAccounts }),
       setDraftSelectedAccounts: (draftSelectedAccounts) =>
@@ -45,6 +49,7 @@ export const useDraftPostStore = create<DraftPostStore>()(
           caption: "",
           uploadedMedia: [],
           editGroupId: null,
+          editPostIsLive: false,
           editSelectedAccounts: [],
           draftSelectedAccounts: [],
           returnPath: "/recent-posts",
