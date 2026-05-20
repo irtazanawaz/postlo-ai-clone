@@ -180,7 +180,7 @@ export default function Sidebar() {
           {NAV_SECTIONS.map(({ label, items }) => (
             <div key={label}>
               {!isCollapsed && (
-                <p className="px-2 mb-1.5 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "#9B72FF" }}>
+                <p className="px-2 mb-1.5 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "var(--color-purple-soft)" }}>
                   {label}
                 </p>
               )}
@@ -238,7 +238,7 @@ export default function Sidebar() {
         >
           {!isCollapsed && (
             <div className="flex flex-col gap-2.5">
-              <p className="px-1 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "#9B72FF" }}>
+              <p className="px-1 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "var(--color-purple-soft)" }}>
                 MEDIA CREDITS
               </p>
               <div>
