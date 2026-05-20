@@ -29,6 +29,11 @@ const NAV_SECTIONS = [
         icon: "/icons/📊.png",
         badge: null,
       },
+    ],
+  },
+  {
+    label: "CONTENT MANAGEMENT",
+    items: [
       {
         href: "/create-post",
         label: "Create Post",
@@ -41,10 +46,16 @@ const NAV_SECTIONS = [
         icon: "/icons/✍️.png",
         badge: null,
       },
+      {
+        href: "/media-gallery",
+        label: "Media Gallery",
+        icon: "/icons/🖼️.png",
+        badge: null,
+      },
     ],
   },
   {
-    label: "PUBLISHING",
+    label: "SOCIAL PUBLISHING",
     items: [
       {
         href: "/schedule",
@@ -80,12 +91,6 @@ const NAV_SECTIONS = [
         label: "AI Video Generator",
         icon: "/icons/🎬.png",
         badge: "ai" as Badge,
-      },
-      {
-        href: "/media-gallery",
-        label: "Media Gallery",
-        icon: "/icons/🖼️.png",
-        badge: null,
       },
     ],
   },
@@ -211,7 +216,7 @@ export default function Sidebar() {
           {NAV_SECTIONS.map(({ label, items }) => (
             <div key={label}>
               {!isCollapsed && (
-                <p className="px-2 mb-1.5 text-[10px] font-semibold tracking-[1.5px] text-muted">
+                <p className="px-2 mb-1.5 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "#9B72FF" }}>
                   {label}
                 </p>
               )}
@@ -275,20 +280,40 @@ export default function Sidebar() {
           style={{ borderTop: "1px solid var(--color-border)" }}
         >
           {!isCollapsed && (
-            <div>
-              <div className="flex items-center justify-between mb-1.5 px-1 text-[11px] text-muted2">
-                <div className="flex items-center gap-1">
-                  <span>🎬</span>
-                  <span>Video Credits</span>
+            <div className="flex flex-col gap-2.5">
+              <p className="px-1 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "#9B72FF" }}>
+                MEDIA CREDITS
+              </p>
+              <div>
+                <div className="flex items-center justify-between mb-1.5 px-1 text-[11px] text-muted2">
+                  <div className="flex items-center gap-1">
+                    <span>🎬</span>
+                    <span>Video Credits</span>
+                  </div>
+                  <span>31/50</span>
                 </div>
-                <span>31/50</span>
+                <ProgressBar
+                  value={31}
+                  max={50}
+                  gradient="linear-gradient(90deg,#22D46B,#00C8FF)"
+                  height={4}
+                />
               </div>
-              <ProgressBar
-                value={31}
-                max={50}
-                gradient="linear-gradient(90deg,#22D46B,#00C8FF)"
-                height={4}
-              />
+              <div>
+                <div className="flex items-center justify-between mb-1.5 px-1 text-[11px] text-muted2">
+                  <div className="flex items-center gap-1">
+                    <span>🖼️</span>
+                    <span>Image Credits</span>
+                  </div>
+                  <span>42/50</span>
+                </div>
+                <ProgressBar
+                  value={42}
+                  max={50}
+                  gradient="linear-gradient(90deg,#7B2FFF,#3B8BFF)"
+                  height={4}
+                />
+              </div>
             </div>
           )}
           <div className="bg-[var(--color-dark3)] border border-[var(--color-border)] rounded-lg p-1">
