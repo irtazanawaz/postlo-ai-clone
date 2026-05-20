@@ -1,9 +1,8 @@
 ﻿"use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Plus, X, Loader, FileText } from "lucide-react";
+import { Plus, X, Loader, FileText, Wand2, Clapperboard } from "lucide-react";
 import toast from "react-hot-toast";
 import { uploadMedia, uploadDocument } from "@/services/media";
 import { ApiError } from "@/lib/api";
@@ -40,14 +39,12 @@ const AI_ACTIONS = [
   {
     type: "image" as const,
     route: "/ai-image-studio",
-    src: "/icons/🖼️.png",
-    alt: "Image",
+    Icon: Wand2,
   },
   {
     type: "video" as const,
     route: "/ai-video-generator",
-    src: "/icons/🎬.png",
-    alt: "Video",
+    Icon: Clapperboard,
   },
 ];
 
@@ -277,7 +274,7 @@ export default function MediaUploader({
 
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      {AI_ACTIONS.map(({ type, route, src, alt }) => (
+      {AI_ACTIONS.map(({ type, route, Icon }) => (
         <div
           key={type}
           onClick={() => router.push(route)}
@@ -285,13 +282,12 @@ export default function MediaUploader({
           style={{
             background:
               type === "image"
-                ? "linear-gradient(135deg,rgba(123,47,255,0.25) 0%,rgba(255,107,74,0.2) 100%)"
+                ? "linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 25%,transparent) 0%,rgba(255,107,74,0.2) 100%)"
                 : "linear-gradient(135deg,rgba(0,212,200,0.2) 0%,rgba(59,139,255,0.2) 100%)",
             border: "1px solid var(--color-border)",
-            padding: "14px 0px 12px",
           }}
         >
-          <Image src={src} alt={alt} width={23} height={23} />
+          <Icon size={22} color="var(--color-icon-default)" />
           <span
             className="absolute bottom-0.5 right-0.5 text-[8px] font-bold"
             style={{
@@ -312,16 +308,16 @@ export default function MediaUploader({
         }
         className="relative size-15 rounded-[10px] flex flex-col items-center justify-center shrink-0 cursor-pointer hover:opacity-80 transition-opacity gap-1"
         style={{
-          background: "rgba(123,47,255,0.1)",
-          border: "1.5px solid rgba(123,47,255,0.5)",
+          background: "color-mix(in srgb,var(--color-purple) 10%,transparent)",
+          border: "1.5px solid color-mix(in srgb,var(--color-purple) 50%,transparent)",
           opacity: hasMediaInFiles || hasDocInFiles ? 0.3 : 1,
           pointerEvents: hasMediaInFiles || hasDocInFiles ? "none" : "auto",
         }}
       >
-        <FileText size={18} color="#fff" />
+        <FileText size={18} color="var(--color-icon-default)" />
         <span
           className="text-[8px] font-semibold"
-          style={{ color: "#fff", fontFamily: "var(--font-sans)" }}
+          style={{ color: "var(--color-icon-default)", fontFamily: "var(--font-sans)" }}
         >
           Document
         </span>
@@ -404,11 +400,11 @@ export default function MediaUploader({
                 className="absolute inset-0 flex flex-col items-center justify-center gap-1"
                 style={{ background: "rgba(0,0,0,0.6)" }}
               >
-                <Loader size={14} color="#B78FFF" className="animate-spin" />
+                <Loader size={14} color="var(--color-purple-soft)" className="animate-spin" />
                 <span
                   style={{
                     fontSize: 9,
-                    color: "#B78FFF",
+                    color: "var(--color-purple-soft)",
                     fontFamily: "var(--font-sans)",
                   }}
                 >

@@ -18,10 +18,10 @@ export default function ThemeToggle() {
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Toggle theme"
-      className="relative p-2 rounded-lg cursor-pointer transition-colors hover:bg-(--hover-subtle)"
+      className="relative p-2 rounded-lg cursor-pointer transition-colors hover:bg-[color-mix(in_srgb,var(--color-purple)_25%,transparent)]"
       style={{ color: "var(--color-muted2)" }}
     >
-      {isDark ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+      {isDark ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
     </button>
   );
 }

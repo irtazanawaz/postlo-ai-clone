@@ -5,6 +5,7 @@ import { ArrowLeft, Menu, Plus, Sparkles } from "lucide-react";
 import { useSidebarStore } from "@/lib/stores/sidebarStore";
 import { useHeaderStore } from "@/lib/stores/headerStore";
 import NotificationDropdown from "./NotificationDropdown";
+import ThemeToggle from "../ui/ThemeToggle";
 
 export default function Header() {
   const toggle = useSidebarStore((s) => s.toggle);
@@ -64,9 +65,9 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/create-post"
-            className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-slate-300 bg-[var(--color-surface-800)] cursor-pointer transition-all duration-200 hover:bg-[rgba(123,47,255,0.1)] hover:text-white hover:border-[rgba(123,47,255,0.35)]"
+            className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-slate-300 bg-[var(--color-surface-800)] cursor-pointer transition-all duration-200 hover:bg-[color-mix(in_srgb,var(--color-purple)_10%,transparent)] hover:text-white hover:border-[color-mix(in_srgb,var(--color-purple)_35%,transparent)]"
             style={{
-              border: "1px solid rgba(255,255,255,0.1)",
+              border: "1px solid var(--color-border2)",
               fontSize: 13,
               fontFamily: "var(--font-sans)",
               fontWeight: 500,
@@ -81,7 +82,7 @@ export default function Header() {
             href="/ai-image-studio"
             className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-white cursor-pointer transition-opacity hover:opacity-90"
             style={{
-              background: "#7b2fff",
+              background: "var(--color-purple)",
               fontSize: 13,
               fontFamily: "var(--font-sans)",
               fontWeight: 600,
@@ -92,7 +93,7 @@ export default function Header() {
             Generate
           </Link>
 
-          {/* ThemeToggle  */}
+          <ThemeToggle />
           <NotificationDropdown />
         </div>
       )}

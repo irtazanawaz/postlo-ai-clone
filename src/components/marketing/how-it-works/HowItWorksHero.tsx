@@ -153,7 +153,7 @@ export default function HowItWorksHero() {
               <a
                 href={ctaHref}
                 style={{
-                  background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)",
+                  background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
                   color: "white",
                   padding: "16px 36px",
                   borderRadius: 100,

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import ThemeLogo from "@/components/ui/ThemeLogo";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -11,6 +12,16 @@ import {
   X,
   Settings,
   LogOut,
+  LayoutDashboard,
+  PenLine,
+  FileText,
+  CalendarDays,
+  Link2,
+  Bot,
+  Wand2,
+  Clapperboard,
+  Images,
+  type LucideIcon,
 } from "lucide-react";
 import { useClerk, useUser } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
@@ -19,74 +30,29 @@ import ProgressBar from "@/components/ui/ProgressBar";
 
 type Badge = "new" | "ai" | "premium" | null;
 
-const NAV_SECTIONS = [
+const NAV_SECTIONS: { label: string; items: { href: string; label: string; icon: LucideIcon; badge: Badge }[] }[] = [
   {
     label: "WORKSPACE",
     items: [
-      {
-        href: "/overview",
-        label: "Overview",
-        icon: "/icons/📊.png",
-        badge: null,
-      },
-      {
-        href: "/create-post",
-        label: "Create Post",
-        icon: "/icons/✏️.png",
-        badge: "new" as Badge,
-      },
-      {
-        href: "/my-content",
-        label: "My Content",
-        icon: "/icons/✍️.png",
-        badge: null,
-      },
+      { href: "/overview",        label: "Overview",       icon: LayoutDashboard, badge: null },
+      { href: "/create-post",     label: "Create Post",    icon: PenLine,         badge: "new" },
+      { href: "/my-content",      label: "My Content",     icon: FileText,        badge: null },
     ],
   },
   {
     label: "PUBLISHING",
     items: [
-      {
-        href: "/schedule",
-        label: "Schedule",
-        icon: "/icons/📅.png",
-        badge: null,
-      },
-      {
-        href: "/connected-accounts",
-        label: "Connected Accounts",
-        icon: "/icons/🔗.png",
-        badge: null,
-      },
+      { href: "/schedule",           label: "Schedule",           icon: CalendarDays, badge: null },
+      { href: "/connected-accounts", label: "Connected Accounts", icon: Link2,        badge: null },
     ],
   },
   {
     label: "AI TOOLS",
     items: [
-      {
-        href: "/ai-post-writer",
-        label: "AI Post Writer",
-        icon: "/icons/✍️.png",
-        badge: "ai" as Badge,
-      },
-      {
-        href: "/ai-image-studio",
-        label: "AI Image Studio",
-        icon: "/icons/🎨.png",
-        badge: "ai" as Badge,
-      },
-      {
-        href: "/ai-video-generator",
-        label: "AI Video Generator",
-        icon: "/icons/🎬.png",
-        badge: "ai" as Badge,
-      },
-      {
-        href: "/media-gallery",
-        label: "Media Gallery",
-        icon: "/icons/🖼️.png",
-        badge: null,
-      },
+      { href: "/ai-post-writer",    label: "AI Post Writer",    icon: Bot,         badge: "ai" },
+      { href: "/ai-image-studio",   label: "AI Image Studio",   icon: Wand2,       badge: "ai" },
+      { href: "/ai-video-generator",label: "AI Video Generator",icon: Clapperboard,badge: "ai" },
+      { href: "/media-gallery",     label: "Media Gallery",     icon: Images,      badge: null },
     ],
   },
 ];
@@ -95,18 +61,17 @@ function BadgePill({ type }: { type: Badge }) {
   if (!type) return null;
   if (type === "new")
     return (
-      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#7B2FFF] text-white">
+      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-purple text-white">
         New
       </span>
     );
   if (type === "ai")
     return (
       <span
-        className="text-[9px] font-bold px-2 py-0.5 rounded-full text-[#00D4C8]"
+        className="text-[9px] font-bold px-2 py-0.5 rounded-full text-purple-soft"
         style={{
-          background:
-            "linear-gradient(124.44deg, rgba(0,212,200,0.2) 0%, rgba(123,47,255,0.2) 100%)",
-          border: "1px solid rgba(0,212,200,0.3)",
+          background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
+          border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
         }}
       >
         AI
@@ -171,8 +136,7 @@ export default function Sidebar() {
         <div className="h-16 flex items-center justify-between px-4 shrink-0" style={{ borderBottom: "1px solid var(--color-border)" }}>
           {!isCollapsed && (
             <a href="/" className="flex items-center gap-1.5">
-              <Image
-                src="/images/Logo.png"
+              <ThemeLogo
                 alt="Postlo"
                 width={90}
                 height={22}
@@ -216,7 +180,7 @@ export default function Sidebar() {
                 </p>
               )}
               <div className="flex flex-col gap-0.5">
-                {items.map(({ href, label: itemLabel, icon, badge }) => {
+                {items.map(({ href, label: itemLabel, icon: NavIcon, badge }) => {
                   const active = pathname === href;
                   return (
                     <Link
@@ -227,21 +191,14 @@ export default function Sidebar() {
                       className={cn(
                         "flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors text-[13px] border",
                         active
-                          ? "bg-[#7B2FFF]/15 border-[#7B2FFF]/20 text-[var(--color-off-white)] font-medium"
+                          ? "bg-purple/15 border-purple/20 text-off-white font-medium"
                           : "border-transparent text-[var(--color-muted3)] font-normal hover:bg-(--hover-subtle)",
                         isCollapsed && "lg:justify-center lg:px-0",
                       )}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={icon}
-                        alt=""
-                        width={22}
-                        height={22}
-                        className={cn(
-                          "size-4 shrink-0",
-                          active ? "opacity-100" : "opacity-50",
-                        )}
+                      <NavIcon
+                        className="size-4 shrink-0"
+                        style={{ color: active ? "var(--color-icon-default)" : "var(--color-muted3)" }}
                       />
                       <span
                         className={cn(
@@ -304,7 +261,7 @@ export default function Sidebar() {
                 style={{
                   background: profileImage
                     ? "transparent"
-                    : "linear-gradient(to bottom right, #7B2FFF, #FF6B4A)",
+                    : "linear-gradient(to bottom right, var(--color-purple), #FF6B4A)",
                 }}
               >
                 {profileImage ? (
@@ -359,7 +316,7 @@ export default function Sidebar() {
                   router.push("/settings");
                 }}
                 className={cn(
-                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-[#FFFFFF] hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]",
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-[#FFFFFF] hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
                 )}
                 title={isCollapsed ? "Settings" : undefined}
@@ -373,7 +330,7 @@ export default function Sidebar() {
               <button
                 onClick={() => signOut(() => router.push("/sign-in"))}
                 className={cn(
-                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-white hover:bg-[#7B2FFF26] border border-transparent hover:border-[#7B2FFF33] transition-colors cursor-pointer text-[13px]",
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-white hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
                 )}
                 title={isCollapsed ? "Logout" : undefined}

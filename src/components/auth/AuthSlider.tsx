@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import ThemeLogo from "@/components/ui/ThemeLogo";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
@@ -96,8 +96,7 @@ export default function AuthSlider() {
 
       <div className="px-10 pt-6 flex justify-center shrink-0">
         <Link href="/">
-          <Image
-            src="/images/Logo.png"
+          <ThemeLogo
             alt="Postlo"
             width={150}
             height={29}

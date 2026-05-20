@@ -166,12 +166,12 @@ export default function DateBadgePicker({
           <style>{`
             .themed-calendar-root .rdp-month { width: 100%; }
             .themed-rdp-selected button {
-              background: #7B2FFF !important;
+              background: var(--color-purple) !important;
               color: #fff !important;
-              box-shadow: 0 2px 16px rgba(123,47,255,0.45);
+              box-shadow: 0 2px 16px color-mix(in srgb,var(--color-purple) 45%,transparent);
             }
             .themed-rdp-today button {
-              outline: 2px solid #7B2FFF;
+              outline: 2px solid var(--color-purple);
               outline-offset: 2px;
               font-weight: 700;
             }

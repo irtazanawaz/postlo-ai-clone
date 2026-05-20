@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import ThemeLogo from "@/components/ui/ThemeLogo";
 import { useEffect, useState } from "react";
 
 export default function NotFound() {
@@ -67,8 +67,7 @@ export default function NotFound() {
       >
         <div className="mb-12">
           <Link href="/">
-            <Image
-              src="/images/Logo.png"
+            <ThemeLogo
               alt="Postlo.ai"
               width={110}
               height={27}

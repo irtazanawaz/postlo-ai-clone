@@ -50,7 +50,7 @@ export default function HowItWorksCta() {
                 href={ctaHref}
                 className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-white no-underline transition-all duration-300"
                 style={{
-                  background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)",
+                  background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.transform =

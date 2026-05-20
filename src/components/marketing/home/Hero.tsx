@@ -163,7 +163,7 @@ export default function Hero() {
               href={ctaHref}
               className="btn-purple-glow text-white font-semibold transition-all hover:-translate-y-0.5 w-full sm:w-auto text-center"
               style={{
-                background: "linear-gradient(135deg,#7b2fff,#5b0fdf)",
+                background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
                 padding: "15px 36px",
                 borderRadius: 100,
                 fontSize: 15,

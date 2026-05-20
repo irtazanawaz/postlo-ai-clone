@@ -26,8 +26,8 @@ export default function Toggle({
           width,
           height,
           borderRadius: height / 2,
-          background: checked ? "#7B2FFF" : "#2F3349",
-          boxShadow: `inset 0 0 0 1px ${checked ? "#7B2FFF" : "#8692D0"}`,
+          background: checked ? "var(--color-purple)" : "var(--color-dark4)",
+          boxShadow: `inset 0 0 0 1px ${checked ? "var(--color-purple)" : "var(--color-muted2)"}`,
         }}
         onClick={() => onChange(!checked)}
       >
@@ -37,7 +37,7 @@ export default function Toggle({
             width: thumbSize,
             height: thumbSize,
             borderRadius: "50%",
-            background: checked ? "#FFFFFF" : "#8692D0",
+            background: checked ? "#FFFFFF" : "var(--color-muted2)",
             left: checked ? thumbCheckedOffset : 4,
             boxShadow: "0 2px 6px rgba(0,0,0,0.25)",
           }}

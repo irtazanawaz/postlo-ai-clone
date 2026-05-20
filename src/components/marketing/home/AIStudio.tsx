@@ -102,7 +102,7 @@ export const PostWriterMockup = () => {
       <TitleBar
         label="AI Post Writer"
         icon="/icons/post-icon.png"
-        gradient="linear-gradient(90deg,#7B2FFF 0%,#B78FFF 100%)"
+        gradient="linear-gradient(90deg,var(--color-purple) 0%,var(--color-purple-soft) 100%)"
       />
       <div className="p-4 space-y-3">
         <div
@@ -117,7 +117,7 @@ export const PostWriterMockup = () => {
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 10,
-              color: "#7B2FFF",
+              color: "var(--color-purple)",
               marginBottom: 6,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
@@ -142,7 +142,7 @@ export const PostWriterMockup = () => {
         <div
           style={{
             background: "var(--color-dark4)",
-            border: "1px solid #7B2FFF40",
+            border: "1px solid color-mix(in srgb, var(--color-purple) 25%, transparent)",
             borderRadius: 10,
             padding: "10px 12px",
           }}
@@ -188,7 +188,7 @@ export const PostWriterMockup = () => {
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 10,
-                  color: "#7b2fff",
+                  color: "var(--color-purple)",
                 }}
               >
                 {tag}
@@ -209,8 +209,8 @@ export const PostWriterMockup = () => {
                     fontSize: 10,
                     fontFamily: "var(--font-sans)",
                     fontWeight: 500,
-                    background: active ? "#7b2fff" : "var(--color-border)",
-                    border: `1px solid ${active ? "#7b2fff" : "var(--color-border)"}`,
+                    background: active ? "var(--color-purple)" : "var(--color-border)",
+                    border: `1px solid ${active ? "var(--color-purple)" : "var(--color-border)"}`,
                     color: active ? "#fff" : "var(--color-muted)",
                   }}
                 >
@@ -231,7 +231,7 @@ export const PostWriterMockup = () => {
               }}
               className="py-2 text-white cursor-pointer transition-opacity hover:opacity-80"
               style={{
-                background: "linear-gradient(135deg,#7b2fff,#5b0fdf)",
+                background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
                 fontFamily: "var(--font-sans)",
                 fontSize: 11,
                 fontWeight: 600,

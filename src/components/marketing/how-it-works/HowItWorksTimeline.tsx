@@ -98,8 +98,8 @@ export default function HowItWorksTimeline() {
                         width: 75,
                         height: 75,
                         borderRadius: "50%",
-                        border: `1px solid ${hoveredStep === num ? "#7B2FFF" : "var(--color-border2)"}`,
-                        background: hoveredStep === num ? "#7B2FFF" : "var(--color-dark3)",
+                        border: `1px solid ${hoveredStep === num ? "var(--color-purple)" : "var(--color-border2)"}`,
+                        background: hoveredStep === num ? "var(--color-purple)" : "var(--color-dark3)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -119,7 +119,7 @@ export default function HowItWorksTimeline() {
                         fontSize: 11,
                         letterSpacing: "2px",
                         textTransform: "uppercase",
-                        color: "#7B2FFF",
+                        color: "var(--color-purple)",
                         marginBottom: 8,
                       }}
                     >

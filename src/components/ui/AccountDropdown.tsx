@@ -50,7 +50,7 @@ function ItemAvatar({ item }: { item: AccountDropdownItem }) {
   return (
     <div
       className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-white text-[11px] font-bold"
-      style={{ background: "linear-gradient(135deg,#7B2FFF,#FF6B4A)" }}
+      style={{ background: "linear-gradient(135deg,var(--color-purple),#FF6B4A)" }}
     >
       {item.username[0]?.toUpperCase() ?? "?"}
     </div>
@@ -98,8 +98,8 @@ function AccountItem({
         }}
         className="w-[22px] h-[22px] rounded-[6px] shrink-0 flex items-center justify-center cursor-pointer transition-all border-2"
         style={{
-          background: checked ? "#7B2FFF" : "transparent",
-          borderColor: checked ? "#7B2FFF" : "var(--color-checkbox-border)",
+          background: checked ? "var(--color-purple)" : "transparent",
+          borderColor: checked ? "var(--color-purple)" : "var(--color-checkbox-border)",
         }}
       >
         {checked && <CheckIcon />}
@@ -196,19 +196,19 @@ export default function AccountDropdown({
         className="flex items-center gap-2 w-full px-4 py-3 cursor-pointer transition-colors rounded-t-[10px]"
         style={{
           background: active ? "var(--color-accent-surface)" : "var(--color-input-bg)",
-          border: active ? "1.5px solid rgba(123,47,255,0.3)" : "1.5px solid var(--color-input-border)",
+          border: active ? "1.5px solid color-mix(in srgb,var(--color-purple) 30%,transparent)" : "1.5px solid var(--color-input-border)",
           borderBottom: open
             ? `1.5px solid var(--color-border)`
             : active
-              ? "1.5px solid rgba(123,47,255,0.3)"
+              ? "1.5px solid color-mix(in srgb,var(--color-purple) 30%,transparent)"
               : "1.5px solid var(--color-input-border)",
           borderRadius: open ? "10px 10px 0 0" : "10px",
         }}
       >
         <Icon
           size={20}
-          className={`shrink-0 ${active ? "text-[#B78FFF]" : "text-off-white"}`}
-          color={active ? "#B78FFF" : "var(--color-off-white)"}
+          className={`shrink-0 ${active ? "text-purple-soft" : "text-off-white"}`}
+          color={active ? "var(--color-purple-soft)" : "var(--color-off-white)"}
         />
         <span
           className={`flex-1 text-left truncate text-[13px] ${active ? "text-[var(--color-off-white)]" : "text-[var(--color-muted2)]"}`}
@@ -228,7 +228,7 @@ export default function AccountDropdown({
             top: "100%",
             marginTop: -1.5,
             background: "var(--color-accent-surface)",
-            border: "1.5px solid rgba(123,47,255,0.3)",
+            border: "1.5px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
             borderTop: "none",
             boxShadow: "var(--shadow-popover)",
           }}

@@ -52,7 +52,7 @@ export default function ComingSoonPage({
                 <Link
                   href="/"
                   className="btn-purple-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95"
-                  style={{ background: "#7b2fff" }}
+                  style={{ background: "var(--color-purple)" }}
                 >
                   Back to Home
                 </Link>

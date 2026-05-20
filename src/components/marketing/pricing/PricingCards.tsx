@@ -25,7 +25,7 @@ export default function PricingCards({
                 (e.currentTarget as HTMLDivElement).style.transform =
                   "translateY(-4px)";
                 (e.currentTarget as HTMLDivElement).style.borderColor =
-                  "rgba(123,47,255,0.25)";
+                  "color-mix(in srgb, var(--color-purple) 25%, transparent)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLDivElement).style.transform = "";
@@ -107,7 +107,7 @@ export default function PricingCards({
               className="lg:scale-[1.03] border border-purple/40 rounded-[28px] py-10 px-9 relative transition-all duration-300"
               style={{
                 background:
-                  "linear-gradient(160deg,rgba(123,47,255,0.14) 0%,rgba(255,107,74,0.07) 100%)",
+                  "linear-gradient(160deg,color-mix(in srgb,var(--color-purple) 14%,transparent) 0%,rgba(255,107,74,0.07) 100%)",
               }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLDivElement).style.transform =
@@ -119,12 +119,12 @@ export default function PricingCards({
             >
               <div
                 className="absolute top-0 left-0 right-0 h-0.5 rounded-t-[28px]"
-                style={{ background: "linear-gradient(90deg,#7B2FFF,#FF6B4A)" }}
+                style={{ background: "linear-gradient(90deg,var(--color-purple),#FF6B4A)" }}
               />
               <div
                 className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[11px] font-bold uppercase text-white px-5 py-1.5 rounded-full whitespace-nowrap"
                 style={{
-                  background: "linear-gradient(135deg,#7B2FFF,#FF6B4A)",
+                  background: "linear-gradient(135deg,var(--color-purple),#FF6B4A)",
                   letterSpacing: 1,
                 }}
               >
@@ -186,7 +186,7 @@ export default function PricingCards({
                     {text as string}
                     {(text === "AI caption optimizer" ||
                       text === "Smart scheduling") && (
-                      <span className="text-[10px] font-bold bg-purple/15 text-[#B78FFF] px-1.75 py-0.5 rounded-full ml-1">
+                      <span className="text-[10px] font-bold bg-purple/15 text-purple-soft px-1.75 py-0.5 rounded-full ml-1">
                         AI
                       </span>
                     )}
@@ -197,11 +197,11 @@ export default function PricingCards({
                 href="/sign-up"
                 className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer border-0 text-white transition-all duration-300 no-underline"
                 style={{
-                  background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)",
+                  background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.boxShadow =
-                    "0 12px 40px rgba(123,47,255,0.45)";
+                    "0 12px 40px color-mix(in srgb, var(--color-purple) 45%, transparent)";
                   (e.currentTarget as HTMLAnchorElement).style.transform =
                     "translateY(-1px)";
                 }}
@@ -222,7 +222,7 @@ export default function PricingCards({
                 (e.currentTarget as HTMLDivElement).style.transform =
                   "translateY(-4px)";
                 (e.currentTarget as HTMLDivElement).style.borderColor =
-                  "rgba(123,47,255,0.25)";
+                  "color-mix(in srgb, var(--color-purple) 25%, transparent)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLDivElement).style.transform = "";
@@ -285,7 +285,7 @@ export default function PricingCards({
                     </span>
                     {text as string}
                     {text === "API access" && (
-                      <span className="text-[10px] font-bold bg-purple/15 text-[#B78FFF] px-1.75 py-0.5 rounded-full ml-1">
+                      <span className="text-[10px] font-bold bg-purple/15 text-purple-soft px-1.75 py-0.5 rounded-full ml-1">
                         Dev
                       </span>
                     )}

@@ -15,10 +15,10 @@ const StatSkeleton = () => (
   >
     <div style={{ height: 2, background: "var(--color-border)" }} />
     <div className="p-5 flex flex-col gap-2.5">
-      <div className="size-4 rounded bg-white/10" />
-      <div className="h-3 w-24 rounded bg-white/10" />
-      <div className="h-9 w-16 rounded bg-white/10" />
-      <div className="h-3 w-32 rounded bg-white/10" />
+      <div className="size-4 rounded bg-border2" />
+      <div className="h-3 w-24 rounded bg-border2" />
+      <div className="h-9 w-16 rounded bg-border2" />
+      <div className="h-3 w-32 rounded bg-border2" />
     </div>
   </div>
 );
@@ -49,17 +49,18 @@ const OverviewPage = () => {
           : stats.map(({ Icon, iconSrc, label, value, sub, up, gradient }) => (
               <div
                 key={label}
-                className="rounded-xl overflow-hidden border border-border flex flex-col transition-all duration-200 hover:border-white/10 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
+                className="rounded-xl overflow-hidden border border-border flex flex-col transition-all duration-200 hover:border-border2 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
                 style={{ background: "var(--color-surface-800)" }}
               >
                 <div style={{ height: 2, background: gradient }} />
                 <div className="p-5 flex flex-col gap-2.5 flex-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {iconSrc ? (
-                    <img src={iconSrc} alt={label} width={16} height={16} />
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={iconSrc} alt={label} width={16} height={16} className="icon-brand" />
                   ) : (
                     Icon && (
-                      <Icon className="size-4" style={{ color: "var(--color-off-white)" }} />
+                      <Icon className="size-4" style={{ color: "var(--color-icon-default)" }} />
                     )
                   )}
                   <span
@@ -114,15 +115,14 @@ const OverviewPage = () => {
             Quick Actions
           </p>
           <div className="grid grid-cols-2 gap-3">
-            {OVERVIEW_QUICK_ACTIONS.map(({ iconSrc, label, sub, href }) => (
+            {OVERVIEW_QUICK_ACTIONS.map(({ icon: ActionIcon, label, sub, href }) => (
               <Link
                 key={label}
                 href={href}
-                className="rounded-lg p-5 flex flex-col items-center justify-center gap-3 border border-border transition-all duration-200 hover:border-white/15 hover:-translate-y-0.5 text-center"
+                className="rounded-lg p-5 flex flex-col items-center justify-center gap-3 border border-border transition-all duration-200 hover:border-border2 hover:-translate-y-0.5 text-center"
                 style={{ background: "var(--color-dark4)", minHeight: 120 }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={iconSrc} alt={label} width={22} height={22} />
+                <ActionIcon className="size-5" style={{ color: "var(--color-icon-default)" }} />
                 <div>
                   <p
                     style={{

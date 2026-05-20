@@ -50,10 +50,10 @@ export default function SupportChannels() {
                 onClick={() => handleChannel(ch)}
                 style={{
                   background: ch.primary
-                    ? "linear-gradient(160deg,rgba(123,47,255,0.1),rgba(255,107,74,0.05))"
+                    ? "linear-gradient(160deg,color-mix(in srgb,var(--color-purple) 10%,transparent),rgba(255,107,74,0.05))"
                     : "var(--color-dark3)",
                   border: ch.primary
-                    ? "1px solid rgba(123,47,255,0.3)"
+                    ? `1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)`
                     : "1px solid var(--color-border)",
                   borderRadius: 22,
                   padding: "36px 28px",
@@ -67,14 +67,13 @@ export default function SupportChannels() {
                   (e.currentTarget as HTMLDivElement).style.transform =
                     "translateY(-4px)";
                   (e.currentTarget as HTMLDivElement).style.borderColor =
-                    "rgba(123,47,255,0.25)";
+                    "color-mix(in srgb,var(--color-purple) 25%,transparent)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLDivElement).style.transform = "";
-                  (e.currentTarget as HTMLDivElement).style.borderColor =
-                    ch.primary
-                      ? "rgba(123,47,255,0.3)"
-                      : "var(--color-border)";
+                  (e.currentTarget as HTMLDivElement).style.borderColor = ch.primary
+                    ? "color-mix(in srgb,var(--color-purple) 30%,transparent)"
+                    : "var(--color-border)";
                 }}
               >
                 {ch.primary && (
@@ -85,7 +84,7 @@ export default function SupportChannels() {
                       left: 0,
                       right: 0,
                       height: 2,
-                      background: "linear-gradient(90deg,#7B2FFF,#FF6B4A)",
+                      background: "linear-gradient(90deg,var(--color-purple),#FF6B4A)",
                     }}
                   />
                 )}
