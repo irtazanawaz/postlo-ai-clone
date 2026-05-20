@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar } from "lucide-react";
+import { Calendar, Pencil } from "lucide-react";
 import Dialog from "@/components/ui/Dialog";
 import { PLATFORM_META } from "./accountCards";
 import PlatformLayout from "./post-preview/PlatformLayout";
@@ -12,6 +12,7 @@ const DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 
 export interface PostViewPost {
   id: string;
+  group: string;
   platform: string;
   accountName: string;
   accountPicture: string;
@@ -26,13 +27,14 @@ export interface PostViewDialogProps {
   onClose: () => void;
   post?: PostViewPost;
   loading?: boolean;
+  onEdit?: (post: PostViewPost) => void;
 }
 
 const STATE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
-  PUBLISHED: { label: "Published", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
-  QUEUE: { label: "Scheduled", color: "#7B2FFF", bg: "rgba(123,47,255,0.15)" },
+  PUBLISHED: { label: "Live", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
+  QUEUE: { label: "Scheduled", color: "#3B8BFF", bg: "rgba(59,139,255,0.12)" },
   ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
-  DRAFT: { label: "Draft", color: "var(--color-muted3)", bg: "rgba(138,136,160,0.12)" },
+  DRAFT: { label: "Draft", color: "#F59E0B", bg: "rgba(245,158,11,0.10)" },
 };
 
 function StateBadge({ state }: { state: string }) {
@@ -69,7 +71,7 @@ function mediaUrlToItem(url: string, index: number): MediaItem {
   };
 }
 
-export default function PostViewDialog({ open, onClose, post, loading }: PostViewDialogProps) {
+export default function PostViewDialog({ open, onClose, post, loading, onEdit }: PostViewDialogProps) {
   const platformMeta = post ? PLATFORM_META[post.platform] : null;
   const platformLabel =
     platformMeta?.label ??
@@ -135,8 +137,28 @@ export default function PostViewDialog({ open, onClose, post, loading }: PostVie
                   </span>
                 </div>
               )}
+
             </div>
           </div>
+
+          {onEdit && (
+            <button
+              type="button"
+              onClick={() => { onClose(); onEdit(post); }}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl transition-opacity hover:opacity-90 cursor-pointer"
+              style={{
+                background: "linear-gradient(135deg,#7B2FFF 0%,#5B0FDF 100%)",
+                fontFamily: "var(--font-sans)",
+                fontSize: 13,
+                fontWeight: 700,
+                color: "#fff",
+                boxShadow: "0 4px 20px rgba(123,47,255,0.45)",
+              }}
+            >
+              <Pencil size={14} />
+              Edit Post
+            </button>
+          )}
         </div>
       )}
     </Dialog>

@@ -26,11 +26,14 @@ export interface GalleryItem {
   thumbnail: string | null;
   alt: string | null;
   thumbnailTimestamp: number | null;
+  isGenerated?: boolean;
   createdAt: string | null;
+  date?: string | null;
 }
 
 export interface GalleryResponse {
   pages: number;
+  total?: number;
   results: GalleryItem[];
 }
 
@@ -51,6 +54,9 @@ export const galleryUrl = (
   if (params?.q?.trim()) qs.set("q", params.q.trim());
   return `/media?${qs.toString()}`;
 };
+
+export const generatedImagesUrl = (page = 1) =>
+  `/media/generated?page=${page}`;
 
 export async function saveGeneratedImages(
   paths: string[],
