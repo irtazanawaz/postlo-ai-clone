@@ -15,6 +15,7 @@ export {
   generateImage,
   saveGeneratedImages,
   galleryUrl,
+  generatedImagesUrl,
 } from "@/services/aiImage";
 export type {
   GenerateImageParams,

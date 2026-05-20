@@ -12,7 +12,7 @@ import ImageCanvas, {
 import { useApiQuery } from "@/lib/api/useApi";
 import {
   generateImage,
-  galleryUrl,
+  generatedImagesUrl,
   type GeneratedImage,
   type GalleryResponse,
 } from "@/lib/api";
@@ -78,7 +78,7 @@ const AIImageStudio = () => {
   });
 
   const { data: galleryData, isLoading: galleryLoading } =
-    useApiQuery<GalleryResponse>(galleryUrl(1));
+    useApiQuery<GalleryResponse>(generatedImagesUrl(1));
   const recentImages = galleryData?.results.slice(0, 4) ?? [];
 
   const runGenerate = async () => {
@@ -95,7 +95,7 @@ const AIImageStudio = () => {
   };
 
   const handleSaveSuccess = () => {
-    mutate(galleryUrl(1));
+    mutate(generatedImagesUrl(1));
   };
 
   const handleGenerate = () => {
