@@ -47,7 +47,7 @@ function AvatarStack({
       {visible.map((a, i) => (
         <div
           key={a.id}
-          className="relative shrink-0 rounded-full border-2 border-[#373745] overflow-hidden"
+          className="relative shrink-0 rounded-full border-2 border-surface-800 overflow-hidden"
           style={{
             width: SIZE,
             height: SIZE,
@@ -78,7 +78,7 @@ function AvatarStack({
       ))}
       {overflowCount > 0 && (
         <div
-          className="relative shrink-0 rounded-full border-2 border-[#373745] overflow-hidden"
+          className="relative shrink-0 rounded-full border-2 border-surface-800 overflow-hidden"
           style={{
             width: SIZE,
             height: SIZE,
@@ -269,7 +269,7 @@ export default function AccountCard({
             className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-(--hover-subtle)"
             style={{
               fontFamily: "var(--font-sans)",
-              border: "1px solid #FFFFFF1C",
+              border: "1px solid var(--color-border2)",
               color: "var(--color-muted2)",
             }}
           >

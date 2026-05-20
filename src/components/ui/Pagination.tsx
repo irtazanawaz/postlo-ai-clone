@@ -68,15 +68,15 @@ export default function Pagination({
                 width: 32,
                 height: 32,
                 fontFamily: "var(--font-sans)",
-                background: currentPage === p ? "#7B2FFF" : "transparent",
+                background: currentPage === p ? "var(--color-purple)" : "transparent",
                 color: currentPage === p ? "#fff" : "var(--color-muted3)",
                 border:
                   currentPage === p
-                    ? "1px solid #7B2FFF"
+                    ? "1px solid var(--color-purple)"
                     : "1px solid transparent",
                 boxShadow:
                   currentPage === p
-                    ? "0 2px 12px rgba(123,47,255,0.35)"
+                    ? "0 2px 12px color-mix(in srgb,var(--color-purple) 35%,transparent)"
                     : "none",
               }}
             >

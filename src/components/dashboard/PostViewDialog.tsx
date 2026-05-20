@@ -30,7 +30,7 @@ export interface PostViewDialogProps {
 
 const STATE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
   PUBLISHED: { label: "Published", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
-  QUEUE: { label: "Scheduled", color: "#7B2FFF", bg: "rgba(123,47,255,0.15)" },
+  QUEUE: { label: "Scheduled", color: "var(--color-purple)", bg: "color-mix(in srgb,var(--color-purple) 15%,transparent)" },
   ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
   DRAFT: { label: "Draft", color: "var(--color-muted3)", bg: "rgba(138,136,160,0.12)" },
 };
@@ -83,7 +83,7 @@ export default function PostViewDialog({ open, onClose, post, loading }: PostVie
       {loading || !post ? (
         <div className="flex items-center justify-center min-h-75">
           <div className="flex flex-col items-center gap-3">
-            <div className="size-7 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
+            <div className="size-7 border-2 border-purple border-t-transparent rounded-full animate-spin" />
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--color-muted3)" }}>
               Loading post...
             </p>
@@ -123,7 +123,7 @@ export default function PostViewDialog({ open, onClose, post, loading }: PostVie
                 uploadedMedia={uploadedMedia}
                 username={post.accountName}
                 avatarUrl={post.accountPicture || null}
-                accentColor={platformMeta?.color ?? "#7B2FFF"}
+                accentColor={platformMeta?.color ?? "var(--color-purple)"}
                 expandable
               />
 
