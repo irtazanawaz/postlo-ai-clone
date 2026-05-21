@@ -59,49 +59,51 @@
 }
 
 [data-theme="light"] {
-  --color-dark:         #edeaf8;
-  --color-dark2:        #f4f2fb;
-  --color-dark3:        #eae8f5;
-  --color-dark4:        #e0ddf0;
-  --color-surface-800:  #f9f8fe;
-  --color-surface-900:  #f0edf9;
-  --color-surface-925:  #f4f2fb;
-  --color-surface-950:  #edeaf8;
+  /* Backgrounds */
+  --color-dark:         #f2f2f5;
+  --color-dark2:        #ffffff;
+  --color-dark3:        #ededee;
+  --color-dark4:        #e6e6ea;
+  --color-surface-800:  #ffffff;
+  --color-surface-900:  #f2f2f5;
+  --color-surface-925:  #f2f2f5;
+  --color-surface-950:  #ededee;
   /* Text */
-  --color-off-white:    #0d0c14;
-  --color-muted:        #5a5870;
-  --color-muted2:       #7a7888;
-  --color-muted3:       #6a6878;
-  --color-border:       rgba(0, 0, 0, 0.07);
-  --color-border2:      rgba(0, 0, 0, 0.12);
-  --color-text-soft:      #2c2a3c;
-  --color-placeholder:    #9a98b0;
-  --color-input-bg:       #eaf4ec;
-  --color-input-border:   rgba(0, 0, 0, 0.1);
-  --color-accent-surface: #e8f5ea;
+  --color-off-white:    #0f182f;
+  --color-muted:        #4d5666;
+  --color-muted2:       #979da6;
+  --color-muted3:       #727880;
+  --color-border:       rgba(0, 0, 0, 0.08);
+  --color-border2:      rgba(0, 0, 0, 0.13);
+  --color-text-soft:      #1e2438;
+  --color-placeholder:    #979da6;
+  --color-input-bg:       #f2f2f5;
+  --color-input-border:   rgba(0, 0, 0, 0.12);
+  --color-accent-surface: #ede8fd;
   --color-checkbox-border: rgba(0, 0, 0, 0.2);
   --hover-subtle:          rgba(0, 0, 0, 0.05);
   --shadow-popover:        0 8px 24px rgba(0, 0, 0, 0.12);
-  --navbar-bg-idle:        rgba(240, 239, 248, 0.82);
-  --navbar-bg-scrolled:    rgba(240, 239, 248, 0.97);
-  --color-purple:          #318b43;
-  --color-purple-dark:     #1e6731;
-  --color-purple-light:    #3daa55;
-  --color-purple-soft:     #5dbb70;
-  --color-purple-deeper:   #286c3c;
-  --color-feat-icon-bg:    #e8f5ea;
-  --color-step-badge-hover: #318b43;
-  --color-green-text: #166534;
+  --navbar-bg-idle:        rgba(242, 242, 245, 0.82);
+  --navbar-bg-scrolled:    rgba(242, 242, 245, 0.97);
+  /* Primary accent */
+  --color-purple:          #742bf4;
+  --color-purple-dark:     #5b24d6;
+  --color-purple-light:    #8b4cf8;
+  --color-purple-soft:     #9b7df8;
+  --color-purple-deeper:   #4819b7;
+  --color-feat-icon-bg:    #e5dcfc;
+  --color-step-badge-hover: #742bf4;
+  --color-green-text: #15803d;
   --color-icon-default: var(--color-purple);
   --color-cursor-dot: var(--color-purple);
   --color-cursor-ring: color-mix(in srgb, var(--color-purple) 80%, transparent);
 
   .feat-icon {
-    background: #ede8ff;
+    background: #e5dcfc;
   }
 
   .icon-brand {
-    filter: brightness(0) saturate(100%) invert(38%) sepia(50%) saturate(597%) hue-rotate(92deg) brightness(96%) contrast(87%);
+    filter: brightness(0) saturate(100%) invert(20%) sepia(80%) saturate(3000%) hue-rotate(262deg) brightness(90%) contrast(95%);
   }
 }
 
