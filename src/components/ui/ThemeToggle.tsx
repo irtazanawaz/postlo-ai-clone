@@ -19,7 +19,7 @@ export default function ThemeToggle() {
       className="relative shrink-0"
       style={{
         width: 66,
-        height: 34,
+        height: 36,
         borderRadius: 999,
         background: "var(--color-surface-800)",
         border: "1px solid var(--color-border2)",
@@ -31,12 +31,16 @@ export default function ThemeToggle() {
         style={{
           position: "absolute",
           top: 3,
-          left: isDark ? 35 : 3,
+          left: isDark ? 34 : 3,
           width: 28,
           height: 28,
           borderRadius: 999,
-          background: "color-mix(in srgb,var(--color-purple) 13%,transparent)",
-          border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+          background: isDark
+            ? "color-mix(in srgb,var(--color-purple) 30%,var(--color-dark3))"
+            : "color-mix(in srgb,var(--color-purple) 13%,transparent)",
+          border: isDark
+            ? "1px solid color-mix(in srgb,var(--color-purple) 55%,transparent)"
+            : "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
           transition: "left 0.22s cubic-bezier(0.4,0,0.2,1)",
           pointerEvents: "none",
         }}
@@ -65,7 +69,7 @@ export default function ThemeToggle() {
         aria-label="Switch to dark mode"
         title="Dark mode"
         className="absolute inset-y-0 right-0 flex items-center justify-center cursor-pointer"
-        style={{ width: 33, zIndex: 1 }}
+        style={{ width: 33, zIndex: 1, paddingLeft: 0, paddingRight: 0 }}
       >
         <Moon
           size={14}
