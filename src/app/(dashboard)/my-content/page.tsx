@@ -463,28 +463,35 @@ function MyContentPage() {
       },
       {
         key: "status",
-        header: "Status",
+        header: (
+          <div className="pl-6 text-left">
+            Status
+          </div>
+        ),
         render: (post) => {
           const state = STATE_STYLES[post.state.toUpperCase()] ?? {
             label: post.state,
             color: "var(--color-muted3)",
             bg: "rgba(138,136,160,0.12)",
           };
+
           return (
-            <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
-              style={{
-                color: state.color,
-                background: state.bg,
-                border: `1px solid ${state.color}33`,
-              }}
-            >
+            <div className="pl-6">
               <span
-                className="size-1.5 rounded-full"
-                style={{ background: state.color }}
-              />
-              {state.label}
-            </span>
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                style={{
+                  color: state.color,
+                  background: state.bg,
+                  border: `1px solid ${state.color}33`,
+                }}
+              >
+                <span
+                  className="size-1.5 rounded-full"
+                  style={{ background: state.color }}
+                />
+                {state.label}
+              </span>
+            </div>
           );
         },
       },
