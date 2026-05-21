@@ -341,28 +341,28 @@ export default function Sidebar() {
                   router.push("/settings");
                 }}
                 className={cn(
-                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-[#FFFFFF] hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-off-white) hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
                 )}
                 title={isCollapsed ? "Settings" : undefined}
               >
                 <Settings
                   size={18}
-                  className="text-[var(--color-muted3)] group-hover:text-[#FFFFFF] shrink-0"
+                  className="text-[var(--color-muted3)] group-hover:text-(--color-off-white) shrink-0"
                 />
                 {!isCollapsed && "Settings"}
               </button>
               <button
                 onClick={() => signOut(() => router.push("/sign-in"))}
                 className={cn(
-                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-white hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-off-white) hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
                 )}
                 title={isCollapsed ? "Logout" : undefined}
               >
                 <LogOut
                   size={18}
-                  className="text-[var(--color-muted3)] group-hover:text-white shrink-0"
+                  className="text-[var(--color-muted3)] group-hover:text-(--color-off-white) shrink-0"
                 />
                 {!isCollapsed && "Logout"}
               </button>

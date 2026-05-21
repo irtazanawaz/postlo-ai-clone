@@ -108,7 +108,7 @@ export default function CTA() {
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                    "rgba(255,255,255,0.2)";
+                    "var(--color-border2)";
                   (e.currentTarget as HTMLAnchorElement).style.background =
                     "var(--color-border)";
                 }}

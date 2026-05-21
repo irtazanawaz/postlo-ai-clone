@@ -7,21 +7,35 @@ import { useEffect, useState } from "react";
 export default function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) return <div className="size-9" />;
+  if (!mounted) return <div style={{ width: 34, height: 34 }} />;
 
   const isDark = theme === "dark";
 
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       aria-label="Toggle theme"
-      className="relative p-2 rounded-lg cursor-pointer transition-colors hover:bg-[color-mix(in_srgb,var(--color-purple)_25%,transparent)]"
-      style={{ color: "var(--color-muted2)" }}
+      className="flex items-center justify-center shrink-0 cursor-pointer transition-all"
+      style={{
+        width: 34,
+        height: 34,
+        borderRadius: 9,
+        background: hovered
+          ? "color-mix(in srgb,var(--color-purple) 8%,transparent)"
+          : "var(--color-surface-800)",
+        border: `1px solid ${hovered ? "color-mix(in srgb,var(--color-purple) 20%,transparent)" : "var(--color-border)"}`,
+      }}
     >
-      {isDark ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
+      {isDark
+        ? <Sun className="size-4" style={{ color: hovered ? "var(--color-purple-soft)" : "var(--color-muted2)", transition: "color 0.15s ease" }} />
+        : <Moon className="size-4" style={{ color: hovered ? "var(--color-purple-soft)" : "var(--color-muted2)", transition: "color 0.15s ease" }} />
+      }
     </button>
   );
 }

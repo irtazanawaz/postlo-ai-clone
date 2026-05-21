@@ -9,6 +9,7 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+import { Link2, PenLine, CalendarDays } from "lucide-react";
 import Reveal from "@/components/marketing/Reveal";
 import { HOW_IT_WORKS_FEATURES } from "@/lib/landing-constants";
 import {
@@ -339,10 +340,10 @@ export default function HowItWorksFeatures() {
                         }
                         icon={
                           visual === "platforms"
-                            ? "/icons/🔗.png"
+                            ? Link2
                             : visual === "compose"
-                              ? "/icons/✍️.png"
-                              : "/icons/📅.png"
+                              ? PenLine
+                              : CalendarDays
                         }
                         gradient={
                           visual === "platforms"

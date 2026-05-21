@@ -8,6 +8,7 @@ import { Autoplay } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 
+import { Link2 } from "lucide-react";
 import {
   PostWriterMockup,
   ImageGenMockup,
@@ -22,8 +23,8 @@ function ConnectedPlatformsCard() {
     <div style={mockupShell}>
       <TitleBar
         label="Connected Platforms"
-        icon="/icons/🔗.png"
-        gradient="linear-gradient(90deg,#7B2FFF,#FF6B4A)"
+        icon={Link2}
+        gradient="linear-gradient(90deg,var(--color-purple),#FF6B4A)"
       />
       <div className="p-5">
         <PlatformsVisual />
@@ -66,19 +67,21 @@ export default function AuthSlider() {
   return (
     <div
       className="hidden lg:flex flex-col h-full min-h-screen relative overflow-hidden"
-      style={{ background: "var(--color-surface-800)" }}
+      style={{
+        background: "linear-gradient(145deg, var(--color-dark2) 0%, var(--color-dark) 100%)",
+      }}
     >
       {/* Orbs */}
       <div
-        className="absolute z-[1] rounded-full pointer-events-none"
+        className="absolute z-1 rounded-full pointer-events-none"
         style={{
-          width: 650,
-          height: 650,
-          left: -120,
-          top: -150,
-          background: "#7b2fff",
-          opacity: 0.12,
-          filter: "blur(60px)",
+          width: 700,
+          height: 700,
+          left: -140,
+          top: -180,
+          background: "var(--color-purple)",
+          opacity: 0.18,
+          filter: "blur(80px)",
         }}
       />
       <div
@@ -89,7 +92,20 @@ export default function AuthSlider() {
           right: -128,
           bottom: 54,
           background: "#FF6B4A",
-          opacity: 0.11,
+          opacity: 0.14,
+          filter: "blur(70px)",
+        }}
+      />
+      <div
+        className="absolute z-1 rounded-full pointer-events-none"
+        style={{
+          width: 300,
+          height: 300,
+          left: "50%",
+          top: "35%",
+          transform: "translateX(-50%)",
+          background: "var(--color-purple)",
+          opacity: 0.07,
           filter: "blur(60px)",
         }}
       />
@@ -142,7 +158,7 @@ export default function AuthSlider() {
           className="absolute left-0 bottom-0 right-0 z-10 px-10 pt-9 pb-6"
           style={{
             background:
-              "linear-gradient(180deg, rgba(99,99,99,0) 0%, rgba(0,0,0,0.25) 38.92%, rgba(0,0,0,0.7) 77.83%)",
+              "linear-gradient(180deg, transparent 0%, var(--color-dark) 55%)",
             backdropFilter: "blur(8px)",
             WebkitBackdropFilter: "blur(8px)",
           }}
@@ -155,7 +171,7 @@ export default function AuthSlider() {
             }}
           >
             <h2
-              className="font-normal leading-[1.3] whitespace-pre-line m-0 text-white"
+              className="font-normal leading-[1.3] whitespace-pre-line m-0 text-off-white"
               style={{
                 fontFamily: "var(--font-hero)",
                 fontSize: "clamp(18px, 2vw, 28px)",
@@ -164,7 +180,7 @@ export default function AuthSlider() {
               {SLIDES[current].headline}
             </h2>
             <p
-              className="leading-[1.6] m-0 text-white"
+              className="leading-[1.6] m-0 text-muted2"
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: "clamp(11px, 1.1vw, 14px)",
@@ -185,7 +201,7 @@ export default function AuthSlider() {
                 className="h-[2px] rounded-[3px] border-0 p-0 cursor-pointer transition-colors duration-[350ms] ease-in-out"
                 style={{
                   background:
-                    i === current ? "#FFFFFF" : "rgba(255,255,255,0.4)",
+                    i === current ? "var(--color-off-white)" : "color-mix(in srgb, var(--color-off-white) 35%, transparent)",
                 }}
               />
             ))}

@@ -1,8 +1,6 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
-import toast from "react-hot-toast";
 import {
   RefreshCw,
   Camera,
@@ -11,13 +9,18 @@ import {
   Leaf,
   Palette,
   Zap,
+  PenLine,
+  ImageIcon,
+  Clapperboard,
+  Check,
+  type LucideIcon,
 } from "lucide-react";
 import { AI_STUDIO_TOOLS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
 
-type TitleBarProps = { label: string; icon: string; gradient: string };
+type TitleBarProps = { label: string; icon: LucideIcon; gradient: string };
 
-export const TitleBar = ({ label, icon, gradient }: TitleBarProps) => (
+export const TitleBar = ({ label, icon: Icon, gradient }: TitleBarProps) => (
   <div>
     <div style={{ height: 3, background: gradient }} />
     <div
@@ -29,7 +32,7 @@ export const TitleBar = ({ label, icon, gradient }: TitleBarProps) => (
       }}
     >
       <div className="flex items-center gap-2">
-        <Image src={icon} alt="" width={16} height={16} />
+        <Icon size={14} style={{ color: "var(--color-muted2)" }} />
         <span
           style={{
             fontFamily: "var(--font-sans)",
@@ -62,351 +65,268 @@ export const mockupShell: React.CSSProperties = {
   overflow: "hidden",
 };
 
-const CAPTIONS = [
-  `🚀 Stop waiting for the "perfect time." My new productivity tutorial shows exactly how I went from 0 to 90K followers — using just 2 hours a day. Watch it before your competitors do. Link in bio 👇`,
-  "✨ Behind every great video is 10 hours of chaos you never see. New series incoming — it's raw, it's real, it's everything. 👀",
-  "🎬 The series I've been building for months is finally here. Behind-the-scenes, no filter. Tag someone who needs to see this.",
-];
+const CAPTION = `🚀 Stop waiting for the "perfect time." My new productivity tutorial shows exactly how I went from 0 to 90K followers — using just 2 hours a day. Watch it before your competitors do. Link in bio 👇`;
 
 const PLATFORM_PILLS = [
-  { key: "📸 Instagram", icon: "/icons/📸.png", label: "Instagram" },
-  { key: "🎵 TikTok", icon: "/icons/🎵.png", label: "TikTok" },
-  { key: "💼 LinkedIn", icon: "/icons/💼.png", label: "LinkedIn" },
-  { key: "𝕏 Twitter", icon: null, label: "X Twitter" },
+  { key: "📸 Instagram", icon: "/icons/📸.png", label: "Instagram", active: true },
+  { key: "🎵 TikTok", icon: "/icons/🎵.png", label: "TikTok", active: true },
+  { key: "💼 LinkedIn", icon: "/icons/💼.png", label: "LinkedIn", active: true },
+  { key: "𝕏 Twitter", icon: null, label: "X Twitter", active: false },
 ];
 
-export const PostWriterMockup = () => {
-  const [idea, setIdea] = useState(
-    `"Write a post about my new productivity tutorial — make it engaging and motivating for aspiring creators"`,
-  );
-  const [captionIdx, setCaptionIdx] = useState(0);
-  const [platforms, setPlatforms] = useState(
-    new Set(["📸 Instagram", "🎵 TikTok", "💼 LinkedIn"]),
-  );
-
-  const togglePlatform = (p: string) =>
-    setPlatforms((prev) => {
-      const n = new Set(prev);
-      n.has(p) ? n.delete(p) : n.add(p);
-      return n;
-    });
-
-  return (
-    <div
-      style={{
-        ...mockupShell,
-        background: "var(--color-surface-900)",
-        border: "1px solid var(--color-input-border)",
-      }}
-    >
-      <TitleBar
-        label="AI Post Writer"
-        icon="/icons/post-icon.png"
-        gradient="linear-gradient(90deg,var(--color-purple) 0%,var(--color-purple-soft) 100%)"
-      />
-      <div className="p-4 space-y-3">
-        <div
+export const PostWriterMockup = () => (
+  <div
+    style={{
+      ...mockupShell,
+      background: "var(--color-surface-900)",
+      border: "1px solid var(--color-input-border)",
+    }}
+  >
+    <TitleBar
+      label="AI Post Writer"
+      icon={PenLine}
+      gradient="linear-gradient(90deg,var(--color-purple) 0%,var(--color-purple-soft) 100%)"
+    />
+    <div className="p-4 space-y-3">
+      <div
+        style={{
+          background: "var(--color-dark3)",
+          border: "1px solid var(--color-border)",
+          borderRadius: 10,
+          padding: "10px 12px",
+        }}
+      >
+        <p
           style={{
-            background: "var(--color-dark3)",
-            border: "1px solid var(--color-border)",
-            borderRadius: 10,
-            padding: "10px 12px",
+            fontFamily: "var(--font-sans)",
+            fontSize: 10,
+            color: "var(--color-purple)",
+            marginBottom: 6,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            fontWeight: 700,
           }}
         >
+          Your Prompt
+        </p>
+        <p
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 12,
+            color: "var(--color-muted2)",
+            lineHeight: 1.6,
+          }}
+        >
+          &quot;Write a post about my new productivity tutorial — make it engaging and motivating for aspiring creators&quot;
+        </p>
+      </div>
+      <div
+        style={{
+          background: "var(--color-dark4)",
+          border: "1px solid color-mix(in srgb, var(--color-purple) 25%, transparent)",
+          borderRadius: 10,
+          padding: "10px 12px",
+        }}
+      >
+        <div className="flex items-center gap-1.5 mb-2">
+          <span
+            style={{
+              width: 6,
+              height: 6,
+              borderRadius: "50%",
+              background: "#22d46b",
+              display: "inline-block",
+              boxShadow: "0 0 5px #22d46b",
+            }}
+          />
           <p
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 10,
-              color: "var(--color-purple)",
-              marginBottom: 6,
+              color: "#22D46B",
               letterSpacing: "0.12em",
               textTransform: "uppercase",
               fontWeight: 700,
             }}
           >
-            Your Prompt
+            Generated
           </p>
-          <textarea
-            value={idea}
-            onChange={(e) => setIdea(e.target.value)}
-            rows={2}
-            className="bg-transparent outline-none resize-none w-full"
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 12,
-              color: "var(--color-muted2)",
-              lineHeight: 1.6,
-            }}
-          />
         </div>
-        <div
+        <p
           style={{
-            background: "var(--color-dark4)",
-            border: "1px solid color-mix(in srgb, var(--color-purple) 25%, transparent)",
-            borderRadius: 10,
-            padding: "10px 12px",
+            fontFamily: "var(--font-sans)",
+            fontSize: 12,
+            color: "var(--color-off-white)",
+            lineHeight: 1.6,
           }}
         >
-          <div className="flex items-center gap-1.5 mb-2">
+          {CAPTION}
+        </p>
+        <div className="flex flex-wrap gap-1 mt-2 mb-3">
+          {["#CreatorTips", "#ContentCreator"].map((tag) => (
             <span
-              style={{
-                width: 6,
-                height: 6,
-                borderRadius: "50%",
-                background: "#22d46b",
-                display: "inline-block",
-                boxShadow: "0 0 5px #22d46b",
-              }}
-            />
-            <p
+              key={tag}
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 10,
-                color: "#22D46B",
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                fontWeight: 700,
+                color: "var(--color-purple)",
               }}
             >
-              Generated
-            </p>
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {PLATFORM_PILLS.map(({ key, icon, label, active }) => (
+            <span
+              key={key}
+              className="flex items-center gap-1"
+              style={{
+                padding: "3px 9px",
+                borderRadius: 100,
+                fontSize: 10,
+                fontFamily: "var(--font-sans)",
+                fontWeight: 500,
+                background: active ? "var(--color-purple)" : "var(--color-border)",
+                border: `1px solid ${active ? "var(--color-purple)" : "var(--color-border)"}`,
+                color: active ? "#fff" : "var(--color-muted)",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {icon && <img src={icon} alt={label} width={11} height={11} />}
+              {label}
+            </span>
+          ))}
+        </div>
+        <div className="flex gap-2">
+          <div
+            className="py-2 text-white flex items-center justify-center"
+            style={{
+              background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
+              fontFamily: "var(--font-sans)",
+              fontSize: 11,
+              fontWeight: 600,
+              borderRadius: 7,
+              maxWidth: 100,
+              width: "100%",
+            }}
+          >
+            Use This →
           </div>
+          <div
+            className="py-2 flex items-center justify-center gap-1.5"
+            style={{
+              background: "var(--color-border)",
+              border: "1px solid var(--color-border)",
+              fontFamily: "var(--font-sans)",
+              fontSize: 11,
+              color: "var(--color-muted2)",
+              borderRadius: 7,
+              maxWidth: 100,
+              width: "100%",
+            }}
+          >
+            <RefreshCw size={11} />
+            Regenerate
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+const IMAGE_GRID_CELLS = [
+  { bg: "linear-gradient(135deg,rgba(255,107,74,0.157) 0%,rgba(255,179,71,0.157) 100%)", Icon: Camera },
+  { bg: "linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 16%,transparent) 0%,rgba(255,107,74,0.125) 100%)", Icon: Building2 },
+  { bg: "linear-gradient(135deg,rgba(59,139,255,0.125) 0%,color-mix(in srgb,var(--color-purple) 13%,transparent) 100%)", Icon: Sparkles },
+  { bg: "linear-gradient(135deg,rgba(34,212,107,0.125) 0%,rgba(59,139,255,0.125) 100%)", Icon: Leaf },
+  { bg: "linear-gradient(135deg,rgba(255,107,74,0.125) 0%,color-mix(in srgb,var(--color-purple) 16%,transparent) 100%)", Icon: Palette },
+  { bg: "linear-gradient(135deg,rgba(245,197,66,0.125) 0%,rgba(255,107,74,0.125) 100%)", Icon: Zap },
+];
+
+const IMAGE_STYLE_TABS = ["Photorealistic", "Cinematic", "Illustration", "Minimal"];
+
+export const ImageGenMockup = () => (
+  <div style={mockupShell}>
+    <TitleBar
+      label="AI Image Generator"
+      icon={ImageIcon}
+      gradient="linear-gradient(90deg,#FF6B4A 0%,#FFB347 100%)"
+    />
+    <div className="p-4 space-y-3">
+      <div className="flex gap-2">
+        {IMAGE_STYLE_TABS.map((label) => (
+          <span
+            key={label}
+            style={{
+              padding: "3px 10px",
+              borderRadius: 100,
+              fontSize: 10,
+              fontFamily: "var(--font-sans)",
+              fontWeight: 500,
+              background: label === "Photorealistic" ? "rgba(255,107,74,0.12)" : "transparent",
+              border: label === "Photorealistic" ? "1px solid #FF6B4A" : "1px solid var(--color-border)",
+              color: label === "Photorealistic" ? "#FF6B4A" : "var(--color-muted)",
+            }}
+          >
+            {label}
+          </span>
+        ))}
+      </div>
+      <div className="flex items-center gap-2">
+        <div
+          className="flex-1"
+          style={{
+            background: "var(--color-dark4)",
+            border: "1px solid var(--color-border)",
+            borderRadius: 10,
+            padding: "8px 10px",
+          }}
+        >
           <p
             style={{
               fontFamily: "var(--font-sans)",
-              fontSize: 12,
-              color: "var(--color-off-white)",
-              lineHeight: 1.6,
+              fontSize: 11,
+              color: "var(--color-muted)",
             }}
           >
-            {CAPTIONS[captionIdx]}
+            Golden hour rooftop, creator at laptop, <span style={{ color: "var(--color-purple)" }}>cinematic light</span>
           </p>
-          <div className="flex flex-wrap gap-1 mt-2 mb-3">
-            {["#CreatorTips", "#ContentCreator"].map((tag) => (
-              <span
-                key={tag}
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  fontSize: 10,
-                  color: "var(--color-purple)",
-                }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {PLATFORM_PILLS.map(({ key, icon, label }) => {
-              const active = platforms.has(key);
-              return (
-                <span
-                  key={key}
-                  onClick={() => togglePlatform(key)}
-                  className="flex items-center gap-1 cursor-pointer transition-all"
-                  style={{
-                    padding: "3px 9px",
-                    borderRadius: 100,
-                    fontSize: 10,
-                    fontFamily: "var(--font-sans)",
-                    fontWeight: 500,
-                    background: active ? "var(--color-purple)" : "var(--color-border)",
-                    border: `1px solid ${active ? "var(--color-purple)" : "var(--color-border)"}`,
-                    color: active ? "#fff" : "var(--color-muted)",
-                  }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {icon && (
-                    <img src={icon} alt={label} width={11} height={11} />
-                  )}
-                  {label}
-                </span>
-              );
-            })}
-          </div>
-          <div className="flex gap-2">
-            <button
-              onClick={() => {
-                toast.success("Caption saved! Ready to post.");
-                setIdea("");
-              }}
-              className="py-2 text-white cursor-pointer transition-opacity hover:opacity-80"
-              style={{
-                background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
-                fontFamily: "var(--font-sans)",
-                fontSize: 11,
-                fontWeight: 600,
-                borderRadius: 7,
-                maxWidth: 100,
-                width: "100%",
-              }}
-            >
-              Use This →
-            </button>
-            <button
-              onClick={() => {
-                setCaptionIdx((i) => (i + 1) % CAPTIONS.length);
-                toast.success("Caption regenerated!");
-              }}
-              className="py-2 cursor-pointer transition-opacity hover:opacity-80 flex items-center justify-center gap-1.5"
-              style={{
-                background: "var(--color-border)",
-                border: "1px solid var(--color-border)",
-                fontFamily: "var(--font-sans)",
-                fontSize: 11,
-                color: "var(--color-muted2)",
-                borderRadius: 7,
-                maxWidth: 100,
-                width: "100%",
-              }}
-            >
-              <RefreshCw size={11} />
-              Regenerate
-            </button>
-          </div>
+        </div>
+        <div
+          className="shrink-0"
+          style={{
+            background: "linear-gradient(112.19deg,#FF6B4A 0%,#FFB347 100%)",
+            fontFamily: "var(--font-sans)",
+            fontSize: 10,
+            fontWeight: 600,
+            color: "#fff",
+            padding: "12.5px 14px",
+            borderRadius: 10,
+            whiteSpace: "nowrap",
+          }}
+        >
+          Generate ✦
         </div>
       </div>
-    </div>
-  );
-};
-
-const IMAGE_GRID_CELLS = [
-  {
-    bg: "linear-gradient(135deg,rgba(255,107,74,0.157) 0%,rgba(255,179,71,0.157) 100%)",
-    Icon: Camera,
-  },
-  {
-    bg: "linear-gradient(135deg,rgba(123,47,255,0.157) 0%,rgba(255,107,74,0.125) 100%)",
-    Icon: Building2,
-  },
-  {
-    bg: "linear-gradient(135deg,rgba(59,139,255,0.125) 0%,rgba(123,47,255,0.125) 100%)",
-    Icon: Sparkles,
-  },
-  {
-    bg: "linear-gradient(135deg,rgba(34,212,107,0.125) 0%,rgba(59,139,255,0.125) 100%)",
-    Icon: Leaf,
-  },
-  {
-    bg: "linear-gradient(135deg,rgba(255,107,74,0.125) 0%,rgba(123,47,255,0.157) 100%)",
-    Icon: Palette,
-  },
-  {
-    bg: "linear-gradient(135deg,rgba(245,197,66,0.125) 0%,rgba(255,107,74,0.125) 100%)",
-    Icon: Zap,
-  },
-];
-
-const IMAGE_STYLE_TABS = [
-  "Photorealistic",
-  "Cinematic",
-  "Illustration",
-  "Minimal",
-];
-
-export const ImageGenMockup = () => {
-  const [activeStyle, setActiveStyle] = useState("Photorealistic");
-  const [selectedImg, setSelectedImg] = useState(0);
-  const [imgPrompt, setImgPrompt] = useState("");
-
-  return (
-    <div style={mockupShell}>
-      <TitleBar
-        label="AI Image Generator"
-        icon="/icons/imgepost-icon.png"
-        gradient="linear-gradient(90deg,#FF6B4A 0%,#FFB347 100%)"
-      />
-      <div className="p-4 space-y-3">
-        <div className="flex gap-2">
-          {IMAGE_STYLE_TABS.map((label) => {
-            const active = activeStyle === label;
-            return (
-              <span
-                key={label}
-                onClick={() => setActiveStyle(label)}
-                className="cursor-pointer"
-                style={{
-                  padding: "3px 10px",
-                  borderRadius: 100,
-                  fontSize: 10,
-                  fontFamily: "var(--font-sans)",
-                  fontWeight: 500,
-                  background: active ? "rgba(255,107,74,0.12)" : "transparent",
-                  border: active
-                    ? "1px solid #FF6B4A"
-                    : "1px solid var(--color-border)",
-                  color: active ? "#FF6B4A" : "var(--color-muted)",
-                }}
-              >
-                {label}
-              </span>
-            );
-          })}
-        </div>
-        <div className="flex items-center gap-2">
+      <div className="grid grid-cols-3 gap-1.5">
+        {IMAGE_GRID_CELLS.map(({ bg, Icon }, i) => (
           <div
-            className="flex-1"
+            key={i}
+            className="rounded-lg flex items-center justify-center"
             style={{
-              background: "var(--color-dark4)",
-              border: "1px solid var(--color-border)",
-              borderRadius: 10,
-              padding: "8px 10px",
+              aspectRatio: "1",
+              background: bg,
+              border: i === 0 ? "2px solid #FF6B4A" : "1px solid var(--color-border)",
             }}
           >
-            <input
-              value={imgPrompt}
-              onChange={(e) => setImgPrompt(e.target.value)}
-              placeholder="Golden hour rooftop, creator at laptop, cinematic light"
-              className="bg-transparent outline-none w-full placeholder:text-muted"
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 11,
-                color: "var(--color-off-white)",
-              }}
-            />
+            <Icon size={22} color="var(--color-muted2)" strokeWidth={1.5} />
           </div>
-          <button
-            onClick={() => {
-              toast.success("Images generated!");
-              setImgPrompt("");
-            }}
-            className="cursor-pointer transition-opacity hover:opacity-80 shrink-0"
-            style={{
-              background: "linear-gradient(112.19deg,#FF6B4A 0%,#FFB347 100%)",
-              fontFamily: "var(--font-sans)",
-              fontSize: 10,
-              fontWeight: 600,
-              color: "#fff",
-              padding: "12.5px 14px",
-              borderRadius: 10,
-              whiteSpace: "nowrap",
-            }}
-          >
-            Generate ✦
-          </button>
-        </div>
-        <div className="grid grid-cols-3 gap-1.5">
-          {IMAGE_GRID_CELLS.map(({ bg, Icon }, i) => (
-            <div
-              key={i}
-              onClick={() => setSelectedImg(i)}
-              className="rounded-lg flex items-center justify-center cursor-pointer transition-all hover:scale-[1.02]"
-              style={{
-                aspectRatio: "1",
-                background: bg,
-                border:
-                  i === selectedImg
-                    ? "2px solid #FF6B4A"
-                    : "1px solid var(--color-border)",
-              }}
-            >
-              <Icon size={22} color="rgba(255,255,255,0.7)" strokeWidth={1.5} />
-            </div>
-          ))}
-        </div>
+        ))}
       </div>
     </div>
-  );
-};
+  </div>
+);
 
 const VIDEO_SETTINGS = [
   { label: "Duration", value: "15 seconds" },
@@ -423,7 +343,6 @@ export const VideoGenMockup = () => {
   useEffect(() => {
     if (!generating) return;
     if (progress >= 100) {
-      toast.success("Video generated!");
       const t = setTimeout(() => {
         setGenerating(false);
         setProgress(0);
@@ -435,17 +354,11 @@ export const VideoGenMockup = () => {
     return () => clearTimeout(t);
   }, [generating, progress]);
 
-  const handleGenerate = () => {
-    if (generating) return;
-    setProgress(0);
-    setGenerating(true);
-  };
-
   return (
     <div style={mockupShell}>
       <TitleBar
         label="AI Video Generator"
-        icon="/icons/vedio-icon.png"
+        icon={Clapperboard}
         gradient="linear-gradient(90deg,#2FFFDC 0%,#3B8BFF 100%)"
       />
       <div className="p-4 space-y-3">
@@ -461,7 +374,7 @@ export const VideoGenMockup = () => {
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 9,
-              color: "#7B2FFF",
+              color: "var(--color-purple)",
               marginBottom: 4,
               letterSpacing: "1.5px",
               textTransform: "uppercase",
@@ -525,11 +438,9 @@ export const VideoGenMockup = () => {
           <div
             className="rounded-xl overflow-hidden relative flex flex-col items-center justify-center"
             style={{
-              background:
-                "linear-gradient(102.6deg, rgba(59, 139, 255, 0.14) 0%, rgba(123, 47, 255, 0.09) 100%)",
+              background: "linear-gradient(102.6deg, rgba(59,139,255,0.14) 0%, color-mix(in srgb,var(--color-purple) 9%,transparent) 100%)",
               border: "1px solid var(--color-border)",
               minHeight: 120,
-              paddingBottom: 0,
             }}
           >
             <div className="flex flex-col items-center justify-center gap-2 py-5">
@@ -544,18 +455,14 @@ export const VideoGenMockup = () => {
                 }}
               >
                 <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
-                  <path
-                    d="M2 1.5L12.5 8L2 14.5V1.5Z"
-                    fill="white"
-                    fillOpacity="0.85"
-                  />
+                  <path d="M2 1.5L12.5 8L2 14.5V1.5Z" fill="white" fillOpacity="0.85" />
                 </svg>
               </div>
               <span
                 style={{
                   fontFamily: "var(--font-sans)",
                   fontSize: 11,
-                  color: "rgba(255,255,255,0.55)",
+                  color: "var(--color-muted2)",
                   fontWeight: 400,
                 }}
               >
@@ -576,7 +483,7 @@ export const VideoGenMockup = () => {
                 style={{
                   width: `${progress}%`,
                   height: "100%",
-                  background: "linear-gradient(90deg,#7b2fff,#3b8bff)",
+                  background: "linear-gradient(90deg,var(--color-purple),#3b8bff)",
                   transition: "width 0.08s linear",
                 }}
               />
@@ -584,10 +491,10 @@ export const VideoGenMockup = () => {
           </div>
         ) : (
           <button
-            onClick={handleGenerate}
+            onClick={() => { setProgress(0); setGenerating(true); }}
             className="w-full py-2.5 rounded-full text-white cursor-pointer transition-opacity hover:opacity-80"
             style={{
-              background: "linear-gradient(135deg,#3b8bff,#7b2fff)",
+              background: "linear-gradient(135deg,#3b8bff,var(--color-purple))",
               fontFamily: "var(--font-sans)",
               fontSize: 12,
               fontWeight: 600,
@@ -658,13 +565,8 @@ export default function AIStudio() {
 
         <div className="flex flex-col gap-12 lg:gap-20">
           {AI_STUDIO_TOOLS.map(
-            (
-              { number, label, badgeText, badge, title, description, bullets },
-              i,
-            ) => {
-              const Mockup = [PostWriterMockup, ImageGenMockup, VideoGenMockup][
-                i
-              ];
+            ({ number, label, badgeText, badge, title, description, bullets }, i) => {
+              const Mockup = [PostWriterMockup, ImageGenMockup, VideoGenMockup][i];
               return (
                 <div
                   key={number}
@@ -760,21 +662,10 @@ export default function AIStudio() {
                       >
                         {description}
                       </p>
-                      <ul
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: 7,
-                        }}
-                      >
+                      <ul style={{ display: "flex", flexDirection: "column", gap: 7 }}>
                         {bullets.map((b) => (
                           <li key={b} className="flex items-start gap-2">
-                            <Image
-                              src="/icons/check.png"
-                              alt=""
-                              width={12}
-                              height={12}
-                            />
+                            <Check size={12} style={{ color: "#22D46B", flexShrink: 0, marginTop: 4 }} />
                             <span
                               style={{
                                 fontFamily: "var(--font-sans)",

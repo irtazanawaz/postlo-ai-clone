@@ -358,7 +358,7 @@ export default function MediaUploader({
           <div
             className="w-full h-full rounded-[10px] overflow-hidden"
             style={{
-              border: `1px solid ${status === "error" ? "rgba(220,50,50,0.5)" : "rgba(255,255,255,0.1)"}`,
+              border: `1px solid ${status === "error" ? "rgba(220,50,50,0.5)" : "var(--color-border)"}`,
             }}
           >
             {(
@@ -452,7 +452,7 @@ export default function MediaUploader({
           style={{
             width: 60,
             height: 60,
-            border: "1px solid rgba(255,255,255,0.1)",
+            border: "1px solid var(--color-border)",
           }}
         >
           {(

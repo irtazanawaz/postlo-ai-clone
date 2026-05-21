@@ -69,13 +69,13 @@ export default function HowItWorksHero() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 8,
-                background: "rgba(123,47,255,0.12)",
-                border: "1px solid rgba(123,47,255,0.25)",
+                background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
+                border: "1px solid color-mix(in srgb,var(--color-purple) 25%,transparent)",
                 padding: "6px 16px",
                 borderRadius: 100,
                 fontSize: 12,
                 fontWeight: 500,
-                color: "#B78FFF",
+                color: "var(--color-purple-soft)",
                 letterSpacing: "0.5px",
                 marginBottom: 22,
               }}
@@ -85,7 +85,7 @@ export default function HowItWorksHero() {
                 style={{
                   width: 6,
                   height: 6,
-                  background: "#7B2FFF",
+                  background: "var(--color-purple)",
                   borderRadius: "50%",
                   display: "inline-block",
                 }}
@@ -168,7 +168,7 @@ export default function HowItWorksHero() {
                   (e.currentTarget as HTMLAnchorElement).style.transform =
                     "translateY(-2px)";
                   (e.currentTarget as HTMLAnchorElement).style.boxShadow =
-                    "0 20px 60px rgba(123,47,255,0.4)";
+                    "0 20px 60px color-mix(in srgb,var(--color-purple) 40%,transparent)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.transform = "";
@@ -194,7 +194,7 @@ export default function HowItWorksHero() {
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                    "rgba(255,255,255,0.2)";
+                    "var(--color-border2)";
                   (e.currentTarget as HTMLAnchorElement).style.background =
                     "var(--color-border)";
                 }}

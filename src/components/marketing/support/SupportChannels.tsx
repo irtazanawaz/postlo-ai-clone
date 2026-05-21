@@ -1,23 +1,18 @@
 ﻿"use client";
 
-import Image from "next/image";
-import toast from "react-hot-toast";
+import { useState } from "react";
 import Reveal from "@/components/marketing/Reveal";
 import { SUPPORT_CHANNELS, timeBadge } from "@/lib/landing-constants";
 
 export default function SupportChannels() {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
   function handleChannel(ch: (typeof SUPPORT_CHANNELS)[0]) {
     if (ch.scrollToForm) {
       document
         .getElementById("contact-form")
         ?.scrollIntoView({ behavior: "smooth" });
-      return;
     }
-    if (ch.name === "Email Us")
-      toast("Opening email client… support@postlo.ai");
-    if (ch.name === "Discord Community")
-      toast("Opening Discord… Join our creator community");
-    if (ch.name === "Help Center") toast("Opening help center…");
   }
 
   return (
@@ -44,10 +39,24 @@ export default function SupportChannels() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-275 mx-auto">
         {SUPPORT_CHANNELS.map((ch, i) => {
           const badge = timeBadge(ch.metaType);
+          const isHovered = hoveredIndex === i;
           return (
             <Reveal key={ch.name} delay={Math.min(i * 100, 200)}>
               <div
                 onClick={() => handleChannel(ch)}
+                onMouseEnter={(e) => {
+                  setHoveredIndex(i);
+                  (e.currentTarget as HTMLDivElement).style.transform = "translateY(-4px)";
+                  (e.currentTarget as HTMLDivElement).style.borderColor =
+                    "color-mix(in srgb,var(--color-purple) 25%,transparent)";
+                }}
+                onMouseLeave={(e) => {
+                  setHoveredIndex(null);
+                  (e.currentTarget as HTMLDivElement).style.transform = "";
+                  (e.currentTarget as HTMLDivElement).style.borderColor = ch.primary
+                    ? "color-mix(in srgb,var(--color-purple) 30%,transparent)"
+                    : "var(--color-border)";
+                }}
                 style={{
                   background: ch.primary
                     ? "linear-gradient(160deg,color-mix(in srgb,var(--color-purple) 10%,transparent),rgba(255,107,74,0.05))"
@@ -62,18 +71,6 @@ export default function SupportChannels() {
                   transition: "all 0.3s",
                   position: "relative",
                   overflow: "hidden",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.transform =
-                    "translateY(-4px)";
-                  (e.currentTarget as HTMLDivElement).style.borderColor =
-                    "color-mix(in srgb,var(--color-purple) 25%,transparent)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.transform = "";
-                  (e.currentTarget as HTMLDivElement).style.borderColor = ch.primary
-                    ? "color-mix(in srgb,var(--color-purple) 30%,transparent)"
-                    : "var(--color-border)";
                 }}
               >
                 {ch.primary && (
@@ -95,12 +92,16 @@ export default function SupportChannels() {
                     justifyContent: "center",
                   }}
                 >
-                  <Image
-                    src={ch.icon}
-                    alt={ch.name}
-                    width={32}
-                    height={32}
-                    style={{ objectFit: "contain" }}
+                  <ch.icon
+                    size={32}
+                    style={{
+                      color: isHovered
+                        ? "var(--color-purple)"
+                        : ch.primary
+                          ? "var(--color-purple)"
+                          : "var(--color-muted2)",
+                      transition: "color 0.3s",
+                    }}
                   />
                 </div>
                 <div

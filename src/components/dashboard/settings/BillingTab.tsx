@@ -54,7 +54,7 @@ const SAVED_CARDS = [
 const btnPrimary: React.CSSProperties = {
   fontFamily: "var(--font-sans)",
   padding: "8px 16px 7px",
-  background: "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)",
+  background: "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)",
   borderRadius: 9,
   color: "#fff",
 };
@@ -396,22 +396,22 @@ export default function BillingTab() {
           style={{
             fontFamily: "var(--font-sans)",
             background: yearly
-              ? "rgba(123,47,255,0.15)"
+              ? "color-mix(in srgb,var(--color-purple) 15%,transparent)"
               : "var(--color-border)",
             border: "1px solid var(--color-input-border)",
-            color: yearly ? "#B78FFF" : "var(--color-muted3)",
+            color: yearly ? "var(--color-purple-soft)" : "var(--color-muted3)",
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.background = yearly
-              ? "rgba(123,47,255,0.25)"
-              : "rgba(255,255,255,0.1)";
+              ? "color-mix(in srgb,var(--color-purple) 25%,transparent)"
+              : "var(--color-hover-subtle)";
             e.currentTarget.style.borderColor = yearly
-              ? "rgba(123,47,255,0.4)"
+              ? "color-mix(in srgb,var(--color-purple) 40%,transparent)"
               : "var(--color-border2)";
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.background = yearly
-              ? "rgba(123,47,255,0.15)"
+              ? "color-mix(in srgb,var(--color-purple) 15%,transparent)"
               : "var(--color-border)";
             e.currentTarget.style.borderColor = "var(--color-input-border)";
           }}

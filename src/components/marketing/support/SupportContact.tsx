@@ -379,9 +379,7 @@ export default function SupportContact() {
         <Reveal delay={100}>
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <div
-              onClick={() =>
-                toast("Starting live chat… connecting you to a support agent")
-              }
+              onClick={() => {}}
               style={{
                 display: "flex",
                 alignItems: "center",

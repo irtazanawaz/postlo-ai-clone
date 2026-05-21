@@ -15,7 +15,7 @@ export default function PricingCards({
   const t = yearly ? "y" : "m";
 
   return (
-    <section className="px-6 sm:px-16 py-16 sm:py-20">
+    <section className="px-6 sm:px-10 py-16 sm:py-20">
       <div className="max-w-275 mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start mb-10">
           <Reveal delay={0}>
@@ -87,7 +87,7 @@ export default function PricingCards({
               </ul>
               <a
                 href="/sign-up"
-                className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer bg-transparent border border-white/12 text-off-white transition-all duration-300 no-underline"
+                className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer bg-transparent border border-border text-off-white transition-all duration-300 no-underline"
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.background =
                     "var(--color-border)";
@@ -294,7 +294,7 @@ export default function PricingCards({
               </ul>
               <a
                 href="/support"
-                className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer bg-transparent border border-white/12 text-off-white transition-all duration-300 no-underline"
+                className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer bg-transparent border border-border text-off-white transition-all duration-300 no-underline"
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.background =
                     "var(--color-border)";

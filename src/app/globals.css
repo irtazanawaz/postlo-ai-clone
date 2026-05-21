@@ -59,9 +59,9 @@
 [data-theme="light"] {
   --color-dark:         #edeaf8;
   --color-dark2:        #f4f2fb;
-  --color-dark3:        #e8e5f5;
-  --color-dark4:        #dddae8;
-  --color-surface-800:  #ffffff;
+  --color-dark3:        #eae8f5;
+  --color-dark4:        #e0ddf0;
+  --color-surface-800:  #f9f8fe;
   --color-surface-900:  #f0edf9;
   --color-surface-925:  #f4f2fb;
   --color-surface-950:  #edeaf8;
@@ -288,10 +288,12 @@
   /* Feature card hover */
   .feat-icon {
     background: var(--color-feat-icon-bg);
+    color: var(--color-purple);
     transition:
       background 0.4s ease,
       box-shadow 0.3s ease,
-      transform 0.3s ease;
+      transform 0.3s ease,
+      color 0.3s ease;
   }
   .feat-card {
     transition: background 0.4s ease;
@@ -303,6 +305,7 @@
     background: linear-gradient(135deg, var(--color-purple-light) 0%, var(--color-purple-deeper) 100%) !important;
     box-shadow: 0 8px 24px color-mix(in srgb, var(--color-purple) 40%, transparent);
     transform: scale(1.03);
+    color: #ffffff !important;
   }
 
   /* How It Works step card hover */
@@ -327,6 +330,9 @@
   .step-card:hover .step-badge {
     background: var(--color-step-badge-hover) !important;
     border-color: color-mix(in srgb, var(--color-purple) 40%, transparent) !important;
+  }
+  .step-card:hover .step-badge span {
+    color: #ffffff !important;
   }
 
   /* AI tool pages: col on mobile, row on desktop */

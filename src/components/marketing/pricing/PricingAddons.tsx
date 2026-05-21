@@ -1,6 +1,5 @@
 ﻿"use client";
 
-import Image from "next/image";
 import { PRICING_ADDONS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
 
@@ -42,7 +41,7 @@ export default function PricingAddons() {
           </div>
         </Reveal>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {PRICING_ADDONS.map(({ icon, name, price, desc }, index) => (
+          {PRICING_ADDONS.map(({ icon: Icon, name, price, desc }, index) => (
             <Reveal key={name} delay={Math.min(index * 100, 200)}>
               <div
                 className="bg-dark3 border border-border rounded-[20px] p-7 transition-all duration-300"
@@ -60,13 +59,7 @@ export default function PricingAddons() {
                 }}
               >
                 <div style={{ marginBottom: 14 }}>
-                  <Image
-                    src={icon}
-                    alt={name}
-                    width={30}
-                    height={30}
-                    style={{ objectFit: "contain" }}
-                  />
+                  <Icon size={28} style={{ color: "var(--color-purple)" }} />
                 </div>
                 <div
                   style={{

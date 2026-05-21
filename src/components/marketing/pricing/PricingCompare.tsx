@@ -18,7 +18,7 @@ function CellVal({
         fontFamily: "var(--font-hero)",
         fontWeight: 700,
         fontSize: 15,
-        color: highlight ? "var(--color-purple)" : "var(--off-white)",
+        color: highlight ? "var(--color-purple)" : "var(--color-off-white)",
       }}
     >
       {val}

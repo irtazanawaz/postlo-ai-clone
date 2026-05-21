@@ -56,7 +56,7 @@ export default function HowItWorksCta() {
                   (e.currentTarget as HTMLAnchorElement).style.transform =
                     "translateY(-2px)";
                   (e.currentTarget as HTMLAnchorElement).style.boxShadow =
-                    "0 20px 60px rgba(123,47,255,0.4)";
+                    "0 20px 60px color-mix(in srgb,var(--color-purple) 40%,transparent)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.transform = "";
@@ -70,7 +70,7 @@ export default function HowItWorksCta() {
                 className="inline-block py-4 px-9 rounded-full text-[15px] font-medium text-off-white no-underline border border-border bg-transparent transition-all duration-300"
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                    "rgba(255,255,255,0.2)";
+                    "var(--color-border2)";
                   (e.currentTarget as HTMLAnchorElement).style.background =
                     "var(--color-border)";
                 }}

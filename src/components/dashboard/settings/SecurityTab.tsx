@@ -129,7 +129,7 @@ export default function SecurityTab() {
       >
         <div className="px-6 py-6 flex items-center justify-center min-h-100">
           <div className="flex flex-col items-center gap-3">
-            <div className="size-8 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
+            <div className="size-8 border-2 border-purple border-t-transparent rounded-full animate-spin" />
             <p
               style={{
                 fontFamily: "var(--font-sans)",
@@ -246,7 +246,7 @@ export default function SecurityTab() {
                 fontFamily: "var(--font-sans)",
                 padding: "8px 16px 7px",
                 background:
-                  "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)",
+                  "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)",
                 borderRadius: 9,
                 color: "#fff",
               }}

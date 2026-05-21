@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
+import { Plus } from "lucide-react";
 import Reveal from "@/components/marketing/Reveal";
 
 interface FaqItem {
@@ -110,14 +111,12 @@ export default function FaqSection({
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        fontSize: 14,
-                        color: isOpen ? "white" : "var(--color-purple)",
                         flexShrink: 0,
                         transition: "all 0.3s",
                         transform: isOpen ? "rotate(45deg)" : "none",
                       }}
                     >
-                      +
+                      <Plus size={14} color={isOpen ? "#ffffff" : "var(--color-purple)"} strokeWidth={2.5} />
                     </div>
                   </div>
                   <div

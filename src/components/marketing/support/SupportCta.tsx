@@ -66,7 +66,7 @@ export default function SupportCta() {
               </a>
               <a
                 href="/pricing"
-                className="inline-block py-4 px-9 rounded-full text-[15px] font-medium text-off-white no-underline border border-border bg-transparent transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/6 hover:border-white/20"
+                className="inline-block py-4 px-9 rounded-full text-[15px] font-medium text-off-white no-underline border border-border bg-transparent transition-all duration-300 hover:-translate-y-0.5 hover:bg-(--hover-subtle) hover:border-border2"
               >
                 View Pricing
               </a>

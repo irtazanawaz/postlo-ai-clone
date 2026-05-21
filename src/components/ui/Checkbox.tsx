@@ -18,8 +18,8 @@ export default function Checkbox({ checked, onChange, label }: CheckboxProps) {
           width: 18,
           height: 18,
           borderRadius: 4,
-          background: checked ? "#7B2FFF" : "transparent",
-          border: `2px solid ${checked ? "#7B2FFF" : "var(--color-border2)"}`,
+          background: checked ? "var(--color-purple)" : "transparent",
+          border: `2px solid ${checked ? "var(--color-purple)" : "var(--color-border2)"}`,
         }}
       >
         {checked && (
