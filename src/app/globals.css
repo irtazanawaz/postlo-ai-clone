@@ -9,6 +9,8 @@
   --color-feat-icon-bg: #1c1531;
   --color-step-badge-hover: #611bdb;
   --color-coral: #ff6b4a;
+  --color-cursor-dot: #ff6b35;
+  --color-cursor-ring: rgba(123,47,255,0.8);
   --color-green: #22d46b;
   --color-green-text: #7affb8;
   --color-icon-default: var(--color-off-white);
@@ -91,6 +93,8 @@
   --color-step-badge-hover: #318b43;
   --color-green-text: #166534;
   --color-icon-default: var(--color-purple);
+  --color-cursor-dot: var(--color-purple);
+  --color-cursor-ring: color-mix(in srgb, var(--color-purple) 80%, transparent);
 
   .feat-icon {
     background: #ede8ff;
