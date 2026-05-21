@@ -16,7 +16,7 @@ const swrConfig: SWRConfiguration = {
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
+    <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem={true} storageKey="postlo-theme">
       <SWRConfig value={swrConfig}>
         <AuthSync />
         {children}
