@@ -2,7 +2,7 @@
 
 export interface Column<T> {
   key: string;
-  header: string;
+  header: ReactNode;
   width?: string;
   align?: "left" | "center" | "right";
   valign?: "top" | "middle" | "bottom";

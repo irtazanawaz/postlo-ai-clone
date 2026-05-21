@@ -120,94 +120,95 @@ export default function SubAccountCard({
       className="rounded-xl flex flex-col font-(--font-sans)"
       style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
     >
-      <div className="flex items-center gap-3 px-5 py-5">
-        <Avatar sub={sub} />
-
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
-            <div className="min-w-0">
-              <p className="text-[14px] font-bold text-[var(--color-off-white)] leading-[1.3]">
-                {sub.name}
-              </p>
-              <p className="text-[11px] text-[var(--color-muted3)] truncate">
-                {sub.handle}
-              </p>
-            </div>
-            <span
-              className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide"
-              style={{
-                background: statusCfg.bg,
-                color: statusCfg.color,
-                border: `1px solid ${statusCfg.border}`,
-              }}
-            >
-              {statusCfg.label}
-            </span>
+      <div className="flex flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center">
+        {/* Row 1: avatar + name/handle + status badge */}
+        <div className="flex items-center gap-3 flex-1 min-w-0">
+          <Avatar sub={sub} />
+          <div className="min-w-0">
+            <p className="text-[14px] font-bold text-[var(--color-off-white)] leading-[1.3]">
+              {sub.name}
+            </p>
+            <p className="text-[11px] text-[var(--color-muted3)] truncate">
+              {sub.handle}
+            </p>
           </div>
+          <span
+            className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ml-auto sm:ml-0"
+            style={{
+              background: statusCfg.bg,
+              color: statusCfg.color,
+              border: `1px solid ${statusCfg.border}`,
+            }}
+          >
+            {statusCfg.label}
+          </span>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          {status === "connected" && (
-            <button
-              onClick={() => disable(payload)}
-              disabled={loading}
-              className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{
-                fontFamily: "var(--font-sans)",
-                border: "1px solid #FF3C3C33",
-                color: "#F87171",
-                background: "#FF3C3C1A",
-              }}
-            >
-              {disabling ? (
-                <span className="flex items-center gap-1">
-                  <Loader />
-                  Disconnecting…
-                </span>
-              ) : (
-                "Disconnect"
-              )}
-            </button>
-          )}
+        {/* Row 2 on mobile / inline on desktop: action button + dropdown */}
+        <div className="flex items-center justify-between sm:justify-start sm:gap-2 shrink-0">
+          <div>
+            {status === "connected" && (
+              <button
+                onClick={() => disable(payload)}
+                disabled={loading}
+                className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  border: "1px solid #FF3C3C33",
+                  color: "#F87171",
+                  background: "#FF3C3C1A",
+                }}
+              >
+                {disabling ? (
+                  <span className="flex items-center gap-1">
+                    <Loader />
+                    Disconnecting…
+                  </span>
+                ) : (
+                  "Disconnect"
+                )}
+              </button>
+            )}
 
-          {status === "reconnect" && (
-            <button
-              onClick={() => startConnect(sub.identifier)}
-              disabled={loading}
-              className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{
-                fontFamily: "var(--font-sans)",
-                border: "1px solid #7B2FFF40",
-                color: "#fff",
-                background: "#7B2FFF33",
-              }}
-            >
-              Reconnect
-            </button>
-          )}
+            {status === "reconnect" && (
+              <button
+                onClick={() => startConnect(sub.identifier)}
+                disabled={loading}
+                className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  border: "1px solid #7B2FFF40",
+                  color: "#fff",
+                  background: "#7B2FFF33",
+                }}
+              >
+                Reconnect
+              </button>
+            )}
 
-          {status === "disconnected" && (
-            <button
-              onClick={() => enable(payload)}
-              disabled={loading}
-              className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{
-                fontFamily: "var(--font-sans)",
-                border: "1px solid #22D46B33",
-                color: "#22D46B",
-                background: "#22D46B1F",
-              }}
-            >
-              {enabling ? (
-                <span className="flex items-center gap-1">
-                  <Loader />
-                  Connecting…
-                </span>
-              ) : (
-                "+ Connect"
-              )}
-            </button>
-          )}
+            {status === "disconnected" && (
+              <button
+                onClick={() => enable(payload)}
+                disabled={loading}
+                className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  border: "1px solid #22D46B33",
+                  color: "#22D46B",
+                  background: "#22D46B1F",
+                }}
+              >
+                {enabling ? (
+                  <span className="flex items-center gap-1">
+                    <Loader />
+                    Connecting…
+                  </span>
+                ) : (
+                  "+ Connect"
+                )}
+              </button>
+            )}
+          </div>
 
           <DropdownMenu
             items={[
