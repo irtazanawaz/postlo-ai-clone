@@ -88,62 +88,68 @@ function AccountItem({
 
   return (
     <div
-      className="flex items-center gap-2.5 px-3 py-2.5 flex-wrap"
+      className="flex flex-col gap-1.5 px-2 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5 sm:px-3 sm:py-2.5"
       style={{ borderBottom: "1px solid var(--color-border)" }}
     >
-      <div
-        onClick={(event) => {
-          event.stopPropagation();
-          onToggle();
-        }}
-        className="w-[22px] h-[22px] rounded-[6px] shrink-0 flex items-center justify-center cursor-pointer transition-all border-2"
-        style={{
-          background: checked ? "#7B2FFF" : "transparent",
-          borderColor: checked ? "#7B2FFF" : "var(--color-checkbox-border)",
-        }}
-      >
-        {checked && <CheckIcon />}
-      </div>
-
-      <ItemAvatar item={item} />
-
-      <span
-        className="flex-1 min-w-0 truncate text-[12px] text-[var(--color-text-soft)]"
-        style={{ fontFamily: "var(--font-sans)", fontWeight: 500 }}
-      >
-        @{item.username}
-      </span>
-
-      <ModeDropdown
-        mode={schedule.mode}
-        onChange={(mode) => onScheduleChange({ mode })}
-      />
-
-      {isScheduled && (
-        <DateBadgePicker
-          value={schedule.date}
-          onChange={(value) => onScheduleChange({ date: value })}
-        />
-      )}
-
-      {isScheduled && (
-        <TimeBadgePicker
-          value={schedule.time}
-          onChange={(value) => onScheduleChange({ time: value })}
-        />
-      )}
-
-      {!isScheduled && (
-        <span
-          className="shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold"
+      {/* profile: stays on its own line on mobile, flattens into the row on desktop */}
+      <div className="flex items-center gap-2 sm:gap-2.5 sm:contents">
+        <div
+          onClick={(event) => {
+            event.stopPropagation();
+            onToggle();
+          }}
+          className="w-[22px] h-[22px] rounded-[6px] shrink-0 flex items-center justify-center cursor-pointer transition-all border-2"
           style={{
-            background: "#22D46B1A",
-            color: "#22D46B",
+            background: checked ? "#7B2FFF" : "transparent",
+            borderColor: checked ? "#7B2FFF" : "var(--color-checkbox-border)",
           }}
         >
-          Post Immediately
+          {checked && <CheckIcon />}
+        </div>
+
+        <ItemAvatar item={item} />
+
+        <span
+          className="flex-1 min-w-0 truncate text-[12px] text-[var(--color-text-soft)]"
+          style={{ fontFamily: "var(--font-sans)", fontWeight: 500 }}
+        >
+          @{item.username}
         </span>
-      )}
+      </div>
+
+      {/* controls: own line on mobile, flattens into the row on desktop */}
+      <div className="flex items-center gap-2 flex-wrap sm:contents">
+        <ModeDropdown
+          mode={schedule.mode}
+          onChange={(mode) => onScheduleChange({ mode })}
+        />
+
+        {isScheduled && (
+          <DateBadgePicker
+            value={schedule.date}
+            onChange={(value) => onScheduleChange({ date: value })}
+          />
+        )}
+
+        {isScheduled && (
+          <TimeBadgePicker
+            value={schedule.time}
+            onChange={(value) => onScheduleChange({ time: value })}
+          />
+        )}
+
+        {!isScheduled && (
+          <span
+            className="shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold"
+            style={{
+              background: "#22D46B1A",
+              color: "#22D46B",
+            }}
+          >
+            Post Immediately
+          </span>
+        )}
+      </div>
     </div>
   );
 }
