@@ -14,6 +14,8 @@ import {
   Ticket, Mail, MessageCircle, BookOpen,
   type LucideIcon,
 } from "lucide-react";
+import { FiLink } from "react-icons/fi";
+import type { IconType } from "react-icons";
 
 export const HERO_PLATFORMS = [
   { label: "Instagram", Icon: FaInstagram },
@@ -114,7 +116,7 @@ export const FEATURE_BADGES = {
   },
 } as const;
 
-export const FEATURES: { icon: LucideIcon; badge: typeof FEATURE_BADGES[keyof typeof FEATURE_BADGES]; title: string; description: string }[] = [
+export const FEATURES: { icon: LucideIcon | IconType; badge: typeof FEATURE_BADGES[keyof typeof FEATURE_BADGES]; title: string; description: string }[] = [
   {
     icon: Rocket,
     badge: FEATURE_BADGES.all,
@@ -172,7 +174,7 @@ export const FEATURES: { icon: LucideIcon; badge: typeof FEATURE_BADGES[keyof ty
       "Track performance across all connected platforms in one dashboard. Monitor reach, engagement, saves, and post performance without switching between multiple analytics tools.",
   },
   {
-    icon: Link2,
+    icon: FiLink,
     badge: FEATURE_BADGES.all,
     title: "Multi-Platform Publishing Support",
     description:
@@ -465,9 +467,9 @@ export const PRICING_COMPARE_ROWS: {
 
 // ─── How It Works page ───────────────────────────────────────────────────────
 
-export const HOW_IT_WORKS_TIMELINE_STEPS: { icon: LucideIcon; num: string; title: string; desc: string; tags: { label: string; type: string }[] }[] = [
+export const HOW_IT_WORKS_TIMELINE_STEPS: { icon: LucideIcon | IconType; num: string; title: string; desc: string; tags: { label: string; type: string }[] }[] = [
   {
-    icon: Link2,
+    icon: FiLink,
     num: "Step 01",
     title: "Connect Your Social Media Accounts",
     desc: "Connect your social profiles quickly through secure OAuth. Postlo does not store your passwords, making it easier and safer to manage Instagram, TikTok, LinkedIn, X, Facebook, YouTube, and Pinterest from one place.",

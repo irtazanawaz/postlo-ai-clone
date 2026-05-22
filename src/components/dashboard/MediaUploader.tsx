@@ -2,12 +2,13 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, X, Loader, FileText, Wand2, Clapperboard } from "lucide-react";
+import { Plus, X, Loader, FileText, Clapperboard } from "lucide-react";
 import toast from "react-hot-toast";
 import { uploadMedia, uploadDocument } from "@/services/media";
 import { ApiError } from "@/lib/api";
 import type { MediaItem } from "@/types/media";
 import MediaPickerDialog from "@/components/dashboard/MediaPickerDialog";
+import { BiPalette } from "react-icons/bi";
 
 interface FileEntry {
   file?: File;
@@ -39,7 +40,7 @@ const AI_ACTIONS = [
   {
     type: "image" as const,
     route: "/ai-image-studio",
-    Icon: Wand2,
+    Icon: BiPalette,
   },
   {
     type: "video" as const,

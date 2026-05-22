@@ -14,9 +14,9 @@ import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
 import { AIRewriteButton, AIRewritePanel } from "@/components/ui/AIRewritePanel";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
-import { Bot } from "lucide-react";
 import toast from "react-hot-toast";
 import type { MediaItem } from "@/types/media";
+import { FaPenToSquare } from "react-icons/fa6";
 
 interface CreatePostProps {
   initialCaption: string;
@@ -145,7 +145,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               }}
             >
               <div className="flex items-center gap-3">
-                <Bot size={22} className="shrink-0" style={{ color: "#00D4C8" }} />
+                <FaPenToSquare size={22} className="shrink-0" style={{ color: "#00D4C8" }} />
                 <div>
                   <p
                     style={{

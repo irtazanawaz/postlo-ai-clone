@@ -1,14 +1,14 @@
 ﻿"use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useSWRConfig } from "swr";
 import { ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { createPortal } from "react-dom";
 import CalendarDayTooltip from "./CalendarDayTooltip";
 import PostViewDialog from "./PostViewDialog";
 import type { PostViewPost } from "./PostViewDialog";
 import type { ApiPost } from "@/types/posts";
-import { useDraftPostStore } from "@/lib/stores/draftPostStore";
+import EditCaptionDialog from "./EditCaptionDialog";
 
 export type PostType =
   | "scheduled"
@@ -344,9 +344,10 @@ export default function ScheduleCalendar({
   const [internalDate, setInternalDate] = useState(initialDate ?? new Date());
   const viewDate = viewDateProp ?? internalDate;
   const setViewDate = onViewDateChange ?? setInternalDate;
-  const router = useRouter();
+  const { mutate: globalMutate } = useSWRConfig();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [fetchedPost, setFetchedPost] = useState<PostViewPost | null>(null);
+  const [editGroupId, setEditGroupId] = useState<string | null>(null);
 
   const handlePostClick = (id: string) => {
     const p = postById?.get(id);
@@ -367,11 +368,8 @@ export default function ScheduleCalendar({
 
   const handleEdit = (post: PostViewPost) => {
     if (!post.group) return;
-    useDraftPostStore.getState().clearDraft();
-    useDraftPostStore.getState().setEditGroupId(post.group);
-    useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "PUBLISHED");
-    useDraftPostStore.getState().setReturnPath("/schedule");
-    router.push("/create-post");
+    setDialogOpen(false);
+    setEditGroupId(post.group);
   };
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
@@ -523,6 +521,16 @@ export default function ScheduleCalendar({
           onClose={() => setDialogOpen(false)}
           post={fetchedPost ?? undefined}
           onEdit={handleEdit}
+        />
+        <EditCaptionDialog
+          open={!!editGroupId}
+          groupId={editGroupId}
+          onClose={() => setEditGroupId(null)}
+          onSuccess={() =>
+            globalMutate(
+              (key) => typeof key === "string" && key.startsWith("/posts"),
+            )
+          }
         />
       </div>
     </>
