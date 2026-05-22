@@ -156,7 +156,7 @@ export default function PostViewDialog({ open, onClose, post, loading, onEdit }:
               }}
             >
               <Pencil size={14} />
-              Edit Post
+              Edit Post Content
             </button>
           )}
         </div>

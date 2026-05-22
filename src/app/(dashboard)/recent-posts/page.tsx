@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { useRouter } from "next/navigation";
 import {
   MoreVertical,
   ExternalLink,
@@ -22,8 +21,8 @@ import Pagination from "@/components/ui/Pagination";
 import toast from "react-hot-toast";
 import type { RecentPostsResponse } from "@/types/overview";
 import { deletePost } from "@/services/posts";
-import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import DeleteConfirmDialog from "@/components/ui/DeleteConfirmDialog";
+import EditCaptionDialog from "@/components/dashboard/EditCaptionDialog";
 
 const PLATFORM_ICON_SRC: Record<string, string> = {
   instagram: "/icons/instagram.png",
@@ -355,8 +354,7 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
 }
 
 function RecentPostsPage() {
-  const router = useRouter();
-  useBackButton(() => router.back());
+  useBackButton(() => window.history.back());
   const { mutate: globalMutate } = useSWRConfig();
 
   const [statusFilter, setStatusFilter] = useState<FilterValue>("active");
@@ -366,6 +364,7 @@ function RecentPostsPage() {
   const [page, setPage] = useState(1);
   const [deletingGroupId, setDeletingGroupId] = useState<string | null>(null);
   const [postToDelete, setPostToDelete] = useState<Post | null>(null);
+  const [editGroupId, setEditGroupId] = useState<string | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -415,17 +414,10 @@ function RecentPostsPage() {
     [mutate, globalMutate, apiUrl],
   );
 
-  const handleEdit = useCallback(
-    (post: Post) => {
-      if (!post.group) return;
-      useDraftPostStore.getState().clearDraft();
-      useDraftPostStore.getState().setEditGroupId(post.group);
-      useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "PUBLISHED");
-      useDraftPostStore.getState().setReturnPath("/recent-posts");
-      router.push("/create-post");
-    },
-    [router],
-  );
+  const handleEdit = useCallback((post: Post) => {
+    if (!post.group) return;
+    setEditGroupId(post.group);
+  }, []);
 
   const posts = useMemo(
     () =>
@@ -672,6 +664,13 @@ function RecentPostsPage() {
         isDeleting={!!deletingGroupId}
         onClose={() => setPostToDelete(null)}
         onConfirm={() => handleDelete(postToDelete!)}
+      />
+
+      <EditCaptionDialog
+        open={!!editGroupId}
+        groupId={editGroupId}
+        onClose={() => setEditGroupId(null)}
+        onSuccess={() => void mutate()}
       />
     </div>
   );

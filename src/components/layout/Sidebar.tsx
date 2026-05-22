@@ -199,13 +199,13 @@ export default function Sidebar() {
                         "flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors text-[13px] border",
                         active
                           ? "bg-purple/15 border-purple/20 font-medium text-(--color-icon-default)"
-                          : "border-transparent text-[var(--color-muted3)] font-normal hover:bg-(--hover-subtle)",
+                          : "border-transparent text-off-white font-normal hover:bg-(--hover-subtle)",
                         isCollapsed && "lg:justify-center lg:px-0",
                       )}
                     >
                       <NavIcon
                         className="size-4 shrink-0"
-                        style={{ color: active ? "var(--color-icon-default)" : "var(--color-muted3)" }}
+                        style={{ color: active ? "var(--color-icon-default)" : "var(--color-off-white)" }}
                       />
                       <span
                         className={cn(
