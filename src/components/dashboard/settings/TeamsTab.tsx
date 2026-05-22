@@ -166,7 +166,7 @@ export default function TeamsTab() {
         className="overflow-hidden"
         style={{
           background: "var(--color-surface-800)",
-          boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
+        boxShadow: "0px 0px 1.5px rgba(15,20,34,0.4)",
           borderRadius: 6,
         }}
       >

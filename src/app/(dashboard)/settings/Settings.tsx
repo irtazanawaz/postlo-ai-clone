@@ -36,8 +36,6 @@ const Settings = () => {
                     ? "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)"
                     : "transparent",
                 color: tab === key ? "#ffffff" : "var(--color-muted3)",
-                boxShadow:
-                  tab === key ? "0 4px 18px color-mix(in srgb,var(--color-purple) 35%,transparent)" : "none",
               }}
               onMouseEnter={(e) => {
                 if (tab !== key)
