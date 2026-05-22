@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import Image from "next/image";
+import ThemeLogo from "@/components/ui/ThemeLogo";
 import { useAuth } from "@clerk/nextjs";
 import { usePathname } from "next/navigation";
 import { useAuthStore } from "@/lib/stores/authStore";
@@ -42,8 +42,7 @@ export default function AuthGate() {
         pointerEvents: show ? "all" : "none",
       }}
     >
-      <Image
-        src="/images/Logo.png"
+      <ThemeLogo
         alt="Postlo"
         width={140}
         height={30}

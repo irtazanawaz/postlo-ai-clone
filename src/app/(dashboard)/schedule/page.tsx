@@ -23,7 +23,7 @@ function SchedulePage() {
           onClick={() => setUpcomingOpen(true)}
           className="flex items-center gap-2 px-4 py-2 rounded-[9px] cursor-pointer transition-opacity hover:opacity-90"
           style={{
-            background: "linear-gradient(106.06deg, #7B2FFF 0%, #5B0FDF 100%)",
+            background: "linear-gradient(106.06deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)",
             fontFamily: "var(--font-sans)",
             fontSize: 13,
             fontWeight: 600,

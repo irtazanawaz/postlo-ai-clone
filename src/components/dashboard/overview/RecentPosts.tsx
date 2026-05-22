@@ -35,7 +35,7 @@ export default function RecentPosts({ posts, isLoading }: Props) {
           href="/recent-posts"
           className="text-xs transition-opacity hover:opacity-80 cursor-pointer"
           style={{
-            color: "#7B2FFF",
+            color: "var(--color-purple)",
             fontFamily: "var(--font-sans)",
             fontWeight: 500,
           }}
@@ -48,7 +48,7 @@ export default function RecentPosts({ posts, isLoading }: Props) {
         {(isLoading ? [] : posts).map(({ id, caption, platforms, tags }, i) => (
           <div
             key={id}
-            className="flex items-start gap-3 py-3 rounded-lg px-2 -mx-2 transition-colors duration-150 hover:bg-white/3 cursor-pointer"
+            className="flex items-start gap-3 py-3 rounded-lg px-2 -mx-2 transition-colors duration-150 hover:bg-(--hover-subtle) cursor-pointer"
             style={{
               borderBottom:
                 i < posts.length - 1

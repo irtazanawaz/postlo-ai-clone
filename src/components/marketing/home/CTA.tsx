@@ -82,7 +82,7 @@ export default function CTA() {
                 href={ctaHref}
                 className="btn-purple-glow text-white font-semibold w-full sm:w-auto text-center"
                 style={{
-                  background: "linear-gradient(135deg,#7b2fff,#5b0fdf)",
+                  background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
                   padding: "15px 36px",
                   borderRadius: 100,
                   fontFamily: "var(--font-sans)",
@@ -108,7 +108,7 @@ export default function CTA() {
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                    "rgba(255,255,255,0.2)";
+                    "var(--color-border2)";
                   (e.currentTarget as HTMLAnchorElement).style.background =
                     "var(--color-border)";
                 }}

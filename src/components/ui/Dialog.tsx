@@ -60,7 +60,7 @@ export default function Dialog({
               fontFamily: "var(--font-sans)",
               fontSize: 20,
               fontWeight: 600,
-              color: "#FFFFFF",
+              color: "var(--color-off-white)",
             }}
           >
             {title}
@@ -68,7 +68,7 @@ export default function Dialog({
           <button
             onClick={onClose}
             className="flex items-center justify-center size-7 rounded-lg cursor-pointer transition-all hover:opacity-70"
-            style={{ color: "#FFFFFF" }}
+            style={{ color: "var(--color-off-white)" }}
           >
             <X size={20} />
           </button>

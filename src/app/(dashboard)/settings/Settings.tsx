@@ -33,15 +33,13 @@ const Settings = () => {
                 fontFamily: "var(--font-sans)",
                 background:
                   tab === key
-                    ? "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)"
+                    ? "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)"
                     : "transparent",
-                color: tab === key ? "#FFFFFF" : "var(--color-muted3)",
-                boxShadow:
-                  tab === key ? "0 4px 18px rgba(123,47,255,0.35)" : "none",
+                color: tab === key ? "#ffffff" : "var(--color-muted3)",
               }}
               onMouseEnter={(e) => {
                 if (tab !== key)
-                  e.currentTarget.style.background = "rgba(123,47,255,0.08)";
+                  e.currentTarget.style.background = "color-mix(in srgb,var(--color-purple) 8%,transparent)";
               }}
               onMouseLeave={(e) => {
                 if (tab !== key)

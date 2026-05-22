@@ -69,7 +69,7 @@ const TYPE_CONFIG: Record<
   NotificationType,
   { icon: React.ElementType; color: string; bg: string }
 > = {
-  post: { icon: Calendar, color: "#7B2FFF", bg: "rgba(123,47,255,0.12)" },
+  post: { icon: Calendar, color: "var(--color-purple)", bg: "color-mix(in srgb,var(--color-purple) 12%,transparent)" },
   team: { icon: Users, color: "#28C76F", bg: "rgba(40,199,111,0.12)" },
   billing: { icon: CreditCard, color: "#FF9F43", bg: "rgba(255,159,67,0.12)" },
   schedule: { icon: Calendar, color: "#00CFE8", bg: "rgba(0,207,232,0.12)" },
@@ -81,8 +81,8 @@ function NotificationItem({ item }: { item: Notification }) {
 
   return (
     <div
-      className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-all hover:bg-white/3"
-      style={{ borderBottom: "1px solid var(--color-surface-800)" }}
+      className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-all hover:bg-(--hover-subtle)"
+      style={{ borderBottom: "1px solid var(--color-border)" }}
     >
       <div
         className="shrink-0 flex items-center justify-center rounded-full mt-0.5"
@@ -129,7 +129,7 @@ function NotificationItem({ item }: { item: Notification }) {
       {!item.read && (
         <div
           className="shrink-0 mt-1.5 size-2 rounded-full"
-          style={{ background: "#7B2FFF" }}
+          style={{ background: "var(--color-purple)" }}
         />
       )}
     </div>
@@ -170,17 +170,17 @@ export default function NotificationDropdown() {
           height: 34,
           borderRadius: 9,
           background: isOpen
-            ? "rgba(123,47,255,0.12)"
+            ? "color-mix(in srgb,var(--color-purple) 12%,transparent)"
             : hovered
-              ? "rgba(123,47,255,0.08)"
+              ? "color-mix(in srgb,var(--color-purple) 8%,transparent)"
               : "var(--color-surface-800)",
-          border: `1px solid ${isOpen ? "rgba(123,47,255,0.3)" : hovered ? "rgba(123,47,255,0.2)" : "var(--color-border)"}`,
+          border: `1px solid ${isOpen ? "color-mix(in srgb,var(--color-purple) 30%,transparent)" : hovered ? "color-mix(in srgb,var(--color-purple) 20%,transparent)" : "var(--color-border)"}`,
         }}
       >
         <Bell
           className="size-4"
           style={{
-            color: isOpen || hovered ? "#B78FFF" : "var(--color-muted2)",
+            color: isOpen || hovered ? "var(--color-purple-soft)" : "var(--color-muted2)",
             transition: "color 0.15s ease",
           }}
         />
@@ -194,16 +194,16 @@ export default function NotificationDropdown() {
           className="absolute right-0 top-11 flex flex-col overflow-hidden w-[calc(100vw-32px)] sm:w-90"
           style={{
             background: "var(--color-dark2)",
-            border: "1px solid var(--color-dark4)",
+            border: "1px solid var(--color-border)",
             borderRadius: 12,
-            boxShadow: "0 24px 64px rgba(0,0,0,0.6)",
+            boxShadow: "var(--shadow-popover)",
             zIndex: 50,
             animation: "fadeSlideDown 0.18s ease",
           }}
         >
           <div
             className="flex items-center justify-between px-4 py-3.5"
-            style={{ borderBottom: "1px solid var(--color-surface-800)" }}
+            style={{ borderBottom: "1px solid var(--color-border)" }}
           >
             <div className="flex items-center gap-2">
               <p
@@ -220,7 +220,7 @@ export default function NotificationDropdown() {
                 <span
                   className="flex items-center justify-center text-[10px] font-bold px-1.5 rounded-full"
                   style={{
-                    background: "#7B2FFF",
+                    background: "var(--color-purple)",
                     color: "#fff",
                     minWidth: 18,
                     height: 18,
@@ -234,7 +234,7 @@ export default function NotificationDropdown() {
               className="flex items-center gap-1.5 text-[12px] cursor-pointer transition-all hover:opacity-70"
               style={{
                 fontFamily: "var(--font-sans)",
-                color: "#7B2FFF",
+                color: "var(--color-purple)",
                 fontWeight: 500,
               }}
             >

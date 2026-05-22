@@ -9,6 +9,8 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+import { PenLine, CalendarDays } from "lucide-react";
+import { FiLink } from "react-icons/fi";
 import Reveal from "@/components/marketing/Reveal";
 import { HOW_IT_WORKS_FEATURES } from "@/lib/landing-constants";
 import {
@@ -39,8 +41,8 @@ export function PlatformsVisual() {
           onMouseEnter={() => setHovered(name)}
           onMouseLeave={() => setHovered(null)}
           style={{
-            background: hovered === name ? "rgba(123,47,255,0.08)" : "var(--color-dark4)",
-            border: `1px solid ${hovered === name ? "rgba(123,47,255,0.3)" : "var(--color-border)"}`,
+            background: hovered === name ? "color-mix(in srgb, var(--color-purple) 8%, transparent)" : "var(--color-dark4)",
+            border: `1px solid ${hovered === name ? "color-mix(in srgb, var(--color-purple) 30%, transparent)" : "var(--color-border)"}`,
             borderRadius: 16,
             padding: "20px 12px",
             display: "flex",
@@ -54,7 +56,7 @@ export function PlatformsVisual() {
         >
           <Icon
             size={34}
-            color={hovered === name ? "#B78FFF" : "var(--color-off-white)"}
+            color={hovered === name ? "var(--color-purple-soft)" : "var(--color-off-white)"}
             style={{ transition: "color 0.3s" }}
           />
           <span style={{ fontSize: 12, fontWeight: 500, color: "var(--color-off-white)" }}>
@@ -128,7 +130,7 @@ function ComposeVisual() {
             width: "100%",
             height: 90,
             background:
-              "linear-gradient(135deg,rgba(123,47,255,0.25),rgba(255,107,74,0.2))",
+              "linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 25%,transparent),rgba(255,107,74,0.2))",
             borderRadius: 10,
             display: "flex",
             alignItems: "center",
@@ -153,7 +155,7 @@ function ComposeVisual() {
                 borderRadius: 100,
                 fontSize: 10,
                 fontWeight: 600,
-                background: on ? "#7B2FFF" : "var(--color-dark3)",
+                background: on ? "var(--color-purple)" : "var(--color-dark3)",
                 color: on ? "white" : "var(--color-muted)",
                 border: on ? "none" : "1px solid var(--color-border)",
               }}
@@ -207,7 +209,7 @@ function ScheduleVisual() {
             alignItems: "center",
             gap: 14,
             background: "var(--color-dark4)",
-            border: `1px solid ${hovered === time ? "rgba(123,47,255,0.2)" : "var(--color-border)"}`,
+            border: `1px solid ${hovered === time ? "color-mix(in srgb, var(--color-purple) 20%, transparent)" : "var(--color-border)"}`,
             borderRadius: 12,
             padding: "14px 16px",
             transition: "all 0.3s",
@@ -244,8 +246,8 @@ function ScheduleVisual() {
               borderRadius: 100,
               background: live
                 ? "rgba(34,212,107,0.12)"
-                : "rgba(123,47,255,0.15)",
-              color: live ? "#22D46B" : "#B78FFF",
+                : "color-mix(in srgb, var(--color-purple) 15%, transparent)",
+              color: live ? "#22D46B" : "var(--color-purple-soft)",
             }}
           >
             {live ? "● Live" : "Scheduled"}
@@ -318,8 +320,8 @@ export default function HowItWorksFeatures() {
               >
                 <div>
                   {visual === "post-writer" ||
-                  visual === "image-gen" ||
-                  visual === "video-gen" ? (
+                    visual === "image-gen" ||
+                    visual === "video-gen" ? (
                     visual === "post-writer" ? (
                       <PostWriterMockup />
                     ) : visual === "image-gen" ? (
@@ -339,16 +341,16 @@ export default function HowItWorksFeatures() {
                         }
                         icon={
                           visual === "platforms"
-                            ? "/icons/🔗.png"
+                            ? FiLink
                             : visual === "compose"
-                              ? "/icons/✍️.png"
-                              : "/icons/📅.png"
+                              ? PenLine
+                              : CalendarDays
                         }
                         gradient={
                           visual === "platforms"
-                            ? "linear-gradient(90deg,#7B2FFF,#FF6B4A)"
+                            ? "linear-gradient(90deg,var(--color-purple),#FF6B4A)"
                             : visual === "compose"
-                              ? "linear-gradient(90deg,#7B2FFF,#B78FFF)"
+                              ? "linear-gradient(90deg,var(--color-purple),var(--color-purple-soft))"
                               : "linear-gradient(90deg,#22D46B,#3B8BFF)"
                         }
                       />
@@ -387,7 +389,7 @@ export default function HowItWorksFeatures() {
                       marginBottom: 12,
                       background:
                         badgeColor === "purple"
-                          ? "rgba(123,47,255,0.15)"
+                          ? "color-mix(in srgb, var(--color-purple) 15%, transparent)"
                           : badgeColor === "orange"
                             ? "rgba(255,107,74,0.15)"
                             : badgeColor === "blue"
@@ -395,10 +397,10 @@ export default function HowItWorksFeatures() {
                               : badgeColor === "teal"
                                 ? "rgba(0,212,200,0.12)"
                                 : "rgba(34,212,107,0.1)",
-                      border: `1px solid ${badgeColor === "purple" ? "rgba(123,47,255,0.3)" : badgeColor === "orange" ? "rgba(255,107,74,0.3)" : badgeColor === "blue" ? "rgba(59,139,255,0.3)" : badgeColor === "teal" ? "rgba(0,212,200,0.25)" : "rgba(34,212,107,0.2)"}`,
+                      border: `1px solid ${badgeColor === "purple" ? "color-mix(in srgb, var(--color-purple) 30%, transparent)" : badgeColor === "orange" ? "rgba(255,107,74,0.3)" : badgeColor === "blue" ? "rgba(59,139,255,0.3)" : badgeColor === "teal" ? "rgba(0,212,200,0.25)" : "rgba(34,212,107,0.2)"}`,
                       color:
                         badgeColor === "purple"
-                          ? "#B78FFF"
+                          ? "var(--color-purple-soft)"
                           : badgeColor === "orange"
                             ? "#FF9A7A"
                             : badgeColor === "blue"

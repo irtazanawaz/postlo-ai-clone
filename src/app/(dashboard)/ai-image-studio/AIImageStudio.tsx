@@ -55,9 +55,9 @@ function SelectPill({
       className="flex-1 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all"
       style={{
         fontFamily: "var(--font-sans)",
-        background: active ? "#7B2FFF1F" : "var(--color-dark4)",
-        border: active ? "1px solid #7B2FFF4D" : "1px solid var(--color-border)",
-        color: active ? "#B78FFF" : "var(--color-muted3)",
+        background: active ? "color-mix(in srgb,var(--color-purple) 12%,transparent)" : "var(--color-dark4)",
+        border: active ? "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)" : "1px solid var(--color-border)",
+        color: active ? "var(--color-purple-soft)" : "var(--color-muted3)",
       }}
     >
       {children}
@@ -131,7 +131,7 @@ const AIImageStudio = () => {
               className="px-2 py-0.5 rounded-xl text-[10px] font-bold tracking-wide"
               style={{
                 background:
-                  "linear-gradient(105.86deg, rgba(0,212,200,0.15) 0%, rgba(123,47,255,0.1) 100%)",
+                  "linear-gradient(105.86deg, rgba(0,212,200,0.15) 0%, color-mix(in srgb,var(--color-purple) 10%,transparent) 100%)",
                 border: "1px solid #00D4C840",
                 color: "#00D4C8",
                 fontFamily: "var(--font-sans)",
@@ -205,7 +205,7 @@ const AIImageStudio = () => {
               background: "linear-gradient(99.54deg, #00D4C8 0%, #3B8BFF 100%)",
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "var(--color-dark)",
+              color: "#ffffff",
             }}
           >
             ✨ Generate Image

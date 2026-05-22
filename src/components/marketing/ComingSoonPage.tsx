@@ -41,7 +41,7 @@ export default function ComingSoonPage({
           </Reveal>
 
           <Reveal>
-            <div className="max-w-3xl mx-auto rounded-2xl bg-white/3 border border-white/7 px-5 sm:px-7 py-6 sm:py-7 text-center">
+            <div className="max-w-3xl mx-auto rounded-2xl bg-dark3 border border-border px-5 sm:px-7 py-6 sm:py-7 text-center">
               <p className="text-sm leading-6 text-muted2 max-w-2xl mx-auto">
                 This page is still in progress. You can keep exploring the live
                 parts of Postlo.ai for now, and come back once this section is
@@ -52,7 +52,7 @@ export default function ComingSoonPage({
                 <Link
                   href="/"
                   className="btn-purple-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95"
-                  style={{ background: "#7b2fff" }}
+                  style={{ background: "var(--color-purple)" }}
                 >
                   Back to Home
                 </Link>

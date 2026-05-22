@@ -14,9 +14,9 @@ import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
 import { AIRewriteButton, AIRewritePanel } from "@/components/ui/AIRewritePanel";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
-import Image from "next/image";
 import toast from "react-hot-toast";
 import type { MediaItem } from "@/types/media";
+import { FaPenToSquare } from "react-icons/fa6";
 
 interface CreatePostProps {
   initialCaption: string;
@@ -140,18 +140,12 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               className="flex flex-col sm:flex-row sm:items-center sm:justify-between rounded-lg px-4 py-3.5 gap-3"
               style={{
                 background:
-                  "linear-gradient(92.46deg,rgba(0,212,200,0.08) 0%,rgba(123,47,255,0.1) 100%)",
+                  "linear-gradient(92.46deg,rgba(0,212,200,0.08) 0%,color-mix(in srgb,var(--color-purple) 10%,transparent) 100%)",
                 border: "1px solid #00D4C82E",
               }}
             >
               <div className="flex items-center gap-3">
-                <Image
-                  src="/icons/✍️.png"
-                  alt="AI Post Writer"
-                  width={22}
-                  height={22}
-                  className="shrink-0"
-                />
+                <FaPenToSquare size={22} className="shrink-0" style={{ color: "#00D4C8" }} />
                 <div>
                   <p
                     style={{
@@ -392,7 +386,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
         style={{ background: "var(--color-dark2)" }}
       >
         <div className="flex flex-col items-center gap-3">
-          <div className="size-8 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
+          <div className="size-8 border-2 border-purple border-t-transparent rounded-full animate-spin" />
           <p
             style={{
               fontFamily: "var(--font-sans)",

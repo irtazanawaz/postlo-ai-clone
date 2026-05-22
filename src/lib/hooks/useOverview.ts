@@ -1,6 +1,7 @@
 import { useMemo } from "react";
-import { Eye, Megaphone } from "lucide-react";
+import { Eye, Megaphone, Sparkles } from "lucide-react";
 import { useApiQuery } from "@/lib/api/useApi";
+import { MdOutlineAnalytics } from "react-icons/md";
 import { useAuthStore } from "@/lib/stores/authStore";
 import type {
   OverviewResponse,
@@ -28,11 +29,11 @@ const toStats = (data: OverviewResponse | undefined): StatItem[] => {
           : "—",
       sub: pct != null ? `${pct}% vs last month` : "No data yet",
       up: pct != null ? pct > 0 : null,
-      gradient: "#7B2FFF",
+      gradient: "var(--color-purple)",
     },
     {
-      Icon: undefined,
-      iconSrc: "/icons/✨.png",
+      Icon: Sparkles,
+      iconSrc: undefined,
       label: "AI Generations",
       value:
         data?.aiGenerations?.total != null
@@ -59,8 +60,8 @@ const toStats = (data: OverviewResponse | undefined): StatItem[] => {
       gradient: "#FF6B4A",
     },
     {
-      Icon: undefined,
-      iconSrc: "/icons/📈.png",
+      Icon: MdOutlineAnalytics,
+      iconSrc: undefined,
       label: "Avg Engagement",
       value: data?.engagement != null ? `${data.engagement}%` : "—",
       sub: data?.engagement != null ? "Avg engagement" : "No data yet",
@@ -104,7 +105,7 @@ const toCredits = (data: OverviewResponse | undefined): CreditItem[] => {
       valueColor: "#8A88A0",
       used: video?.used ?? 0,
       max: video?.max ?? 50,
-      gradient: "linear-gradient(90deg,#7B2FFF,#00D4C8)",
+      gradient: "linear-gradient(90deg,var(--color-purple),#00D4C8)",
     },
   ];
 };

@@ -18,7 +18,7 @@ function CellVal({
         fontFamily: "var(--font-hero)",
         fontWeight: 700,
         fontSize: 15,
-        color: highlight ? "#7B2FFF" : "var(--off-white)",
+        color: highlight ? "var(--color-purple)" : "var(--color-off-white)",
       }}
     >
       {val}
@@ -69,7 +69,7 @@ export default function PricingCompare() {
                       fontSize: 15,
                       color: "var(--color-off-white)",
                       padding: "16px 24px 20px",
-                      borderBottom: "1px solid #FFFFFF12",
+                      borderBottom: "1px solid var(--color-border)",
                     }}
                   >
                     Feature
@@ -82,7 +82,7 @@ export default function PricingCompare() {
                       color: "var(--color-off-white)",
                       padding: "16px 24px 20px",
                       textAlign: "center",
-                      borderBottom: "1px solid #FFFFFF12",
+                      borderBottom: "1px solid var(--color-border)",
                     }}
                   >
                     Starter
@@ -94,8 +94,8 @@ export default function PricingCompare() {
                       fontSize: 15,
                       padding: "16px 24px 20px",
                       textAlign: "center",
-                      color: "#7B2FFF",
-                      borderBottom: "1px solid #FFFFFF12",
+                      color: "var(--color-purple)",
+                      borderBottom: "1px solid var(--color-border)",
                     }}
                   >
                     Creator ✦
@@ -108,7 +108,7 @@ export default function PricingCompare() {
                       color: "var(--color-off-white)",
                       padding: "16px 24px 20px",
                       textAlign: "center",
-                      borderBottom: "1px solid #FFFFFF12",
+                      borderBottom: "1px solid var(--color-border)",
                     }}
                   >
                     Agency
@@ -128,8 +128,8 @@ export default function PricingCompare() {
                           fontSize: 11,
                           letterSpacing: "2px",
                           textTransform: "uppercase",
-                          color: "#7B2FFF",
-                          borderBottom: "1px solid #FFFFFF12",
+                          color: "var(--color-purple)",
+                          borderBottom: "1px solid var(--color-border)",
                         }}
                       >
                         {row.section}
@@ -144,7 +144,7 @@ export default function PricingCompare() {
                           fontWeight: 400,
                           fontSize: 14,
                           color: "var(--color-muted2)",
-                          borderBottom: "1px solid #FFFFFF12",
+                          borderBottom: "1px solid var(--color-border)",
                         }}
                       >
                         {row.feature}
@@ -153,7 +153,7 @@ export default function PricingCompare() {
                         style={{
                           padding: "16px 24px",
                           textAlign: "center",
-                          borderBottom: "1px solid #FFFFFF12",
+                          borderBottom: "1px solid var(--color-border)",
                         }}
                       >
                         <CellVal val={row.starter!} />
@@ -162,7 +162,7 @@ export default function PricingCompare() {
                         style={{
                           padding: "16px 24px",
                           textAlign: "center",
-                          borderBottom: "1px solid #FFFFFF12",
+                          borderBottom: "1px solid var(--color-border)",
                         }}
                       >
                         <CellVal
@@ -174,7 +174,7 @@ export default function PricingCompare() {
                         style={{
                           padding: "16px 24px",
                           textAlign: "center",
-                          borderBottom: "1px solid #FFFFFF12",
+                          borderBottom: "1px solid var(--color-border)",
                         }}
                       >
                         <CellVal

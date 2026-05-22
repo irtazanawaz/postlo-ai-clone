@@ -24,7 +24,7 @@ export default function PaymentCard({
   return (
     <div
       className="rounded-lg px-4 py-3 flex flex-col gap-2"
-      style={{ background: "#8692D00F" }}
+      style={{ background: "var(--color-dark3)" }}
     >
       <div className="flex items-center justify-between">
         <div

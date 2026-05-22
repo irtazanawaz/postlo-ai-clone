@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { useRouter } from "next/navigation";
 import {
   MoreVertical,
   ExternalLink,
@@ -21,8 +20,8 @@ import Pagination from "@/components/ui/Pagination";
 import toast from "react-hot-toast";
 import type { RecentPostsResponse } from "@/types/overview";
 import { deletePost } from "@/services/posts";
-import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import DeleteConfirmDialog from "@/components/ui/DeleteConfirmDialog";
+import EditCaptionDialog from "@/components/dashboard/EditCaptionDialog";
 
 const PLATFORM_ICON_SRC: Record<string, string> = {
   instagram: "/icons/instagram.png",
@@ -213,7 +212,7 @@ function AccountWithPlatform({ post }: { post: Post }) {
         ) : (
           <div
             className="size-10 rounded-full flex items-center justify-center text-white text-sm font-bold"
-            style={{ background: "linear-gradient(135deg,#7B2FFF,#3B8BFF)" }}
+            style={{ background: "linear-gradient(135deg,var(--color-purple),#3B8BFF)" }}
           >
             {post.integration.name?.[0]?.toUpperCase() ?? "?"}
           </div>
@@ -348,7 +347,6 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
 }
 
 function MyContentPage() {
-  const router = useRouter();
   const { mutate: globalMutate } = useSWRConfig();
 
   const [statusFilter, setStatusFilter] = useState<FilterValue>("all");
@@ -358,6 +356,7 @@ function MyContentPage() {
   const [page, setPage] = useState(1);
   const [deletingGroupId, setDeletingGroupId] = useState<string | null>(null);
   const [postToDelete, setPostToDelete] = useState<Post | null>(null);
+  const [editGroupId, setEditGroupId] = useState<string | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -407,17 +406,10 @@ function MyContentPage() {
     [mutate, globalMutate, apiUrl],
   );
 
-  const handleEdit = useCallback(
-    (post: Post) => {
-      if (!post.group) return;
-      useDraftPostStore.getState().clearDraft();
-      useDraftPostStore.getState().setEditGroupId(post.group);
-      useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "PUBLISHED");
-      useDraftPostStore.getState().setReturnPath("/my-content");
-      router.push("/create-post");
-    },
-    [router],
-  );
+  const handleEdit = useCallback((post: Post) => {
+    if (!post.group) return;
+    setEditGroupId(post.group);
+  }, []);
 
   const posts = useMemo(
     () =>
@@ -535,7 +527,7 @@ function MyContentPage() {
           className="rounded-xl border overflow-hidden flex flex-col min-h-[calc(100vh-180px)]"
           style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
         >
-          <div className="px-6 py-4 flex flex-wrap items-center gap-3 border-b border-white/5">
+          <div className="px-6 py-4 flex flex-wrap items-center gap-3" style={{ borderBottom: "1px solid var(--color-border)" }}>
             <div className="flex items-center gap-2 flex-wrap">
               {FILTERS.map((f) => (
                 <button
@@ -546,10 +538,10 @@ function MyContentPage() {
                     fontFamily: "var(--font-sans)",
                     background:
                       statusFilter === f.value
-                        ? "rgba(123,47,255,0.2)"
+                        ? "color-mix(in srgb,var(--color-purple) 20%,transparent)"
                         : "var(--color-border)",
-                    color: statusFilter === f.value ? "#B78FFF" : "var(--color-muted3)",
-                    border: `1px solid ${statusFilter === f.value ? "rgba(123,47,255,0.4)" : "var(--color-border)"}`,
+                    color: statusFilter === f.value ? "var(--color-purple-soft)" : "var(--color-muted3)",
+                    border: `1px solid ${statusFilter === f.value ? "color-mix(in srgb,var(--color-purple) 40%,transparent)" : "var(--color-border)"}`,
                   }}
                 >
                   {f.label}
@@ -603,7 +595,7 @@ function MyContentPage() {
                 style={{
                   fontFamily: "var(--font-sans)",
                   color: hasActiveFilters ? "#EF4444" : "var(--color-muted3)",
-                  border: `1px solid ${hasActiveFilters ? "rgba(239,68,68,0.25)" : "rgba(255,255,255,0.1)"}`,
+                  border: `1px solid ${hasActiveFilters ? "rgba(239,68,68,0.25)" : "var(--color-border2)"}`,
                   background: hasActiveFilters
                     ? "rgba(239,68,68,0.08)"
                     : "var(--color-border)",
@@ -649,6 +641,13 @@ function MyContentPage() {
         isDeleting={!!deletingGroupId}
         onClose={() => setPostToDelete(null)}
         onConfirm={() => handleDelete(postToDelete!)}
+      />
+
+      <EditCaptionDialog
+        open={!!editGroupId}
+        groupId={editGroupId}
+        onClose={() => setEditGroupId(null)}
+        onSuccess={() => void mutate()}
       />
     </div>
   );
