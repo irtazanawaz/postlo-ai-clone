@@ -213,7 +213,7 @@ function AccountWithPlatform({ post }: { post: Post }) {
         ) : (
           <div
             className="size-10 rounded-full flex items-center justify-center text-white text-sm font-bold"
-            style={{ background: "linear-gradient(135deg,#7B2FFF,#3B8BFF)" }}
+            style={{ background: "linear-gradient(135deg,var(--color-purple),#3B8BFF)" }}
           >
             {post.integration.name?.[0]?.toUpperCase() ?? "?"}
           </div>
@@ -535,7 +535,7 @@ function MyContentPage() {
           className="rounded-xl border overflow-hidden flex flex-col min-h-[calc(100vh-180px)]"
           style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
         >
-          <div className="px-6 py-4 flex flex-wrap items-center gap-3 border-b border-white/5">
+          <div className="px-6 py-4 flex flex-wrap items-center gap-3" style={{ borderBottom: "1px solid var(--color-border)" }}>
             <div className="flex items-center gap-2 flex-wrap">
               {FILTERS.map((f) => (
                 <button
@@ -546,10 +546,10 @@ function MyContentPage() {
                     fontFamily: "var(--font-sans)",
                     background:
                       statusFilter === f.value
-                        ? "rgba(123,47,255,0.2)"
+                        ? "color-mix(in srgb,var(--color-purple) 20%,transparent)"
                         : "var(--color-border)",
-                    color: statusFilter === f.value ? "#B78FFF" : "var(--color-muted3)",
-                    border: `1px solid ${statusFilter === f.value ? "rgba(123,47,255,0.4)" : "var(--color-border)"}`,
+                    color: statusFilter === f.value ? "var(--color-purple-soft)" : "var(--color-muted3)",
+                    border: `1px solid ${statusFilter === f.value ? "color-mix(in srgb,var(--color-purple) 40%,transparent)" : "var(--color-border)"}`,
                   }}
                 >
                   {f.label}
@@ -603,7 +603,7 @@ function MyContentPage() {
                 style={{
                   fontFamily: "var(--font-sans)",
                   color: hasActiveFilters ? "#EF4444" : "var(--color-muted3)",
-                  border: `1px solid ${hasActiveFilters ? "rgba(239,68,68,0.25)" : "rgba(255,255,255,0.1)"}`,
+                  border: `1px solid ${hasActiveFilters ? "rgba(239,68,68,0.25)" : "var(--color-border2)"}`,
                   background: hasActiveFilters
                     ? "rgba(239,68,68,0.08)"
                     : "var(--color-border)",

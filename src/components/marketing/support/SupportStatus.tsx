@@ -76,7 +76,7 @@ export default function SupportStatus() {
           </div>
           <div style={{ fontSize: 12, color: "var(--color-muted)" }}>
             Last checked: 2 min ago ·{" "}
-            <span style={{ color: "#7B2FFF", textDecoration: "none" }}>
+            <span style={{ color: "var(--color-purple)", textDecoration: "none" }}>
               View status page →
             </span>
           </div>

@@ -12,7 +12,7 @@ const PrivacyPage = () => {
         <div className="relative z-3 max-w-4xl mx-auto py-8">
           <Reveal>
             <div className="text-center">
-              <p className="inline-flex items-center gap-2 bg-purple/10 border border-purple/22 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#B78FFF] tracking-[0.5px] mb-4.5">
+              <p className="inline-flex items-center gap-2 bg-purple/10 border border-purple/22 px-3.5 py-1.5 rounded-full text-xs font-medium text-purple-soft tracking-[0.5px] mb-4.5">
                 Effective: {EFFECTIVE_DATE}
               </p>
               <h1
@@ -33,12 +33,12 @@ const PrivacyPage = () => {
 
       <section className="px-6 sm:px-16 pb-20 sm:pb-28">
         <div className="max-w-4xl mx-auto pt-5">
-          <div className="rounded-2xl bg-white/3 border border-white/7 px-5 py-5.5 mb-4.5">
+          <div className="rounded-2xl bg-dark3 border border-border px-5 py-5.5 mb-4.5">
             <p className="text-[13px] leading-5.5 text-muted2">
               If you have any questions about this policy, contact us at{" "}
               <a
                 href="mailto:support@postlo.ai"
-                className="text-[#B78FFF] font-medium hover:opacity-90"
+                className="text-purple-soft font-medium hover:opacity-90"
               >
                 support@postlo.ai
               </a>
@@ -120,7 +120,7 @@ const PrivacyPage = () => {
                   href="https://www.tiktok.com/legal/privacy-policy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#B78FFF] font-medium hover:opacity-90"
+                  className="text-purple-soft font-medium hover:opacity-90"
                 >
                   TikTok&apos;s Privacy Policy
                 </a>{" "}

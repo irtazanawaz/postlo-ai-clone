@@ -164,10 +164,10 @@ export default function PostComposer({
             action={
               <Link
                 href="/connected-accounts"
-                className="px-4 py-2 rounded-lg text-[12px] font-semibold text-[#B78FFF] hover:opacity-80 transition-opacity"
+                className="px-4 py-2 rounded-lg text-[12px] font-semibold text-purple-soft hover:opacity-80 transition-opacity"
                 style={{
-                  background: "rgba(123,47,255,0.12)",
-                  border: "1px solid rgba(123,47,255,0.25)",
+                  background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
+                  border: "1px solid color-mix(in srgb,var(--color-purple) 25%,transparent)",
                 }}
               >
                 Connect Account
@@ -193,7 +193,7 @@ export default function PostComposer({
           disabled={isPublishing}
           className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
           style={{
-            background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)",
+            background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
             fontFamily: "var(--font-sans)",
           }}
         >
@@ -213,9 +213,9 @@ export default function PostComposer({
             className="shrink-0 px-4 py-3.5 w-full rounded-[14px] font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
               fontFamily: "var(--font-sans)",
-              color: "#9B5FFF",
-              border: "1px solid rgba(123,47,255,0.6)",
-              background: "rgba(123,47,255,0.12)",
+              color: "var(--color-purple-soft)",
+              border: "1px solid color-mix(in srgb,var(--color-purple) 60%,transparent)",
+              background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
             }}
           >
             {isSavingDraft ? "Saving…" : "Save as Draft"}

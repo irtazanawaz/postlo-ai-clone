@@ -44,7 +44,7 @@ export default function Features() {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map(({ icon, badge, title, description }, i) => (
+          {FEATURES.map(({ icon: Icon, badge, title, description }, i) => (
             <Reveal
               key={title}
               delay={i % 3 === 0 ? 0 : i % 3 === 1 ? 100 : 200}
@@ -61,8 +61,7 @@ export default function Features() {
                   className="feat-icon size-12 flex items-center justify-center transition-all duration-200"
                   style={{ borderRadius: 12 }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={icon} alt={title} width={20} height={20} />
+                  <Icon size={22} />
                 </div>
                 <div className="flex flex-col gap-2 flex-1">
                   <h3

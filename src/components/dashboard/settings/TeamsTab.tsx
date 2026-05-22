@@ -78,7 +78,7 @@ function Avatar({ member }: { member: TeamMember }) {
           height: size + ring * 2,
           borderRadius: 9999,
           padding: ring,
-          background: "rgba(123,47,255,0.55)",
+          background: "color-mix(in srgb,var(--color-purple) 55%,transparent)",
           boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
         }}
       >
@@ -166,7 +166,7 @@ export default function TeamsTab() {
         className="overflow-hidden"
         style={{
           background: "var(--color-surface-800)",
-          boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
+        boxShadow: "0px 0px 1.5px rgba(15,20,34,0.4)",
           borderRadius: 6,
         }}
       >
@@ -184,7 +184,7 @@ export default function TeamsTab() {
               fontFamily: "var(--font-sans)",
               padding: "8px 16px 7px",
               background:
-                "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)",
+                "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)",
               borderRadius: 9,
               color: "#fff",
             }}

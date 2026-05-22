@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Reveal from "@/components/marketing/Reveal";
 import { HOW_IT_WORKS_TIMELINE_STEPS } from "@/lib/landing-constants";
 
@@ -19,9 +18,9 @@ const tagStyle = (type: string): React.CSSProperties => {
       color: "#7AFFB8",
     };
   return {
-    background: "rgba(123,47,255,0.1)",
-    border: "1px solid rgba(123,47,255,0.2)",
-    color: "#B78FFF",
+    background: "color-mix(in srgb,var(--color-purple) 10%,transparent)",
+    border: "1px solid color-mix(in srgb,var(--color-purple) 20%,transparent)",
+    color: "var(--color-purple-soft)",
   };
 };
 
@@ -75,12 +74,12 @@ export default function HowItWorksTimeline() {
               bottom: 0,
               width: 1,
               background:
-                "linear-gradient(to bottom,#7B2FFF,#FF6B4A,transparent)",
+                "linear-gradient(to bottom,var(--color-purple),#FF6B4A,transparent)",
               opacity: 0.3,
             }}
           />
           {HOW_IT_WORKS_TIMELINE_STEPS.map(
-            ({ icon, num, title, desc, tags }, i) => (
+            ({ icon: Icon, num, title, desc, tags }, i) => (
               <Reveal key={num} delay={i * 100}>
                 <div
                   onMouseEnter={() => setHoveredStep(num)}
@@ -98,8 +97,8 @@ export default function HowItWorksTimeline() {
                         width: 75,
                         height: 75,
                         borderRadius: "50%",
-                        border: `1px solid ${hoveredStep === num ? "#7B2FFF" : "var(--color-border2)"}`,
-                        background: hoveredStep === num ? "#7B2FFF" : "var(--color-dark3)",
+                        border: `1px solid ${hoveredStep === num ? "var(--color-purple)" : "var(--color-border2)"}`,
+                        background: hoveredStep === num ? "var(--color-purple)" : "var(--color-dark3)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -108,7 +107,7 @@ export default function HowItWorksTimeline() {
                         position: "relative",
                       }}
                     >
-                      <Image src={icon} alt="" width={30} height={30} />
+                      <Icon size={28} style={{ color: hoveredStep === num ? "#fff" : "var(--color-purple)" }} />
                     </div>
                   </div>
                   <div style={{ paddingTop: 16 }}>
@@ -119,7 +118,7 @@ export default function HowItWorksTimeline() {
                         fontSize: 11,
                         letterSpacing: "2px",
                         textTransform: "uppercase",
-                        color: "#7B2FFF",
+                        color: "var(--color-purple)",
                         marginBottom: 8,
                       }}
                     >

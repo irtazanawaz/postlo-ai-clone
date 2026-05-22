@@ -85,7 +85,7 @@ export default function PostViewDialog({ open, onClose, post, loading, onEdit }:
       {loading || !post ? (
         <div className="flex items-center justify-center min-h-75">
           <div className="flex flex-col items-center gap-3">
-            <div className="size-7 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
+            <div className="size-7 border-2 border-purple border-t-transparent rounded-full animate-spin" />
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--color-muted3)" }}>
               Loading post...
             </p>
@@ -125,7 +125,7 @@ export default function PostViewDialog({ open, onClose, post, loading, onEdit }:
                 uploadedMedia={uploadedMedia}
                 username={post.accountName}
                 avatarUrl={post.accountPicture || null}
-                accentColor={platformMeta?.color ?? "#7B2FFF"}
+                accentColor={platformMeta?.color ?? "var(--color-purple)"}
                 expandable
               />
 
@@ -147,12 +147,12 @@ export default function PostViewDialog({ open, onClose, post, loading, onEdit }:
               onClick={() => { onClose(); onEdit(post); }}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl transition-opacity hover:opacity-90 cursor-pointer"
               style={{
-                background: "linear-gradient(135deg,#7B2FFF 0%,#5B0FDF 100%)",
+                background: "linear-gradient(135deg,var(--color-purple) 0%,var(--color-purple-dark) 100%)",
                 fontFamily: "var(--font-sans)",
                 fontSize: 13,
                 fontWeight: 700,
                 color: "#fff",
-                boxShadow: "0 4px 20px rgba(123,47,255,0.45)",
+                boxShadow: "0 4px 20px color-mix(in srgb,var(--color-purple) 45%,transparent)",
               }}
             >
               <Pencil size={14} />

@@ -247,7 +247,7 @@ function DayCellPosts({
             e.stopPropagation();
             setAnchor(e.currentTarget.getBoundingClientRect());
           }}
-          className="text-left hover:text-[#B78FFF] pt-0.5 transition-colors flex items-center gap-0.5"
+          className="text-left hover:text-purple-soft pt-0.5 transition-colors flex items-center gap-0.5"
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 10,
@@ -484,7 +484,7 @@ export default function ScheduleCalendar({
                             className="h-3.5 rounded animate-pulse"
                             style={{
                               background:
-                                "linear-gradient(90deg, #353550 0%, #454560 50%, #353550 100%)",
+                                "linear-gradient(90deg, color-mix(in srgb,var(--color-off-white) 8%,transparent) 0%, color-mix(in srgb,var(--color-off-white) 18%,transparent) 50%, color-mix(in srgb,var(--color-off-white) 8%,transparent) 100%)",
                               backgroundSize: "200% 100%",
                               animation: "shimmer 1.5s ease-in-out infinite",
                               animationDelay: `${(wi * 7 + di) * 0.05}s`,
@@ -495,7 +495,7 @@ export default function ScheduleCalendar({
                               className="h-3.5 rounded animate-pulse"
                               style={{
                                 background:
-                                  "linear-gradient(90deg, #353550 0%, #454560 50%, #353550 100%)",
+                                  "linear-gradient(90deg, color-mix(in srgb,var(--color-off-white) 8%,transparent) 0%, color-mix(in srgb,var(--color-off-white) 18%,transparent) 50%, color-mix(in srgb,var(--color-off-white) 8%,transparent) 100%)",
                                 backgroundSize: "200% 100%",
                                 animation: "shimmer 1.5s ease-in-out infinite",
                                 animationDelay: `${(wi * 7 + di) * 0.05 + 0.1}s`,

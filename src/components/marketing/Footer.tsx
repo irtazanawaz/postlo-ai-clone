@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import Image from "next/image";
+import ThemeLogo from "@/components/ui/ThemeLogo";
 import { FOOTER_NAV, FOOTER_SOCIALS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
 
@@ -17,8 +17,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between gap-10 mb-14">
             <div style={{ maxWidth: 240 }}>
               <Link href="/">
-                <Image
-                  src="/images/Logo.png"
+                <ThemeLogo
                   alt="Postlo"
                   width={110}
                   height={32}
@@ -110,7 +109,7 @@ export default function Footer() {
                 <a
                   key={i}
                   href={href}
-                  className="flex items-center justify-center transition-all hover:-translate-y-0.5 hover:bg-[rgba(123,47,255,0.15)] hover:border-[rgba(123,47,255,0.3)]"
+                  className="flex items-center justify-center transition-all hover:-translate-y-0.5 hover:bg-purple/15 hover:border-purple/30"
                   style={{
                     width: 34,
                     height: 34,
