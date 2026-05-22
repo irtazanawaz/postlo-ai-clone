@@ -93,7 +93,7 @@ export default function Header() {
             Generate
           </Link>
 
-          {/* <ThemeToggle /> */}
+          <ThemeToggle />
           <NotificationDropdown />
         </div>
       )}
