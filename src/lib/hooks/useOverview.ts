@@ -1,6 +1,7 @@
 import { useMemo } from "react";
-import { Eye, Megaphone, Sparkles, TrendingUp } from "lucide-react";
+import { Eye, Megaphone, Sparkles } from "lucide-react";
 import { useApiQuery } from "@/lib/api/useApi";
+import { MdOutlineAnalytics } from "react-icons/md";
 import { useAuthStore } from "@/lib/stores/authStore";
 import type {
   OverviewResponse,
@@ -59,7 +60,7 @@ const toStats = (data: OverviewResponse | undefined): StatItem[] => {
       gradient: "#FF6B4A",
     },
     {
-      Icon: TrendingUp,
+      Icon: MdOutlineAnalytics,
       iconSrc: undefined,
       label: "Avg Engagement",
       value: data?.engagement != null ? `${data.engagement}%` : "—",

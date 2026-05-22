@@ -11,14 +11,9 @@ import {
   ChevronUp,
   X,
   Settings,
-  LogOut,
   LayoutDashboard,
-  PenLine,
   FileText,
   CalendarDays,
-  Link2,
-  Bot,
-  Wand2,
   Clapperboard,
   Images,
   type LucideIcon,
@@ -26,11 +21,18 @@ import {
 import { useClerk, useUser } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
 import { useSidebarStore } from "@/lib/stores/sidebarStore";
-import ProgressBar from "@/components/ui/ProgressBar";
+// import ProgressBar from "@/components/ui/ProgressBar"; // unused while Media Credits is disabled
+import { RiLogoutCircleRLine } from "react-icons/ri";
+import { GoPencil } from "react-icons/go";
+import type { IconType } from "react-icons";
+import { FiLink } from "react-icons/fi";
+import { BiPalette } from "react-icons/bi";
+import { FaPenToSquare } from "react-icons/fa6";
 
 type Badge = "new" | "ai" | "premium" | null;
+type NavIconType = LucideIcon | IconType;
 
-const NAV_SECTIONS: { label: string; items: { href: string; label: string; icon: LucideIcon; badge: Badge }[] }[] = [
+const NAV_SECTIONS: { label: string; items: { href: string; label: string; icon: NavIconType; badge: Badge }[] }[] = [
   {
     label: "WORKSPACE",
     items: [
@@ -40,7 +42,7 @@ const NAV_SECTIONS: { label: string; items: { href: string; label: string; icon:
   {
     label: "CONTENT MANAGEMENT",
     items: [
-      { href: "/create-post",     label: "Create Post",    icon: PenLine,         badge: "new" },
+      { href: "/create-post",     label: "Create Post",    icon: GoPencil,         badge: "new" },
       { href: "/my-content",      label: "My Content",     icon: FileText,        badge: null },
       { href: "/media-gallery",   label: "Media Gallery",  icon: Images,          badge: null },
     ],
@@ -49,14 +51,14 @@ const NAV_SECTIONS: { label: string; items: { href: string; label: string; icon:
     label: "SOCIAL PUBLISHING",
     items: [
       { href: "/schedule",           label: "Schedule",           icon: CalendarDays, badge: null },
-      { href: "/connected-accounts", label: "Connected Accounts", icon: Link2,        badge: null },
+      { href: "/connected-accounts", label: "Connected Accounts", icon: FiLink,        badge: null },
     ],
   },
   {
     label: "AI TOOLS",
     items: [
-      { href: "/ai-post-writer",     label: "AI Post Writer",     icon: Bot,         badge: "ai" },
-      { href: "/ai-image-studio",    label: "AI Image Studio",    icon: Wand2,       badge: "ai" },
+      { href: "/ai-post-writer",     label: "AI Post Writer",     icon: FaPenToSquare,         badge: "ai" },
+      { href: "/ai-image-studio",    label: "AI Image Studio",    icon: BiPalette,       badge: "ai" },
       { href: "/ai-video-generator", label: "AI Video Generator", icon: Clapperboard,badge: "ai" },
     ],
   },
@@ -196,7 +198,7 @@ export default function Sidebar() {
                       className={cn(
                         "flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors text-[13px] border",
                         active
-                          ? "bg-purple/15 border-purple/20 text-off-white font-medium"
+                          ? "bg-purple/15 border-purple/20 font-medium text-(--color-icon-default)"
                           : "border-transparent text-[var(--color-muted3)] font-normal hover:bg-(--hover-subtle)",
                         isCollapsed && "lg:justify-center lg:px-0",
                       )}
@@ -236,6 +238,7 @@ export default function Sidebar() {
           className="shrink-0 p-3 flex flex-col gap-3"
           style={{ borderTop: "1px solid var(--color-border)" }}
         >
+          {/* Media Credits — disabled for now
           {!isCollapsed && (
             <div className="flex flex-col gap-2.5">
               <p className="px-1 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "var(--color-purple-soft)" }}>
@@ -273,6 +276,7 @@ export default function Sidebar() {
               </div>
             </div>
           )}
+          */}
           <div className="bg-[var(--color-dark3)] border border-[var(--color-border)] rounded-lg p-1">
             <button
               onClick={() => setMenuOpen((v) => !v)}
@@ -341,28 +345,28 @@ export default function Sidebar() {
                   router.push("/settings");
                 }}
                 className={cn(
-                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-off-white) hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-icon-default) hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
                 )}
                 title={isCollapsed ? "Settings" : undefined}
               >
                 <Settings
                   size={18}
-                  className="text-[var(--color-muted3)] group-hover:text-(--color-off-white) shrink-0"
+                  className="text-[var(--color-muted3)] group-hover:text-(--color-icon-default) shrink-0"
                 />
                 {!isCollapsed && "Settings"}
               </button>
               <button
                 onClick={() => signOut(() => router.push("/sign-in"))}
                 className={cn(
-                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-off-white) hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-icon-default) hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
                 )}
                 title={isCollapsed ? "Logout" : undefined}
               >
-                <LogOut
+                <RiLogoutCircleRLine
                   size={18}
-                  className="text-[var(--color-muted3)] group-hover:text-(--color-off-white) shrink-0"
+                  className="text-[var(--color-muted3)] group-hover:text-(--color-icon-default) shrink-0"
                 />
                 {!isCollapsed && "Logout"}
               </button>

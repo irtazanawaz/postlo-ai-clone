@@ -8,7 +8,7 @@ import { Autoplay } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 
-import { Link2 } from "lucide-react";
+import { FiLink } from "react-icons/fi";
 import {
   PostWriterMockup,
   ImageGenMockup,
@@ -23,7 +23,7 @@ function ConnectedPlatformsCard() {
     <div style={mockupShell}>
       <TitleBar
         label="Connected Platforms"
-        icon={Link2}
+        icon={FiLink}
         gradient="linear-gradient(90deg,var(--color-purple),#FF6B4A)"
       />
       <div className="p-5">
@@ -68,7 +68,7 @@ export default function AuthSlider() {
     <div
       className="hidden lg:flex flex-col h-full min-h-screen relative overflow-hidden"
       style={{
-        background: "linear-gradient(145deg, var(--color-dark2) 0%, var(--color-dark) 100%)",
+        background: "linear-gradient(145deg, #12121a 0%, #0a0a0f 100%)",
       }}
     >
       {/* Orbs */}
@@ -158,7 +158,7 @@ export default function AuthSlider() {
           className="absolute left-0 bottom-0 right-0 z-10 px-10 pt-9 pb-6"
           style={{
             background:
-              "linear-gradient(180deg, transparent 0%, var(--color-dark) 55%)",
+              "linear-gradient(180deg, transparent 0%, #0a0a0f 55%)",
             backdropFilter: "blur(8px)",
             WebkitBackdropFilter: "blur(8px)",
           }}

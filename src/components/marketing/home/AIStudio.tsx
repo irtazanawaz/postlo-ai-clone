@@ -15,10 +15,11 @@ import {
   Check,
   type LucideIcon,
 } from "lucide-react";
+import type { IconType } from "react-icons";
 import { AI_STUDIO_TOOLS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
 
-type TitleBarProps = { label: string; icon: LucideIcon; gradient: string };
+type TitleBarProps = { label: string; icon: LucideIcon | IconType; gradient: string };
 
 export const TitleBar = ({ label, icon: Icon, gradient }: TitleBarProps) => (
   <div>

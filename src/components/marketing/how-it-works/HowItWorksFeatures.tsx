@@ -9,7 +9,8 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import { Link2, PenLine, CalendarDays } from "lucide-react";
+import { PenLine, CalendarDays } from "lucide-react";
+import { FiLink } from "react-icons/fi";
 import Reveal from "@/components/marketing/Reveal";
 import { HOW_IT_WORKS_FEATURES } from "@/lib/landing-constants";
 import {
@@ -319,8 +320,8 @@ export default function HowItWorksFeatures() {
               >
                 <div>
                   {visual === "post-writer" ||
-                  visual === "image-gen" ||
-                  visual === "video-gen" ? (
+                    visual === "image-gen" ||
+                    visual === "video-gen" ? (
                     visual === "post-writer" ? (
                       <PostWriterMockup />
                     ) : visual === "image-gen" ? (
@@ -340,7 +341,7 @@ export default function HowItWorksFeatures() {
                         }
                         icon={
                           visual === "platforms"
-                            ? Link2
+                            ? FiLink
                             : visual === "compose"
                               ? PenLine
                               : CalendarDays
