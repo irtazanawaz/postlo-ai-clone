@@ -95,7 +95,7 @@ export default function AddMemberDialog({
           style={{
             fontFamily: "var(--font-sans)",
             padding: "12px 16px",
-            background: "#612AD5",
+            background: "var(--color-purple)",
             borderRadius: 6,
             color: "#fff",
             cursor: loading ? "not-allowed" : "pointer",

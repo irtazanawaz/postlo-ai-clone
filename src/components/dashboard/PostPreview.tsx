@@ -50,7 +50,7 @@ export default function PostPreview({
     uploadedMedia,
     username: activeEntry?.username ?? "username",
     avatarUrl: activeEntry?.avatarUrl ?? null,
-    accentColor: activeEntry?.color ?? "#7B2FFF",
+    accentColor: activeEntry?.color ?? "var(--color-purple)",
     expandable: true,
   };
 
@@ -70,7 +70,7 @@ export default function PostPreview({
               type="button"
               onClick={() => setDropdownOpen((o) => !o)}
               className="flex items-center gap-1.5 px-2 py-1 rounded-md hover:bg-white/5 transition-colors"
-              style={{ border: "1px solid rgba(255,255,255,0.08)" }}
+              style={{ border: "1px solid var(--color-input-border)" }}
             >
               <activeEntry.Icon size={12} style={{ color: activeEntry.color, flexShrink: 0 }} />
               <span style={{
@@ -86,8 +86,8 @@ export default function PostPreview({
               <div
                 className="absolute right-0 top-full mt-1.5 rounded-xl overflow-hidden z-30"
                 style={{
-                  background: "#1E1E2E",
-                  border: "1px solid rgba(255,255,255,0.1)",
+                  background: "var(--color-dark3)",
+                  border: "1px solid var(--color-border2)",
                   boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
                   minWidth: 160,
                 }}
@@ -100,7 +100,7 @@ export default function PostPreview({
                       type="button"
                       onClick={() => { setSelectedAccountId(entry.accountId); setDropdownOpen(false); }}
                       className="w-full flex items-center gap-2 px-3 py-2 transition-colors hover:bg-white/5 text-left"
-                      style={{ background: isActive ? "rgba(123,47,255,0.12)" : "transparent" }}
+                      style={{ background: isActive ? "color-mix(in srgb,var(--color-purple) 12%,transparent)" : "transparent" }}
                     >
                       <div
                         className="flex items-center justify-center rounded-md shrink-0"
@@ -121,7 +121,7 @@ export default function PostPreview({
                         </p>
                       </div>
                       {isActive && (
-                        <div className="size-1.5 rounded-full shrink-0" style={{ background: "#7B2FFF" }} />
+                        <div className="size-1.5 rounded-full shrink-0" style={{ background: "var(--color-purple)" }} />
                       )}
                     </button>
                   );

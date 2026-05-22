@@ -88,7 +88,7 @@ export default function TimeBadgePicker({
         ref={buttonRef}
         type="button"
         onClick={toggleOpen}
-        className="px-3 py-2 rounded-[10px] text-[12px] font-medium cursor-pointer hover:brightness-110 transition-all flex items-center gap-1"
+        className="px-2 py-1.5 sm:px-3 sm:py-2 rounded-[10px] text-[12px] font-medium cursor-pointer hover:brightness-110 transition-all flex items-center gap-1"
         style={{
           background: "var(--color-input-bg)",
           border: "1px solid var(--color-input-border)",

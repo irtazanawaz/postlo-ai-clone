@@ -165,7 +165,7 @@ const AIPostWriter = () => {
               className="flex items-center gap-1.5 rounded-full text-[11px] font-semibold"
               style={{
                 background:
-                  "linear-gradient(98.59deg,rgba(0,212,200,0.15) 0%,rgba(123,47,255,0.1) 100%)",
+                  "linear-gradient(98.59deg,rgba(0,212,200,0.15) 0%,color-mix(in srgb,var(--color-purple) 10%,transparent) 100%)",
                 border: "1px solid rgba(0,212,200,0.25)",
                 padding: "3px 8px 2px",
                 color: "#00D4C8",
@@ -248,11 +248,12 @@ const AIPostWriter = () => {
                 <button
                   onClick={handleGenerate}
                   disabled={generating}
-                  className="flex items-center bg-[#7B2FFF33] gap-1.5 px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-[#7B2FFF55] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] cursor-pointer hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{
                     fontFamily: "var(--font-sans)",
-                    color: "#B78FFF",
-                    border: "1px solid #7B2FFF40",
+                    color: "var(--color-purple-soft)",
+                    border: "1px solid color-mix(in srgb,var(--color-purple) 25%,transparent)",
+                    background: "color-mix(in srgb,var(--color-purple) 20%,transparent)",
                   }}
                 >
                   <RefreshCw size={11} /> Regen
@@ -286,7 +287,7 @@ const AIPostWriter = () => {
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
               onTikTokPublish={handleTikTokPublish}
-              onSaveDraft={handleSaveDraft}
+              onSaveDraft={postDraft.editPostIsLive ? undefined : handleSaveDraft}
               isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
@@ -400,7 +401,7 @@ const AIPostWriter = () => {
                           style={{
                             width: 46,
                             height: 46,
-                            border: "1px solid rgba(255,255,255,0.1)",
+                            border: "1px solid var(--color-border2)",
                           }}
                           onMouseEnter={() => setHoveredImageIndex(index)}
                           onMouseLeave={() => setHoveredImageIndex(null)}
@@ -437,9 +438,9 @@ const AIPostWriter = () => {
                     onClick={() => setTone(t.value)}
                     className="px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-all"
                     style={{
-                      background: tone === t.value ? "#7B2FFF" : "transparent",
-                      border: `1px solid ${tone === t.value ? "#7B2FFF" : "var(--color-border)"}`,
-                      color: tone === t.value ? "var(--color-off-white)" : "var(--color-muted3)",
+                      background: tone === t.value ? "var(--color-purple)" : "transparent",
+                      border: `1px solid ${tone === t.value ? "var(--color-purple)" : "var(--color-border)"}`,
+                      color: tone === t.value ? "#ffffff" : "var(--color-muted3)",
                       fontFamily: "var(--font-sans)",
                     }}
                   >
@@ -455,9 +456,9 @@ const AIPostWriter = () => {
                     className="px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-all"
                     style={{
                       background:
-                        format === f.value ? "#7B2FFF" : "transparent",
-                      border: `1px solid ${format === f.value ? "#7B2FFF" : "var(--color-border)"}`,
-                      color: format === f.value ? "var(--color-off-white)" : "var(--color-muted3)",
+                        format === f.value ? "var(--color-purple)" : "transparent",
+                      border: `1px solid ${format === f.value ? "var(--color-purple)" : "var(--color-border)"}`,
+                      color: format === f.value ? "#ffffff" : "var(--color-muted3)",
                       fontFamily: "var(--font-sans)",
                     }}
                   >
@@ -495,7 +496,7 @@ const AIPostWriter = () => {
                 )}
                 {generating && !aiCaption && (
                   <div className="flex gap-1">
-                    {["#00D4C8", "#7B6FFF", "#7B2FFF"].map((color, i) => (
+                    {["#00D4C8", "#7B6FFF", "var(--color-purple)"].map((color, i) => (
                       <div
                         key={i}
                         className="rounded-full"
@@ -530,9 +531,9 @@ const AIPostWriter = () => {
                 disabled={generating || !aiCaption}
                 className="w-full py-2 mb-5 rounded-[10px] text-[12px] font-semibold cursor-pointer transition-all hover:opacity-90 flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
                 style={{
-                  background: "#7B2FFF26",
-                  border: "1px solid #7B2FFF4D",
-                  color: "#B78FFF",
+                  background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
+                  border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+                  color: "var(--color-purple-soft)",
                   fontFamily: "var(--font-sans)",
                 }}
               >

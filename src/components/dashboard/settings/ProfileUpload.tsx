@@ -93,7 +93,7 @@ export default function ProfileUpload() {
           height: 100,
           borderRadius: 6,
           background: "transparent",
-          border: !avatar ? "2px solid rgba(123,47,255,0.6)" : "none",
+          border: !avatar ? "2px solid color-mix(in srgb,var(--color-purple) 60%,transparent)" : "none",
         }}
       >
         {avatar ? (
@@ -132,7 +132,7 @@ export default function ProfileUpload() {
               fontFamily: "var(--font-sans)",
               padding: "8px 16px 7px",
               background:
-                "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)",
+                "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)",
               borderRadius: 9,
               color: "#fff",
             }}

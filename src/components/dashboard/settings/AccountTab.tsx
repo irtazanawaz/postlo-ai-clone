@@ -151,7 +151,7 @@ export default function AccountTab() {
       >
         <div className="px-6 py-6 flex items-center justify-center min-h-[400px]">
           <div className="flex flex-col items-center gap-3">
-            <div className="size-8 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
+            <div className="size-8 border-2 border-purple border-t-transparent rounded-full animate-spin" />
             <p
               style={{
                 fontFamily: "var(--font-sans)",
@@ -172,7 +172,7 @@ export default function AccountTab() {
       className="overflow-hidden"
       style={{
         background: "var(--color-surface-800)",
-        boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
+        boxShadow: "0px 0px 1.5px rgba(15,20,34,0.4)",
         borderRadius: 6,
       }}
     >
@@ -249,7 +249,7 @@ export default function AccountTab() {
               fontFamily: "var(--font-sans)",
               padding: "8px 16px 7px",
               background:
-                "linear-gradient(106.53deg, #7B2FFF 0%, #5B0FDF 100%)",
+                "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)",
               borderRadius: 9,
               color: "#fff",
             }}
@@ -265,7 +265,7 @@ export default function AccountTab() {
               padding: "8px 16px 7px",
               background: "rgba(168,170,174,0.16)",
               borderRadius: 6,
-              color: "#FFFFFF",
+              color: "var(--color-off-white)",
             }}
           >
             Cancel

@@ -36,7 +36,7 @@ export default function PricingTestimonials() {
                     (e.currentTarget as HTMLDivElement).style.transform =
                       "translateY(-3px)";
                     (e.currentTarget as HTMLDivElement).style.borderColor =
-                      "rgba(123,47,255,0.2)";
+                      "color-mix(in srgb, var(--color-purple) 20%, transparent)";
                   }}
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLDivElement).style.transform = "";

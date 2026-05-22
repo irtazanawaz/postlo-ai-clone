@@ -15,14 +15,14 @@ export const AIRewriteButton = ({ isRewriting, onClick }: AIRewriteButtonProps) 
       className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
       style={{
         fontFamily: "var(--font-sans)",
-        color: "#B78FFF",
-        background: "rgba(123,47,255,0.12)",
-        border: "1px solid rgba(123,47,255,0.3)",
+        color: "var(--color-purple-soft)",
+        background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
+        border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
       }}
     >
       {isRewriting ? (
         <>
-          <span className="size-3 border border-[#B78FFF] border-t-transparent rounded-full animate-spin inline-block" />
+          <span className="size-3 border border-purple-soft border-t-transparent rounded-full animate-spin inline-block" />
           Rewriting…
         </>
       ) : (
@@ -46,8 +46,8 @@ export const AIRewritePanel = ({ open, suggestion, onUse, onDiscard }: AIRewrite
         <div
           className="rounded-lg p-4"
           style={{
-            background: "rgba(123,47,255,0.06)",
-            border: "1px solid rgba(123,47,255,0.2)",
+            background: "color-mix(in srgb,var(--color-purple) 6%,transparent)",
+            border: "1px solid color-mix(in srgb,var(--color-purple) 20%,transparent)",
           }}
         >
           <p
@@ -79,7 +79,7 @@ export const AIRewritePanel = ({ open, suggestion, onUse, onDiscard }: AIRewrite
             className="px-4 py-2 rounded-lg text-[13px] font-semibold cursor-pointer transition-opacity hover:opacity-80 text-white"
             style={{
               fontFamily: "var(--font-sans)",
-              background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)",
+              background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
             }}
           >
             Use this
