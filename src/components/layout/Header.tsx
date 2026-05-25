@@ -65,7 +65,7 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/create-post"
-            className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-muted2 bg-surface-800 cursor-pointer transition-all duration-200 hover:bg-purple/10 hover:text-off-white hover:border-purple/35"
+            className="new-post-btn hidden sm:flex items-center gap-1.5 px-4 py-2 text-muted2 bg-surface-800 cursor-pointer transition-all duration-200 hover:bg-purple/10 hover:text-off-white hover:border-purple/35"
             style={{
               border: "1px solid var(--color-border2)",
               fontSize: 13,

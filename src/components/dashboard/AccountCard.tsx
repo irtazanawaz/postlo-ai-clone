@@ -266,7 +266,7 @@ export default function AccountCard({
         <div className="flex gap-2">
           <button
             onClick={() => onViewAll(account)}
-            className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-(--hover-subtle)"
+            className="new-post-btn flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:bg-(--hover-subtle)"
             style={{
               fontFamily: "var(--font-sans)",
               border: "1px solid var(--color-border2)",

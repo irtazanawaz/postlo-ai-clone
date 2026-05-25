@@ -97,11 +97,7 @@ export default function PostComposer({
 
   return (
     <>
-      <div
-        className={
-          isEditMode ? "opacity-90 pointer-events-none select-none" : ""
-        }
-      >
+      <div>
         <p
           className="mb-2"
           style={{
@@ -126,11 +122,7 @@ export default function PostComposer({
         </div>
       </div>
 
-      <div
-        className={
-          isEditMode ? "opacity-90 pointer-events-none select-none" : ""
-        }
-      >
+      <div>
         <p
           className="mb-3"
           style={{
@@ -210,12 +202,12 @@ export default function PostComposer({
             type="button"
             onClick={onSaveDraft}
             disabled={isSavingDraft || isPublishing}
-            className="shrink-0 px-4 py-3.5 w-full rounded-[14px] font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="draft-btn shrink-0 px-4 py-3.5 w-full rounded-[14px] font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
               fontFamily: "var(--font-sans)",
               color: "var(--color-purple-soft)",
               border: "1px solid color-mix(in srgb,var(--color-purple) 60%,transparent)",
-              background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
+              background: "var(--color-draft-btn-bg)",
             }}
           >
             {isSavingDraft ? "Saving…" : "Save as Draft"}

@@ -16,7 +16,7 @@ export default function ThemeToggle() {
 
   return (
     <div
-      className="relative shrink-0"
+      className="icon-btn relative shrink-0"
       style={{
         width: 66,
         height: 36,

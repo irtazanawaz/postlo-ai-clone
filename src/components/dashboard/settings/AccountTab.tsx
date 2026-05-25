@@ -27,7 +27,10 @@ const accountSchema = z.object({
     .string()
     .min(1, "Last name is required")
     .max(10, "Last name must be 10 characters or less")
-    .refine((v) => nameRegex.test(v), "Enter a valid last name (letters only, 2–10 chars)"),
+    .refine(
+      (v) => nameRegex.test(v),
+      "Enter a valid last name (letters only, 2–10 chars)",
+    ),
   email: z
     .string()
     .min(1, "Email is required")
@@ -145,7 +148,7 @@ export default function AccountTab() {
         className="overflow-hidden"
         style={{
           background: "var(--color-surface-800)",
-          boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
+          boxShadow: "0px 0px 1.5px rgba(15,20,34,0.4)",
           borderRadius: 6,
         }}
       >
@@ -176,7 +179,10 @@ export default function AccountTab() {
         borderRadius: 6,
       }}
     >
-      <div className="px-6 py-6" style={{ borderBottom: "1px solid var(--color-border2)" }}>
+      <div
+        className="px-6 py-6"
+        style={{ borderBottom: "1px solid var(--color-border2)" }}
+      >
         <p
           style={{
             fontFamily: "var(--font-sans)",

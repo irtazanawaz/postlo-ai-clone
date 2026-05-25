@@ -12,7 +12,7 @@ export const AIRewriteButton = ({ isRewriting, onClick }: AIRewriteButtonProps) 
     <button
       onClick={onClick}
       disabled={isRewriting}
-      className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
+      className="accent-ghost-btn flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
       style={{
         fontFamily: "var(--font-sans)",
         color: "var(--color-purple-soft)",

@@ -283,8 +283,8 @@ export default function MediaUploader({
           style={{
             background:
               type === "image"
-                ? "linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 25%,transparent) 0%,rgba(255,107,74,0.2) 100%)"
-                : "linear-gradient(135deg,rgba(0,212,200,0.2) 0%,rgba(59,139,255,0.2) 100%)",
+                ? "var(--color-media-image-bg)"
+                : "var(--color-media-video-bg)",
             border: "1px solid var(--color-border)",
           }}
         >
@@ -292,7 +292,7 @@ export default function MediaUploader({
           <span
             className="absolute bottom-0.5 right-0.5 text-[8px] font-bold"
             style={{
-              background: "rgba(0,212,200,0.85)",
+              background: "var(--color-media-ai-badge)",
               borderRadius: 3,
               padding: "1px 4px",
               color: "var(--color-dark)",

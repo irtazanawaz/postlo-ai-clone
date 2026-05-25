@@ -9,9 +9,11 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { useBackButton } from "@/lib/hooks/useBackButton";
 import { useApiQuery } from "@/lib/api/useApi";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { useSWRConfig } from "swr";
 import { PLATFORM_META } from "@/components/dashboard/accountCards";
 import Dropdown from "@/components/ui/Dropdown";
@@ -354,7 +356,8 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
 }
 
 function RecentPostsPage() {
-  useBackButton(() => window.history.back());
+  const router = useRouter();
+  useBackButton(() => router.back());
   const { mutate: globalMutate } = useSWRConfig();
 
   const [statusFilter, setStatusFilter] = useState<FilterValue>("active");
@@ -414,10 +417,21 @@ function RecentPostsPage() {
     [mutate, globalMutate, apiUrl],
   );
 
-  const handleEdit = useCallback((post: Post) => {
-    if (!post.group) return;
-    setEditGroupId(post.group);
-  }, []);
+  const handleEdit = useCallback(
+    (post: Post) => {
+      if (!post.group) return;
+      if (post.state.toUpperCase() === "PUBLISHED") {
+        setEditGroupId(post.group);
+      } else {
+        useDraftPostStore.getState().clearDraft();
+        useDraftPostStore.getState().setEditGroupId(post.group);
+        useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "DRAFT");
+        useDraftPostStore.getState().setReturnPath("/recent-posts");
+        router.push("/create-post");
+      }
+    },
+    [router],
+  );
 
   const posts = useMemo(
     () =>

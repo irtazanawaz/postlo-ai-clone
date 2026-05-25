@@ -9,9 +9,11 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { useApiQuery } from "@/lib/api/useApi";
 import { useSWRConfig } from "swr";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { PLATFORM_META } from "@/components/dashboard/accountCards";
 import Dropdown from "@/components/ui/Dropdown";
 import Empty from "@/components/ui/Empty";
@@ -347,6 +349,7 @@ function ActionMenu({ post, isDeleting, onEdit, onDelete }: ActionMenuProps) {
 }
 
 function MyContentPage() {
+  const router = useRouter();
   const { mutate: globalMutate } = useSWRConfig();
 
   const [statusFilter, setStatusFilter] = useState<FilterValue>("all");
@@ -406,10 +409,21 @@ function MyContentPage() {
     [mutate, globalMutate, apiUrl],
   );
 
-  const handleEdit = useCallback((post: Post) => {
-    if (!post.group) return;
-    setEditGroupId(post.group);
-  }, []);
+  const handleEdit = useCallback(
+    (post: Post) => {
+      if (!post.group) return;
+      if (post.state.toUpperCase() === "PUBLISHED") {
+        setEditGroupId(post.group);
+      } else {
+        useDraftPostStore.getState().clearDraft();
+        useDraftPostStore.getState().setEditGroupId(post.group);
+        useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "DRAFT");
+        useDraftPostStore.getState().setReturnPath("/my-content");
+        router.push("/create-post");
+      }
+    },
+    [router],
+  );
 
   const posts = useMemo(
     () =>
@@ -533,15 +547,28 @@ function MyContentPage() {
                 <button
                   key={f.value}
                   onClick={() => handleFilterChange(f.value)}
-                  className="whitespace-nowrap px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-all"
+                  className="whitespace-nowrap px-3 py-2 rounded-md text-[12px] font-semibold transition-all cursor-pointer"
                   style={{
                     fontFamily: "var(--font-sans)",
-                    background:
-                      statusFilter === f.value
-                        ? "color-mix(in srgb,var(--color-purple) 20%,transparent)"
-                        : "var(--color-border)",
-                    color: statusFilter === f.value ? "var(--color-purple-soft)" : "var(--color-muted3)",
-                    border: `1px solid ${statusFilter === f.value ? "color-mix(in srgb,var(--color-purple) 40%,transparent)" : "var(--color-border)"}`,
+                    background: statusFilter === f.value
+                      ? "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)"
+                      : "transparent",
+                    color: statusFilter === f.value ? "#ffffff" : "var(--color-muted3)",
+                    border: statusFilter === f.value
+                      ? "1px solid var(--color-purple)"
+                      : "1px solid var(--color-border2)",
+                  }}
+                  onMouseEnter={(e) => {
+                    if (statusFilter !== f.value) {
+                      e.currentTarget.style.background = "color-mix(in srgb,var(--color-purple) 8%,transparent)";
+                      e.currentTarget.style.borderColor = "color-mix(in srgb,var(--color-purple) 35%,transparent)";
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (statusFilter !== f.value) {
+                      e.currentTarget.style.background = "transparent";
+                      e.currentTarget.style.borderColor = "var(--color-border2)";
+                    }
                   }}
                 >
                   {f.label}

@@ -74,8 +74,12 @@ export default function EmojiPickerButton({
       <button
         ref={buttonRef}
         onClick={toggle}
-        className="flex items-center justify-center size-7 rounded-full cursor-pointer transition-colors hover:bg-(--hover-subtle)"
-        style={{ color: open ? "var(--color-purple-soft)" : "var(--color-muted)" }}
+        className="flex items-center justify-center size-6.5 rounded-md cursor-pointer transition-opacity hover:opacity-80"
+        style={{
+          color: "var(--color-purple-soft)",
+          background: "var(--color-emoji-btn-bg)",
+          border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+        }}
         title="Insert emoji"
       >
         <Smile size={16} />
