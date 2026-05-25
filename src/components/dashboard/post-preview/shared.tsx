@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ImageIcon } from "lucide-react";
 import type { MediaItem } from "@/types/media";
 import { DOC_RE } from "@/components/dashboard/DocPreview";
 import DocSlidePreview from "@/components/dashboard/DocSlidePreview";
@@ -311,7 +311,7 @@ export function EmptyMedia() {
         border: "1px solid var(--color-border)",
       }}
     >
-      <span style={{ fontSize: 28 }}>🖼️</span>
+      <ImageIcon size={36} style={{ color: "var(--color-icon-default)" }} strokeWidth={1.5} />
     </div>
   );
 }

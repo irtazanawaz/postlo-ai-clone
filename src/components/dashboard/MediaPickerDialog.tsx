@@ -30,7 +30,7 @@ const EMPTY: Record<FilterKey, { icon: string; title: string; desc: string }> = 
   document: { icon: "📄", title: "No files yet", desc: "Upload documents when creating a post." },
 };
 
-const PAGE_LIMIT = 20;
+const PAGE_LIMIT = 10;
 const VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
 
 function isDocItem(item: GalleryItem) {

@@ -42,7 +42,16 @@ export {
   toSocialProviderSlug,
   getPinterestBoards,
 } from "@/services/social";
+export {
+  submitSupportTicket,
+  uploadSupportFile,
+} from "@/services/support";
 export type { PinterestBoard } from "@/services/social";
+export type {
+  SupportTicketData,
+  SupportTicketResponse,
+  FileUploadResponse,
+} from "@/services/support";
 export type { MediaItem } from "@/types/media";
 export type {
   ApiPost,

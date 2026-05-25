@@ -724,14 +724,15 @@ export const SUPPORT_FAQS = [
 ];
 
 export const SUPPORT_TOPICS = [
-  "🔗 Connecting a social account",
-  "📅 Scheduling & publishing issues",
-  "💳 Billing & subscriptions",
-  "🤖 AI features",
-  "📊 Analytics & reporting",
-  "🔒 Account & security",
-  "🐛 Bug report",
-  "💡 Feature request",
+  "Connecting a social account",
+  "Scheduling & publishing posts",
+  "Post failed / not published",
+  "Billing & subscription",
+  "AI content generation",
+  "Analytics & reports",
+  "Account & profile settings",
+  "Bug report",
+  "Feature request",
   "Other",
 ];
 

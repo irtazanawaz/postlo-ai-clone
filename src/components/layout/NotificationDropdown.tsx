@@ -164,7 +164,7 @@ export default function NotificationDropdown() {
         onClick={toggle}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="relative flex items-center justify-center cursor-pointer transition-all shrink-0"
+        className="icon-btn relative flex items-center justify-center cursor-pointer transition-all shrink-0"
         style={{
           width: 34,
           height: 34,

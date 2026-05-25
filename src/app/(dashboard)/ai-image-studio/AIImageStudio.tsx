@@ -202,7 +202,7 @@ const AIImageStudio = () => {
             disabled={isGenerating}
             className="w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 cursor-pointer transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{
-              background: "linear-gradient(99.54deg, #00D4C8 0%, #3B8BFF 100%)",
+              background: "var(--color-generate-btn)",
               fontFamily: "var(--font-sans)",
               fontSize: 13,
               color: "#ffffff",

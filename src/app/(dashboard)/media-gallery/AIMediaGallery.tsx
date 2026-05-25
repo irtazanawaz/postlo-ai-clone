@@ -20,7 +20,7 @@ const TABS: { key: FilterKey; label: string }[] = [
   { key: "document", label: "📄 Files" },
 ];
 
-const PAGE_LIMIT = 20;
+const PAGE_LIMIT = 10;
 
 const AIMediaGallery = () => {
   const router = useRouter();

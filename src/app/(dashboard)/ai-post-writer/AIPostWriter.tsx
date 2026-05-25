@@ -60,7 +60,6 @@ const AIPostWriter = () => {
     format,
     setFormat,
     aiCaption,
-    setAiCaption,
     generating,
     contextImages,
     hoveredImageIndex,
@@ -91,7 +90,6 @@ const AIPostWriter = () => {
     setAccountScheduledAt,
     handlePublish,
     handleSaveDraft,
-    handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
@@ -144,7 +142,7 @@ const AIPostWriter = () => {
     <div className="p-4 lg:p-6 min-h-full" style={{ background: "var(--color-dark2)" }}>
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-4 items-start">
         <div
-          className="rounded-2xl border border-border overflow-visible"
+          className="rounded-2xl border border-border overflow-visible order-2 xl:order-0 xl:col-start-1 xl:row-start-1 xl:row-span-2"
           style={{ background: "var(--color-surface-800)" }}
         >
           <div
@@ -177,7 +175,7 @@ const AIPostWriter = () => {
 
           <div className="p-5 flex flex-col gap-5">
             <div
-              className="rounded-lg p-4 transition-colors"
+              className="rounded-lg overflow-hidden transition-colors"
               style={{
                 background: "var(--color-dark4)",
                 border: validationErrors.caption
@@ -198,8 +196,20 @@ const AIPostWriter = () => {
                   fontSize: 14,
                   color: "var(--color-off-white)",
                   lineHeight: 1.7,
+                  padding: "16px",
                 }}
               />
+              <div
+                className="flex items-center gap-2 px-3 py-2"
+                style={{ borderTop: "1px solid var(--color-border)" }}
+              >
+                <EmojiPickerButton
+                  textareaRef={captionRef}
+                  value={caption}
+                  onChange={handleCaptionChange}
+                />
+                <AIRewriteButton isRewriting={isRewriting} onClick={handleRewrite} />
+              </div>
             </div>
             {validationErrors.caption && (
               <p
@@ -209,25 +219,16 @@ const AIPostWriter = () => {
                 {validationErrors.caption}
               </p>
             )}
-
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <EmojiPickerButton
-                  textareaRef={captionRef}
-                  value={caption}
-                  onChange={handleCaptionChange}
-                />
-                <span
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: 11,
-                    color: isCaptionLimitReached ? "#F59E0B" : "var(--color-muted)",
-                  }}
-                >
-                  {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
-                </span>
-                <AIRewriteButton isRewriting={isRewriting} onClick={handleRewrite} />
-              </div>
+              <span
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 11,
+                  color: isCaptionLimitReached ? "#F59E0B" : "var(--color-muted)",
+                }}
+              >
+                {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
+              </span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => {
@@ -248,7 +249,7 @@ const AIPostWriter = () => {
                 <button
                   onClick={handleGenerate}
                   disabled={generating}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] cursor-pointer hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="accent-ghost-btn flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] cursor-pointer hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{
                     fontFamily: "var(--font-sans)",
                     color: "var(--color-purple-soft)",
@@ -286,7 +287,6 @@ const AIPostWriter = () => {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
-              onTikTokPublish={handleTikTokPublish}
               onSaveDraft={postDraft.editPostIsLive ? undefined : handleSaveDraft}
               isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
@@ -300,11 +300,10 @@ const AIPostWriter = () => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <div
-            className="rounded-2xl border border-border overflow-hidden"
-            style={{ background: "var(--color-surface-800)" }}
-          >
+        <div
+          className="rounded-2xl border border-border overflow-hidden order-first xl:order-0 xl:col-start-2 xl:row-start-1"
+          style={{ background: "var(--color-surface-800)" }}
+        >
             <div className="flex items-center justify-start gap-3 px-4 py-3.5">
               <span
                 style={{
@@ -471,8 +470,7 @@ const AIPostWriter = () => {
                 disabled={generating}
                 className="w-full py-2.5 rounded-[10px] text-white font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{
-                  background:
-                    "linear-gradient(97.38deg, #00D4C8 0%, #3B8BFF 100%)",
+                  background: "var(--color-generate-btn)",
                   fontFamily: "var(--font-sans)",
                 }}
               >
@@ -542,6 +540,7 @@ const AIPostWriter = () => {
             </div>
           </div>
 
+        <div className="order-last xl:order-0 xl:col-start-2 xl:row-start-2">
           <PostPreview
             caption={caption}
             uploadedMedia={uploadedMedia}
