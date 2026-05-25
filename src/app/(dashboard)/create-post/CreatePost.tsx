@@ -69,7 +69,6 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     setAccountScheduledAt,
     handlePublish,
     handleSaveDraft,
-    handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
@@ -300,7 +299,6 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
-              onTikTokPublish={handleTikTokPublish}
               onSaveDraft={draft.editPostIsLive ? undefined : handleSaveDraft}
               isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}

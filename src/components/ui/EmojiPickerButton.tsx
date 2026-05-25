@@ -2,9 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTheme } from "next-themes";
 import { Smile } from "lucide-react";
 import Picker from "@emoji-mart/react";
 import data from "@emoji-mart/data";
+
+const Theme = {
+  DARK: "dark",
+  LIGHT: "light",
+} as const;
 
 interface EmojiPickerButtonProps {
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
@@ -23,6 +29,13 @@ export default function EmojiPickerButton({
   const [anchor, setAnchor] = useState<{ bottom: number; left: number } | null>(
     null,
   );
+  const [mounted, setMounted] = useState(false);
+  
+  const { theme } = useTheme();
+  
+  useEffect(() => setMounted(true), []);
+
+  const isDarkMode = theme === "dark";
 
   useEffect(() => {
     if (!open) return;
@@ -38,6 +51,20 @@ export default function EmojiPickerButton({
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [open]);
+
+  if (!mounted) return (
+    <button
+      className="flex items-center justify-center size-6.5 rounded-md"
+      style={{
+        color: "var(--color-purple-soft)",
+        background: "var(--color-emoji-btn-bg)",
+        border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+      }}
+      disabled
+    >
+      <Smile size={16} />
+    </button>
+  );
 
   const toggle = () => {
     if (!open && buttonRef.current) {
@@ -99,7 +126,7 @@ export default function EmojiPickerButton({
             <Picker
               data={data}
               onEmojiSelect={handleSelect}
-              theme="dark"
+              theme={isDarkMode ? Theme.DARK : Theme.LIGHT}
               previewPosition="none"
               skinTonePosition="search"
               set="native"

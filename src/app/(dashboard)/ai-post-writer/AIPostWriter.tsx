@@ -90,7 +90,6 @@ const AIPostWriter = () => {
     setAccountScheduledAt,
     handlePublish,
     handleSaveDraft,
-    handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
@@ -288,7 +287,6 @@ const AIPostWriter = () => {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
-              onTikTokPublish={handleTikTokPublish}
               onSaveDraft={postDraft.editPostIsLive ? undefined : handleSaveDraft}
               isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}

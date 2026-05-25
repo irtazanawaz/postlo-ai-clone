@@ -123,7 +123,6 @@
   --color-media-image-bg: linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 10%,transparent) 0%,rgba(255,107,74,0.08) 100%);
   --color-media-video-bg: linear-gradient(135deg,rgba(0,212,200,0.08) 0%,rgba(59,139,255,0.08) 100%);
   --color-media-ai-badge: var(--color-purple);
-  --color-cursor-dot: var(--color-purple);
   --color-cursor-ring: color-mix(in srgb, var(--color-purple) 80%, transparent);
 
   .draft-btn:hover,

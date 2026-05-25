@@ -23,7 +23,6 @@ import {
   getDefaultScheduledAt,
   type AccountScheduleSettings,
   type ScheduleMode,
-  type TikTokSettings,
 } from "@/types/publish";
 
 interface UsePostFormOptions {
@@ -488,131 +487,7 @@ export function usePostForm({
     if (media.length > 0 || captionRef.current.trim()) setValidationErrors({});
   }, []);
 
-  const handleTikTokPublish = async (tikTokSettings: TikTokSettings) => {
-    const validation = validatePublishPost({
-      caption,
-      uploadedMedia,
-      selectedAccounts,
-      accountScheduleSettings,
-      isMediaUploading,
-    });
 
-    if (!validation.ok) {
-      setValidationErrors(validation.errors ?? {});
-      toast.error(validation.toastMessage);
-      return;
-    }
-
-    setValidationErrors({});
-    const publishNowDate = new Date().toISOString();
-
-    const tikTokAccountIds: string[] = [];
-    const nonTikTokPrepared: PreparedPost[] = [];
-
-    for (const [platformId, accountIds] of Object.entries(selectedAccounts)) {
-      for (const accountId of accountIds) {
-        if (platformId === "tiktok") {
-          tikTokAccountIds.push(accountId);
-        } else {
-          const scheduleSetting =
-            accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
-          const type =
-            scheduleSetting.mode === "schedule" ? "schedule" : "now";
-          const date =
-            type === "schedule"
-              ? scheduleSetting.scheduledAt
-              : publishNowDate;
-          nonTikTokPrepared.push({
-            type,
-            date,
-            post: {
-              integration: { id: accountId },
-              settings: buildSettings(platformId, accountId),
-              value: buildPostValue(caption, uploadedMedia),
-            },
-          });
-        }
-      }
-    }
-
-    try {
-      setIsPublishing(true);
-
-      const tasks: Promise<unknown>[] = [];
-
-      if (nonTikTokPrepared.length > 0) {
-        const payloads = buildCreatePostPayloads(nonTikTokPrepared, publishNowDate);
-        payloads.forEach((p) => tasks.push(createPost(p)));
-      }
-
-      for (const accountId of tikTokAccountIds) {
-        const scheduleSetting =
-          accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
-        const mode =
-          scheduleSetting.mode === "schedule" ? "schedule" : "now";
-        const date =
-          mode === "schedule" ? scheduleSetting.scheduledAt : publishNowDate;
-        tasks.push(
-          publishTikTokPost(
-            buildTikTokPayload(accountId, caption, uploadedMedia, tikTokSettings, mode, date),
-          ),
-        );
-      }
-
-      const results = await Promise.allSettled(tasks);
-      const failed = results.filter(
-        (r): r is PromiseRejectedResult => r.status === "rejected",
-      );
-      const succeeded = results.length - failed.length;
-
-      if (failed.length > 0 && succeeded === 0) {
-        const err = failed[0].reason;
-        const message = err instanceof ApiError ? err.message : "";
-        const cleanMessage = message
-          .replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "")
-          .replace(/:$/, "")
-          .trim();
-        toast.error(cleanMessage || "Failed to publish. Please try again.");
-        return;
-      }
-
-      if (failed.length > 0) {
-        toast.error(
-          `${succeeded} post${succeeded > 1 ? "s" : ""} sent, ${failed.length} failed. Please retry the others.`,
-        );
-      } else {
-        const totalAccounts = tikTokAccountIds.length + nonTikTokPrepared.length;
-        const scheduledCount =
-          tikTokAccountIds.filter(
-            (id) => accountScheduleSettings[id]?.mode === "schedule",
-          ).length +
-          nonTikTokPrepared.filter((p) => p.type === "schedule").length;
-
-        if (scheduledCount === totalAccounts) {
-          toast.success("Posts scheduled!");
-        } else if (scheduledCount > 0) {
-          toast.success("Posts published and scheduled!");
-        } else {
-          toast.success("Posts published!");
-        }
-      }
-
-      globalMutate(
-        (key) =>
-          typeof key === "string" &&
-          (key.startsWith("/overview") || key.startsWith("/posts")),
-      );
-
-      setCaption("");
-      setUploadedMedia([]);
-      setSelectedAccounts({});
-      setAccountScheduleSettings({});
-      setMediaKey((value) => value + 1);
-      onSuccess?.();
-    } finally {
-      setIsPublishing(false);
-    }
-  };
 
   return {
     caption,
@@ -635,7 +510,6 @@ export function usePostForm({
     setAccountScheduledAt,
     handlePublish,
     handleSaveDraft,
-    handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,

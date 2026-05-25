@@ -7,14 +7,12 @@ import MediaUploader from "@/components/dashboard/MediaUploader";
 import PublishToAccounts, {
   type PlatformEntry,
 } from "@/components/dashboard/PublishToAccounts";
-import TikTokPublishDialog from "@/components/dashboard/TikTokPublishDialog";
 import Empty from "@/components/ui/Empty";
 import { usePublishPlatforms } from "@/lib/hooks/usePublishPlatforms";
 import type { MediaItem } from "@/types/media";
 import type {
   AccountScheduleSettings,
   ScheduleMode,
-  TikTokSettings,
 } from "@/types/publish";
 
 export interface PostComposerProps {
@@ -33,7 +31,6 @@ export interface PostComposerProps {
     value: string,
   ) => void;
   onPublish: () => void;
-  onTikTokPublish?: (settings: TikTokSettings) => Promise<void>;
   onSaveDraft?: () => void;
   isSavingDraft?: boolean;
   uploadedMedia?: MediaItem[];
@@ -53,7 +50,6 @@ export default function PostComposer({
   onAccountScheduleModeChange,
   onAccountScheduledAtChange,
   onPublish,
-  onTikTokPublish,
   onSaveDraft,
   isSavingDraft = false,
   uploadedMedia = [],
@@ -66,7 +62,6 @@ export default function PostComposer({
 }: PostComposerProps) {
   const { platforms: fetchedPlatforms, isLoading } = usePublishPlatforms();
   const platforms = platformsProp ?? fetchedPlatforms;
-  const [tikTokDialogOpen, setTikTokDialogOpen] = useState(false);
 
   const selectedAccountCount = Object.values(selectedAccounts).reduce(
     (sum, set) => sum + set.size,
@@ -79,21 +74,6 @@ export default function PostComposer({
       ([platformId, accountIds]) =>
         accountIds.size === 0 || platformId.toLowerCase().includes("linkedin"),
     );
-
-  const hasTikTok = Object.keys(selectedAccounts).some((id) => id === "tiktok");
-
-  const tikTokAccountId = useMemo(() => {
-    const ids = selectedAccounts["tiktok"];
-    return ids ? [...ids][0] : undefined;
-  }, [selectedAccounts]);
-
-  const handlePublishClick = () => {
-    if (hasTikTok && onTikTokPublish && tikTokAccountId) {
-      setTikTokDialogOpen(true);
-    } else {
-      onPublish();
-    }
-  };
 
   return (
     <>
@@ -181,7 +161,7 @@ export default function PostComposer({
       <div className={`grid gap-4 ${onSaveDraft ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"}`}>
         <button
           type="button"
-          onClick={handlePublishClick}
+          onClick={onPublish}
           disabled={isPublishing}
           className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
           style={{
@@ -214,19 +194,6 @@ export default function PostComposer({
           </button>
         )}
       </div>
-
-      {hasTikTok && tikTokAccountId && onTikTokPublish && (
-        <TikTokPublishDialog
-          open={tikTokDialogOpen}
-          onClose={() => setTikTokDialogOpen(false)}
-          integrationId={tikTokAccountId}
-          uploadedMedia={uploadedMedia}
-          onPublish={async (settings) => {
-            await onTikTokPublish(settings);
-            setTikTokDialogOpen(false);
-          }}
-        />
-      )}
     </>
   );
 }
