@@ -115,7 +115,27 @@ export default function PostViewDialog({ open, onClose, post, loading, onEdit }:
                   {platformLabel}
                 </span>
               </div>
-              <StateBadge state={post.state} />
+              <div className="flex items-center gap-2">
+                <StateBadge state={post.state} />
+                {onEdit && (
+                  <button
+                    type="button"
+                    onClick={() => { onClose(); onEdit(post); }}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg transition-opacity hover:opacity-80 cursor-pointer"
+                    style={{
+                      background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
+                      border: "1px solid color-mix(in srgb,var(--color-purple) 35%,transparent)",
+                      fontFamily: "var(--font-sans)",
+                      fontSize: 11,
+                      fontWeight: 600,
+                      color: "var(--color-purple-soft)",
+                    }}
+                  >
+                    <Pencil size={11} />
+                    Edit
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="p-4 flex flex-col gap-3">
@@ -141,24 +161,6 @@ export default function PostViewDialog({ open, onClose, post, loading, onEdit }:
             </div>
           </div>
 
-          {onEdit && (
-            <button
-              type="button"
-              onClick={() => { onClose(); onEdit(post); }}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl transition-opacity hover:opacity-90 cursor-pointer"
-              style={{
-                background: "linear-gradient(135deg,var(--color-purple) 0%,var(--color-purple-dark) 100%)",
-                fontFamily: "var(--font-sans)",
-                fontSize: 13,
-                fontWeight: 700,
-                color: "#fff",
-                boxShadow: "0 4px 20px color-mix(in srgb,var(--color-purple) 45%,transparent)",
-              }}
-            >
-              <Pencil size={14} />
-              Edit Post Content
-            </button>
-          )}
         </div>
       )}
     </Dialog>

@@ -4,6 +4,8 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import Reveal from "@/components/marketing/Reveal";
 import FileUpload from "@/components/ui/FileUpload";
+import { submitSupportTicket, uploadSupportFile } from "@/services/support";
+import Dropdown from "@/components/ui/Dropdown";
 import {
   SUPPORT_QUICK_LINKS,
   SUPPORT_RESPONSE_TIMES,
@@ -11,10 +13,14 @@ import {
   timeBadge,
 } from "@/lib/landing-constants";
 
+type PriorityType = "Low" | "Normal" | "Urgent";
+
 export default function SupportContact() {
-  const [priority, setPriority] = useState("🟡 Normal");
+  const [priority, setPriority] = useState<PriorityType>("Normal");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [uploadingFile, setUploadingFile] = useState(false);
+  const [attachmentUrl, setAttachmentUrl] = useState<string>("");
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -27,17 +33,100 @@ export default function SupportContact() {
   const canSubmit = !!(
     form.firstName.trim() &&
     form.email.trim() &&
-    form.message.trim()
+    form.topic.trim() &&
+    form.message.trim() &&
+    !uploadingFile
   );
 
-  function handleSubmit() {
+  const handleFileUpload = async (files: File[]) => {
+    console.log("handleFileUpload called with:", files);
+    
+    if (files.length === 0) {
+      setAttachments([]);
+      setAttachmentUrl("");
+      return;
+    }
+
+    const file = files[0]; // Only handle first file
+    console.log("Selected file:", file);
+    console.log("File instanceof File:", file instanceof File);
+    
+    setAttachments([file]);
+    setUploadingFile(true);
+
+    try {
+      const response = await uploadSupportFile(file);
+      setAttachmentUrl(response.url);
+      toast.success("File uploaded successfully!");
+    } catch (error) {
+      console.error("Failed to upload file:", error);
+      toast.error("Failed to upload file. Please try again.");
+      setAttachments([]);
+      setAttachmentUrl("");
+    } finally {
+      setUploadingFile(false);
+    }
+  };
+
+  async function handleSubmit() {
     if (!canSubmit) return;
+    
+    // Additional validation with specific error messages
+    if (!form.firstName.trim()) {
+      toast.error("First name is required.");
+      return;
+    }
+    if (!form.email.trim()) {
+      toast.error("Email address is required.");
+      return;
+    }
+    if (!form.topic.trim()) {
+      toast.error("Please select a topic.");
+      return;
+    }
+    if (!form.message.trim()) {
+      toast.error("Message is required.");
+      return;
+    }
+    
     setSending(true);
-    setTimeout(() => {
+    
+    try {
+      const response = await submitSupportTicket({
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        email: form.email.trim(),
+        topic: form.topic.trim(),
+        priority: priority,
+        message: form.message.trim(),
+        attachmentUrl: attachmentUrl || undefined,
+      });
+      
+      if (response.success) {
+        setSent(true);
+        toast.success("Support message sent successfully! We'll reply within 2 hours.");
+        
+        // Reset form
+        setForm({
+          firstName: "",
+          lastName: "",
+          email: "",
+          topic: "",
+          message: "",
+        });
+        setAttachments([]);
+        setAttachmentUrl("");
+        setPriority("Normal");
+      } else {
+        toast.error("Failed to send message. Please try again.");
+      }
+      
+    } catch (error) {
+      console.error("Failed to submit support ticket:", error);
+      toast.error("Failed to send message. Please try again or contact us directly.");
+    } finally {
       setSending(false);
-      setSent(true);
-      toast.success("Message received! We'll reply within 2 hours.");
-    }, 1200);
+    }
   }
 
   return (
@@ -127,7 +216,7 @@ export default function SupportContact() {
                     marginBottom: 10,
                   }}
                 >
-                  Message Sent!
+                  Message Sent Successfully!
                 </div>
                 <p
                   style={{
@@ -136,10 +225,29 @@ export default function SupportContact() {
                     fontSize: 13,
                     lineHeight: "21px",
                     color: "var(--color-muted)",
+                    marginBottom: 16,
                   }}
                 >
-                  Our team will reply within 2 hours.
+                  Our team will reply within 2 hours. You'll receive updates via email.
                 </p>
+                <button
+                  onClick={() => {
+                    setSent(false);
+                  }}
+                  style={{
+                    background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
+                    border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+                    color: "var(--color-purple-soft)",
+                    padding: "8px 16px",
+                    borderRadius: 8,
+                    fontFamily: "var(--font-sans)",
+                    fontSize: 12,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  Send Another Message
+                </button>
               </div>
             ) : (
               <div style={{ padding: 32 }}>
@@ -237,31 +345,12 @@ export default function SupportContact() {
                   >
                     Topic
                   </label>
-                  <select
+                  <Dropdown
+                    options={SUPPORT_TOPICS.map(topic => ({ value: topic, label: topic }))}
                     value={form.topic}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, topic: e.target.value }))
-                    }
-                    style={{
-                      width: "100%",
-                      background: "var(--color-dark4)",
-                      border: "1px solid var(--color-border)",
-                      borderRadius: 12,
-                      padding: "13px 16px",
-                      color: form.topic ? "var(--color-off-white)" : "var(--color-muted)",
-                      fontFamily: "var(--font-sans)",
-                      fontSize: 14,
-                      outline: "none",
-                      appearance: "none",
-                    }}
-                  >
-                    <option value="">Select a topic...</option>
-                    {SUPPORT_TOPICS.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(value) => setForm((f) => ({ ...f, topic: value }))}
+                    placeholder="Select a topic..."
+                  />
                 </div>
 
                 <div style={{ marginBottom: 16 }}>
@@ -279,7 +368,7 @@ export default function SupportContact() {
                     Priority
                   </label>
                   <div style={{ display: "flex", gap: 8 }}>
-                    {["🟢 Low", "🟡 Normal", "🔴 Urgent"].map((p) => (
+                    {(["Low", "Normal", "Urgent"] as const).map((p) => (
                       <div
                         key={p}
                         onClick={() => setPriority(p)}
@@ -300,7 +389,7 @@ export default function SupportContact() {
                           transition: "all 0.2s",
                         }}
                       >
-                        {p}
+                        {p === "Low" && "🟢"} {p === "Normal" && "🟡"} {p === "Urgent" && "🔴"} {p}
                       </div>
                     ))}
                   </div>
@@ -344,7 +433,46 @@ export default function SupportContact() {
                 </div>
 
                 <div style={{ marginBottom: 24 }}>
-                  <FileUpload onChange={setAttachments} />
+                  <FileUpload 
+                    onChange={handleFileUpload}
+                    accept="image/*,video/*,.pdf"
+                    maxSizeMB={20}
+                    hint="Screenshots, documents, videos welcome · Max 20MB"
+                  />
+                  {uploadingFile && (
+                    <div
+                      style={{
+                        marginTop: 8,
+                        padding: 8,
+                        background: "color-mix(in srgb,var(--color-purple) 8%,transparent)",
+                        border: "1px solid color-mix(in srgb,var(--color-purple) 20%,transparent)",
+                        borderRadius: 8,
+                        fontSize: 12,
+                        color: "var(--color-purple-soft)",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 8,
+                      }}
+                    >
+                      <div className="size-4 border-2 border-purple border-t-transparent rounded-full animate-spin" />
+                      Uploading file...
+                    </div>
+                  )}
+                  {attachmentUrl && !uploadingFile && (
+                    <div
+                      style={{
+                        marginTop: 8,
+                        padding: 8,
+                        background: "color-mix(in srgb,#22D46B 8%,transparent)",
+                        border: "1px solid color-mix(in srgb,#22D46B 20%,transparent)",
+                        borderRadius: 8,
+                        fontSize: 12,
+                        color: "#22D46B",
+                      }}
+                    >
+                      ✅ File uploaded successfully
+                    </div>
+                  )}
                 </div>
 
                 <button

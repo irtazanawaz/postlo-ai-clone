@@ -1,7 +1,9 @@
 ﻿"use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useSWRConfig } from "swr";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { createPortal } from "react-dom";
 import CalendarDayTooltip from "./CalendarDayTooltip";
@@ -344,6 +346,7 @@ export default function ScheduleCalendar({
   const [internalDate, setInternalDate] = useState(initialDate ?? new Date());
   const viewDate = viewDateProp ?? internalDate;
   const setViewDate = onViewDateChange ?? setInternalDate;
+  const router = useRouter();
   const { mutate: globalMutate } = useSWRConfig();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [fetchedPost, setFetchedPost] = useState<PostViewPost | null>(null);
@@ -369,7 +372,15 @@ export default function ScheduleCalendar({
   const handleEdit = (post: PostViewPost) => {
     if (!post.group) return;
     setDialogOpen(false);
-    setEditGroupId(post.group);
+    if (post.state.toUpperCase() === "PUBLISHED") {
+      setEditGroupId(post.group);
+    } else {
+      useDraftPostStore.getState().clearDraft();
+      useDraftPostStore.getState().setEditGroupId(post.group);
+      useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "DRAFT");
+      useDraftPostStore.getState().setReturnPath("/schedule");
+      router.push("/create-post");
+    }
   };
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();

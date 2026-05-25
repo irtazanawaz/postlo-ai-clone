@@ -69,7 +69,6 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     setAccountScheduledAt,
     handlePublish,
     handleSaveDraft,
-    handleTikTokPublish,
     handleCaptionChange,
     handleMediaChange,
     clearForm,
@@ -139,20 +138,19 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
             <div
               className="flex flex-col sm:flex-row sm:items-center sm:justify-between rounded-lg px-4 py-3.5 gap-3"
               style={{
-                background:
-                  "linear-gradient(92.46deg,rgba(0,212,200,0.08) 0%,color-mix(in srgb,var(--color-purple) 10%,transparent) 100%)",
-                border: "1px solid #00D4C82E",
+                background: "var(--color-ai-banner-bg)",
+                border: "1px solid var(--color-ai-banner-border)",
               }}
             >
               <div className="flex items-center gap-3">
-                <FaPenToSquare size={22} className="shrink-0" style={{ color: "#00D4C8" }} />
+                <FaPenToSquare size={22} className="shrink-0" style={{ color: "var(--color-ai-banner-accent)" }} />
                 <div>
                   <p
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontWeight: 600,
                       fontSize: 13,
-                      color: "#00D4C8",
+                      color: "var(--color-ai-banner-accent)",
                     }}
                   >
                     AI Post Writer
@@ -190,8 +188,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                 }}
                 className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
                 style={{
-                  background:
-                    "linear-gradient(106.06deg,#00D4C8 0%,#3B8BFF 100%)",
+                  background: "var(--color-ai-banner-btn)",
                   fontFamily: "var(--font-sans)",
                 }}
               >
@@ -204,7 +201,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
             </div>
 
             <div
-              className="rounded-lg p-4 transition-colors"
+              className="rounded-lg overflow-hidden transition-colors"
               style={{
                 background: "var(--color-dark4)",
                 border: validationErrors.caption
@@ -225,8 +222,20 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                   fontSize: 14,
                   color: "var(--color-off-white)",
                   lineHeight: 1.7,
+                  padding: "16px",
                 }}
               />
+              <div
+                className="flex items-center gap-2 px-3 py-2"
+                style={{ borderTop: "1px solid var(--color-border)" }}
+              >
+                <EmojiPickerButton
+                  textareaRef={textareaRef}
+                  value={caption}
+                  onChange={handleCaptionChange}
+                />
+                <AIRewriteButton isRewriting={isRewriting} onClick={handleRewrite} />
+              </div>
             </div>
             {validationErrors.caption && (
               <p
@@ -238,23 +247,15 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
             )}
 
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <EmojiPickerButton
-                  textareaRef={textareaRef}
-                  value={caption}
-                  onChange={handleCaptionChange}
-                />
-                <span
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: 11,
-                    color: isCaptionLimitReached ? "#F59E0B" : "var(--color-muted)",
-                  }}
-                >
-                  {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
-                </span>
-                <AIRewriteButton isRewriting={isRewriting} onClick={handleRewrite} />
-              </div>
+              <span
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 11,
+                  color: isCaptionLimitReached ? "#F59E0B" : "var(--color-muted)",
+                }}
+              >
+                {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
+              </span>
               <button
                 onClick={() => {
                   clearForm();
@@ -298,7 +299,6 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
-              onTikTokPublish={handleTikTokPublish}
               onSaveDraft={draft.editPostIsLive ? undefined : handleSaveDraft}
               isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
