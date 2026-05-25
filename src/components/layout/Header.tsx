@@ -14,7 +14,13 @@ export default function Header() {
   const onBack = useHeaderStore((s) => s.onBack);
 
   return (
-    <header className="h-16 flex items-center justify-between px-4 lg:px-6 shrink-0" style={{ background: "var(--color-surface-900)", borderBottom: "1px solid var(--color-border)" }}>
+    <header
+      className="h-16 flex items-center justify-between px-4 lg:px-6 shrink-0"
+      style={{
+        background: "var(--color-surface-900)",
+        borderBottom: "1px solid var(--color-border)",
+      }}
+    >
       <div className="flex items-center gap-3">
         <button
           onClick={toggle}
@@ -27,7 +33,10 @@ export default function Header() {
           <button
             onClick={onBack}
             className="flex items-center gap-1.5 text-[13px] font-semibold cursor-pointer transition-all hover:opacity-70"
-            style={{ fontFamily: "var(--font-sans)", color: "var(--color-off-white)" }}
+            style={{
+              fontFamily: "var(--font-sans)",
+              color: "var(--color-off-white)",
+            }}
           >
             <ArrowLeft size={16} />
             Back
@@ -93,7 +102,7 @@ export default function Header() {
             Generate
           </Link>
 
-          <ThemeToggle />
+          {/* <ThemeToggle /> */}
           <NotificationDropdown />
         </div>
       )}

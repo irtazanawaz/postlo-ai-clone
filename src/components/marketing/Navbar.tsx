@@ -30,18 +30,15 @@ export default function Navbar() {
     <header
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-[10px]"
       style={{
-        background: scrolled ? "var(--navbar-bg-scrolled)" : "var(--navbar-bg-idle)",
+        background: scrolled
+          ? "var(--navbar-bg-scrolled)"
+          : "var(--navbar-bg-idle)",
         borderBottom: "1px solid var(--color-border)",
       }}
     >
       <div className="max-w-450 mx-auto px-6 md:px-10 lg:px-15 h-16.75 flex items-center justify-between">
         <Link href="/" className="shrink-0">
-          <ThemeLogo
-            alt="Postlo.ai"
-            width={129}
-            height={31}
-            priority
-          />
+          <ThemeLogo alt="Postlo.ai" width={129} height={31} priority />
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 lg:gap-8">
@@ -83,7 +80,7 @@ export default function Navbar() {
           >
             Start Free →
           </Link>
-          <ThemeToggle />
+          {/* <ThemeToggle /> */}
         </nav>
 
         <button
