@@ -182,12 +182,74 @@ export default function PostDetailsDrawer({
         <div className="p-6 shrink-0" style={{ borderBottom: "1px solid var(--color-border)" }}>
           <div className="flex items-center gap-4">
             {postGroup.thumbnail ? (
-              <img
-                src={postGroup.thumbnail}
-                alt="Post preview"
-                className="size-16 rounded-lg object-cover shrink-0"
-                style={{ border: "1px solid var(--color-border)" }}
-              />
+              (() => {
+                const isVideo = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i.test(postGroup.thumbnail);
+                const isDoc = /\.(pdf|docx?|pptx?)(\?|$)/i.test(postGroup.thumbnail);
+                
+                if (isDoc) {
+                  return (
+                    <div
+                      className="size-16 rounded-lg flex flex-col items-center justify-center gap-0.5 shrink-0"
+                      style={{
+                        background: "var(--color-dark4)",
+                        border: "1px solid var(--color-border)",
+                      }}
+                    >
+                      <span className="text-[24px] leading-none">
+                        {/\.pdf(\?|$)/i.test(postGroup.thumbnail)
+                          ? "📄"
+                          : /\.pptx?(\?|$)/i.test(postGroup.thumbnail)
+                            ? "📊"
+                            : "📝"}
+                      </span>
+                      <span
+                        className="text-[8px] font-bold uppercase"
+                        style={{ color: "var(--color-muted3)", fontFamily: "var(--font-sans)" }}
+                      >
+                        {/\.pdf(\?|$)/i.test(postGroup.thumbnail)
+                          ? "PDF"
+                          : /\.pptx?(\?|$)/i.test(postGroup.thumbnail)
+                            ? "PPT"
+                            : "DOC"}
+                      </span>
+                    </div>
+                  );
+                } else if (isVideo) {
+                  return (
+                    <div
+                      className="relative size-16 rounded-lg overflow-hidden shrink-0"
+                      style={{ border: "1px solid var(--color-border)" }}
+                    >
+                      <video
+                        src={postGroup.thumbnail}
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div
+                          className="flex items-center justify-center rounded-full"
+                          style={{ width: 24, height: 24, background: "rgba(0,0,0,0.6)" }}
+                        >
+                          <svg width="8" height="8" viewBox="0 0 24 24" fill="#fff">
+                            <polygon points="5,3 19,12 5,21" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                } else {
+                  return (
+                    <img
+                      src={postGroup.thumbnail}
+                      alt="Post preview"
+                      className="size-16 rounded-lg object-cover shrink-0"
+                      style={{ border: "1px solid var(--color-border)" }}
+                    />
+                  );
+                }
+              })()
             ) : (
               <div
                 className="size-16 rounded-lg flex items-center justify-center shrink-0"
