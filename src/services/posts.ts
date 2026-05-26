@@ -45,16 +45,19 @@ export async function deletePost(groupId: string): Promise<void> {
 
 export async function deleteSinglePost(postId: string): Promise<void> {
   await apiRequest<void>({ 
-    url: `/posts`, 
-    method: "DELETE",
-    data: { id: postId }
+    url: `/posts/${postId}`, 
+    method: "DELETE"
   });
 }
 
 export async function deleteBulkPosts(postIds: string[]): Promise<void> {
-  await apiRequest<void>({ 
-    url: `/posts`, 
-    method: "DELETE",
-    data: { ids: postIds }
-  });
+  // For bulk deletion, call the endpoint for each post ID
+  await Promise.all(
+    postIds.map(postId => 
+      apiRequest<void>({ 
+        url: `/posts/${postId}`, 
+        method: "DELETE" 
+      })
+    )
+  );
 }
