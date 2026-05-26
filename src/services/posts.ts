@@ -37,5 +37,24 @@ export async function getPostGroup(
 }
 
 export async function deletePost(groupId: string): Promise<void> {
-  await apiRequest<void>({ url: `/posts/${groupId}`, method: "DELETE" });
+  await apiRequest<void>({ 
+    url: `/posts/${groupId}`, 
+    method: "DELETE" 
+  });
+}
+
+export async function deleteSinglePost(postId: string): Promise<void> {
+  await apiRequest<void>({ 
+    url: `/posts`, 
+    method: "DELETE",
+    data: { id: postId }
+  });
+}
+
+export async function deleteBulkPosts(postIds: string[]): Promise<void> {
+  await apiRequest<void>({ 
+    url: `/posts`, 
+    method: "DELETE",
+    data: { ids: postIds }
+  });
 }
