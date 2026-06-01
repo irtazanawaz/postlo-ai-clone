@@ -80,7 +80,7 @@ export default function Navbar() {
           >
             Start Free →
           </Link>
-          {/* <ThemeToggle /> */}
+          <ThemeToggle />
         </nav>
 
         <button
