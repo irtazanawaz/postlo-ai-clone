@@ -12,7 +12,7 @@ export default function Footer() {
         padding: "54px 24px 40px",
       }}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-450 mx-auto px-6 md:px-10 lg:px-15">
         <Reveal>
           <div className="flex flex-col md:flex-row justify-between gap-10 mb-14">
             <div style={{ maxWidth: 240 }}>

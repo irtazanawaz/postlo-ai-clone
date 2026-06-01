@@ -64,6 +64,32 @@ export interface RecentPostsResponse {
   }[];
 }
 
+export interface GroupedPostsResponse {
+  pages: number;
+  total?: number;
+  page?: number;
+  limit?: number;
+  posts: {
+    group: string;
+    id: string;
+    title: string;
+    state: string;
+    publishDate: string;
+    createdAt: string;
+    thumbnail?: string;
+    integrations: {
+      id: string;
+      postId: string;
+      releaseURL?: string;
+      providerIdentifier: string;
+      name: string;
+      picture?: string;
+      type: string;
+    }[];
+    tags: any[];
+  }[];
+}
+
 export interface RecentPostTag {
   label: string;
   color: string;

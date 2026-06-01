@@ -37,5 +37,16 @@ export async function getPostGroup(
 }
 
 export async function deletePost(groupId: string): Promise<void> {
-  await apiRequest<void>({ url: `/posts/${groupId}`, method: "DELETE" });
+  await apiRequest<void>({ 
+    url: `/posts/${groupId}`, 
+    method: "DELETE" 
+  });
+}
+
+export async function deletePostsFromGroup(groupId: string, postIds: string[]): Promise<{ success: boolean; message: string; deletedCount: number }> {
+  return apiRequest<{ success: boolean; message: string; deletedCount: number }>({
+    url: `/posts/group/${groupId}`,
+    method: "DELETE",
+    data: { postIds }
+  });
 }
