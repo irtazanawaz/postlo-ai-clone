@@ -99,13 +99,12 @@ function formatDate(iso: string): string {
 const THUMB_VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
 const THUMB_DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 
-// Transform grouped posts from API to PostGroup format
 function transformGroupedPosts(groupedPosts: GroupedPostsResponse["posts"]): PostGroup[] {
   const groups = new Map<string, PostGroup>();
-  
+
   groupedPosts.forEach(post => {
     const groupId = post.group;
-    
+
     if (!groups.has(groupId)) {
       groups.set(groupId, {
         id: groupId,
@@ -121,9 +120,9 @@ function transformGroupedPosts(groupedPosts: GroupedPostsResponse["posts"]): Pos
         draftCount: 0,
       });
     }
-    
+
     const group = groups.get(groupId)!;
-    
+
     // Add each integration as a platform
     post.integrations.forEach(integration => {
       group.platforms.push({
@@ -137,8 +136,7 @@ function transformGroupedPosts(groupedPosts: GroupedPostsResponse["posts"]): Pos
         scheduledAt: post.state === 'QUEUE' ? post.publishDate : undefined,
         liveUrl: integration.releaseURL || undefined,
       });
-      
-      // Count statuses per integration
+
       switch (post.state.toUpperCase()) {
         case 'PUBLISHED':
           group.publishedCount++;
@@ -154,10 +152,10 @@ function transformGroupedPosts(groupedPosts: GroupedPostsResponse["posts"]): Pos
           break;
       }
     });
-    
+
     group.totalPlatforms = group.platforms.length;
   });
-  
+
   return Array.from(groups.values()).sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
@@ -269,15 +267,13 @@ function PostPreviewCell({ postGroup }: { postGroup: PostGroup }) {
 }
 
 function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
-  // Show max 3 profile pictures, then +X for remaining
-  const visibleAccounts = postGroup.platforms.slice(0, 3);
+ const visibleAccounts = postGroup.platforms.slice(0, 3);
   const remainingCount = postGroup.totalPlatforms - visibleAccounts.length;
 
   return (
     <div className="flex flex-col gap-2">
-      {/* Profile Pictures with Platform Badges */}
       <div className="flex items-center gap-2">
-        <div className="flex items-center -space-x-2">
+        <div className="flex items-center -space-x-3">
           {visibleAccounts.map((account, index) => {
             const platformIcon = PLATFORM_ICON_SRC[account.platform];
             return (
@@ -296,14 +292,13 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
                     {account.accountName?.[0]?.toUpperCase() ?? "?"}
                   </div>
                 )}
-                {/* Platform Badge */}
                 {platformIcon && (
                   <img
                     src={platformIcon}
                     alt={account.platform}
                     width={12}
                     height={12}
-                    className="absolute -bottom-0.5 -right-0.5 object-contain rounded-full border border-[var(--color-surface-800)]"
+                    className="absolute -bottom-0.5 right-0.5 object-contain rounded-full border border-[var(--color-surface-800)]"
                   />
                 )}
               </div>
@@ -323,8 +318,7 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
           )}
         </div>
       </div>
-      
-      {/* Account Count */}
+
       <div>
         <p className="text-[13px] font-medium" style={{ color: "var(--color-off-white)" }}>
           {postGroup.totalPlatforms} Account{postGroup.totalPlatforms !== 1 ? 's' : ''}
@@ -335,10 +329,9 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
 }
 
 function StatusCell({ postGroup }: { postGroup: PostGroup }) {
-  // Determine primary status based on counts
   let primaryStatus = "DRAFT";
   let statusColor = STATE_STYLES.DRAFT;
-  
+
   if (postGroup.publishedCount > 0) {
     primaryStatus = "PUBLISHED";
     statusColor = STATE_STYLES.PUBLISHED;
@@ -370,24 +363,57 @@ function StatusCell({ postGroup }: { postGroup: PostGroup }) {
   );
 }
 
-function ActionMenu({ 
-  postGroup, 
-  onOpenDetails 
-}: { 
+function ActionMenu({
+  postGroup,
+  onOpenDetails
+}: {
   postGroup: PostGroup;
   onOpenDetails: () => void;
 }) {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <div className="flex items-center">
+    <div className="relative flex items-center">
       <button
         onClick={(e) => {
           e.stopPropagation();
-          onOpenDetails();
+          setIsOpen(!isOpen);
         }}
-        className="p-1.5 rounded-md hover:bg-(--hover-subtle) transition-colors"
+        className="p-1.5 rounded-md hover:bg-[var(--hover-subtle)] transition-colors"
       >
         <MoreVertical size={16} color="var(--color-muted3)" />
       </button>
+      {isOpen && (
+        <>
+          <div
+            className="fixed inset-0 z-10"
+            onClick={() => setIsOpen(false)}
+          />
+          <div
+            className="absolute right-10 top-8 z-20 min-w-[120px] rounded-lg shadow-lg border"
+            style={{
+              background: "var(--color-surface-800)",
+              border: "1px solid var(--color-border)",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.4)",
+            }}
+          >
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsOpen(false);
+                onOpenDetails();
+              }}
+              className="w-full px-4 py-3 text-left hover:bg-[var(--hover-subtle)] transition-colors rounded-lg text-sm font-medium"
+              style={{
+                fontFamily: "var(--font-sans)",
+                color: "var(--color-off-white)",
+              }}
+            >
+              View Details
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -436,10 +462,10 @@ function MyContentPage() {
     async (postGroup: PostGroup, selectedPlatforms?: string[]) => {
       try {
         setDeletingGroupId(postGroup.groupId);
-        
+
         if (selectedPlatforms && selectedPlatforms.length > 0) {
           const integrationIds = selectedPlatforms;
-          
+
           if (integrationIds.length === 1) {
             await deleteSinglePost(integrationIds[0]);
             toast.success("Post deleted successfully.");
@@ -452,7 +478,7 @@ function MyContentPage() {
           await deletePost(postGroup.groupId);
           toast.success("Post deleted successfully.");
         }
-        
+
         await mutate();
         globalMutate(
           (key) =>
@@ -475,7 +501,7 @@ function MyContentPage() {
   const handleEdit = useCallback(
     (postGroup: PostGroup, selectedPlatforms?: string[]) => {
       setEditingGroupId(postGroup.groupId);
-      
+
       try {
         if (selectedPlatforms && selectedPlatforms.length > 0) {
           // Edit specific platforms - all at once, not one by one

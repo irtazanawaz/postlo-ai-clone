@@ -4,6 +4,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import Reveal from "@/components/marketing/Reveal";
 import FileUpload from "@/components/ui/FileUpload";
+import CommonInput from "@/components/dashboard/settings/CommonInput";
 import { submitSupportTicket, uploadSupportFile } from "@/services/support";
 import Dropdown from "@/components/ui/Dropdown";
 import {
@@ -255,79 +256,27 @@ export default function SupportContact() {
                   className="grid grid-cols-1 sm:grid-cols-2"
                   style={{ gap: 16, marginBottom: 16 }}
                 >
-                  {[
-                    ["First Name", "firstName", "Ayesha"],
-                    ["Last Name", "lastName", "Khan"],
-                  ].map(([label, key, ph]) => (
-                    <div key={key}>
-                      <label
-                        style={{
-                          fontSize: 12,
-                          fontWeight: 600,
-                          letterSpacing: 0.5,
-                          color: "var(--color-muted2)",
-                          textTransform: "uppercase",
-                          marginBottom: 8,
-                          display: "block",
-                        }}
-                      >
-                        {label}
-                      </label>
-                      <input
-                        type="text"
-                        placeholder={ph}
-                        value={form[key as keyof typeof form]}
-                        onChange={(e) =>
-                          setForm((f) => ({ ...f, [key]: e.target.value }))
-                        }
-                        style={{
-                          width: "100%",
-                          background: "var(--color-dark4)",
-                          border: "1px solid var(--color-border)",
-                          borderRadius: 12,
-                          padding: "13px 16px",
-                          color: "var(--color-off-white)",
-                          fontFamily: "var(--font-sans)",
-                          fontSize: 14,
-                          outline: "none",
-                        }}
-                      />
-                    </div>
-                  ))}
+                  <CommonInput
+                    label="FIRST NAME"
+                    value={form.firstName}
+                    onChange={(value) => setForm((f) => ({ ...f, firstName: value }))}
+                    placeholder="Ayesha"
+                  />
+                  <CommonInput
+                    label="LAST NAME"
+                    value={form.lastName}
+                    onChange={(value) => setForm((f) => ({ ...f, lastName: value }))}
+                    placeholder="Khan"
+                  />
                 </div>
 
                 <div style={{ marginBottom: 16 }}>
-                  <label
-                    style={{
-                      fontSize: 12,
-                      fontWeight: 600,
-                      letterSpacing: 0.5,
-                      color: "var(--color-muted2)",
-                      textTransform: "uppercase",
-                      marginBottom: 8,
-                      display: "block",
-                    }}
-                  >
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="ayesha@example.com"
+                  <CommonInput
+                    label="EMAIL ADDRESS"
                     value={form.email}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, email: e.target.value }))
-                    }
-                    style={{
-                      width: "100%",
-                      background: "var(--color-dark4)",
-                      border: "1px solid var(--color-border)",
-                      borderRadius: 12,
-                      padding: "13px 16px",
-                      color: "var(--color-off-white)",
-                      fontFamily: "var(--font-sans)",
-                      fontSize: 14,
-                      outline: "none",
-                    }}
+                    onChange={(value) => setForm((f) => ({ ...f, email: value }))}
+                    placeholder="ayesha@example.com"
+                    type="email"
                   />
                 </div>
 
@@ -337,7 +286,7 @@ export default function SupportContact() {
                       fontSize: 12,
                       fontWeight: 600,
                       letterSpacing: 0.5,
-                      color: "var(--color-muted2)",
+                      color: "var(--color-text-soft)",
                       textTransform: "uppercase",
                       marginBottom: 8,
                       display: "block",
@@ -359,7 +308,7 @@ export default function SupportContact() {
                       fontSize: 12,
                       fontWeight: 600,
                       letterSpacing: 0.5,
-                      color: "var(--color-muted2)",
+                      color: "var(--color-text-soft)",
                       textTransform: "uppercase",
                       marginBottom: 8,
                       display: "block",
@@ -401,7 +350,7 @@ export default function SupportContact() {
                       fontSize: 12,
                       fontWeight: 600,
                       letterSpacing: 0.5,
-                      color: "var(--color-muted2)",
+                      color: "var(--color-text-soft)",
                       textTransform: "uppercase",
                       marginBottom: 8,
                       display: "block",
