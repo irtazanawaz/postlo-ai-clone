@@ -54,11 +54,6 @@ type Post = RecentPostsResponse["posts"][number];
 
 const LIMIT = 12;
 
-const FILTERS: { label: string; value: FilterValue }[] = [
-  { label: "All Recent Post", value: "all" },
-  { label: "Scheduled", value: "schedule" },
-  { label: "Live", value: "active" },
-];
 
 const STATE_STYLES: Record<
   string,

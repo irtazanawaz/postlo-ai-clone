@@ -45,7 +45,7 @@ export default function Dropdown({
         style={{
           background: isActive ? "color-mix(in srgb,var(--color-purple) 15%,transparent)" : "var(--color-dark4)",
           border: `1px solid ${open ? "var(--color-purple)" : isActive ? "color-mix(in srgb,var(--color-purple) 40%,transparent)" : "var(--color-border)"}`,
-          color: isActive ? "var(--color-purple-soft)" : "var(--color-muted3)",
+          color: isActive ? "var(--color-purple-soft)" : selected ? "var(--color-off-white)" : "var(--color-off-white)",
           fontFamily: "var(--font-sans)",
         }}
       >
