@@ -18,7 +18,7 @@ const TABS: { key: FilterKey; icon: string; label: string }[] = [
 ];
 
 const BADGE: Record<"image" | "video" | "document", { label: string; color: string }> = {
-  image: { label: "IMG", color: "#7B2FFF" },
+  image: { label: "IMG", color: "var(--color-purple)" },
   video: { label: "VID", color: "#FF6B4A" },
   document: { label: "DOC", color: "#3B8BFF" },
 };
@@ -30,7 +30,7 @@ const EMPTY: Record<FilterKey, { icon: string; title: string; desc: string }> = 
   document: { icon: "📄", title: "No files yet", desc: "Upload documents when creating a post." },
 };
 
-const PAGE_LIMIT = 20;
+const PAGE_LIMIT = 10;
 const VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
 
 function isDocItem(item: GalleryItem) {
@@ -84,11 +84,11 @@ function GridItem({
         aspectRatio: "1 / 1",
         background: "var(--color-dark3)",
         outline: selected
-          ? "2.5px solid #7B2FFF"
+          ? "2.5px solid var(--color-purple)"
           : "2.5px solid transparent",
         outlineOffset: -1,
         boxShadow: selected
-          ? "0 0 0 1px rgba(123,47,255,0.35), 0 4px 20px rgba(123,47,255,0.2)"
+          ? "0 0 0 1px color-mix(in srgb,var(--color-purple) 35%,transparent), 0 4px 20px color-mix(in srgb,var(--color-purple) 20%,transparent)"
           : "none",
       }}
     >
@@ -157,7 +157,7 @@ function GridItem({
       {selected && (
         <div
           className="absolute inset-0"
-          style={{ background: "rgba(123,47,255,0.28)" }}
+          style={{ background: "color-mix(in srgb,var(--color-purple) 28%,transparent)" }}
         />
       )}
 
@@ -171,7 +171,7 @@ function GridItem({
         style={{
           width: 20,
           height: 20,
-          background: selected ? "#7B2FFF" : "rgba(0,0,0,0.5)",
+          background: selected ? "var(--color-purple)" : "rgba(0,0,0,0.5)",
           border: selected ? "none" : "1.5px solid rgba(255,255,255,0.65)",
           backdropFilter: selected ? "none" : "blur(2px)",
         }}
@@ -295,8 +295,7 @@ export default function MediaPickerDialog({
           border: "1px solid var(--color-input-border)",
           maxWidth: 880,
           maxHeight: "94vh",
-          boxShadow:
-            "0 24px 80px rgba(0,0,0,0.7), 0 0 0 1px var(--color-border)",
+          boxShadow: "var(--shadow-popover), 0 0 0 1px var(--color-border)",
         }}
       >
         {/* Header */}
@@ -310,8 +309,8 @@ export default function MediaPickerDialog({
               style={{
                 width: 36,
                 height: 36,
-                background: "rgba(123,47,255,0.15)",
-                border: "1px solid rgba(123,47,255,0.3)",
+                background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
+                border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
               }}
             >
               <span style={{ fontSize: 16 }}>🗂️</span>
@@ -345,9 +344,9 @@ export default function MediaPickerDialog({
               <span
                 className="px-2.5 py-1 rounded-full text-[11px] font-semibold"
                 style={{
-                  background: "rgba(123,47,255,0.18)",
-                  color: "#B78FFF",
-                  border: "1px solid rgba(123,47,255,0.35)",
+                  background: "color-mix(in srgb,var(--color-purple) 18%,transparent)",
+                  color: "var(--color-purple-soft)",
+                  border: "1px solid color-mix(in srgb,var(--color-purple) 35%,transparent)",
                   fontFamily: "var(--font-sans)",
                 }}
               >
@@ -379,7 +378,7 @@ export default function MediaPickerDialog({
                   className="flex flex-1 items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-[12px] font-semibold cursor-pointer transition-all whitespace-nowrap"
                   style={{
                     fontFamily: "var(--font-sans)",
-                    background: isActive ? "#7B2FFF" : "transparent",
+                    background: isActive ? "var(--color-purple)" : "transparent",
                     color: isActive ? "#fff" : "var(--color-muted3)",
                   }}
                 >
@@ -524,12 +523,12 @@ export default function MediaPickerDialog({
                 fontFamily: "var(--font-sans)",
                 background:
                   selected.size > 0
-                    ? "linear-gradient(135deg,#7B2FFF 0%,#9B4FFF 100%)"
+                    ? "linear-gradient(135deg,var(--color-purple) 0%,var(--color-purple-soft) 100%)"
                     : "var(--color-input-bg)",
                 color: selected.size > 0 ? "#fff" : "var(--color-placeholder)",
                 boxShadow:
                   selected.size > 0
-                    ? "0 2px 16px rgba(123,47,255,0.4)"
+                    ? "0 2px 16px color-mix(in srgb,var(--color-purple) 40%,transparent)"
                     : "none",
               }}
             >

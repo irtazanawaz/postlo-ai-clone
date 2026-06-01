@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { useRouter } from "next/navigation";
 import {
   MoreVertical,
   ExternalLink,
@@ -10,9 +9,11 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { useBackButton } from "@/lib/hooks/useBackButton";
 import { useApiQuery } from "@/lib/api/useApi";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { useSWRConfig } from "swr";
 import { PLATFORM_META } from "@/components/dashboard/accountCards";
 import Dropdown from "@/components/ui/Dropdown";
@@ -22,8 +23,8 @@ import Pagination from "@/components/ui/Pagination";
 import toast from "react-hot-toast";
 import type { RecentPostsResponse } from "@/types/overview";
 import { deletePost } from "@/services/posts";
-import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import DeleteConfirmDialog from "@/components/ui/DeleteConfirmDialog";
+import EditCaptionDialog from "@/components/dashboard/EditCaptionDialog";
 
 const PLATFORM_ICON_SRC: Record<string, string> = {
   instagram: "/icons/instagram.png",
@@ -53,11 +54,6 @@ type Post = RecentPostsResponse["posts"][number];
 
 const LIMIT = 12;
 
-const FILTERS: { label: string; value: FilterValue }[] = [
-  { label: "All Recent Post", value: "all" },
-  { label: "Scheduled", value: "schedule" },
-  { label: "Live", value: "active" },
-];
 
 const STATE_STYLES: Record<
   string,
@@ -220,7 +216,7 @@ function AccountWithPlatform({ post }: { post: Post }) {
         ) : (
           <div
             className="size-10 rounded-full flex items-center justify-center text-white text-sm font-bold"
-            style={{ background: "linear-gradient(135deg,#7B2FFF,#3B8BFF)" }}
+            style={{ background: "linear-gradient(135deg,var(--color-purple),#3B8BFF)" }}
           >
             {post.integration.name?.[0]?.toUpperCase() ?? "?"}
           </div>
@@ -366,6 +362,7 @@ function RecentPostsPage() {
   const [page, setPage] = useState(1);
   const [deletingGroupId, setDeletingGroupId] = useState<string | null>(null);
   const [postToDelete, setPostToDelete] = useState<Post | null>(null);
+  const [editGroupId, setEditGroupId] = useState<string | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -418,10 +415,15 @@ function RecentPostsPage() {
   const handleEdit = useCallback(
     (post: Post) => {
       if (!post.group) return;
-      useDraftPostStore.getState().clearDraft();
-      useDraftPostStore.getState().setEditGroupId(post.group);
-      useDraftPostStore.getState().setReturnPath("/recent-posts");
-      router.push("/create-post");
+      if (post.state.toUpperCase() === "PUBLISHED") {
+        setEditGroupId(post.group);
+      } else {
+        useDraftPostStore.getState().clearDraft();
+        useDraftPostStore.getState().setEditGroupId(post.group);
+        useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "DRAFT");
+        useDraftPostStore.getState().setReturnPath("/recent-posts");
+        router.push("/create-post");
+      }
     },
     [router],
   );
@@ -558,7 +560,7 @@ function RecentPostsPage() {
             border: "1px solid var(--color-border)",
           }}
         >
-          <div className="px-6 py-4 flex flex-wrap items-center gap-3 border-b border-white/5">
+          <div className="px-6 py-4 flex flex-wrap items-center gap-3" style={{ borderBottom: "1px solid var(--color-border)" }}>
             <div className="flex items-center gap-2 flex-wrap">
               {/* {FILTERS.map((f) => (
                 <button
@@ -625,7 +627,7 @@ function RecentPostsPage() {
                 style={{
                   fontFamily: "var(--font-sans)",
                   color: hasActiveFilters ? "#EF4444" : "var(--color-muted3)",
-                  border: `1px solid ${hasActiveFilters ? "rgba(239,68,68,0.25)" : "rgba(255,255,255,0.1)"}`,
+                  border: `1px solid ${hasActiveFilters ? "rgba(239,68,68,0.25)" : "var(--color-border2)"}`,
                   background: hasActiveFilters
                     ? "rgba(239,68,68,0.08)"
                     : "var(--color-border)",
@@ -671,6 +673,13 @@ function RecentPostsPage() {
         isDeleting={!!deletingGroupId}
         onClose={() => setPostToDelete(null)}
         onConfirm={() => handleDelete(postToDelete!)}
+      />
+
+      <EditCaptionDialog
+        open={!!editGroupId}
+        groupId={editGroupId}
+        onClose={() => setEditGroupId(null)}
+        onSuccess={() => void mutate()}
       />
     </div>
   );

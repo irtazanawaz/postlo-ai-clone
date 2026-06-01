@@ -66,8 +66,8 @@ export default function Hero() {
             className="inline-flex items-center gap-2 rounded-full mb-6"
             style={{
               padding: "7px 18px",
-              background: "rgba(123,47,255,0.12)",
-              border: "1px solid rgba(123,47,255,0.28)",
+              background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
+              border: "1px solid color-mix(in srgb,var(--color-purple) 28%,transparent)",
               borderRadius: 100,
             }}
           >
@@ -75,7 +75,7 @@ export default function Hero() {
               style={{
                 width: 6,
                 height: 6,
-                background: "#7b2fff",
+                background: "var(--color-purple)",
                 borderRadius: 3,
                 flexShrink: 0,
                 display: "inline-block",
@@ -88,7 +88,7 @@ export default function Hero() {
                 fontSize: 12,
                 lineHeight: "16px",
                 letterSpacing: "0.5px",
-                color: "#c4a0ff",
+                color: "var(--color-purple-soft)",
               }}
             >
               Now with AI Studio — Write, Generate &amp; Post
@@ -163,7 +163,7 @@ export default function Hero() {
               href={ctaHref}
               className="btn-purple-glow text-white font-semibold transition-all hover:-translate-y-0.5 w-full sm:w-auto text-center"
               style={{
-                background: "linear-gradient(135deg,#7b2fff,#5b0fdf)",
+                background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
                 padding: "15px 36px",
                 borderRadius: 100,
                 fontSize: 15,

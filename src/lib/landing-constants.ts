@@ -7,6 +7,15 @@ import {
   FaYoutube,
   FaPinterest,
 } from "react-icons/fa";
+import {
+  Rocket, PenLine, Palette, Clapperboard, Images,
+  CalendarDays, Sparkles, BarChart2, Link2,
+  UserPlus, Building2, Zap,
+  Ticket, Mail, MessageCircle, BookOpen,
+  type LucideIcon,
+} from "lucide-react";
+import { FiLink } from "react-icons/fi";
+import type { IconType } from "react-icons";
 
 export const HERO_PLATFORMS = [
   { label: "Instagram", Icon: FaInstagram },
@@ -107,65 +116,65 @@ export const FEATURE_BADGES = {
   },
 } as const;
 
-export const FEATURES = [
+export const FEATURES: { icon: LucideIcon | IconType; badge: typeof FEATURE_BADGES[keyof typeof FEATURE_BADGES]; title: string; description: string }[] = [
   {
-    icon: "/icons/🚀.png",
+    icon: Rocket,
     badge: FEATURE_BADGES.all,
     title: "One-Click Social Media Publishing",
     description:
       "Create your content once and publish it across 7 social media platforms at the same time. Save time, avoid repetitive work, and manage every channel from one dashboard.",
   },
   {
-    icon: "/icons/✍️.png",
+    icon: PenLine,
     badge: FEATURE_BADGES.ai,
     title: "AI Caption Writer for Every Platform",
     description:
       "Turn a simple idea into platform-optimized captions for Instagram, LinkedIn, TikTok, X, and more. Postlo automatically adjusts tone, style, and structure so your content feels native on every channel.",
   },
   {
-    icon: "/icons/🎨.png",
+    icon: Palette,
     badge: FEATURE_BADGES.ai,
     title: "AI Image Generator for Social Content",
     description:
       "Create on-brand images from a simple text prompt. Choose from multiple visual styles, save assets to your media gallery, and use them directly in your social posts without extra design tools.",
   },
   {
-    icon: "/icons/🎬.png",
+    icon: Clapperboard,
     badge: FEATURE_BADGES.ai,
     title: "AI Video Generator for Short-Form Content",
     description:
       "Describe your video idea, select the format and style, and generate short-form videos ready for Reels, TikTok, Shorts, and other vertical content formats.",
   },
   {
-    icon: "/icons/🖼️.png",
+    icon: Images,
     badge: FEATURE_BADGES.all,
     title: "Centralized Media Gallery",
     description:
       "Store, organize, and reuse all your AI-generated and uploaded images and videos in one place. Keep your content library easy to manage and ready to publish at any time.",
   },
   {
-    icon: "/icons/📅.png",
+    icon: CalendarDays,
     badge: FEATURE_BADGES.agency,
     title: "Smart Social Media Scheduling",
     description:
       "Schedule content at the best time for each platform based on audience activity. Postlo helps you publish more strategically so your content has a better chance of reaching the right people.",
   },
   {
-    icon: "/icons/🤖.png",
+    icon: Sparkles,
     badge: FEATURE_BADGES.ai,
     title: "AI Caption Optimization",
     description:
       "Automatically refine your captions for each platform by adjusting tone, length, and hashtag use. Create posts that feel more natural, platform-native, and better suited to your audience.",
   },
   {
-    icon: "/icons/📊.png",
+    icon: BarChart2,
     badge: FEATURE_BADGES.agency,
     title: "Unified Social Media Analytics",
     description:
       "Track performance across all connected platforms in one dashboard. Monitor reach, engagement, saves, and post performance without switching between multiple analytics tools.",
   },
   {
-    icon: "/icons/🔗.png",
+    icon: FiLink,
     badge: FEATURE_BADGES.all,
     title: "Multi-Platform Publishing Support",
     description:
@@ -292,21 +301,21 @@ export const PRICING_PLANS = {
   agency: { m: 59, y: 41 },
 };
 
-export const PRICING_ADDONS = [
+export const PRICING_ADDONS: { icon: LucideIcon; name: string; price: string; desc: string }[] = [
   {
-    icon: "/icons/👤.png",
+    icon: UserPlus,
     name: "Extra Team Member",
     price: "+$9 / month",
     desc: "Add a collaborator to your Creator account. Full posting access with role-based permissions.",
   },
   {
-    icon: "/icons/🏷️.png",
+    icon: Building2,
     name: "Extra Brand Account",
     price: "+$12 / month",
     desc: "Manage an additional brand with its own connected platforms, calendar and analytics.",
   },
   {
-    icon: "/icons/🤖.png",
+    icon: Zap,
     name: "AI Credits Top-Up",
     price: "+$5 / 500 credits",
     desc: "Need more AI caption rewrites or hashtag batches? Top up your AI credits anytime.",
@@ -458,9 +467,9 @@ export const PRICING_COMPARE_ROWS: {
 
 // ─── How It Works page ───────────────────────────────────────────────────────
 
-export const HOW_IT_WORKS_TIMELINE_STEPS = [
+export const HOW_IT_WORKS_TIMELINE_STEPS: { icon: LucideIcon | IconType; num: string; title: string; desc: string; tags: { label: string; type: string }[] }[] = [
   {
-    icon: "/icons/🔗.png",
+    icon: FiLink,
     num: "Step 01",
     title: "Connect Your Social Media Accounts",
     desc: "Connect your social profiles quickly through secure OAuth. Postlo does not store your passwords, making it easier and safer to manage Instagram, TikTok, LinkedIn, X, Facebook, YouTube, and Pinterest from one place.",
@@ -473,7 +482,7 @@ export const HOW_IT_WORKS_TIMELINE_STEPS = [
     ],
   },
   {
-    icon: "/icons/✍️.png",
+    icon: PenLine,
     num: "Step 02",
     title: "Write Captions Manually or Generate Them with AI",
     desc: "Use Postlo's composer to write your own caption, or let the AI Post Writer create platform-optimized content for you. Simply describe your idea, and Postlo generates tailored captions with platform-specific tone, structure, and hashtag suggestions.",
@@ -485,7 +494,7 @@ export const HOW_IT_WORKS_TIMELINE_STEPS = [
     ],
   },
   {
-    icon: "/icons/🎨.png",
+    icon: Palette,
     num: "Step 03",
     title: "Generate Images and Videos with AI Studio",
     desc: "Use AI Studio to create social media visuals from a simple text prompt. Generate images or short-form videos, choose the style and format you need, and save everything directly to your Media Gallery for faster publishing.",
@@ -497,7 +506,7 @@ export const HOW_IT_WORKS_TIMELINE_STEPS = [
     ],
   },
   {
-    icon: "/icons/📅.png",
+    icon: CalendarDays,
     num: "Step 04",
     title: "Schedule Content at the Best Time for Each Platform",
     desc: "Publish immediately or use Smart Schedule to post at the times your audience is most active. Postlo helps you schedule content more strategically for each platform to improve visibility and engagement.",
@@ -508,7 +517,7 @@ export const HOW_IT_WORKS_TIMELINE_STEPS = [
     ],
   },
   {
-    icon: "/icons/📊.png",
+    icon: BarChart2,
     num: "Step 05",
     title: "Track Performance from One Unified Dashboard",
     desc: "After publishing, monitor content performance across every connected platform in one analytics dashboard. Track reach, engagement, follower growth, and top-performing content without switching between tools.",
@@ -636,9 +645,9 @@ export const HOW_IT_WORKS_FAQS = [
 
 // ─── Support page ────────────────────────────────────────────────────────────
 
-export const SUPPORT_CHANNELS = [
+export const SUPPORT_CHANNELS: { icon: LucideIcon; name: string; desc: string; meta: string; metaType: string; primary?: boolean; scrollToForm?: boolean }[] = [
   {
-    icon: "/icons/Ticket icon.png",
+    icon: Ticket,
     name: "Submit a Ticket",
     desc: "Send us a detailed message and we'll get back to you with a thorough answer.",
     meta: "⚡ Under 2 hours",
@@ -647,21 +656,21 @@ export const SUPPORT_CHANNELS = [
     scrollToForm: true,
   },
   {
-    icon: "/icons/Email icon.png",
+    icon: Mail,
     name: "Email Us",
     desc: "Send a direct email for billing or account-level queries.",
     meta: "support@postlo.ai",
     metaType: "fast",
   },
   {
-    icon: "/icons/Discord icon.png",
+    icon: MessageCircle,
     name: "Discord Community",
     desc: "Join 1,200+ creators. Ask questions, share tips, get help from the community.",
     meta: "Active now",
     metaType: "medium",
   },
   {
-    icon: "/icons/Helpicon.png",
+    icon: BookOpen,
     name: "Help Center",
     desc: "Browse 120+ articles covering every feature, platform and common question.",
     meta: "Self-serve",
@@ -715,14 +724,15 @@ export const SUPPORT_FAQS = [
 ];
 
 export const SUPPORT_TOPICS = [
-  "🔗 Connecting a social account",
-  "📅 Scheduling & publishing issues",
-  "💳 Billing & subscriptions",
-  "🤖 AI features",
-  "📊 Analytics & reporting",
-  "🔒 Account & security",
-  "🐛 Bug report",
-  "💡 Feature request",
+  "Connecting a social account",
+  "Scheduling & publishing posts",
+  "Post failed / not published",
+  "Billing & subscription",
+  "AI content generation",
+  "Analytics & reports",
+  "Account & profile settings",
+  "Bug report",
+  "Feature request",
   "Other",
 ];
 

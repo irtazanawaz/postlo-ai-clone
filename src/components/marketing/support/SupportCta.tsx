@@ -50,16 +50,23 @@ export default function SupportCta() {
               <a
                 onClick={scrollToForm}
                 href="#contact-form"
-                className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-white no-underline cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(123,47,255,0.45)]"
+                className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-white no-underline cursor-pointer transition-all duration-300 hover:-translate-y-0.5"
                 style={{
-                  background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)",
+                  background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow =
+                    "0 12px 40px color-mix(in srgb,var(--color-purple) 45%,transparent)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow = "";
                 }}
               >
                 Send a Message →
               </a>
               <a
                 href="/pricing"
-                className="inline-block py-4 px-9 rounded-full text-[15px] font-medium text-off-white no-underline border border-border bg-transparent transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/6 hover:border-white/20"
+                className="inline-block py-4 px-9 rounded-full text-[15px] font-medium text-off-white no-underline border border-border bg-transparent transition-all duration-300 hover:-translate-y-0.5 hover:bg-(--hover-subtle) hover:border-border2"
               >
                 View Pricing
               </a>

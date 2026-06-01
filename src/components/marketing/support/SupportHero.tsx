@@ -19,7 +19,7 @@ export default function SupportHero() {
             height: 650,
             left: -120,
             top: -150,
-            background: "#7b2fff",
+            background: "var(--color-purple)",
             opacity: 0.12,
             filter: "blur(60px)",
             borderRadius: 325,
@@ -70,9 +70,10 @@ export default function SupportHero() {
                 borderRadius: 100,
                 fontSize: 12,
                 fontWeight: 500,
-                color: "#7AFFB8",
+                color: "var(--color-green-text)",
                 letterSpacing: "0.5px",
                 marginBottom: 22,
+                overflow: "hidden",
               }}
             >
               <span

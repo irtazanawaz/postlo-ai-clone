@@ -20,7 +20,7 @@ const TABS: { key: FilterKey; label: string }[] = [
   { key: "document", label: "📄 Files" },
 ];
 
-const PAGE_LIMIT = 20;
+const PAGE_LIMIT = 10;
 
 const AIMediaGallery = () => {
   const router = useRouter();
@@ -55,9 +55,9 @@ const AIMediaGallery = () => {
       <button
         onClick={() => router.push(TAB_EMPTY[filter].href)}
         className="mt-1 px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-85 active:scale-95"
-        style={{ background: "#7B2FFF", color: "#fff", fontFamily: "var(--font-sans)", boxShadow: "0 2px 16px rgba(123,47,255,0.4)" }}
-        onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 4px 24px rgba(123,47,255,0.6)")}
-        onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 2px 16px rgba(123,47,255,0.4)")}>
+        style={{ background: "var(--color-purple)", color: "#fff", fontFamily: "var(--font-sans)", boxShadow: "0 2px 16px color-mix(in srgb,var(--color-purple) 40%,transparent)" }}
+        onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 4px 24px color-mix(in srgb,var(--color-purple) 60%,transparent)")}
+        onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 2px 16px color-mix(in srgb,var(--color-purple) 40%,transparent)")}>
         {TAB_EMPTY[filter].label}
       </button>
     ),
@@ -78,7 +78,7 @@ const AIMediaGallery = () => {
             <button key={label} onClick={() => router.push(href)}
               className="px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all"
               style={{ fontFamily: "var(--font-sans)", background: "var(--color-surface-800)", border: "1px solid var(--color-border2)", color: "var(--color-off-white)" }}
-              onMouseEnter={e => { const b = e.currentTarget; b.style.background = "rgba(123,47,255,0.35)"; b.style.borderColor = "rgba(123,47,255,0.6)"; b.style.color = "#B78FFF"; }}
+              onMouseEnter={e => { const b = e.currentTarget; b.style.background = "color-mix(in srgb,var(--color-purple) 12%,transparent)"; b.style.borderColor = "color-mix(in srgb,var(--color-purple) 40%,transparent)"; b.style.color = "var(--color-purple-soft)"; }}
               onMouseLeave={e => { const b = e.currentTarget; b.style.background = "var(--color-surface-800)"; b.style.borderColor = "var(--color-border2)"; b.style.color = "var(--color-off-white)"; }}>
               {label}
             </button>
@@ -95,8 +95,8 @@ const AIMediaGallery = () => {
                 className={[
                   "flex flex-1 sm:flex-none items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-md text-[12px] font-semibold cursor-pointer transition-all whitespace-nowrap",
                   isActive
-                    ? "bg-[#7B2FFF] text-white"
-                    : "bg-transparent text-[var(--color-muted3)] hover:bg-[rgba(123,47,255,0.1)] hover:text-[#B78FFF]",
+                    ? "bg-purple text-white"
+                    : "bg-transparent text-[var(--color-muted3)] hover:bg-purple/10 hover:text-purple-soft",
                 ].join(" ")}
                 style={{ fontFamily: "var(--font-sans)" }}>
                 {tab.label}

@@ -1,28 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── Exact brand tokens from demo ─────────────────── */
   --color-purple: #7b2fff;
+  --color-purple-dark: #5b0fdf;
+  --color-purple-light: #8f3fff;
+  --color-purple-soft: #b78fff;
+  --color-purple-deeper: #6b1fff;
+  --color-feat-icon-bg: #1c1531;
+  --color-step-badge-hover: #611bdb;
   --color-coral: #ff6b4a;
+  --color-cursor-dot: #ff6b35;
+  --color-cursor-ring: rgba(123,47,255,0.8);
   --color-green: #22d46b;
+  --color-green-text: #7affb8;
+  --color-icon-default: var(--color-off-white);
+  --color-draft-btn-bg: color-mix(in srgb,var(--color-purple) 12%,transparent);
+  --color-emoji-btn-bg: color-mix(in srgb,var(--color-purple) 12%,transparent);
+  --color-ai-banner-bg: linear-gradient(92.46deg,rgba(0,212,200,0.08) 0%,color-mix(in srgb,var(--color-purple) 10%,transparent) 100%);
+  --color-ai-banner-border: #00D4C82E;
+  --color-ai-banner-accent: #00D4C8;
+  --color-ai-banner-btn: linear-gradient(106.06deg,#00D4C8 0%,#3B8BFF 100%);
+  --color-generate-btn: linear-gradient(97.38deg, #00D4C8 0%, #3B8BFF 100%);
+  --color-media-image-bg: linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 25%,transparent) 0%,rgba(255,107,74,0.2) 100%);
+  --color-media-video-bg: linear-gradient(135deg,rgba(0,212,200,0.2) 0%,rgba(59,139,255,0.2) 100%);
+  --color-media-ai-badge: rgba(0,212,200,0.85);
   --color-blue: #3b8bff;
-
-  /* Dark surfaces */
   --color-dark: #0a0a0f;
   --color-dark2: #12121a;
   --color-dark3: #1c1c28;
   --color-dark4: #232330;
-
-  /* Text */
   --color-off-white: #f0eef8;
   --color-muted: #6b6880;
   --color-muted2: #9a98aa;
-
-  /* Border */
   --color-border: rgba(255, 255, 255, 0.07);
   --color-border2: rgba(255, 255, 255, 0.13);
 
-  /* Legacy aliases (used in dashboard) */
   --color-primary-400: #a78bfa;
   --color-primary-500: #8b5cf6;
   --color-primary-600: #7c3aed;
@@ -38,7 +50,6 @@
   --color-surface-950: #0a0a0f;
   --color-muted3: #8a88a0;
 
-  /* Input / UI element tokens */
   --color-text-soft: #cfd3ec;
   --color-placeholder: #5a5870;
   --color-input-bg: #2a2840;
@@ -49,10 +60,11 @@
   --shadow-popover: 0 18px 40px rgba(0, 0, 0, 0.55);
   --navbar-bg-idle: rgba(10, 10, 15, 0.75);
   --navbar-bg-scrolled: rgba(10, 10, 15, 0.92);
-
-  /* Fonts */
+  --color-overlay-subtle: rgba(18, 18, 26, 0.25);
+  --color-empty-icon-bg: var(--color-dark4);
+  --color-empty-icon-border: var(--color-border2);
+  --color-empty-icon: var(--color-muted2);
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  /* Radius */
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
@@ -60,43 +72,88 @@
   --radius-2xl: 1.5rem;
 }
 
-/* ── Light theme overrides ────────────────────────────── */
 [data-theme="light"] {
-  /* Surfaces */
-  --color-dark:         #edeaf8;
-  --color-dark2:        #f4f2fb;
-  --color-dark3:        #e8e5f5;
-  --color-dark4:        #dddae8;
+  /* Backgrounds */
+  --color-dark:         #f5f5f7;
+  --color-dark2:        #fafafa;
+  --color-dark3:        #f0f0f2;
+  --color-dark4:        #f5f5f8;
   --color-surface-800:  #ffffff;
-  --color-surface-900:  #f0edf9;
-  --color-surface-925:  #f4f2fb;
-  --color-surface-950:  #edeaf8;
+  --color-surface-900:  #f8f8fa;
+  --color-surface-925:  #f8f8fa;
+  --color-surface-950:  #f5f5f7;
   /* Text */
-  --color-off-white:    #0d0c14;
-  --color-muted:        #5a5870;
-  --color-muted2:       #7a7888;
-  --color-muted3:       #6a6878;
-  /* Borders */
-  --color-border:       rgba(0, 0, 0, 0.07);
-  --color-border2:      rgba(0, 0, 0, 0.12);
-  /* Input / UI */
-  --color-text-soft:      #2c2a3c;
-  --color-placeholder:    #9a98b0;
-  --color-input-bg:       #ececf8;
-  --color-input-border:   rgba(0, 0, 0, 0.1);
-  --color-accent-surface: #f0eaff;
+  --color-off-white:    #0f182f;
+  --color-muted:        #4d5666;
+  --color-muted2:       #979da6;
+  --color-muted3:       #727880;
+  --color-border:       rgba(0, 0, 0, 0.08);
+  --color-border2:      rgba(0, 0, 0, 0.13);
+  --color-text-soft:      #1e2438;
+  --color-placeholder:    #979da6;
+  --color-input-bg:       #f5f5f7;
+  --color-input-border:   rgba(0, 0, 0, 0.12);
+  --color-accent-surface: #ede8fd;
   --color-checkbox-border: rgba(0, 0, 0, 0.2);
   --hover-subtle:          rgba(0, 0, 0, 0.05);
   --shadow-popover:        0 8px 24px rgba(0, 0, 0, 0.12);
-  --navbar-bg-idle:        rgba(240, 239, 248, 0.82);
-  --navbar-bg-scrolled:    rgba(240, 239, 248, 0.97);
+  --navbar-bg-idle:        rgba(248, 248, 250, 0.82);
+  --navbar-bg-scrolled:    rgba(248, 248, 250, 0.97);
+  --color-overlay-subtle:  rgba(255, 255, 255, 0.55);
+  --color-empty-icon-bg: color-mix(in srgb,var(--color-purple) 12%,transparent);
+  --color-empty-icon-border: color-mix(in srgb,var(--color-purple) 30%,transparent);
+  --color-empty-icon: var(--color-purple-soft);
+  /* Primary accent */
+  --color-purple:          #742bf4;
+  --color-purple-dark:     #5b24d6;
+  --color-purple-light:    #8b4cf8;
+  --color-purple-soft:     #6c43e7;
+  --color-purple-deeper:   #4819b7;
+  --color-feat-icon-bg:    #e5dcfc;
+  --color-step-badge-hover: #742bf4;
+  --color-green-text: #15803d;
+  --color-icon-default: var(--color-purple);
+  --color-draft-btn-bg: transparent;
+  --color-emoji-btn-bg: #ffffff;
+  --color-ai-banner-bg: color-mix(in srgb,var(--color-purple) 8%,transparent);
+  --color-ai-banner-border: color-mix(in srgb,var(--color-purple) 25%,transparent);
+  --color-ai-banner-accent: var(--color-purple);
+  --color-ai-banner-btn: var(--color-purple);
+  --color-generate-btn: linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%);
+  --color-media-image-bg: linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 10%,transparent) 0%,rgba(255,107,74,0.08) 100%);
+  --color-media-video-bg: linear-gradient(135deg,rgba(0,212,200,0.08) 0%,rgba(59,139,255,0.08) 100%);
+  --color-media-ai-badge: var(--color-purple);
+  --color-cursor-ring: color-mix(in srgb, var(--color-purple) 80%, transparent);
+
+  .draft-btn:hover,
+  .accent-ghost-btn:hover {
+    opacity: 1 !important;
+    background: transparent !important;
+  }
+
+  .accent-ghost-btn {
+    background: transparent !important;
+  }
+
+  .new-post-btn {
+    color: var(--color-purple) !important;
+    border-color: color-mix(in srgb,var(--color-purple) 40%,transparent) !important;
+  }
+
+  .icon-btn {
+    border-color: color-mix(in srgb,var(--color-purple) 35%,transparent) !important;
+  }
+
 
   .feat-icon {
-    background: #ede8ff;
+    background: #e5dcfc;
+  }
+
+  .icon-brand {
+    filter: brightness(0) saturate(100%) invert(20%) sepia(80%) saturate(3000%) hue-rotate(262deg) brightness(90%) contrast(95%);
   }
 }
 
-/* ── Animations ───────────────────────────────────────── */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -202,25 +259,25 @@
 @layer utilities {
   /* Gradients */
   .gradient-purple {
-    background: linear-gradient(135deg, #7b2fff, #5b0fdf);
+    background: linear-gradient(135deg, var(--color-purple), var(--color-purple-dark));
   }
 
   .gradient-coral-purple-text {
-    background: linear-gradient(135deg, #ff6b4a, #ffb347, #7b2fff);
+    background: linear-gradient(135deg, #ff6b4a, #ffb347, var(--color-purple));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .gradient-purple-cyan-text {
-    background: linear-gradient(135deg, #7b2fff, #2fffdc);
+    background: linear-gradient(135deg, var(--color-purple), #2fffdc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .gradient-primary-text {
-    background: linear-gradient(135deg, #7b2fff, #2fffdc);
+    background: linear-gradient(135deg, var(--color-purple), #2fffdc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -277,28 +334,31 @@
       transform 0.2s ease;
   }
   .btn-purple-glow:hover {
-    box-shadow: 0 20px 60px rgba(123, 47, 255, 0.45);
+    box-shadow: 0 20px 60px color-mix(in srgb, var(--color-purple) 45%, transparent);
     transform: translateY(-2px);
   }
 
   /* Feature card hover */
   .feat-icon {
-    background: #1c1531;
+    background: var(--color-feat-icon-bg);
+    color: var(--color-purple);
     transition:
       background 0.4s ease,
       box-shadow 0.3s ease,
-      transform 0.3s ease;
+      transform 0.3s ease,
+      color 0.3s ease;
   }
   .feat-card {
     transition: background 0.4s ease;
   }
   .feat-card:hover {
-    background: rgba(123, 47, 255, 0.05);
+    background: color-mix(in srgb, var(--color-purple) 5%, transparent);
   }
   .feat-card:hover .feat-icon {
-    background: linear-gradient(135deg, #8f3fff 0%, #6b1fff 100%) !important;
-    box-shadow: 0 8px 24px rgba(123, 47, 255, 0.4);
+    background: linear-gradient(135deg, var(--color-purple-light) 0%, var(--color-purple-deeper) 100%) !important;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-purple) 40%, transparent);
     transform: scale(1.03);
+    color: #ffffff !important;
   }
 
   /* How It Works step card hover */
@@ -310,10 +370,10 @@
       box-shadow 0.3s ease;
   }
   .step-card:hover {
-    background: rgba(123, 47, 255, 0.07) !important;
-    border-color: rgba(123, 47, 255, 0.35) !important;
+    background: color-mix(in srgb, var(--color-purple) 7%, transparent) !important;
+    border-color: color-mix(in srgb, var(--color-purple) 35%, transparent) !important;
     transform: translateY(-3px);
-    box-shadow: 0 16px 48px rgba(123, 47, 255, 0.15);
+    box-shadow: 0 16px 48px color-mix(in srgb, var(--color-purple) 15%, transparent);
   }
   .step-card .step-badge {
     transition:
@@ -321,8 +381,11 @@
       border-color 0.3s ease;
   }
   .step-card:hover .step-badge {
-    background: rgb(97, 27, 219) !important;
-    border-color: rgba(123, 47, 255, 0.4) !important;
+    background: var(--color-step-badge-hover) !important;
+    border-color: color-mix(in srgb, var(--color-purple) 40%, transparent) !important;
+  }
+  .step-card:hover .step-badge span {
+    color: #ffffff !important;
   }
 
   /* AI tool pages: col on mobile, row on desktop */
@@ -347,10 +410,10 @@
       transform 0.2s;
   }
   .platform-badge:hover {
-    border-color: rgba(123, 47, 255, 0.6) !important;
+    border-color: color-mix(in srgb, var(--color-purple) 60%, transparent) !important;
     box-shadow:
-      0 0 0 1px rgba(123, 47, 255, 0.3),
-      0 0 16px rgba(123, 47, 255, 0.2);
+      0 0 0 1px color-mix(in srgb, var(--color-purple) 30%, transparent),
+      0 0 16px color-mix(in srgb, var(--color-purple) 20%, transparent);
     transform: translateY(-2px) scale(1.02);
   }
 }

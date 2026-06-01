@@ -422,7 +422,15 @@ export default function TikTokPublishDialog({
                 </label>
                 <select
                   value={settings.privacyLevel}
-                  onChange={(e) => update({ privacyLevel: e.target.value as TikTokPrivacyLevel | "" })}
+                  onChange={(e) => {
+                    const val = e.target.value as TikTokPrivacyLevel | "";
+                    const patch: Partial<TikTokSettings> = { privacyLevel: val };
+                    if (val === "SELF_ONLY") {
+                      patch.allowDuet = false;
+                      patch.allowStitch = false;
+                    }
+                    update(patch);
+                  }}
                   className="w-full rounded-lg px-3 outline-none appearance-none cursor-pointer"
                   style={{
                     height: 36,
@@ -475,13 +483,15 @@ export default function TikTokPublishDialog({
                         checked={settings.allowDuet}
                         onChange={(v) => update({ allowDuet: v })}
                         label="Duet"
-                        disabled={creatorInfo.duetDisabled}
+                        disabled={creatorInfo.duetDisabled || settings.privacyLevel === "SELF_ONLY"}
+                        tooltip={settings.privacyLevel === "SELF_ONLY" ? "Duet is not available for 'Only me' posts" : undefined}
                       />
                       <Checkbox
                         checked={settings.allowStitch}
                         onChange={(v) => update({ allowStitch: v })}
                         label="Stitch"
-                        disabled={creatorInfo.stitchDisabled}
+                        disabled={creatorInfo.stitchDisabled || settings.privacyLevel === "SELF_ONLY"}
+                        tooltip={settings.privacyLevel === "SELF_ONLY" ? "Stitch is not available for 'Only me' posts" : undefined}
                       />
                     </>
                   )}

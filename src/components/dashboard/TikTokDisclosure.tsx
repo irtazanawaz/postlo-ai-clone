@@ -107,6 +107,8 @@ export default function TikTokDisclosure({
   const update = (patch: Partial<TikTokSettings>) =>
     onChange({ ...settings, ...patch });
 
+  const isOnlyMe = settings.privacyLevel === "SELF_ONLY";
+
   const showBrandedContentError =
     settings.commercialDisclosure &&
     !settings.yourBrand &&
@@ -238,11 +240,13 @@ export default function TikTokDisclosure({
             checked={settings.allowDuet}
             onChange={(v) => update({ allowDuet: v })}
             label="Duet"
+            disabled={isOnlyMe}
           />
           <Checkbox
             checked={settings.allowStitch}
             onChange={(v) => update({ allowStitch: v })}
             label="Stitch"
+            disabled={isOnlyMe}
           />
         </div>
       </div>

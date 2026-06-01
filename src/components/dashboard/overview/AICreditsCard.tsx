@@ -25,7 +25,7 @@ export default function AICreditsCard({ credits }: Props) {
         <button
           className="text-xs transition-opacity hover:opacity-80 cursor-pointer"
           style={{
-            color: "#7B2FFF",
+            color: "var(--color-purple)",
             fontFamily: "var(--font-sans)",
             fontWeight: 500,
           }}
@@ -71,7 +71,7 @@ export default function AICreditsCard({ credits }: Props) {
         className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl"
         style={{
           backdropFilter: "blur(2px)",
-          background: "rgba(18,18,26,0.55)",
+          background: "var(--color-overlay-subtle)",
         }}
       >
         <span

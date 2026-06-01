@@ -42,7 +42,7 @@ export default function RemoveAccountDialog({
             className="px-4 py-2 rounded-lg text-[13px] font-semibold transition-all hover:bg-(--hover-subtle) disabled:opacity-50"
             style={{
               fontFamily: "var(--font-sans)",
-              border: "1px solid #FFFFFF12",
+              border: "1px solid var(--color-border2)",
               color: "var(--color-text-soft)",
             }}
           >

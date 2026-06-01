@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ImageIcon } from "lucide-react";
 import type { MediaItem } from "@/types/media";
 import { DOC_RE } from "@/components/dashboard/DocPreview";
 import DocSlidePreview from "@/components/dashboard/DocSlidePreview";
@@ -16,7 +16,7 @@ export function isVideo(item: MediaItem): boolean {
 }
 
 export function mediaSrc(item: MediaItem): string | undefined {
-  return (item.thumbnail || item.path) || undefined;
+  return item.thumbnail || item.path || undefined;
 }
 
 export interface LayoutProps {
@@ -28,7 +28,13 @@ export interface LayoutProps {
   expandable?: boolean;
 }
 
-export function VideoPlayer({ src, className }: { src: string; className?: string }) {
+export function VideoPlayer({
+  src,
+  className,
+}: {
+  src: string;
+  className?: string;
+}) {
   return (
     <video
       src={src}
@@ -40,7 +46,15 @@ export function VideoPlayer({ src, className }: { src: string; className?: strin
   );
 }
 
-export function Avatar({ url, name, size }: { url: string | null; name: string; size: number }) {
+export function Avatar({
+  url,
+  name,
+  size,
+}: {
+  url: string | null;
+  name: string;
+  size: number;
+}) {
   const [imgError, setImgError] = useState(false);
 
   const baseStyle = {
@@ -65,7 +79,7 @@ export function Avatar({ url, name, size }: { url: string | null; name: string; 
     <div
       style={{
         ...baseStyle,
-        background: "linear-gradient(135deg,#7B2FFF,#FF6B4A)",
+        background: "linear-gradient(135deg,var(--color-purple),#FF6B4A)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -82,8 +96,15 @@ export function Avatar({ url, name, size }: { url: string | null; name: string; 
 
 function SlideItem({ item }: { item: MediaItem }) {
   if (isVideo(item)) return <VideoPlayer src={item.path} />;
-  if (item.type === "document" || DOC_RE.test(item.path)) return <DocSlidePreview path={item.path} />;
-  return <img src={mediaSrc(item)} alt={item.alt || ""} className="w-full h-full object-cover" />;
+  if (item.type === "document" || DOC_RE.test(item.path))
+    return <DocSlidePreview path={item.path} />;
+  return (
+    <img
+      src={mediaSrc(item)}
+      alt={item.alt || ""}
+      className="w-full h-full object-cover"
+    />
+  );
 }
 
 export function MediaSlider({
@@ -113,10 +134,12 @@ export function MediaSlider({
     <div className="relative w-full" style={{ aspectRatio }}>
       <div
         className="absolute inset-0 overflow-hidden"
-        style={{ borderRadius, border: "1px solid rgba(255,255,255,0.08)" }}
+        style={{ borderRadius, border: "1px solid var(--color-border)" }}
       >
         <Swiper
-          onSwiper={(s) => { swiperRef.current = s; }}
+          onSwiper={(s) => {
+            swiperRef.current = s;
+          }}
           onSlideChange={(s) => setIdx(s.activeIndex)}
           style={{ width: "100%", height: "100%" }}
           speed={280}
@@ -136,18 +159,30 @@ export function MediaSlider({
             onClick={() => swiperRef.current?.slidePrev()}
             disabled={isFirst}
             className="absolute -left-2.5 top-1/2 -translate-y-1/2 size-6 rounded-full flex items-center justify-center z-10 disabled:pointer-events-none"
-            style={{ background: isFirst ? "rgba(30,30,46,0.9)" : "#7B2FFF" }}
+            style={{
+              background: isFirst
+                ? "var(--color-dark4)"
+                : "var(--color-purple)",
+            }}
           >
-            <ArrowLeft size={11} color={isFirst ? "#5A5870" : "#fff"} />
+            <ArrowLeft
+              size={11}
+              color={isFirst ? "var(--color-muted3)" : "#fff"}
+            />
           </button>
           <button
             type="button"
             onClick={() => swiperRef.current?.slideNext()}
             disabled={isLast}
             className="absolute -right-2.5 top-1/2 -translate-y-1/2 size-6 rounded-full flex items-center justify-center z-10 disabled:pointer-events-none"
-            style={{ background: isLast ? "rgba(30,30,46,0.9)" : "#7B2FFF" }}
+            style={{
+              background: isLast ? "var(--color-dark4)" : "var(--color-purple)",
+            }}
           >
-            <ArrowRight size={11} color={isLast ? "#5A5870" : "#fff"} />
+            <ArrowRight
+              size={11}
+              color={isLast ? "var(--color-muted3)" : "#fff"}
+            />
           </button>
           <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1 z-10">
             {media.map((item, i) => (
@@ -159,7 +194,8 @@ export function MediaSlider({
                 style={{
                   width: idx === i ? 7 : 5,
                   height: idx === i ? 7 : 5,
-                  background: idx === i ? "#7B2FFF" : "rgba(255,255,255,0.7)",
+                  background:
+                    idx === i ? "var(--color-purple)" : "var(--color-muted3)",
                 }}
               />
             ))}
@@ -174,7 +210,7 @@ export function Caption({
   text,
   username,
   lines = 8,
-  hashtagColor = "#7B2FFF",
+  hashtagColor = "var(--color-purple)",
   expandable = false,
 }: {
   text: string;
@@ -205,11 +241,16 @@ export function Caption({
         style={{
           fontFamily: "var(--font-sans)",
           fontSize: 10.5,
-          color: "rgba(255,255,255,0.75)",
+          color: "var(--color-muted2)",
           lineHeight: 1.55,
           whiteSpace: "pre-line",
           ...(expandable && !expanded
-            ? { display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical" as const, overflow: "hidden" }
+            ? {
+                display: "-webkit-box",
+                WebkitLineClamp: lines,
+                WebkitBoxOrient: "vertical" as const,
+                overflow: "hidden",
+              }
             : {}),
         }}
       >
@@ -229,12 +270,16 @@ export function Caption({
             fontFamily: "var(--font-sans)",
             fontSize: 10,
             fontWeight: 500,
-            color: "rgba(255,255,255,0.55)",
+            color: "var(--color-muted3)",
             cursor: "pointer",
             letterSpacing: "0.1px",
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.9)")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.55)")}
+          onMouseEnter={(e) =>
+            (e.currentTarget.style.color = "var(--color-off-white)")
+          }
+          onMouseLeave={(e) =>
+            (e.currentTarget.style.color = "var(--color-muted3)")
+          }
         >
           {expanded ? "See less" : "See more"}
         </button>
@@ -242,7 +287,11 @@ export function Caption({
       {hashtags.length > 0 && (
         <p
           className="mt-0.5"
-          style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: hashtagColor }}
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: 10,
+            color: hashtagColor,
+          }}
         >
           {hashtags.join(" ")}
         </p>
@@ -257,11 +306,12 @@ export function EmptyMedia() {
       className="w-full rounded-[10px] flex items-center justify-center"
       style={{
         aspectRatio: "1/1",
-        background: "linear-gradient(135deg,rgba(123,47,255,0.18) 0%,rgba(255,107,74,0.12) 100%)",
-        border: "1px solid rgba(255,255,255,0.06)",
+        background:
+          "linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 18%,transparent) 0%,rgba(255,107,74,0.12) 100%)",
+        border: "1px solid var(--color-border)",
       }}
     >
-      <span style={{ fontSize: 28 }}>🖼️</span>
+      <ImageIcon size={36} style={{ color: "var(--color-icon-default)" }} strokeWidth={1.5} />
     </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { Calendar } from "lucide-react";
+import { Calendar, Pencil } from "lucide-react";
 import Dialog from "@/components/ui/Dialog";
 import { PLATFORM_META } from "./accountCards";
 import PlatformLayout from "./post-preview/PlatformLayout";
@@ -12,6 +11,7 @@ const DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 
 export interface PostViewPost {
   id: string;
+  group: string;
   platform: string;
   accountName: string;
   accountPicture: string;
@@ -26,13 +26,14 @@ export interface PostViewDialogProps {
   onClose: () => void;
   post?: PostViewPost;
   loading?: boolean;
+  onEdit?: (post: PostViewPost) => void;
 }
 
 const STATE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
-  PUBLISHED: { label: "Published", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
-  QUEUE: { label: "Scheduled", color: "#7B2FFF", bg: "rgba(123,47,255,0.15)" },
+  PUBLISHED: { label: "Live", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
+  QUEUE: { label: "Scheduled", color: "#3B8BFF", bg: "rgba(59,139,255,0.12)" },
   ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
-  DRAFT: { label: "Draft", color: "var(--color-muted3)", bg: "rgba(138,136,160,0.12)" },
+  DRAFT: { label: "Draft", color: "#F59E0B", bg: "rgba(245,158,11,0.10)" },
 };
 
 function StateBadge({ state }: { state: string }) {
@@ -69,7 +70,7 @@ function mediaUrlToItem(url: string, index: number): MediaItem {
   };
 }
 
-export default function PostViewDialog({ open, onClose, post, loading }: PostViewDialogProps) {
+export default function PostViewDialog({ open, onClose, post, loading, onEdit }: PostViewDialogProps) {
   const platformMeta = post ? PLATFORM_META[post.platform] : null;
   const platformLabel =
     platformMeta?.label ??
@@ -83,7 +84,7 @@ export default function PostViewDialog({ open, onClose, post, loading }: PostVie
       {loading || !post ? (
         <div className="flex items-center justify-center min-h-75">
           <div className="flex flex-col items-center gap-3">
-            <div className="size-7 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
+            <div className="size-7 border-2 border-purple border-t-transparent rounded-full animate-spin" />
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--color-muted3)" }}>
               Loading post...
             </p>
@@ -113,7 +114,27 @@ export default function PostViewDialog({ open, onClose, post, loading }: PostVie
                   {platformLabel}
                 </span>
               </div>
-              <StateBadge state={post.state} />
+              <div className="flex items-center gap-2">
+                <StateBadge state={post.state} />
+                {onEdit && (
+                  <button
+                    type="button"
+                    onClick={() => { onClose(); onEdit(post); }}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg transition-opacity hover:opacity-80 cursor-pointer"
+                    style={{
+                      background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
+                      border: "1px solid color-mix(in srgb,var(--color-purple) 35%,transparent)",
+                      fontFamily: "var(--font-sans)",
+                      fontSize: 11,
+                      fontWeight: 600,
+                      color: "var(--color-purple-soft)",
+                    }}
+                  >
+                    <Pencil size={11} />
+                    Edit
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="p-4 flex flex-col gap-3">
@@ -123,7 +144,7 @@ export default function PostViewDialog({ open, onClose, post, loading }: PostVie
                 uploadedMedia={uploadedMedia}
                 username={post.accountName}
                 avatarUrl={post.accountPicture || null}
-                accentColor={platformMeta?.color ?? "#7B2FFF"}
+                accentColor={platformMeta?.color ?? "var(--color-purple)"}
                 expandable
               />
 
@@ -135,8 +156,10 @@ export default function PostViewDialog({ open, onClose, post, loading }: PostVie
                   </span>
                 </div>
               )}
+
             </div>
           </div>
+
         </div>
       )}
     </Dialog>

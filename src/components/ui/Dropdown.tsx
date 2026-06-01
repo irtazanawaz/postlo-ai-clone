@@ -43,9 +43,9 @@ export default function Dropdown({
         onClick={() => setOpen((p) => !p)}
         className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[11px] font-medium cursor-pointer transition-all"
         style={{
-          background: isActive ? "rgba(123,47,255,0.15)" : "var(--color-dark4)",
-          border: `1px solid ${open ? "#7B2FFF" : isActive ? "rgba(123,47,255,0.4)" : "var(--color-border)"}`,
-          color: isActive ? "#B78FFF" : "var(--color-muted3)",
+          background: isActive ? "color-mix(in srgb,var(--color-purple) 15%,transparent)" : "var(--color-dark4)",
+          border: `1px solid ${open ? "var(--color-purple)" : isActive ? "color-mix(in srgb,var(--color-purple) 40%,transparent)" : "var(--color-border)"}`,
+          color: isActive ? "var(--color-purple-soft)" : selected ? "var(--color-off-white)" : "var(--color-off-white)",
           fontFamily: "var(--font-sans)",
         }}
       >
@@ -65,7 +65,7 @@ export default function Dropdown({
           className="absolute top-full mt-1 w-full rounded-xl overflow-hidden z-50"
           style={{
             background: "var(--color-input-bg)",
-            border: "1px solid rgba(255,255,255,0.1)",
+            border: "1px solid var(--color-border2)",
             boxShadow: "0 8px 32px rgba(0,0,0,0.45)",
           }}
         >
@@ -79,12 +79,12 @@ export default function Dropdown({
               className="w-full whitespace-nowrap flex items-center justify-between p-2.5 text-[12px] cursor-pointer transition-colors hover:bg-(--hover-subtle)"
               style={{
                 fontFamily: "var(--font-sans)",
-                color: opt.value === value ? "#B78FFF" : "var(--color-off-white)",
+                color: opt.value === value ? "var(--color-purple-soft)" : "var(--color-off-white)",
               }}
             >
               {opt.label}
               {opt.value === value && (
-                <Check size={13} style={{ color: "#B78FFF" }} />
+                <Check size={13} style={{ color: "var(--color-purple-soft)" }} />
               )}
             </button>
           ))}

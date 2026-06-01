@@ -1,12 +1,16 @@
 ﻿"use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useSWRConfig } from "swr";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { createPortal } from "react-dom";
 import CalendarDayTooltip from "./CalendarDayTooltip";
 import PostViewDialog from "./PostViewDialog";
 import type { PostViewPost } from "./PostViewDialog";
 import type { ApiPost } from "@/types/posts";
+import EditCaptionDialog from "./EditCaptionDialog";
 
 export type PostType =
   | "scheduled"
@@ -245,7 +249,7 @@ function DayCellPosts({
             e.stopPropagation();
             setAnchor(e.currentTarget.getBoundingClientRect());
           }}
-          className="text-left hover:text-[#B78FFF] pt-0.5 transition-colors flex items-center gap-0.5"
+          className="text-left hover:text-purple-soft pt-0.5 transition-colors flex items-center gap-0.5"
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 10,
@@ -342,14 +346,18 @@ export default function ScheduleCalendar({
   const [internalDate, setInternalDate] = useState(initialDate ?? new Date());
   const viewDate = viewDateProp ?? internalDate;
   const setViewDate = onViewDateChange ?? setInternalDate;
+  const router = useRouter();
+  const { mutate: globalMutate } = useSWRConfig();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [fetchedPost, setFetchedPost] = useState<PostViewPost | null>(null);
+  const [editGroupId, setEditGroupId] = useState<string | null>(null);
 
   const handlePostClick = (id: string) => {
     const p = postById?.get(id);
     if (!p) return;
     setFetchedPost({
       id: p.id,
+      group: p.group,
       platform: p.integration.providerIdentifier,
       accountName: p.integration.name,
       accountPicture: p.integration.picture,
@@ -359,6 +367,20 @@ export default function ScheduleCalendar({
       publishDate: p.publishDate,
     });
     setDialogOpen(true);
+  };
+
+  const handleEdit = (post: PostViewPost) => {
+    if (!post.group) return;
+    setDialogOpen(false);
+    if (post.state.toUpperCase() === "PUBLISHED") {
+      setEditGroupId(post.group);
+    } else {
+      useDraftPostStore.getState().clearDraft();
+      useDraftPostStore.getState().setEditGroupId(post.group);
+      useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "DRAFT");
+      useDraftPostStore.getState().setReturnPath("/schedule");
+      router.push("/create-post");
+    }
   };
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
@@ -471,7 +493,7 @@ export default function ScheduleCalendar({
                             className="h-3.5 rounded animate-pulse"
                             style={{
                               background:
-                                "linear-gradient(90deg, #353550 0%, #454560 50%, #353550 100%)",
+                                "linear-gradient(90deg, color-mix(in srgb,var(--color-off-white) 8%,transparent) 0%, color-mix(in srgb,var(--color-off-white) 18%,transparent) 50%, color-mix(in srgb,var(--color-off-white) 8%,transparent) 100%)",
                               backgroundSize: "200% 100%",
                               animation: "shimmer 1.5s ease-in-out infinite",
                               animationDelay: `${(wi * 7 + di) * 0.05}s`,
@@ -482,7 +504,7 @@ export default function ScheduleCalendar({
                               className="h-3.5 rounded animate-pulse"
                               style={{
                                 background:
-                                  "linear-gradient(90deg, #353550 0%, #454560 50%, #353550 100%)",
+                                  "linear-gradient(90deg, color-mix(in srgb,var(--color-off-white) 8%,transparent) 0%, color-mix(in srgb,var(--color-off-white) 18%,transparent) 50%, color-mix(in srgb,var(--color-off-white) 8%,transparent) 100%)",
                                 backgroundSize: "200% 100%",
                                 animation: "shimmer 1.5s ease-in-out infinite",
                                 animationDelay: `${(wi * 7 + di) * 0.05 + 0.1}s`,
@@ -509,6 +531,17 @@ export default function ScheduleCalendar({
           open={dialogOpen}
           onClose={() => setDialogOpen(false)}
           post={fetchedPost ?? undefined}
+          onEdit={handleEdit}
+        />
+        <EditCaptionDialog
+          open={!!editGroupId}
+          groupId={editGroupId}
+          onClose={() => setEditGroupId(null)}
+          onSuccess={() =>
+            globalMutate(
+              (key) => typeof key === "string" && key.startsWith("/posts"),
+            )
+          }
         />
       </div>
     </>

@@ -50,7 +50,7 @@ function ItemAvatar({ item }: { item: AccountDropdownItem }) {
   return (
     <div
       className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-white text-[11px] font-bold"
-      style={{ background: "linear-gradient(135deg,#7B2FFF,#FF6B4A)" }}
+      style={{ background: "linear-gradient(135deg,var(--color-purple),#FF6B4A)" }}
     >
       {item.username[0]?.toUpperCase() ?? "?"}
     </div>
@@ -88,62 +88,68 @@ function AccountItem({
 
   return (
     <div
-      className="flex items-center gap-2.5 px-3 py-2.5 flex-wrap"
+      className="flex flex-col gap-1.5 px-2 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5 sm:px-3 sm:py-2.5"
       style={{ borderBottom: "1px solid var(--color-border)" }}
     >
-      <div
-        onClick={(event) => {
-          event.stopPropagation();
-          onToggle();
-        }}
-        className="w-[22px] h-[22px] rounded-[6px] shrink-0 flex items-center justify-center cursor-pointer transition-all border-2"
-        style={{
-          background: checked ? "#7B2FFF" : "transparent",
-          borderColor: checked ? "#7B2FFF" : "var(--color-checkbox-border)",
-        }}
-      >
-        {checked && <CheckIcon />}
-      </div>
-
-      <ItemAvatar item={item} />
-
-      <span
-        className="flex-1 min-w-0 truncate text-[12px] text-[var(--color-text-soft)]"
-        style={{ fontFamily: "var(--font-sans)", fontWeight: 500 }}
-      >
-        @{item.username}
-      </span>
-
-      <ModeDropdown
-        mode={schedule.mode}
-        onChange={(mode) => onScheduleChange({ mode })}
-      />
-
-      {isScheduled && (
-        <DateBadgePicker
-          value={schedule.date}
-          onChange={(value) => onScheduleChange({ date: value })}
-        />
-      )}
-
-      {isScheduled && (
-        <TimeBadgePicker
-          value={schedule.time}
-          onChange={(value) => onScheduleChange({ time: value })}
-        />
-      )}
-
-      {!isScheduled && (
-        <span
-          className="shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold"
+      {/* profile: stays on its own line on mobile, flattens into the row on desktop */}
+      <div className="flex items-center gap-2 sm:gap-2.5 sm:contents">
+        <div
+          onClick={(event) => {
+            event.stopPropagation();
+            onToggle();
+          }}
+          className="w-[22px] h-[22px] rounded-[6px] shrink-0 flex items-center justify-center cursor-pointer transition-all border-2"
           style={{
-            background: "#22D46B1A",
-            color: "#22D46B",
+            background: checked ? "#7B2FFF" : "transparent",
+            borderColor: checked ? "#7B2FFF" : "var(--color-checkbox-border)",
           }}
         >
-          Post Immediately
+          {checked && <CheckIcon />}
+        </div>
+
+        <ItemAvatar item={item} />
+
+        <span
+          className="flex-1 min-w-0 truncate text-[12px] text-[var(--color-text-soft)]"
+          style={{ fontFamily: "var(--font-sans)", fontWeight: 500 }}
+        >
+          @{item.username}
         </span>
-      )}
+      </div>
+
+      {/* controls: own line on mobile, flattens into the row on desktop */}
+      <div className="flex items-center gap-2 flex-wrap sm:contents">
+        <ModeDropdown
+          mode={schedule.mode}
+          onChange={(mode) => onScheduleChange({ mode })}
+        />
+
+        {isScheduled && (
+          <DateBadgePicker
+            value={schedule.date}
+            onChange={(value) => onScheduleChange({ date: value })}
+          />
+        )}
+
+        {isScheduled && (
+          <TimeBadgePicker
+            value={schedule.time}
+            onChange={(value) => onScheduleChange({ time: value })}
+          />
+        )}
+
+        {!isScheduled && (
+          <span
+            className="shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold"
+            style={{
+              background: "#22D46B1A",
+              color: "#22D46B",
+            }}
+          >
+            Post Immediately
+          </span>
+        )}
+      </div>
     </div>
   );
 }
@@ -196,19 +202,19 @@ export default function AccountDropdown({
         className="flex items-center gap-2 w-full px-4 py-3 cursor-pointer transition-colors rounded-t-[10px]"
         style={{
           background: active ? "var(--color-accent-surface)" : "var(--color-input-bg)",
-          border: active ? "1.5px solid rgba(123,47,255,0.3)" : "1.5px solid var(--color-input-border)",
+          border: active ? "1.5px solid color-mix(in srgb,var(--color-purple) 30%,transparent)" : "1.5px solid var(--color-input-border)",
           borderBottom: open
             ? `1.5px solid var(--color-border)`
             : active
-              ? "1.5px solid rgba(123,47,255,0.3)"
+              ? "1.5px solid color-mix(in srgb,var(--color-purple) 30%,transparent)"
               : "1.5px solid var(--color-input-border)",
           borderRadius: open ? "10px 10px 0 0" : "10px",
         }}
       >
         <Icon
           size={20}
-          className={`shrink-0 ${active ? "text-[#B78FFF]" : "text-off-white"}`}
-          color={active ? "#B78FFF" : "var(--color-off-white)"}
+          className={`shrink-0 ${active ? "text-purple-soft" : "text-off-white"}`}
+          color={active ? "var(--color-purple-soft)" : "var(--color-off-white)"}
         />
         <span
           className={`flex-1 text-left truncate text-[13px] ${active ? "text-[var(--color-off-white)]" : "text-[var(--color-muted2)]"}`}
@@ -228,7 +234,7 @@ export default function AccountDropdown({
             top: "100%",
             marginTop: -1.5,
             background: "var(--color-accent-surface)",
-            border: "1.5px solid rgba(123,47,255,0.3)",
+            border: "1.5px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
             borderTop: "none",
             boxShadow: "var(--shadow-popover)",
           }}

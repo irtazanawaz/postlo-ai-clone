@@ -1,13 +1,14 @@
 ﻿"use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import ThemeLogo from "@/components/ui/ThemeLogo";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/landing-constants";
 import { useAuth } from "@clerk/nextjs";
+import ThemeToggle from "../ui/ThemeToggle";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -35,8 +36,7 @@ export default function Navbar() {
     >
       <div className="max-w-450 mx-auto px-6 md:px-10 lg:px-15 h-16.75 flex items-center justify-between">
         <Link href="/" className="shrink-0">
-          <Image
-            src="/images/Logo.png"
+          <ThemeLogo
             alt="Postlo.ai"
             width={129}
             height={31}
@@ -79,11 +79,11 @@ export default function Navbar() {
           <Link
             href={ctaHref}
             className="btn-purple-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95 cursor-pointer"
-            style={{ background: "#7b2fff" }}
+            style={{ background: "var(--color-purple)" }}
           >
             Start Free →
           </Link>
-          {/* <ThemeToggle /> */}
+          <ThemeToggle />
         </nav>
 
         <button
@@ -145,11 +145,10 @@ export default function Navbar() {
             href={ctaHref}
             onClick={closeMobile}
             className="px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold mt-1 cursor-pointer"
-            style={{ background: "#7b2fff" }}
+            style={{ background: "var(--color-purple)" }}
           >
             Start Free →
           </Link>
-          {/* ThemeToggle  */}
         </div>
       </div>
     </header>

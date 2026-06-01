@@ -30,7 +30,7 @@ export default function ModeDropdown({ mode, onChange }: ModeDropdownProps) {
         ref={buttonRef}
         type="button"
         onClick={toggleOpen}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-[10px] cursor-pointer transition-colors hover:brightness-110"
+        className="flex items-center gap-1 px-2 py-1.5 sm:gap-1.5 sm:px-3 sm:py-2 rounded-[10px] cursor-pointer transition-colors hover:brightness-110"
         style={{
           background: "var(--color-input-bg)",
           border: "1px solid var(--color-border2)",
@@ -78,7 +78,7 @@ export default function ModeDropdown({ mode, onChange }: ModeDropdownProps) {
               fontFamily: "var(--font-sans)",
               fontSize: 12,
               fontWeight: 600,
-              color: nextMode === mode ? "#B78FFF" : "var(--color-muted3)",
+              color: nextMode === mode ? "var(--color-purple-soft)" : "var(--color-muted3)",
             }}
           >
             {nextMode === "now" ? "Post Now" : "Schedule"}
