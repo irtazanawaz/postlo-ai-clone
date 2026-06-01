@@ -14,7 +14,7 @@ import Pagination from "@/components/ui/Pagination";
 import PostDetailsDrawer from "@/components/dashboard/PostDetailsDrawer";
 import toast from "react-hot-toast";
 import type { GroupedPostsResponse } from "@/types/overview";
-import { deletePost, deleteSinglePost, deleteBulkPosts } from "@/services/posts";
+import { deletePost, deletePostsFromGroup } from "@/services/posts";
 import DeleteConfirmDialog from "@/components/ui/DeleteConfirmDialog";
 import EditCaptionDialog from "@/components/dashboard/EditCaptionDialog";
 
@@ -126,7 +126,7 @@ function transformGroupedPosts(groupedPosts: GroupedPostsResponse["posts"]): Pos
     // Add each integration as a platform
     post.integrations.forEach(integration => {
       group.platforms.push({
-        id: integration.id,
+        id: integration.postId, // Use postId instead of integration.id for deletion
         platform: integration.providerIdentifier,
         platformName: integration.providerIdentifier.charAt(0).toUpperCase() + integration.providerIdentifier.slice(1),
         accountName: integration.name,
@@ -464,17 +464,14 @@ function MyContentPage() {
         setDeletingGroupId(postGroup.groupId);
 
         if (selectedPlatforms && selectedPlatforms.length > 0) {
-          const integrationIds = selectedPlatforms;
-
-          if (integrationIds.length === 1) {
-            await deleteSinglePost(integrationIds[0]);
-            toast.success("Post deleted successfully.");
+          const response = await deletePostsFromGroup(postGroup.groupId, selectedPlatforms);
+          
+          if (response.success) {
+            toast.success(response.message || `${response.deletedCount} post(s) deleted successfully.`);
           } else {
-            await deleteBulkPosts(integrationIds);
-            toast.success(`${integrationIds.length} posts deleted successfully.`);
+            toast.error(`Failed to delete posts. ${response.message || 'Please try again.'}`);
           }
         } else {
-          // Delete entire group using the old endpoint
           await deletePost(postGroup.groupId);
           toast.success("Post deleted successfully.");
         }

@@ -113,7 +113,6 @@ export default function PostDetailsDrawer({
   const handleEditPost = () => {
     if (selectedPlatforms.size === 0 || !postGroup) return;
     
-    // Only allow edit when ALL platforms are selected
     if (selectedPlatforms.size === postGroup.platforms.length) {
       onEditPost([...selectedPlatforms]);
     }
@@ -122,7 +121,6 @@ export default function PostDetailsDrawer({
   const handleDeletePost = () => {
     if (selectedPlatforms.size === 0) return;
     
-    // Delete by array of IDs (supports bulk deletion)
     onDeletePost([...selectedPlatforms]);
   };
 
@@ -130,13 +128,11 @@ export default function PostDetailsDrawer({
 
   return (
     <>
-      {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/50 z-40"
         onClick={onClose}
       />
 
-      {/* Drawer */}
       <div
         className="fixed right-0 top-0 h-full w-full max-w-md z-50 flex flex-col"
         style={{
@@ -145,7 +141,6 @@ export default function PostDetailsDrawer({
           boxShadow: "0 0 32px rgba(0,0,0,0.6)",
         }}
       >
-        {/* Header */}
         <div
           className="flex items-center justify-between p-6 shrink-0"
           style={{ borderBottom: "1px solid var(--color-border)" }}
@@ -178,7 +173,6 @@ export default function PostDetailsDrawer({
           </button>
         </div>
 
-        {/* Post Preview */}
         <div className="p-6 shrink-0" style={{ borderBottom: "1px solid var(--color-border)" }}>
           <div className="flex items-center gap-4">
             {postGroup.thumbnail ? (
