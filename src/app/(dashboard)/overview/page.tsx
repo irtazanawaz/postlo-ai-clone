@@ -1,12 +1,89 @@
 ﻿"use client";
 
-import { useMemo } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { Calendar, ChevronDown, Check } from "lucide-react";
 import { usePageTitle } from "@/lib/hooks/usePageTitle";
 import { useOverview } from "@/lib/hooks/useOverview";
 import { OVERVIEW_QUICK_ACTIONS } from "@/lib/constants";
 import RecentPosts from "@/components/dashboard/overview/RecentPosts";
 import AICreditsCard from "@/components/dashboard/overview/AICreditsCard";
+
+const DATE_RANGE_OPTIONS = [
+  { value: "7d",  label: "Last 7 Days" },
+  { value: "30d", label: "Last 30 Days" },
+  { value: "3m",  label: "Last 3 Months" },
+  { value: "12m", label: "Last 12 Months" },
+] as const;
+
+type DateRange = (typeof DATE_RANGE_OPTIONS)[number]["value"];
+
+function DateRangeDropdown({ value, onChange }: { value: DateRange; onChange: (v: DateRange) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const selected = DATE_RANGE_OPTIONS.find((o) => o.value === value)!;
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen((p) => !p)}
+        className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl cursor-pointer transition-all hover:opacity-90"
+        style={{
+          background: "var(--color-surface-800)",
+          border: `1px solid ${open ? "color-mix(in srgb,var(--color-purple) 50%,transparent)" : "var(--color-border2)"}`,
+          fontFamily: "var(--font-sans)",
+        }}
+      >
+        <Calendar size={15} style={{ color: "var(--color-muted3)" }} />
+        <span style={{ fontSize: 13, fontWeight: 500, color: "var(--color-off-white)" }}>
+          Date Range: {selected.label}
+        </span>
+        <ChevronDown
+          size={14}
+          style={{
+            color: "var(--color-muted3)",
+            transform: open ? "rotate(180deg)" : "none",
+            transition: "transform 0.2s",
+          }}
+        />
+      </button>
+
+      {open && (
+        <div
+          className="absolute right-0 top-full mt-1.5 rounded-xl overflow-hidden z-50 min-w-full"
+          style={{
+            background: "var(--color-input-bg)",
+            border: "1px solid var(--color-border2)",
+            boxShadow: "var(--shadow-popover)",
+          }}
+        >
+          {DATE_RANGE_OPTIONS.map((opt) => (
+            <button
+              key={opt.value}
+              onClick={() => { onChange(opt.value); setOpen(false); }}
+              className="w-full whitespace-nowrap flex items-center justify-between px-4 py-2.5 text-[13px] cursor-pointer transition-colors hover:bg-(--hover-subtle)"
+              style={{
+                fontFamily: "var(--font-sans)",
+                color: opt.value === value ? "var(--color-purple-soft)" : "var(--color-off-white)",
+              }}
+            >
+              {opt.label}
+              {opt.value === value && <Check size={13} style={{ color: "var(--color-purple-soft)" }} />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 const StatSkeleton = () => (
   <div
@@ -35,6 +112,7 @@ function getFormattedDate() {
 const OverviewPage = () => {
   const dateStr = useMemo(() => getFormattedDate(), []);
   usePageTitle("Overview", dateStr);
+  const [dateRange, setDateRange] = useState<DateRange>("30d");
   const { stats, credits, recentPosts, isLoading, isRecentPostsLoading } =
     useOverview();
 
@@ -43,6 +121,18 @@ const OverviewPage = () => {
       className="p-5 lg:p-6 flex flex-col gap-5 min-h-full"
       style={{ background: "var(--color-dark2)" }}
     >
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h1 style={{ fontFamily: "var(--font-sans)", fontSize: 20, fontWeight: 500, lineHeight: 1.2 }}>
+            Analytics Summary
+          </h1>
+          <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--color-muted3)", marginTop: 3 }}>
+            Analytics for {DATE_RANGE_OPTIONS.find((o) => o.value === dateRange)?.label}
+          </p>
+        </div>
+        <DateRangeDropdown value={dateRange} onChange={setDateRange} />
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {isLoading
           ? Array.from({ length: 4 }, (_, i) => <StatSkeleton key={i} />)
