@@ -244,6 +244,10 @@
     @apply font-semibold tracking-tight;
   }
 
+  .logo-light-only { display: none; }
+  [data-theme="light"] .logo-dark-only { display: none; }
+  [data-theme="light"] .logo-light-only { display: inline; }
+
   * {
     scrollbar-width: none;
     -ms-overflow-style: none;
