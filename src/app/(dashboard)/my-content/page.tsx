@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { MoreVertical, Search, X } from "lucide-react";
+import { Eye, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { useApiQuery } from "@/lib/api/useApi";
@@ -52,7 +52,10 @@ const FILTERS: { label: string; value: FilterValue }[] = [
   { label: "Live", value: "active" },
 ];
 
-const STATE_STYLES: Record<string, { label: string; color: string; bg: string }> = {
+const STATE_STYLES: Record<
+  string,
+  { label: string; color: string; bg: string }
+> = {
   PUBLISHED: { label: "Live", color: "#22D46B", bg: "rgba(34,212,107,0.12)" },
   QUEUE: { label: "Scheduled", color: "#3B8BFF", bg: "rgba(59,139,255,0.12)" },
   ERROR: { label: "Failed", color: "#EF4444", bg: "rgba(239,68,68,0.12)" },
@@ -99,10 +102,12 @@ function formatDate(iso: string): string {
 const THUMB_VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
 const THUMB_DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 
-function transformGroupedPosts(groupedPosts: GroupedPostsResponse["posts"]): PostGroup[] {
+function transformGroupedPosts(
+  groupedPosts: GroupedPostsResponse["posts"],
+): PostGroup[] {
   const groups = new Map<string, PostGroup>();
 
-  groupedPosts.forEach(post => {
+  groupedPosts.forEach((post) => {
     const groupId = post.group;
 
     if (!groups.has(groupId)) {
@@ -124,30 +129,32 @@ function transformGroupedPosts(groupedPosts: GroupedPostsResponse["posts"]): Pos
     const group = groups.get(groupId)!;
 
     // Add each integration as a platform
-    post.integrations.forEach(integration => {
+    post.integrations.forEach((integration) => {
       group.platforms.push({
         id: integration.postId, // Use postId instead of integration.id for deletion
         platform: integration.providerIdentifier,
-        platformName: integration.providerIdentifier.charAt(0).toUpperCase() + integration.providerIdentifier.slice(1),
+        platformName:
+          integration.providerIdentifier.charAt(0).toUpperCase() +
+          integration.providerIdentifier.slice(1),
         accountName: integration.name,
         accountPicture: integration.picture || undefined,
         status: post.state,
-        publishedAt: post.state === 'PUBLISHED' ? post.publishDate : undefined,
-        scheduledAt: post.state === 'QUEUE' ? post.publishDate : undefined,
+        publishedAt: post.state === "PUBLISHED" ? post.publishDate : undefined,
+        scheduledAt: post.state === "QUEUE" ? post.publishDate : undefined,
         liveUrl: integration.releaseURL || undefined,
       });
 
       switch (post.state.toUpperCase()) {
-        case 'PUBLISHED':
+        case "PUBLISHED":
           group.publishedCount++;
           break;
-        case 'QUEUE':
+        case "QUEUE":
           group.scheduledCount++;
           break;
-        case 'ERROR':
+        case "ERROR":
           group.failedCount++;
           break;
-        case 'DRAFT':
+        case "DRAFT":
           group.draftCount++;
           break;
       }
@@ -157,7 +164,7 @@ function transformGroupedPosts(groupedPosts: GroupedPostsResponse["posts"]): Pos
   });
 
   return Array.from(groups.values()).sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
   );
 }
 
@@ -212,7 +219,10 @@ function PostPreviewCell({ postGroup }: { postGroup: PostGroup }) {
             </span>
             <span
               className="text-[7px] font-bold uppercase"
-              style={{ color: "var(--color-muted3)", fontFamily: "var(--font-sans)" }}
+              style={{
+                color: "var(--color-muted3)",
+                fontFamily: "var(--font-sans)",
+              }}
             >
               {/\.pdf(\?|$)/i.test(thumbnail)
                 ? "PDF"
@@ -267,7 +277,7 @@ function PostPreviewCell({ postGroup }: { postGroup: PostGroup }) {
 }
 
 function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
- const visibleAccounts = postGroup.platforms.slice(0, 3);
+  const visibleAccounts = postGroup.platforms.slice(0, 3);
   const remainingCount = postGroup.totalPlatforms - visibleAccounts.length;
 
   return (
@@ -277,7 +287,11 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
           {visibleAccounts.map((account, index) => {
             const platformIcon = PLATFORM_ICON_SRC[account.platform];
             return (
-              <div key={account.id} className="relative shrink-0" style={{ zIndex: visibleAccounts.length - index }}>
+              <div
+                key={account.id}
+                className="relative shrink-0"
+                style={{ zIndex: visibleAccounts.length - index }}
+              >
                 {account.accountPicture ? (
                   <img
                     src={account.accountPicture}
@@ -287,7 +301,10 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
                 ) : (
                   <div
                     className="size-8 rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-[var(--color-surface-800)]"
-                    style={{ background: "linear-gradient(135deg,var(--color-purple),#3B8BFF)" }}
+                    style={{
+                      background:
+                        "linear-gradient(135deg,var(--color-purple),#3B8BFF)",
+                    }}
                   >
                     {account.accountName?.[0]?.toUpperCase() ?? "?"}
                   </div>
@@ -320,8 +337,12 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
       </div>
 
       <div>
-        <p className="text-[13px] font-medium" style={{ color: "var(--color-off-white)" }}>
-          {postGroup.totalPlatforms} Account{postGroup.totalPlatforms !== 1 ? 's' : ''}
+        <p
+          className="text-[13px] font-medium"
+          style={{ color: "var(--color-off-white)" }}
+        >
+          {postGroup.totalPlatforms} Account
+          {postGroup.totalPlatforms !== 1 ? "s" : ""}
         </p>
       </div>
     </div>
@@ -329,19 +350,14 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
 }
 
 function StatusCell({ postGroup }: { postGroup: PostGroup }) {
-  let primaryStatus = "DRAFT";
-  let statusColor = STATE_STYLES.DRAFT;
-
-  if (postGroup.publishedCount > 0) {
-    primaryStatus = "PUBLISHED";
-    statusColor = STATE_STYLES.PUBLISHED;
-  } else if (postGroup.scheduledCount > 0) {
-    primaryStatus = "QUEUE";
-    statusColor = STATE_STYLES.QUEUE;
-  } else if (postGroup.failedCount > 0) {
-    primaryStatus = "ERROR";
-    statusColor = STATE_STYLES.ERROR;
-  }
+  const statusColor =
+    postGroup.publishedCount > 0
+      ? STATE_STYLES.PUBLISHED
+      : postGroup.scheduledCount > 0
+        ? STATE_STYLES.QUEUE
+        : postGroup.failedCount > 0
+          ? STATE_STYLES.ERROR
+          : STATE_STYLES.DRAFT;
 
   return (
     <div className="pl-6">
@@ -363,61 +379,6 @@ function StatusCell({ postGroup }: { postGroup: PostGroup }) {
   );
 }
 
-function ActionMenu({
-  postGroup,
-  onOpenDetails
-}: {
-  postGroup: PostGroup;
-  onOpenDetails: () => void;
-}) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <div className="relative flex items-center">
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          setIsOpen(!isOpen);
-        }}
-        className="p-1.5 rounded-md hover:bg-[var(--hover-subtle)] transition-colors"
-      >
-        <MoreVertical size={16} color="var(--color-muted3)" />
-      </button>
-      {isOpen && (
-        <>
-          <div
-            className="fixed inset-0 z-10"
-            onClick={() => setIsOpen(false)}
-          />
-          <div
-            className="absolute right-10 top-8 z-20 min-w-[120px] rounded-lg shadow-lg border"
-            style={{
-              background: "var(--color-surface-800)",
-              border: "1px solid var(--color-border)",
-              boxShadow: "0 4px 12px rgba(0,0,0,0.4)",
-            }}
-          >
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsOpen(false);
-                onOpenDetails();
-              }}
-              className="w-full px-4 py-3 text-left hover:bg-[var(--hover-subtle)] transition-colors rounded-lg text-sm font-medium"
-              style={{
-                fontFamily: "var(--font-sans)",
-                color: "var(--color-off-white)",
-              }}
-            >
-              View Details
-            </button>
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-
 function MyContentPage() {
   const router = useRouter();
   const { mutate: globalMutate } = useSWRConfig();
@@ -431,7 +392,9 @@ function MyContentPage() {
   const [editingGroupId, setEditingGroupId] = useState<string | null>(null);
   const [postToDelete, setPostToDelete] = useState<PostGroup | null>(null);
   const [editGroupId, setEditGroupId] = useState<string | null>(null);
-  const [selectedPostGroup, setSelectedPostGroup] = useState<PostGroup | null>(null);
+  const [selectedPostGroup, setSelectedPostGroup] = useState<PostGroup | null>(
+    null,
+  );
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -464,12 +427,20 @@ function MyContentPage() {
         setDeletingGroupId(postGroup.groupId);
 
         if (selectedPlatforms && selectedPlatforms.length > 0) {
-          const response = await deletePostsFromGroup(postGroup.groupId, selectedPlatforms);
-          
+          const response = await deletePostsFromGroup(
+            postGroup.groupId,
+            selectedPlatforms,
+          );
+
           if (response.success) {
-            toast.success(response.message || `${response.deletedCount} post(s) deleted successfully.`);
+            toast.success(
+              response.message ||
+                `${response.deletedCount} post(s) deleted successfully.`,
+            );
           } else {
-            toast.error(`Failed to delete posts. ${response.message || 'Please try again.'}`);
+            toast.error(
+              `Failed to delete posts. ${response.message || "Please try again."}`,
+            );
           }
         } else {
           await deletePost(postGroup.groupId);
@@ -486,7 +457,7 @@ function MyContentPage() {
         setPostToDelete(null);
         setDrawerOpen(false);
       } catch (error) {
-        console.error('Delete error:', error);
+        console.error("Delete error:", error);
         toast.error("Failed to delete post.");
       } finally {
         setDeletingGroupId(null);
@@ -502,20 +473,28 @@ function MyContentPage() {
       try {
         if (selectedPlatforms && selectedPlatforms.length > 0) {
           // Edit specific platforms - all at once, not one by one
-          const firstPlatform = postGroup.platforms.find(p => selectedPlatforms.includes(p.id));
+          const firstPlatform = postGroup.platforms.find((p) =>
+            selectedPlatforms.includes(p.id),
+          );
           if (firstPlatform?.status.toUpperCase() === "PUBLISHED") {
             setEditGroupId(postGroup.groupId);
           } else {
             // Navigate to create-post with selected platforms for bulk edit
             useDraftPostStore.getState().clearDraft();
             useDraftPostStore.getState().setEditGroupId(postGroup.groupId);
-            useDraftPostStore.getState().setEditPostIsLive(firstPlatform?.status.toUpperCase() === "DRAFT");
+            useDraftPostStore
+              .getState()
+              .setEditPostIsLive(
+                firstPlatform?.status.toUpperCase() === "DRAFT",
+              );
             useDraftPostStore.getState().setReturnPath("/my-content");
             router.push("/create-post");
           }
         } else {
           // Edit entire group
-          const hasPublished = postGroup.platforms.some(p => p.status.toUpperCase() === "PUBLISHED");
+          const hasPublished = postGroup.platforms.some(
+            (p) => p.status.toUpperCase() === "PUBLISHED",
+          );
           if (hasPublished) {
             setEditGroupId(postGroup.groupId);
           } else {
@@ -590,11 +569,7 @@ function MyContentPage() {
       },
       {
         key: "status",
-        header: (
-          <div className="pl-6 text-left">
-            Status
-          </div>
-        ),
+        header: <div className="pl-6 text-left">Status</div>,
         render: (postGroup) => <StatusCell postGroup={postGroup} />,
       },
       {
@@ -613,10 +588,22 @@ function MyContentPage() {
         key: "actions",
         header: "Actions",
         render: (postGroup) => (
-          <ActionMenu
-            postGroup={postGroup}
-            onOpenDetails={() => handleOpenDetails(postGroup)}
-          />
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              handleOpenDetails(postGroup);
+            }}
+            className="p-2 rounded-lg transition-opacity hover:opacity-70 cursor-pointer"
+            style={{
+              background:
+                "color-mix(in srgb,var(--color-purple) 12%,transparent)",
+              border:
+                "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+            }}
+            title="View Details"
+          >
+            <Eye size={15} style={{ color: "var(--color-purple-soft)" }} />
+          </button>
         ),
       },
     ],
@@ -631,9 +618,15 @@ function MyContentPage() {
       <div className="w-full flex flex-col gap-5">
         <div
           className="rounded-xl border overflow-hidden flex flex-col min-h-[calc(100vh-180px)]"
-          style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
+          style={{
+            background: "var(--color-surface-800)",
+            border: "1px solid var(--color-border)",
+          }}
         >
-          <div className="px-6 py-4 flex flex-wrap items-center gap-3" style={{ borderBottom: "1px solid var(--color-border)" }}>
+          <div
+            className="px-6 py-4 flex flex-wrap items-center gap-3"
+            style={{ borderBottom: "1px solid var(--color-border)" }}
+          >
             <div className="flex items-center gap-2 flex-wrap">
               {FILTERS.map((f) => (
                 <button
@@ -642,24 +635,32 @@ function MyContentPage() {
                   className="whitespace-nowrap px-3 py-2 rounded-md text-[12px] font-semibold transition-all cursor-pointer"
                   style={{
                     fontFamily: "var(--font-sans)",
-                    background: statusFilter === f.value
-                      ? "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)"
-                      : "transparent",
-                    color: statusFilter === f.value ? "#ffffff" : "var(--color-muted3)",
-                    border: statusFilter === f.value
-                      ? "1px solid var(--color-purple)"
-                      : "1px solid var(--color-border2)",
+                    background:
+                      statusFilter === f.value
+                        ? "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)"
+                        : "transparent",
+                    color:
+                      statusFilter === f.value
+                        ? "#ffffff"
+                        : "var(--color-muted3)",
+                    border:
+                      statusFilter === f.value
+                        ? "1px solid var(--color-purple)"
+                        : "1px solid var(--color-border2)",
                   }}
                   onMouseEnter={(e) => {
                     if (statusFilter !== f.value) {
-                      e.currentTarget.style.background = "color-mix(in srgb,var(--color-purple) 8%,transparent)";
-                      e.currentTarget.style.borderColor = "color-mix(in srgb,var(--color-purple) 35%,transparent)";
+                      e.currentTarget.style.background =
+                        "color-mix(in srgb,var(--color-purple) 8%,transparent)";
+                      e.currentTarget.style.borderColor =
+                        "color-mix(in srgb,var(--color-purple) 35%,transparent)";
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (statusFilter !== f.value) {
                       e.currentTarget.style.background = "transparent";
-                      e.currentTarget.style.borderColor = "var(--color-border2)";
+                      e.currentTarget.style.borderColor =
+                        "var(--color-border2)";
                     }
                   }}
                 >
@@ -758,8 +759,12 @@ function MyContentPage() {
         open={drawerOpen}
         postGroup={selectedPostGroup}
         onClose={handleCloseDrawer}
-        onEditPost={(selectedPlatforms) => handleEdit(selectedPostGroup!, selectedPlatforms)}
-        onDeletePost={(selectedPlatforms) => handleDelete(selectedPostGroup!, selectedPlatforms)}
+        onEditPost={(selectedPlatforms) =>
+          handleEdit(selectedPostGroup!, selectedPlatforms)
+        }
+        onDeletePost={(selectedPlatforms) =>
+          handleDelete(selectedPostGroup!, selectedPlatforms)
+        }
         isDeleting={deletingGroupId === selectedPostGroup?.groupId}
         isEditing={editingGroupId === selectedPostGroup?.groupId}
       />
