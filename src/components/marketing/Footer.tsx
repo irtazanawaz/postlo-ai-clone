@@ -19,9 +19,7 @@ export default function Footer() {
               <Link href="/">
                 <ThemeLogo
                   alt="Postlo"
-                  width={110}
                   height={32}
-                  style={{ objectFit: "contain" }}
                 />
               </Link>
               <p

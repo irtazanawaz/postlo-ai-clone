@@ -44,10 +44,8 @@ export default function AuthGate() {
     >
       <ThemeLogo
         alt="Postlo"
-        width={140}
         height={30}
         priority
-        className="object-contain"
       />
       <Spinner size="lg" />
     </div>

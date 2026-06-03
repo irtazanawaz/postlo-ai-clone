@@ -13,6 +13,7 @@ export interface SupportTicketData {
 
 export interface SupportTicketResponse {
   success: boolean;
+  ticketNumber: string;
 }
 
 export interface FileUploadResponse {
@@ -48,6 +49,42 @@ export async function uploadSupportFile(file: File): Promise<FileUploadResponse>
     console.error("Upload error:", error);
     throw error;
   }
+}
+
+export interface SupportTicketApiResponse {
+  ticketNumber: string;
+  status: string;
+  statusLabel: string;
+  firstName: string;
+  lastName: string;
+  topic: string;
+  priority: string;
+  createdAt: string;
+  updatedAt: string;
+  timeline: Array<{
+    status: string;
+    label: string;
+    reached: boolean;
+    active: boolean;
+    pending: boolean;
+    timestamp: string | null;
+    message: string | null;
+  }>;
+  updates: Array<{
+    status: string;
+    label: string;
+    message: string;
+    createdAt: string;
+  }>;
+}
+
+export async function fetchSupportTicket(
+  ticketId: string,
+): Promise<SupportTicketApiResponse> {
+  const response = await publicClient.get<SupportTicketApiResponse>(
+    `/public/support/${ticketId}`,
+  );
+  return response.data;
 }
 
 export async function submitSupportTicket(

@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
+import { Copy, Check } from "lucide-react";
 import toast from "react-hot-toast";
 import Reveal from "@/components/marketing/Reveal";
 import FileUpload from "@/components/ui/FileUpload";
@@ -20,6 +21,15 @@ export default function SupportContact() {
   const [priority, setPriority] = useState<PriorityType>("Normal");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [ticketNumber, setTicketNumber] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    if (!ticketNumber) return;
+    navigator.clipboard.writeText(ticketNumber);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
   const [uploadingFile, setUploadingFile] = useState(false);
   const [attachmentUrl, setAttachmentUrl] = useState<string>("");
   const [form, setForm] = useState({
@@ -105,6 +115,7 @@ export default function SupportContact() {
       
       if (response.success) {
         setSent(true);
+        setTicketNumber(response.ticketNumber ?? null);
         toast.success("Support message sent successfully! We'll reply within 2 hours.");
         
         // Reset form
@@ -231,10 +242,54 @@ export default function SupportContact() {
                 >
                   Our team will reply within 2 hours. You'll receive updates via email.
                 </p>
-                <button
-                  onClick={() => {
-                    setSent(false);
+                {ticketNumber && (
+                  <div
+                    onClick={handleCopy}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                      background: "color-mix(in srgb,var(--color-purple) 10%,transparent)",
+                      border: "1px solid color-mix(in srgb,var(--color-purple) 25%,transparent)",
+                      borderRadius: 10,
+                      padding: "10px 18px",
+                      marginBottom: 20,
+                      cursor: "pointer",
+                    }}
+                    title="Click to copy"
+                  >
+                    <span style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--color-muted2)" }}>
+                      Ticket Number:
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: 14,
+                        fontWeight: 700,
+                        color: "var(--color-purple-soft)",
+                        letterSpacing: "0.05em",
+                      }}
+                    >
+                      {ticketNumber}
+                    </span>
+                    {copied
+                      ? <Check size={14} color="#22D46B" />
+                      : <Copy size={14} color="var(--color-muted2)" />
+                    }
+                  </div>
+                )}
+                <p
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: 12,
+                    color: "var(--color-muted)",
+                    marginBottom: 20,
                   }}
+                >
+                  Save this number to track your ticket status.
+                </p>
+                <button
+                  onClick={() => { setSent(false); setTicketNumber(null); }}
                   style={{
                     background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
                     border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",

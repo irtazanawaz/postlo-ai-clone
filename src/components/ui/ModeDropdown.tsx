@@ -40,7 +40,7 @@ export default function ModeDropdown({ mode, onChange }: ModeDropdownProps) {
           color: "var(--color-text-soft)",
         }}
       >
-        {mode === "now" ? "Post Now" : "Schedule"}
+        {mode === "now" ? "Post Now" : mode === "schedule" ? "Schedule" : "Draft"}
         <ChevronDown
           size={14}
           style={{
@@ -59,7 +59,7 @@ export default function ModeDropdown({ mode, onChange }: ModeDropdownProps) {
         width={120}
         estimatedHeight={100}
       >
-        {(["now", "schedule"] as const).map((nextMode) => (
+        {(["now", "schedule", "draft"] as const).map((nextMode) => (
           <button
             key={nextMode}
             type="button"
@@ -81,7 +81,7 @@ export default function ModeDropdown({ mode, onChange }: ModeDropdownProps) {
               color: nextMode === mode ? "var(--color-purple-soft)" : "var(--color-muted3)",
             }}
           >
-            {nextMode === "now" ? "Post Now" : "Schedule"}
+            {nextMode === "now" ? "Post Now" : nextMode === "schedule" ? "Schedule" : "Draft"}
           </button>
         ))}
       </PortalPopover>
