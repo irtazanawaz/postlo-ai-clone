@@ -91,7 +91,7 @@ const StatSkeleton = () => (
     style={{ background: "var(--color-surface-800)" }}
   >
     <div style={{ height: 2, background: "var(--color-border)" }} />
-    <div className="p-5 flex flex-col gap-2.5">
+    <div className="p-6.5 flex flex-col gap-2.5">
       <div className="size-4 rounded bg-border2" />
       <div className="h-3 w-24 rounded bg-border2" />
       <div className="h-9 w-16 rounded bg-border2" />
@@ -114,7 +114,7 @@ const OverviewPage = () => {
   usePageTitle("Overview", dateStr);
   const [dateRange, setDateRange] = useState<DateRange>("30d");
   const { stats, credits, recentPosts, isLoading, isRecentPostsLoading } =
-    useOverview();
+    useOverview(dateRange);
 
   return (
     <div

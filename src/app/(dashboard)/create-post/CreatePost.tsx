@@ -72,7 +72,6 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     handleCaptionChange,
     handleMediaChange,
     clearForm,
-    isSavingDraft,
   } = usePostForm({
     initialCaption: draft.caption || initialCaption,
     initialMedia:
@@ -299,8 +298,6 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
-              onSaveDraft={draft.editPostIsLive ? undefined : handleSaveDraft}
-              isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}

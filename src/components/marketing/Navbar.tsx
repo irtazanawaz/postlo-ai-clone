@@ -38,7 +38,11 @@ export default function Navbar() {
     >
       <div className="max-w-450 mx-auto px-6 md:px-10 lg:px-15 h-16.75 flex items-center justify-between">
         <Link href="/" className="shrink-0">
-          <ThemeLogo alt="Postlo.ai" width={129} height={31} priority />
+          <ThemeLogo
+            alt="Postlo.ai"
+            height={31}
+            priority
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 lg:gap-8">

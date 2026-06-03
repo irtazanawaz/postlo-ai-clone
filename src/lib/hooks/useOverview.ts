@@ -210,10 +210,10 @@ const toRecentPosts = (
   });
 };
 
-export const useOverview = () => {
+export const useOverview = (dateRange: string = "30d") => {
   const isReady = useAuthStore((s) => s.isReady);
   const { data, isLoading } = useApiQuery<OverviewResponse>(
-    isReady ? "/overview" : null,
+    isReady ? `/overview?dateRange=${dateRange}` : null,
     undefined,
     { refreshInterval: 60_000 },
   );
