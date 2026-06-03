@@ -38,7 +38,6 @@ export default function Navbar() {
         <Link href="/" className="shrink-0">
           <ThemeLogo
             alt="Postlo.ai"
-            width={129}
             height={31}
             priority
           />

@@ -145,9 +145,7 @@ export default function Sidebar() {
             <a href="/" className="flex items-center gap-1.5">
               <ThemeLogo
                 alt="Postlo"
-                width={90}
                 height={22}
-                className="object-contain"
               />
               <span className="size-1.5 rounded-full bg-[#22D46B] shadow-[0_0_6px_#22D46B]" />
             </a>

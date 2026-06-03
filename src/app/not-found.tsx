@@ -69,9 +69,8 @@ export default function NotFound() {
           <Link href="/">
             <ThemeLogo
               alt="Postlo.ai"
-              width={110}
               height={27}
-              className="object-contain opacity-85"
+              className="opacity-85"
             />
           </Link>
         </div>

@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 interface ThemeLogoProps {
-  width: number;
   height: number;
   className?: string;
   style?: React.CSSProperties;
@@ -10,31 +9,34 @@ interface ThemeLogoProps {
 }
 
 export default function ThemeLogo({
-  width,
   height,
   className,
   style,
   priority,
   alt = "Postlo",
 }: ThemeLogoProps) {
+  const imgStyle: React.CSSProperties = { width: "auto", height, ...style };
+
   return (
     <>
       <Image
         src="/images/Logo.png"
         alt={alt}
-        width={width}
-        height={height}
+        width={0}
+        height={0}
+        sizes="200px"
         className={`logo-dark-only ${className ?? ""}`}
-        style={style}
+        style={imgStyle}
         priority={priority}
       />
       <Image
         src="/images/light-logo.png"
         alt={alt}
-        width={width}
-        height={height}
+        width={0}
+        height={0}
+        sizes="200px"
         className={`logo-light-only ${className ?? ""}`}
-        style={style}
+        style={imgStyle}
         priority={priority}
       />
     </>
