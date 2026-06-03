@@ -64,7 +64,10 @@ export default function PublishToAccounts({
   const scheduledCount = selectedAccountIds.filter(
     (accountId) => accountScheduleSettings[accountId]?.mode === "schedule",
   ).length;
-  const immediateCount = selectedAccountIds.length - scheduledCount;
+  const draftCount = selectedAccountIds.filter(
+    (accountId) => accountScheduleSettings[accountId]?.mode === "draft",
+  ).length;
+  const immediateCount = selectedAccountIds.length - scheduledCount - draftCount;
 
   const schedules = useMemo(
     () =>
@@ -139,6 +142,27 @@ export default function PublishToAccounts({
               >
                 {immediateCount} account{immediateCount !== 1 ? "s" : ""} will
                 post immediately
+              </p>
+            </div>
+          )}
+
+          {draftCount > 0 && (
+            <div
+              className="rounded-[12px] px-4 py-3"
+              style={{
+                background: "var(--color-dark4)",
+                border: "1px solid var(--color-border)",
+              }}
+            >
+              <p
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 12,
+                  color: "var(--color-text-soft)",
+                }}
+              >
+                {draftCount} account{draftCount !== 1 ? "s" : ""} saved as
+                draft
               </p>
             </div>
           )}

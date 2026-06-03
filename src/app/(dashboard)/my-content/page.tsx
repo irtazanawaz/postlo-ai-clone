@@ -17,6 +17,8 @@ import type { GroupedPostsResponse } from "@/types/overview";
 import { deletePost, deletePostsFromGroup } from "@/services/posts";
 import DeleteConfirmDialog from "@/components/ui/DeleteConfirmDialog";
 import EditCaptionDialog from "@/components/dashboard/EditCaptionDialog";
+import PlatformEditStatusDialog, { isPlatformEditable } from "@/components/dashboard/PlatformEditStatusDialog";
+import PlatformDeleteResultDialog, { isPlatformDeletable, type PlatformDeleteEntry } from "@/components/dashboard/PlatformDeleteResultDialog";
 
 const PLATFORM_ICON_SRC: Record<string, string> = {
   instagram: "/icons/instagram.png",
@@ -392,10 +394,11 @@ function MyContentPage() {
   const [editingGroupId, setEditingGroupId] = useState<string | null>(null);
   const [postToDelete, setPostToDelete] = useState<PostGroup | null>(null);
   const [editGroupId, setEditGroupId] = useState<string | null>(null);
-  const [selectedPostGroup, setSelectedPostGroup] = useState<PostGroup | null>(
-    null,
-  );
+  const [selectedPostGroup, setSelectedPostGroup] = useState<PostGroup | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [editStatusPostGroup, setEditStatusPostGroup] = useState<PostGroup | null>(null);
+  const [pendingEditAction, setPendingEditAction] = useState<(() => void) | null>(null);
+  const [deleteResultPlatforms, setDeleteResultPlatforms] = useState<PlatformDeleteEntry[] | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -456,6 +459,18 @@ function MyContentPage() {
         );
         setPostToDelete(null);
         setDrawerOpen(false);
+        const hasNonDeletable = postGroup.platforms.some(
+          (p) => !isPlatformDeletable(p.platform),
+        );
+        if (hasNonDeletable) {
+          setDeleteResultPlatforms(
+            postGroup.platforms.map((p) => ({
+              id: p.id,
+              platform: p.platform,
+              platformName: p.platformName,
+            })),
+          );
+        }
       } catch (error) {
         console.error("Delete error:", error);
         toast.error("Failed to delete post.");
@@ -466,10 +481,9 @@ function MyContentPage() {
     [mutate, globalMutate, apiUrl],
   );
 
-  const handleEdit = useCallback(
+  const doEdit = useCallback(
     (postGroup: PostGroup, selectedPlatforms?: string[]) => {
       setEditingGroupId(postGroup.groupId);
-
       try {
         if (selectedPlatforms && selectedPlatforms.length > 0) {
           // Edit specific platforms - all at once, not one by one
@@ -511,6 +525,21 @@ function MyContentPage() {
       }
     },
     [router],
+  );
+
+  const handleEdit = useCallback(
+    (postGroup: PostGroup, selectedPlatforms?: string[]) => {
+      const hasNonEditable = postGroup.platforms.some(
+        (p) => !isPlatformEditable(p.platform),
+      );
+      if (hasNonEditable) {
+        setEditStatusPostGroup(postGroup);
+        setPendingEditAction(() => () => doEdit(postGroup, selectedPlatforms));
+      } else {
+        doEdit(postGroup, selectedPlatforms);
+      }
+    },
+    [doEdit],
   );
 
   const handleOpenDetails = useCallback((postGroup: PostGroup) => {
@@ -782,6 +811,28 @@ function MyContentPage() {
         groupId={editGroupId}
         onClose={() => setEditGroupId(null)}
         onSuccess={() => void mutate()}
+      />
+
+      <PlatformEditStatusDialog
+        open={!!editStatusPostGroup}
+        onClose={() => { setEditStatusPostGroup(null); setPendingEditAction(null); }}
+        platforms={editStatusPostGroup?.platforms.map((p) => ({
+          id: p.id,
+          platform: p.platform,
+          platformName: p.platformName,
+          accountName: p.accountName,
+        })) ?? []}
+        onProceed={() => {
+          setEditStatusPostGroup(null);
+          pendingEditAction?.();
+          setPendingEditAction(null);
+        }}
+      />
+
+      <PlatformDeleteResultDialog
+        open={!!deleteResultPlatforms}
+        onClose={() => setDeleteResultPlatforms(null)}
+        platforms={deleteResultPlatforms ?? []}
       />
     </div>
   );
