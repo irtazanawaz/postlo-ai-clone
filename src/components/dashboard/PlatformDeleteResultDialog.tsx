@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
+import { Trash2, CheckCircle2, XCircle } from "lucide-react";
 import Dialog from "@/components/ui/Dialog";
 import { PLATFORM_ICON_SRC, isPlatformDeletable } from "@/types/platformSupport";
 
@@ -16,37 +16,30 @@ interface Props {
   open: boolean;
   onClose: () => void;
   platforms: PlatformDeleteEntry[];
+  onConfirm: () => void;
+  isDeleting?: boolean;
 }
 
-export default function PlatformDeleteResultDialog({ open, onClose, platforms }: Props) {
-  const deleted = platforms.filter((p) => isPlatformDeletable(p.platform));
+export default function PlatformDeleteResultDialog({ open, onClose, platforms, onConfirm, isDeleting }: Props) {
+  const deletable = platforms.filter((p) => isPlatformDeletable(p.platform));
   const notSupported = platforms.filter((p) => !isPlatformDeletable(p.platform));
-  const allDeleted = notSupported.length === 0;
 
   return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      title={allDeleted ? "Deleted Successfully" : "Unable to delete on some platforms"}
-      maxWidth={440}
-    >
+    <Dialog open={open} onClose={onClose} title="Delete Post" maxWidth={440}>
       <div className="flex flex-col gap-4">
-        {!allDeleted && (
-          <div className="flex items-start gap-3 px-3 py-3 rounded-xl" style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.25)" }}>
-            <AlertTriangle size={16} color="#F59E0B" className="shrink-0 mt-0.5" />
-            <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--color-muted3)", lineHeight: 1.6 }}>
-              The post was deleted on some platforms. Others don't support deletion via integration.
-            </p>
-          </div>
-        )}
+        <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-muted3)", lineHeight: 1.6 }}>
+          {notSupported.length > 0
+            ? "Some platforms don't support deletion — you'll need to remove those manually on the platform."
+            : "This will permanently delete the post from all selected platforms."}
+        </p>
 
         {[
-          { label: "Deleted Successfully", items: deleted, icon: <CheckCircle2 size={18} color="#22D46B" /> },
-          { label: "Not Supported", items: notSupported, icon: <XCircle size={18} color="#EF4444" /> },
+          { label: "Will be deleted from platforms", items: deletable, icon: <CheckCircle2 size={18} color="#22D46B" /> },
+          { label: "Cannot be deleted from platforms", items: notSupported, icon: <XCircle size={18} color="#EF4444" /> },
         ].map(({ label, items, icon }) =>
           items.length > 0 ? (
             <div key={label} className="flex flex-col gap-1.5">
-              <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, color: "var(--color-off-white)", marginBottom: 4 }}>
+              <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, color: "var(--color-off-white)", marginBottom: 2 }}>
                 {label}
               </p>
               {items.map((p) => (
@@ -65,11 +58,24 @@ export default function PlatformDeleteResultDialog({ open, onClose, platforms }:
         )}
 
         <button
-          onClick={onClose}
-          className="w-full py-3 rounded-xl font-semibold text-[13px] text-white cursor-pointer transition-opacity hover:opacity-90"
-          style={{ background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))", fontFamily: "var(--font-sans)" }}
+          onClick={onConfirm}
+          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
+          style={{ background: "rgba(239,68,68,0.9)", fontFamily: "var(--font-sans)", color: "#fff" }}
         >
-          Done
+          {isDeleting ? (
+            <><div className="size-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Deleting…</>
+          ) : (
+            <><Trash2 size={14} /> Delete</>
+          )}
+        </button>
+
+        <button
+          onClick={onClose}
+          disabled={isDeleting}
+          className="w-full py-2.5 rounded-xl font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-70 disabled:opacity-50"
+          style={{ fontFamily: "var(--font-sans)", color: "var(--color-muted3)", background: "var(--color-dark4)", border: "1px solid var(--color-border)" }}
+        >
+          Cancel
         </button>
       </div>
     </Dialog>

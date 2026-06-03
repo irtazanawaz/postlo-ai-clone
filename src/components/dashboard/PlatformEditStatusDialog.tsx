@@ -25,7 +25,7 @@ export default function PlatformEditStatusDialog({ open, onClose, platforms, onP
     <Dialog open={open} onClose={onClose} title="Edit Post" maxWidth={420}>
       <div className="flex flex-col gap-4">
         <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-muted3)", lineHeight: 1.6 }}>
-          This post is published on multiple platforms. Some platforms don't support editing via integration.
+          This post is published on multiple platforms. Some platforms don't support editing — you'll need to update those manually on the platform.
         </p>
 
         <div className="flex flex-col gap-2">

@@ -398,7 +398,7 @@ function MyContentPage() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editStatusPostGroup, setEditStatusPostGroup] = useState<PostGroup | null>(null);
   const [pendingEditAction, setPendingEditAction] = useState<(() => void) | null>(null);
-  const [deleteResultPlatforms, setDeleteResultPlatforms] = useState<PlatformDeleteEntry[] | null>(null);
+  const [deletePending, setDeletePending] = useState<{ postGroup: PostGroup; selectedPlatforms?: string[] } | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -459,18 +459,7 @@ function MyContentPage() {
         );
         setPostToDelete(null);
         setDrawerOpen(false);
-        const hasNonDeletable = postGroup.platforms.some(
-          (p) => !isPlatformDeletable(p.platform),
-        );
-        if (hasNonDeletable) {
-          setDeleteResultPlatforms(
-            postGroup.platforms.map((p) => ({
-              id: p.id,
-              platform: p.platform,
-              platformName: p.platformName,
-            })),
-          );
-        }
+        setDeletePending(null);
       } catch (error) {
         console.error("Delete error:", error);
         toast.error("Failed to delete post.");
@@ -791,9 +780,9 @@ function MyContentPage() {
         onEditPost={(selectedPlatforms) =>
           handleEdit(selectedPostGroup!, selectedPlatforms)
         }
-        onDeletePost={(selectedPlatforms) =>
-          handleDelete(selectedPostGroup!, selectedPlatforms)
-        }
+        onDeletePost={(selectedPlatforms) => {
+          setDeletePending({ postGroup: selectedPostGroup!, selectedPlatforms });
+        }}
         isDeleting={deletingGroupId === selectedPostGroup?.groupId}
         isEditing={editingGroupId === selectedPostGroup?.groupId}
       />
@@ -830,9 +819,17 @@ function MyContentPage() {
       />
 
       <PlatformDeleteResultDialog
-        open={!!deleteResultPlatforms}
-        onClose={() => setDeleteResultPlatforms(null)}
-        platforms={deleteResultPlatforms ?? []}
+        open={!!deletePending}
+        onClose={() => setDeletePending(null)}
+        platforms={deletePending?.postGroup.platforms.map((p) => ({
+          id: p.id,
+          platform: p.platform,
+          platformName: p.platformName,
+        })) ?? []}
+        isDeleting={!!deletingGroupId}
+        onConfirm={() => {
+          if (deletePending) handleDelete(deletePending.postGroup, deletePending.selectedPlatforms);
+        }}
       />
     </div>
   );
