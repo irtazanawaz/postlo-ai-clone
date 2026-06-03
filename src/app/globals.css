@@ -246,7 +246,7 @@
 
   .logo-light-only { display: none; }
   [data-theme="light"] .logo-dark-only { display: none; }
-  [data-theme="light"] .logo-light-only { display: inline; }
+  [data-theme="light"] .logo-light-only { display: block; }
 
   * {
     scrollbar-width: none;
