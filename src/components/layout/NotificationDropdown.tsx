@@ -22,48 +22,6 @@ interface Notification {
   read: boolean;
 }
 
-const NOTIFICATIONS: Notification[] = [
-  {
-    id: "1",
-    type: "post",
-    title: "Post Published",
-    message: "Your post was successfully published to Instagram & LinkedIn.",
-    time: "2m ago",
-    read: false,
-  },
-  {
-    id: "2",
-    type: "team",
-    title: "New Team Member",
-    message: "Shamus Tuttle accepted your invitation and joined as Editor.",
-    time: "1h ago",
-    read: false,
-  },
-  {
-    id: "3",
-    type: "billing",
-    title: "Payment Successful",
-    message: "Your Creator plan subscription was renewed successfully.",
-    time: "3h ago",
-    read: false,
-  },
-  {
-    id: "4",
-    type: "schedule",
-    title: "Post Scheduled",
-    message: "3 posts are scheduled for tomorrow between 9AM – 2PM.",
-    time: "5h ago",
-    read: true,
-  },
-  {
-    id: "5",
-    type: "media",
-    title: "AI Image Ready",
-    message: "Your generated image is ready to preview in the Media Gallery.",
-    time: "1d ago",
-    read: true,
-  },
-];
 
 const TYPE_CONFIG: Record<
   NotificationType,
@@ -140,7 +98,7 @@ export default function NotificationDropdown() {
   const { isOpen, toggle, close } = useToggle();
   const ref = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
-  const unreadCount = NOTIFICATIONS.filter((n) => !n.read).length;
+  const unreadCount = 0;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -243,11 +201,23 @@ export default function NotificationDropdown() {
             </button>
           </div>
 
-          {/* List */}
-          <div className="overflow-y-auto" style={{ maxHeight: 414 }}>
-            {NOTIFICATIONS.map((n) => (
-              <NotificationItem key={n.id} item={n} />
-            ))}
+          <div className="flex flex-col items-center justify-center py-12 px-6 text-center gap-3">
+            <div
+              className="flex items-center justify-center rounded-2xl mb-1"
+              style={{
+                width: 52, height: 52,
+                background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
+                border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+              }}
+            >
+              <Bell size={22} style={{ color: "var(--color-purple-soft)" }} />
+            </div>
+            <p style={{ fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 700, background: "linear-gradient(99.02deg,#FF6B4A 0%,#FFB347 50%,#7B2FFF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+              Coming Soon
+            </p>
+            <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--color-muted3)", lineHeight: 1.6, maxWidth: 220 }}>
+              Real-time notifications are on the way. You'll be notified here about posts, team activity, and more.
+            </p>
           </div>
         </div>
       )}

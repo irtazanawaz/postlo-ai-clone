@@ -35,7 +35,7 @@ interface UsePostFormOptions {
   onDraftSaved?: () => void;
 }
 
-type PostTimingType = "now" | "schedule";
+type PostTimingType = "now" | "schedule" | "draft";
 
 interface PreparedPost {
   type: PostTimingType;
@@ -99,6 +99,17 @@ function buildCreatePostPayloads(
       date,
       tags: [],
       posts,
+    });
+  }
+
+  const draftPosts = preparedPosts.filter(({ type }) => type === "draft");
+  if (draftPosts.length > 0) {
+    payloads.push({
+      type: "draft",
+      shortLink: false,
+      date: publishNowDate,
+      tags: [],
+      posts: draftPosts.map(({ post }) => post),
     });
   }
 
@@ -218,7 +229,7 @@ export function usePostForm({
         return {
           ...prev,
           [accountId]: {
-            mode: "now",
+            mode,
             scheduledAt: "",
           },
         };
@@ -302,7 +313,10 @@ export function usePostForm({
       for (const accountId of accountIds) {
         const scheduleSetting =
           accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
-        const type = scheduleSetting.mode === "schedule" ? "schedule" : "now";
+        const type =
+          scheduleSetting.mode === "schedule" ? "schedule" :
+          scheduleSetting.mode === "draft" ? "draft" :
+          "now";
         const date =
           type === "schedule" ? scheduleSetting.scheduledAt : publishNowDate;
 

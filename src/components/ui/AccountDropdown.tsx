@@ -85,6 +85,7 @@ function AccountItem({
   onScheduleChange: (patch: Partial<AccountScheduleDraft>) => void;
 }) {
   const isScheduled = schedule.mode === "schedule";
+  const isDraft = schedule.mode === "draft";
 
   return (
     <div
@@ -138,7 +139,19 @@ function AccountItem({
           />
         )}
 
-        {!isScheduled && (
+        {isDraft && (
+          <span
+            className="shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold"
+            style={{
+              background: "rgba(245,158,11,0.12)",
+              color: "#F59E0B",
+            }}
+          >
+            Save as Draft
+          </span>
+        )}
+
+        {!isScheduled && !isDraft && (
           <span
             className="shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold"
             style={{

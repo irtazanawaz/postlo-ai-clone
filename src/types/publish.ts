@@ -1,4 +1,4 @@
-export type ScheduleMode = "now" | "schedule";
+export type ScheduleMode = "now" | "schedule" | "draft";
 
 export type TikTokPrivacyLevel = "PUBLIC_TO_EVERYONE" | "MUTUAL_FOLLOW_FRIENDS" | "FOLLOWER_OF_CREATOR" | "SELF_ONLY";
 

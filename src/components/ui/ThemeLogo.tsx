@@ -1,11 +1,6 @@
-"use client";
-
 import Image from "next/image";
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
 
 interface ThemeLogoProps {
-  width: number;
   height: number;
   className?: string;
   style?: React.CSSProperties;
@@ -14,32 +9,36 @@ interface ThemeLogoProps {
 }
 
 export default function ThemeLogo({
-  width,
   height,
   className,
   style,
   priority,
   alt = "Postlo",
 }: ThemeLogoProps) {
-  const { theme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  const src =
-    mounted && theme === "light"
-      ? "/images/light-logo.png"
-      : "/images/Logo.png";
+  const imgStyle: React.CSSProperties = { width: "auto", height, ...style };
 
   return (
-    <Image
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      className={className}
-      style={style}
-      priority={priority}
-    />
+    <>
+      <Image
+        src="/images/Logo.png"
+        alt={alt}
+        width={0}
+        height={0}
+        sizes="200px"
+        className={`logo-dark-only ${className ?? ""}`}
+        style={imgStyle}
+        priority={priority}
+      />
+      <Image
+        src="/images/light-logo.png"
+        alt={alt}
+        width={0}
+        height={0}
+        sizes="200px"
+        className={`logo-light-only ${className ?? ""}`}
+        style={imgStyle}
+        priority={priority}
+      />
+    </>
   );
 }

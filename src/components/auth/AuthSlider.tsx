@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useRef, useState } from "react";
-import ThemeLogo from "@/components/ui/ThemeLogo";
+import Image from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
@@ -112,11 +112,13 @@ export default function AuthSlider() {
 
       <div className="px-10 pt-6 flex justify-center shrink-0">
         <Link href="/">
-          <ThemeLogo
+          <Image
+            src="/images/Logo.png"
             alt="Postlo"
-            width={150}
-            height={29}
-            className="object-contain"
+            width={0}
+            height={0}
+            sizes="200px"
+            style={{ width: "auto", height: 29 }}
           />
         </Link>
       </div>
@@ -171,19 +173,21 @@ export default function AuthSlider() {
             }}
           >
             <h2
-              className="font-normal leading-[1.3] whitespace-pre-line m-0 text-off-white"
+              className="font-normal leading-[1.3] whitespace-pre-line m-0"
               style={{
                 fontFamily: "var(--font-hero)",
                 fontSize: "clamp(18px, 2vw, 28px)",
+                color: "#f0eef8",
               }}
             >
               {SLIDES[current].headline}
             </h2>
             <p
-              className="leading-[1.6] m-0 text-muted2"
+              className="leading-[1.6] m-0"
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: "clamp(11px, 1.1vw, 14px)",
+                color: "#9a98aa",
               }}
             >
               {SLIDES[current].description}
@@ -198,10 +202,10 @@ export default function AuthSlider() {
                   swiperRef.current?.slideToLoop(i);
                   setCurrent(i);
                 }}
-                className="h-[2px] rounded-[3px] border-0 p-0 cursor-pointer transition-colors duration-[350ms] ease-in-out"
+                className="h-0.5 rounded-[3px] border-0 p-0 cursor-pointer transition-colors duration-350 ease-in-out"
                 style={{
                   background:
-                    i === current ? "var(--color-off-white)" : "color-mix(in srgb, var(--color-off-white) 35%, transparent)",
+                    i === current ? "#f0eef8" : "rgba(240,238,248,0.35)",
                 }}
               />
             ))}
