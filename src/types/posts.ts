@@ -129,6 +129,25 @@ export interface UpdatePostPayload {
   posts: PostItem[];
 }
 
+export interface BatchRequestItem {
+  type: "now" | "schedule" | "draft";
+  date?: string;
+  integration: { id: string };
+  settings: PostSettings;
+  value: PostValue[];
+}
+
+export interface BatchRequestPayload {
+  shortLink: boolean;
+  tags: string[];
+  posts: BatchRequestItem[];
+}
+
+export interface BatchPostResult {
+  postId: string;
+  integration: string;
+}
+
 export interface CreatePostResponse {
   id: string;
 }

@@ -34,13 +34,13 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     () =>
       accountEntries.length > 0
         ? accountEntries.reduce<Record<string, Set<string>>>(
-            (acc, { platformId, accountId }) => {
-              const set = acc[platformId] ?? new Set<string>();
-              set.add(accountId);
-              return { ...acc, [platformId]: set };
-            },
-            {},
-          )
+          (acc, { platformId, accountId }) => {
+            const set = acc[platformId] ?? new Set<string>();
+            set.add(accountId);
+            return { ...acc, [platformId]: set };
+          },
+          {},
+        )
         : undefined,
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
@@ -51,6 +51,26 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
   useEffect(() => {
     setPendingMedia([]);
   }, [setPendingMedia]);
+
+  const accountStates = useMemo(() => {
+    const states: Record<string, string> = {};
+    draft.editSelectedAccounts.forEach(account => {
+      if (account.postState) {
+        states[account.accountId] = account.postState;
+      }
+    });
+    return states;
+  }, [draft.editSelectedAccounts]);
+
+  const accountDates = useMemo(() => {
+    const dates: Record<string, string> = {};
+    draft.editSelectedAccounts.forEach(account => {
+      if (account.publishDate) {
+        dates[account.accountId] = account.publishDate;
+      }
+    });
+    return dates;
+  }, [draft.editSelectedAccounts]);
 
   const {
     caption,
@@ -72,6 +92,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     handleCaptionChange,
     handleMediaChange,
     clearForm,
+    isSavingDraft,
   } = usePostForm({
     initialCaption: draft.caption || initialCaption,
     initialMedia:
@@ -79,7 +100,10 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
         ? draft.uploadedMedia
         : useMediaTransferStore.getState().pendingMedia,
     editGroupId,
+    isEditingDraft: !!editGroupId && !draft.editPostIsLive,
     initialSelectedAccounts,
+    accountStates,
+    accountDates,
     onSyncDraft: (c, m) => {
       draft.setCaption(c);
       draft.setUploadedMedia(m);
@@ -298,9 +322,12 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
+              onSaveDraft={draft.editPostIsLive ? undefined : handleSaveDraft}
+              isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}
+              isDraftEdit={!!editGroupId && !draft.editPostIsLive}
               mediaKey={mediaKey}
               initialMedia={
                 uploadedMedia.length > 0 ? uploadedMedia : undefined
@@ -327,8 +354,6 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const editGroupId = draft.editGroupId;
   const needsFetch =
     !!editGroupId &&
-    !draft.caption &&
-    draft.uploadedMedia.length === 0 &&
     draft.editSelectedAccounts.length === 0;
 
 
@@ -339,7 +364,11 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     getPostGroup(editGroupId)
       .then((data) => {
         if (cancelled) return;
-        const firstPost = data.posts[0];
+        const { editPostIds } = useDraftPostStore.getState();
+        const posts = editPostIds.length > 0
+          ? data.posts.filter((p) => editPostIds.includes(p.id))
+          : data.posts;
+        const firstPost = posts[0];
         if (!firstPost) {
           router.push(useDraftPostStore.getState().returnPath);
           return;
@@ -359,9 +388,11 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
         useDraftPostStore.getState().setCaption(firstPost.content);
         useDraftPostStore.getState().setUploadedMedia(media);
         useDraftPostStore.getState().setEditSelectedAccounts(
-          data.posts.map((p) => ({
+          posts.map((p) => ({
             platformId: p.integration.providerIdentifier,
             accountId: p.integration.id,
+            postState: p.state,
+            publishDate: p.publishDate,
           })),
         );
       })
