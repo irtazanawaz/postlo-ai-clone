@@ -93,6 +93,7 @@ const AIPostWriter = () => {
     handleCaptionChange,
     handleMediaChange,
     clearForm,
+    isSavingDraft,
   } = usePostForm({
     initialCaption: draft.caption,
     initialMedia: draft.uploadedMedia,
@@ -286,6 +287,8 @@ const AIPostWriter = () => {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
+               onSaveDraft={postDraft.editPostIsLive ? undefined : handleSaveDraft}
+              isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}

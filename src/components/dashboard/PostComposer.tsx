@@ -31,6 +31,8 @@ export interface PostComposerProps {
     value: string,
   ) => void;
   onPublish: () => void;
+  onSaveDraft?: () => void;
+  isSavingDraft?: boolean;
   uploadedMedia?: MediaItem[];
   onMediaChange?: (media: MediaItem[]) => void;
   onUploadStateChange?: (isUploading: boolean) => void;
@@ -48,6 +50,8 @@ export default function PostComposer({
   onAccountScheduleModeChange,
   onAccountScheduledAtChange,
   onPublish,
+  onSaveDraft,
+  isSavingDraft = false,
   uploadedMedia = [],
   onMediaChange,
   onUploadStateChange,
@@ -154,24 +158,41 @@ export default function PostComposer({
         )}
       </div>
 
-      <button
-        type="button"
-        onClick={onPublish}
-        disabled={isPublishing}
-        className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
-        style={{
-          background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
-          fontFamily: "var(--font-sans)",
-        }}
-      >
-        {isPublishing
-          ? isEditMode
-            ? "Updating..."
-            : "Publishing..."
-          : isEditMode
-            ? "Update Post"
-            : `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}
-      </button>
+      <div className={`grid gap-4 ${onSaveDraft ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"}`}>
+        <button
+          type="button"
+          onClick={onPublish}
+          disabled={isPublishing}
+          className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          style={{
+            background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
+            fontFamily: "var(--font-sans)",
+          }}
+        >
+          {isPublishing
+            ? isEditMode
+              ? "Updating..."
+              : "Publishing..."
+            : isEditMode
+              ? "Update Post"
+              : `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}
+        </button>
+        {onSaveDraft && (
+          <button
+            type="button"
+            onClick={onSaveDraft}
+            disabled={isSavingDraft || isPublishing}
+            className="draft-btn shrink-0 px-4 py-3.5 w-full rounded-[14px] font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{
+              fontFamily: "var(--font-sans)",
+              color: "var(--color-primary-soft)",
+              border: "1px solid color-mix(in srgb,var(--color-primary) 60%,transparent)",
+            }}
+          >
+            {isSavingDraft ? "Saving…" : "Save as Draft"}
+          </button>
+        )}
+      </div>
     </>
   );
 }

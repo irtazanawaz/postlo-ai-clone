@@ -34,13 +34,13 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     () =>
       accountEntries.length > 0
         ? accountEntries.reduce<Record<string, Set<string>>>(
-            (acc, { platformId, accountId }) => {
-              const set = acc[platformId] ?? new Set<string>();
-              set.add(accountId);
-              return { ...acc, [platformId]: set };
-            },
-            {},
-          )
+          (acc, { platformId, accountId }) => {
+            const set = acc[platformId] ?? new Set<string>();
+            set.add(accountId);
+            return { ...acc, [platformId]: set };
+          },
+          {},
+        )
         : undefined,
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
@@ -72,6 +72,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     handleCaptionChange,
     handleMediaChange,
     clearForm,
+    isSavingDraft,
   } = usePostForm({
     initialCaption: draft.caption || initialCaption,
     initialMedia:
@@ -298,6 +299,8 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
+              onSaveDraft={draft.editPostIsLive ? undefined : handleSaveDraft}
+              isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}
