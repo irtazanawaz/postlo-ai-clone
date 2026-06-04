@@ -38,6 +38,7 @@ export interface PostComposerProps {
   onUploadStateChange?: (isUploading: boolean) => void;
   isPublishing?: boolean;
   isEditMode?: boolean;
+  isDraftEdit?: boolean;
   mediaKey?: number;
   initialMedia?: MediaItem[];
 }
@@ -57,6 +58,7 @@ export default function PostComposer({
   onUploadStateChange,
   isPublishing = false,
   isEditMode = false,
+  isDraftEdit = false,
   mediaKey,
   initialMedia,
 }: PostComposerProps) {
@@ -171,10 +173,10 @@ export default function PostComposer({
         >
           {isPublishing
             ? isEditMode
-              ? "Updating..."
+              ? isDraftEdit ? "Publishing..." : "Updating..."
               : "Publishing..."
             : isEditMode
-              ? "Update Post"
+              ? isDraftEdit ? `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}` : "Update Post"
               : `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}
         </button>
         {onSaveDraft && (

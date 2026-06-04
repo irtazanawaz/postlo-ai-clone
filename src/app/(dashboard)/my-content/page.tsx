@@ -111,10 +111,12 @@ function transformGroupedPosts(
 
   groupedPosts.forEach((post) => {
     const groupId = post.group;
+    const state = post.state.toUpperCase();
+    const rowKey = `${groupId}__${state}`;
 
-    if (!groups.has(groupId)) {
-      groups.set(groupId, {
-        id: groupId,
+    if (!groups.has(rowKey)) {
+      groups.set(rowKey, {
+        id: rowKey,
         groupId: groupId,
         title: post.title || "Untitled post",
         thumbnail: post.thumbnail || undefined,
@@ -128,12 +130,11 @@ function transformGroupedPosts(
       });
     }
 
-    const group = groups.get(groupId)!;
+    const group = groups.get(rowKey)!;
 
-    // Add each integration as a platform
     post.integrations.forEach((integration) => {
       group.platforms.push({
-        id: integration.postId, // Use postId instead of integration.id for deletion
+        id: integration.postId,
         platform: integration.providerIdentifier,
         platformName:
           integration.providerIdentifier.charAt(0).toUpperCase() +
@@ -141,12 +142,12 @@ function transformGroupedPosts(
         accountName: integration.name,
         accountPicture: integration.picture || undefined,
         status: post.state,
-        publishedAt: post.state === "PUBLISHED" ? post.publishDate : undefined,
-        scheduledAt: post.state === "QUEUE" ? post.publishDate : undefined,
+        publishedAt: state === "PUBLISHED" ? post.publishDate : undefined,
+        scheduledAt: state === "QUEUE" ? post.publishDate : undefined,
         liveUrl: integration.releaseURL || undefined,
       });
 
-      switch (post.state.toUpperCase()) {
+      switch (state) {
         case "PUBLISHED":
           group.publishedCount++;
           break;
@@ -488,7 +489,7 @@ function MyContentPage() {
             useDraftPostStore
               .getState()
               .setEditPostIsLive(
-                firstPlatform?.status.toUpperCase() === "DRAFT",
+                firstPlatform?.status.toUpperCase() !== "DRAFT",
               );
             useDraftPostStore.getState().setReturnPath("/my-content");
             router.push("/create-post");

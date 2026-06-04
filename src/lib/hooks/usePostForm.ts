@@ -29,7 +29,10 @@ interface UsePostFormOptions {
   initialCaption?: string;
   initialMedia?: MediaItem[];
   editGroupId?: string | null;
+  isEditingDraft?: boolean;
   initialSelectedAccounts?: Record<string, Set<string>>;
+  accountStates?: Record<string, string>;
+  accountDates?: Record<string, string>;
   onSyncDraft?: (caption: string, uploadedMedia: MediaItem[]) => void;
   onSuccess?: () => void;
   onDraftSaved?: () => void;
@@ -44,6 +47,19 @@ interface PreparedPost {
 }
 
 const DOC_PATH_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
+
+function getScheduleModeFromPostState(postState: string): ScheduleMode {
+  switch (postState.toUpperCase()) {
+    case 'DRAFT':
+      return 'draft';
+    case 'QUEUE':
+      return 'schedule';
+    case 'PUBLISHED':
+    case 'ERROR':
+    default:
+      return 'now';
+  }
+}
 
 function buildPostValue(caption: string, uploadedMedia: MediaItem[]) {
   const hasDocument = uploadedMedia.some(
@@ -120,7 +136,10 @@ export function usePostForm({
   initialCaption = "",
   initialMedia = [],
   editGroupId = null,
+  isEditingDraft = false,
   initialSelectedAccounts,
+  accountStates = {},
+  accountDates = {},
   onSyncDraft,
   onSuccess,
   onDraftSaved,
@@ -133,9 +152,21 @@ export function usePostForm({
     useState<AccountScheduleSettings>(() => {
       if (!initialSelectedAccounts) return {};
       const settings: AccountScheduleSettings = {};
-      for (const accountIds of Object.values(initialSelectedAccounts)) {
+      
+      for (const [platformId, accountIds] of Object.entries(initialSelectedAccounts)) {
         for (const accountId of accountIds) {
-          settings[accountId] = EMPTY_ACCOUNT_SCHEDULE;
+          const postState = accountStates[accountId];
+          if (postState) {
+            const mode = getScheduleModeFromPostState(postState);
+            const scheduledAt = mode === "schedule" ? (accountDates[accountId] ?? "") : "";
+            settings[accountId] = { mode, scheduledAt };
+          } else {
+            // Fallback to default logic for new accounts
+            const defaultSchedule = isEditingDraft 
+              ? { mode: "draft" as ScheduleMode, scheduledAt: "" }
+              : EMPTY_ACCOUNT_SCHEDULE;
+            settings[accountId] = defaultSchedule;
+          }
         }
       }
       return settings;
@@ -192,9 +223,22 @@ export function usePostForm({
   ]);
 
   const toggleAccount = useCallback((platformId: string, accountId: string) => {
-    setAccountScheduleSettings((prev) =>
-      prev[accountId] ? prev : { ...prev, [accountId]: EMPTY_ACCOUNT_SCHEDULE },
-    );
+    setAccountScheduleSettings((prev) => {
+      if (prev[accountId]) return prev; // Already has settings
+      
+      // Check if we have a state for this account
+      const postState = accountStates[accountId];
+      if (postState) {
+        const mode = getScheduleModeFromPostState(postState);
+        return { ...prev, [accountId]: { mode, scheduledAt: "" } };
+      }
+      
+      // Fallback to default logic
+      const defaultSchedule = isEditingDraft 
+        ? { mode: "draft" as ScheduleMode, scheduledAt: "" }
+        : EMPTY_ACCOUNT_SCHEDULE;
+      return { ...prev, [accountId]: defaultSchedule };
+    });
 
     setSelectedAccounts((prev) => {
       const current = new Set(prev[platformId] ?? []);
@@ -209,7 +253,7 @@ export function usePostForm({
 
       return { ...prev, [platformId]: current };
     });
-  }, []);
+  }, [isEditingDraft, accountStates]);
 
   const setAccountScheduleMode = useCallback(
     (_platformId: string, accountId: string, mode: ScheduleMode) => {
@@ -336,17 +380,40 @@ export function usePostForm({
       setIsPublishing(true);
 
       if (editGroupId) {
-        const firstScheduled = preparedPosts.find((p) => p.type === "schedule");
-        const updatePayload: UpdatePostPayload = {
-          type: firstScheduled ? "schedule" : "now",
-          shortLink: false,
-          date: firstScheduled ? firstScheduled.date : publishNowDate,
-          tags: [],
-          posts: preparedPosts.map((p) => p.post),
-        };
+        const updatePayloads: UpdatePostPayload[] = [];
+
+        const nowPosts = preparedPosts.filter((p) => p.type === "now");
+        if (nowPosts.length > 0) {
+          updatePayloads.push({
+            type: "now",
+            shortLink: false,
+            date: publishNowDate,
+            tags: [],
+            posts: nowPosts.map((p) => p.post),
+          });
+        }
+
+        const scheduledByDate = new Map<string, PostItem[]>();
+        for (const { date, post } of preparedPosts.filter((p) => p.type === "schedule")) {
+          scheduledByDate.set(date, [...(scheduledByDate.get(date) ?? []), post]);
+        }
+        for (const [date, posts] of scheduledByDate) {
+          updatePayloads.push({ type: "schedule", shortLink: false, date, tags: [], posts });
+        }
+
+        const draftPosts = preparedPosts.filter((p) => p.type === "draft");
+        if (draftPosts.length > 0) {
+          updatePayloads.push({
+            type: "draft",
+            shortLink: false,
+            date: publishNowDate,
+            tags: [],
+            posts: draftPosts.map((p) => p.post),
+          });
+        }
 
         try {
-          await updatePost(editGroupId, updatePayload);
+          await Promise.all(updatePayloads.map((payload) => updatePost(editGroupId, payload)));
           toast.success("Post updated successfully!");
         } catch (err) {
           const message = err instanceof ApiError ? err.message : "";

@@ -52,6 +52,26 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     setPendingMedia([]);
   }, [setPendingMedia]);
 
+  const accountStates = useMemo(() => {
+    const states: Record<string, string> = {};
+    draft.editSelectedAccounts.forEach(account => {
+      if (account.postState) {
+        states[account.accountId] = account.postState;
+      }
+    });
+    return states;
+  }, [draft.editSelectedAccounts]);
+
+  const accountDates = useMemo(() => {
+    const dates: Record<string, string> = {};
+    draft.editSelectedAccounts.forEach(account => {
+      if (account.publishDate) {
+        dates[account.accountId] = account.publishDate;
+      }
+    });
+    return dates;
+  }, [draft.editSelectedAccounts]);
+
   const {
     caption,
     selectedAccounts,
@@ -80,7 +100,10 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
         ? draft.uploadedMedia
         : useMediaTransferStore.getState().pendingMedia,
     editGroupId,
+    isEditingDraft: !!editGroupId && !draft.editPostIsLive,
     initialSelectedAccounts,
+    accountStates,
+    accountDates,
     onSyncDraft: (c, m) => {
       draft.setCaption(c);
       draft.setUploadedMedia(m);
@@ -304,6 +327,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}
+              isDraftEdit={!!editGroupId && !draft.editPostIsLive}
               mediaKey={mediaKey}
               initialMedia={
                 uploadedMedia.length > 0 ? uploadedMedia : undefined
@@ -330,8 +354,6 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const editGroupId = draft.editGroupId;
   const needsFetch =
     !!editGroupId &&
-    !draft.caption &&
-    draft.uploadedMedia.length === 0 &&
     draft.editSelectedAccounts.length === 0;
 
 
@@ -365,6 +387,8 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
           data.posts.map((p) => ({
             platformId: p.integration.providerIdentifier,
             accountId: p.integration.id,
+            postState: p.state,
+            publishDate: p.publishDate,
           })),
         );
       })

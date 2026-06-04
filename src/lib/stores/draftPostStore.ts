@@ -5,6 +5,8 @@ import type { MediaItem } from "@/lib/api";
 export interface EditAccountEntry {
   platformId: string;
   accountId: string;
+  postState?: string;
+  publishDate?: string;
 }
 
 interface DraftPostStore {
