@@ -364,7 +364,11 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
     getPostGroup(editGroupId)
       .then((data) => {
         if (cancelled) return;
-        const firstPost = data.posts[0];
+        const { editPostIds } = useDraftPostStore.getState();
+        const posts = editPostIds.length > 0
+          ? data.posts.filter((p) => editPostIds.includes(p.id))
+          : data.posts;
+        const firstPost = posts[0];
         if (!firstPost) {
           router.push(useDraftPostStore.getState().returnPath);
           return;
@@ -384,7 +388,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
         useDraftPostStore.getState().setCaption(firstPost.content);
         useDraftPostStore.getState().setUploadedMedia(media);
         useDraftPostStore.getState().setEditSelectedAccounts(
-          data.posts.map((p) => ({
+          posts.map((p) => ({
             platformId: p.integration.providerIdentifier,
             accountId: p.integration.id,
             postState: p.state,

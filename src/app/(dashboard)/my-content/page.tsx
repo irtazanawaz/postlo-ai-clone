@@ -104,6 +104,18 @@ function formatDate(iso: string): string {
 const THUMB_VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
 const THUMB_DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 
+function resolveIntegrationState(
+  integration: GroupedPostsResponse["posts"][number]["integrations"][number],
+  groupState: string,
+): string {
+  // Use per-integration state when the backend provides it (new batch API)
+  if (integration.state) return integration.state.toUpperCase();
+  // Fallback: releaseURL present means the post was published
+  if (integration.releaseURL) return "PUBLISHED";
+  // Fallback: group-level state (old API / single-state groups)
+  return groupState.toUpperCase();
+}
+
 function transformGroupedPosts(
   groupedPosts: GroupedPostsResponse["posts"],
 ): PostGroup[] {
@@ -111,28 +123,30 @@ function transformGroupedPosts(
 
   groupedPosts.forEach((post) => {
     const groupId = post.group;
-    const state = post.state.toUpperCase();
-    const rowKey = `${groupId}__${state}`;
-
-    if (!groups.has(rowKey)) {
-      groups.set(rowKey, {
-        id: rowKey,
-        groupId: groupId,
-        title: post.title || "Untitled post",
-        thumbnail: post.thumbnail || undefined,
-        createdAt: post.publishDate,
-        platforms: [],
-        totalPlatforms: 0,
-        publishedCount: 0,
-        scheduledCount: 0,
-        failedCount: 0,
-        draftCount: 0,
-      });
-    }
-
-    const group = groups.get(rowKey)!;
+    const groupState = post.state.toUpperCase();
 
     post.integrations.forEach((integration) => {
+      const state = resolveIntegrationState(integration, groupState);
+      const rowKey = `${groupId}__${state}`;
+
+      if (!groups.has(rowKey)) {
+        groups.set(rowKey, {
+          id: rowKey,
+          groupId: groupId,
+          title: post.title || "Untitled post",
+          thumbnail: post.thumbnail || undefined,
+          createdAt: post.publishDate,
+          platforms: [],
+          totalPlatforms: 0,
+          publishedCount: 0,
+          scheduledCount: 0,
+          failedCount: 0,
+          draftCount: 0,
+        });
+      }
+
+      const group = groups.get(rowKey)!;
+
       group.platforms.push({
         id: integration.postId,
         platform: integration.providerIdentifier,
@@ -141,7 +155,7 @@ function transformGroupedPosts(
           integration.providerIdentifier.slice(1),
         accountName: integration.name,
         accountPicture: integration.picture || undefined,
-        status: post.state,
+        status: state,
         publishedAt: state === "PUBLISHED" ? post.publishDate : undefined,
         scheduledAt: state === "QUEUE" ? post.publishDate : undefined,
         liveUrl: integration.releaseURL || undefined,
@@ -161,9 +175,9 @@ function transformGroupedPosts(
           group.draftCount++;
           break;
       }
-    });
 
-    group.totalPlatforms = group.platforms.length;
+      group.totalPlatforms = group.platforms.length;
+    });
   });
 
   return Array.from(groups.values()).sort(
@@ -486,6 +500,7 @@ function MyContentPage() {
             // Navigate to create-post with selected platforms for bulk edit
             useDraftPostStore.getState().clearDraft();
             useDraftPostStore.getState().setEditGroupId(postGroup.groupId);
+            useDraftPostStore.getState().setEditPostIds(selectedPlatforms);
             useDraftPostStore
               .getState()
               .setEditPostIsLive(
@@ -495,7 +510,7 @@ function MyContentPage() {
             router.push("/create-post");
           }
         } else {
-          // Edit entire group
+          // Edit entire group — no postId filter, show all
           const hasPublished = postGroup.platforms.some(
             (p) => p.status.toUpperCase() === "PUBLISHED",
           );

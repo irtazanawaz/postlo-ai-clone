@@ -3,16 +3,12 @@ import toast from "react-hot-toast";
 import { useSWRConfig } from "swr";
 import { usePostPreview } from "./usePostPreview";
 import {
-  createPost,
   ApiError,
-  type CreatePostPayload,
   type MediaItem,
-  type PostItem,
   type PostSettings,
 } from "@/lib/api";
-import { updatePost } from "@/services/posts";
-import { buildTikTokPayload, publishTikTokPost } from "@/services/tiktok";
-import type { UpdatePostPayload } from "@/types/posts";
+import { createBatchPost, updateBatchPost } from "@/services/posts";
+import type { BatchRequestItem } from "@/types/posts";
 import {
   validatePublishPost,
   MAX_CAPTION_LENGTH,
@@ -36,14 +32,6 @@ interface UsePostFormOptions {
   onSyncDraft?: (caption: string, uploadedMedia: MediaItem[]) => void;
   onSuccess?: () => void;
   onDraftSaved?: () => void;
-}
-
-type PostTimingType = "now" | "schedule" | "draft";
-
-interface PreparedPost {
-  type: PostTimingType;
-  date: string;
-  post: PostItem;
 }
 
 const DOC_PATH_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
@@ -82,55 +70,6 @@ function buildPostValue(caption: string, uploadedMedia: MediaItem[]) {
   return [{ content: caption, image: uploadedMedia }];
 }
 
-function buildCreatePostPayloads(
-  preparedPosts: PreparedPost[],
-  publishNowDate: string,
-): CreatePostPayload[] {
-  const payloads: CreatePostPayload[] = [];
-
-  const nowPosts = preparedPosts.filter(({ type }) => type === "now");
-  if (nowPosts.length > 0) {
-    payloads.push({
-      type: "now",
-      shortLink: false,
-      date: publishNowDate,
-      tags: [],
-      posts: nowPosts.map(({ post }) => post),
-    });
-  }
-
-  const scheduledByDate = new Map<string, PostItem[]>();
-  for (const { date, post } of preparedPosts.filter(
-    ({ type }) => type === "schedule",
-  )) {
-    const group = scheduledByDate.get(date) ?? [];
-    group.push(post);
-    scheduledByDate.set(date, group);
-  }
-
-  for (const [date, posts] of scheduledByDate) {
-    payloads.push({
-      type: "schedule",
-      shortLink: false,
-      date,
-      tags: [],
-      posts,
-    });
-  }
-
-  const draftPosts = preparedPosts.filter(({ type }) => type === "draft");
-  if (draftPosts.length > 0) {
-    payloads.push({
-      type: "draft",
-      shortLink: false,
-      date: publishNowDate,
-      tags: [],
-      posts: draftPosts.map(({ post }) => post),
-    });
-  }
-
-  return payloads;
-}
 
 export function usePostForm({
   initialCaption = "",
@@ -287,7 +226,7 @@ export function usePostForm({
       setAccountScheduleSettings((prev) => ({
         ...prev,
         [accountId]: {
-          mode: "schedule",
+          mode: prev[accountId]?.mode ?? "schedule",
           scheduledAt: value,
         },
       }));
@@ -351,69 +290,35 @@ export function usePostForm({
     setValidationErrors({});
 
     const publishNowDate = new Date().toISOString();
-    const preparedPosts: PreparedPost[] = [];
 
+    const batchPosts: BatchRequestItem[] = [];
     for (const [platformId, accountIds] of Object.entries(selectedAccounts)) {
       for (const accountId of accountIds) {
-        const scheduleSetting =
-          accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
+        const scheduleSetting = accountScheduleSettings[accountId] ?? EMPTY_ACCOUNT_SCHEDULE;
         const type =
           scheduleSetting.mode === "schedule" ? "schedule" :
           scheduleSetting.mode === "draft" ? "draft" :
           "now";
-        const date =
-          type === "schedule" ? scheduleSetting.scheduledAt : publishNowDate;
-
-        preparedPosts.push({
+        const item: BatchRequestItem = {
           type,
-          date,
-          post: {
-            integration: { id: accountId },
-            settings: editGroupId ? {} : buildSettings(platformId, accountId),
-            value: buildPostValue(caption, uploadedMedia),
-          },
-        });
+          integration: { id: accountId },
+          settings: buildSettings(platformId, accountId),
+          value: buildPostValue(caption, uploadedMedia),
+        };
+        if (type === "schedule") item.date = scheduleSetting.scheduledAt;
+        else if (type === "now") item.date = publishNowDate;
+        batchPosts.push(item);
       }
     }
 
     try {
       setIsPublishing(true);
 
+      const payload = { shortLink: false, tags: [], posts: batchPosts };
+
       if (editGroupId) {
-        const updatePayloads: UpdatePostPayload[] = [];
-
-        const nowPosts = preparedPosts.filter((p) => p.type === "now");
-        if (nowPosts.length > 0) {
-          updatePayloads.push({
-            type: "now",
-            shortLink: false,
-            date: publishNowDate,
-            tags: [],
-            posts: nowPosts.map((p) => p.post),
-          });
-        }
-
-        const scheduledByDate = new Map<string, PostItem[]>();
-        for (const { date, post } of preparedPosts.filter((p) => p.type === "schedule")) {
-          scheduledByDate.set(date, [...(scheduledByDate.get(date) ?? []), post]);
-        }
-        for (const [date, posts] of scheduledByDate) {
-          updatePayloads.push({ type: "schedule", shortLink: false, date, tags: [], posts });
-        }
-
-        const draftPosts = preparedPosts.filter((p) => p.type === "draft");
-        if (draftPosts.length > 0) {
-          updatePayloads.push({
-            type: "draft",
-            shortLink: false,
-            date: publishNowDate,
-            tags: [],
-            posts: draftPosts.map((p) => p.post),
-          });
-        }
-
         try {
-          await Promise.all(updatePayloads.map((payload) => updatePost(editGroupId, payload)));
+          await updateBatchPost(editGroupId, payload);
           toast.success("Post updated successfully!");
         } catch (err) {
           const message = err instanceof ApiError ? err.message : "";
@@ -421,48 +326,17 @@ export function usePostForm({
             .replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "")
             .replace(/:$/, "")
             .trim();
-          toast.error(
-            cleanMessage || "Failed to update post. Please try again.",
-          );
+          toast.error(cleanMessage || "Failed to update post. Please try again.");
           return;
         }
       } else {
-        const payloads = buildCreatePostPayloads(preparedPosts, publishNowDate);
-        const results = await Promise.allSettled(payloads.map(createPost));
+        try {
+          await createBatchPost(payload);
 
-        const failed = results.filter(
-          (r): r is PromiseRejectedResult => r.status === "rejected",
-        );
-        const succeeded = results.length - failed.length;
-
-        if (failed.length > 0 && succeeded === 0) {
-          const err = failed[0].reason;
-          const message = err instanceof ApiError ? err.message : "";
-          const cleanMessage = message
-            .replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "")
-            .replace(/:$/, "")
-            .trim();
-          toast.error(cleanMessage || "Failed to publish. Please try again.");
-          return;
-        }
-
-        if (failed.length > 0) {
-          toast.error(
-            `${succeeded} post${succeeded > 1 ? "s" : ""} sent, ${failed.length} failed. Please retry the others.`,
-          );
-        } else {
           const selectedCount = Object.values(selectedAccounts).reduce(
-            (sum, ids) => sum + ids.size,
-            0,
+            (sum, ids) => sum + ids.size, 0,
           );
-          const scheduledCount = Object.values(selectedAccounts).reduce(
-            (sum, ids) =>
-              sum +
-              [...ids].filter(
-                (id) => accountScheduleSettings[id]?.mode === "schedule",
-              ).length,
-            0,
-          );
+          const scheduledCount = batchPosts.filter((p) => p.type === "schedule").length;
 
           if (scheduledCount > 0 && scheduledCount < selectedCount) {
             toast.success("Posts published and scheduled!");
@@ -471,6 +345,14 @@ export function usePostForm({
           } else {
             toast.success("Posts published!");
           }
+        } catch (err) {
+          const message = err instanceof ApiError ? err.message : "";
+          const cleanMessage = message
+            .replace(/^[\w.\[\]]+(?=\.[A-Z])\./, "")
+            .replace(/:$/, "")
+            .trim();
+          toast.error(cleanMessage || "Failed to publish. Please try again.");
+          return;
         }
       }
 
@@ -502,33 +384,25 @@ export function usePostForm({
       return;
     }
 
-    const posts = Object.entries(selectedAccounts).flatMap(([platformId, accountIds]) =>
-      [...accountIds].map((accountId) => ({
-        integration: { id: accountId },
-        settings: buildSettings(platformId, accountId),
-        value: buildPostValue(caption, uploadedMedia),
-      })),
+    const batchPosts: BatchRequestItem[] = Object.entries(selectedAccounts).flatMap(
+      ([platformId, accountIds]) =>
+        [...accountIds].map((accountId) => ({
+          type: "draft" as const,
+          integration: { id: accountId },
+          settings: buildSettings(platformId, accountId),
+          value: buildPostValue(caption, uploadedMedia),
+        })),
     );
+
+    const payload = { shortLink: false, tags: [], posts: batchPosts };
 
     try {
       setIsSavingDraft(true);
 
       if (editGroupId) {
-        await updatePost(editGroupId, {
-          type: "draft",
-          shortLink: false,
-          date: new Date().toISOString(),
-          tags: [],
-          posts,
-        });
+        await updateBatchPost(editGroupId, payload);
       } else {
-        await createPost({
-          type: "draft",
-          shortLink: false,
-          date: new Date().toISOString(),
-          tags: [],
-          posts,
-        });
+        await createBatchPost(payload);
       }
 
       globalMutate(
