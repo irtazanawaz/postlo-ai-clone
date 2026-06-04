@@ -118,7 +118,7 @@ export default function EditCaptionDialog({
     <Dialog open={open} onClose={onClose} title="Edit Post Content" maxWidth={480}>
       {isFetching ? (
         <div className="flex items-center justify-center py-14">
-          <div className="size-6 border-2 border-[#7B2FFF] border-t-transparent rounded-full animate-spin" />
+          <div className="size-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <div className="flex flex-col gap-3">
@@ -132,7 +132,7 @@ export default function EditCaptionDialog({
             }}
             onFocusCapture={(e) =>
               ((e.currentTarget as HTMLDivElement).style.borderColor =
-                "rgba(123,47,255,0.4)")
+                "color-mix(in srgb,var(--color-primary) 40%,transparent)")
             }
             onBlurCapture={(e) => {
               if (!e.currentTarget.contains(e.relatedTarget as Node))
@@ -171,7 +171,7 @@ export default function EditCaptionDialog({
             disabled={isSaving || isRewriting || !caption.trim()}
             className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-bold transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
-              background: "linear-gradient(135deg, #7B2FFF 0%, #5B0FDF 100%)",
+              background: "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
               fontFamily: "var(--font-sans)",
               fontSize: 13,
               color: "#fff",

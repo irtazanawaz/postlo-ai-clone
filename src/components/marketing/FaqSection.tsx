@@ -105,8 +105,8 @@ export default function FaqSection({
                       style={{
                         width: 28,
                         height: 28,
-                        background: isOpen ? "var(--color-purple)" : "var(--color-dark4)",
-                        border: `1px solid ${isOpen ? "var(--color-purple)" : "var(--color-border)"}`,
+                        background: isOpen ? "var(--color-primary)" : "var(--color-dark4)",
+                        border: `1px solid ${isOpen ? "var(--color-primary)" : "var(--color-border)"}`,
                         borderRadius: 8,
                         display: "flex",
                         alignItems: "center",
@@ -116,7 +116,7 @@ export default function FaqSection({
                         transform: isOpen ? "rotate(45deg)" : "none",
                       }}
                     >
-                      <Plus size={14} color={isOpen ? "#ffffff" : "var(--color-purple)"} strokeWidth={2.5} />
+                      <Plus size={14} color={isOpen ? "#ffffff" : "var(--color-primary)"} strokeWidth={2.5} />
                     </div>
                   </div>
                   <div

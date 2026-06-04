@@ -305,7 +305,7 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
                     className="size-8 rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-[var(--color-surface-800)]"
                     style={{
                       background:
-                        "linear-gradient(135deg,var(--color-purple),#3B8BFF)",
+                        "linear-gradient(135deg,var(--color-primary),#3B8BFF)",
                     }}
                   >
                     {account.accountName?.[0]?.toUpperCase() ?? "?"}
@@ -327,7 +327,7 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
             <div
               className="size-8 rounded-full flex items-center justify-center text-[10px] font-bold border-2 border-[var(--color-surface-800)]"
               style={{
-                background: "var(--color-purple)",
+                background: "var(--color-primary)",
                 color: "#fff",
                 zIndex: 0,
               }}
@@ -614,13 +614,13 @@ function MyContentPage() {
             className="p-2 rounded-lg transition-opacity hover:opacity-70 cursor-pointer"
             style={{
               background:
-                "color-mix(in srgb,var(--color-purple) 12%,transparent)",
+                "color-mix(in srgb,var(--color-primary) 12%,transparent)",
               border:
-                "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+                "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
             }}
             title="View Details"
           >
-            <Eye size={15} style={{ color: "var(--color-purple-soft)" }} />
+            <Eye size={15} style={{ color: "var(--color-primary-soft)" }} />
           </button>
         ),
       },
@@ -655,7 +655,7 @@ function MyContentPage() {
                     fontFamily: "var(--font-sans)",
                     background:
                       statusFilter === f.value
-                        ? "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)"
+                        ? "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)"
                         : "transparent",
                     color:
                       statusFilter === f.value
@@ -663,15 +663,15 @@ function MyContentPage() {
                         : "var(--color-muted3)",
                     border:
                       statusFilter === f.value
-                        ? "1px solid var(--color-purple)"
+                        ? "1px solid var(--color-primary)"
                         : "1px solid var(--color-border2)",
                   }}
                   onMouseEnter={(e) => {
                     if (statusFilter !== f.value) {
                       e.currentTarget.style.background =
-                        "color-mix(in srgb,var(--color-purple) 8%,transparent)";
+                        "color-mix(in srgb,var(--color-primary) 8%,transparent)";
                       e.currentTarget.style.borderColor =
-                        "color-mix(in srgb,var(--color-purple) 35%,transparent)";
+                        "color-mix(in srgb,var(--color-primary) 35%,transparent)";
                     }
                   }}
                   onMouseLeave={(e) => {

@@ -132,10 +132,10 @@ export default function PostComposer({
             action={
               <Link
                 href="/connected-accounts"
-                className="px-4 py-2 rounded-lg text-[12px] font-semibold text-purple-soft hover:opacity-80 transition-opacity"
+                className="px-4 py-2 rounded-lg text-[12px] font-semibold text-primary-soft hover:opacity-80 transition-opacity"
                 style={{
-                  background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
-                  border: "1px solid color-mix(in srgb,var(--color-purple) 25%,transparent)",
+                  background: "color-mix(in srgb,var(--color-primary) 12%,transparent)",
+                  border: "1px solid color-mix(in srgb,var(--color-primary) 25%,transparent)",
                 }}
               >
                 Connect Account
@@ -160,7 +160,7 @@ export default function PostComposer({
         disabled={isPublishing}
         className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
         style={{
-          background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
+          background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
           fontFamily: "var(--font-sans)",
         }}
       >

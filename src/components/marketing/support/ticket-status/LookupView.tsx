@@ -26,11 +26,11 @@ export default function LookupView({ onSearch }: LookupViewProps) {
           style={{
             width: 72,
             height: 72,
-            background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
-            border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+            background: "color-mix(in srgb,var(--color-primary) 12%,transparent)",
+            border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
           }}
         >
-          <Search size={30} style={{ color: "var(--color-purple-soft)" }} />
+          <Search size={30} style={{ color: "var(--color-primary-soft)" }} />
         </div>
 
         <h2
@@ -76,7 +76,7 @@ export default function LookupView({ onSearch }: LookupViewProps) {
             }}
             onFocus={(e) =>
               (e.currentTarget.style.borderColor =
-                "color-mix(in srgb,var(--color-purple) 60%,transparent)")
+                "color-mix(in srgb,var(--color-primary) 60%,transparent)")
             }
             onBlur={(e) =>
               (e.currentTarget.style.borderColor = "var(--color-border2)")
@@ -86,7 +86,7 @@ export default function LookupView({ onSearch }: LookupViewProps) {
             onClick={handleSubmit}
             style={{
               background:
-                "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
+                "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
               border: "none",
               borderRadius: 10,
               padding: "12px 22px",

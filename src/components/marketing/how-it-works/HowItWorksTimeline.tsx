@@ -18,9 +18,9 @@ const tagStyle = (type: string): React.CSSProperties => {
       color: "#7AFFB8",
     };
   return {
-    background: "color-mix(in srgb,var(--color-purple) 10%,transparent)",
-    border: "1px solid color-mix(in srgb,var(--color-purple) 20%,transparent)",
-    color: "var(--color-purple-soft)",
+    background: "color-mix(in srgb,var(--color-primary) 10%,transparent)",
+    border: "1px solid color-mix(in srgb,var(--color-primary) 20%,transparent)",
+    color: "var(--color-primary-soft)",
   };
 };
 
@@ -74,7 +74,7 @@ export default function HowItWorksTimeline() {
               bottom: 0,
               width: 1,
               background:
-                "linear-gradient(to bottom,var(--color-purple),#FF6B4A,transparent)",
+                "linear-gradient(to bottom,var(--color-primary),#FF6B4A,transparent)",
               opacity: 0.3,
             }}
           />
@@ -97,8 +97,8 @@ export default function HowItWorksTimeline() {
                         width: 75,
                         height: 75,
                         borderRadius: "50%",
-                        border: `1px solid ${hoveredStep === num ? "var(--color-purple)" : "var(--color-border2)"}`,
-                        background: hoveredStep === num ? "var(--color-purple)" : "var(--color-dark3)",
+                        border: `1px solid ${hoveredStep === num ? "var(--color-primary)" : "var(--color-border2)"}`,
+                        background: hoveredStep === num ? "var(--color-primary)" : "var(--color-dark3)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -107,7 +107,7 @@ export default function HowItWorksTimeline() {
                         position: "relative",
                       }}
                     >
-                      <Icon size={28} style={{ color: hoveredStep === num ? "#fff" : "var(--color-purple)" }} />
+                      <Icon size={28} style={{ color: hoveredStep === num ? "#fff" : "var(--color-primary)" }} />
                     </div>
                   </div>
                   <div style={{ paddingTop: 16 }}>
@@ -118,7 +118,7 @@ export default function HowItWorksTimeline() {
                         fontSize: 11,
                         letterSpacing: "2px",
                         textTransform: "uppercase",
-                        color: "var(--color-purple)",
+                        color: "var(--color-primary)",
                         marginBottom: 8,
                       }}
                     >

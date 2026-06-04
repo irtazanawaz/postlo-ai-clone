@@ -48,7 +48,7 @@ export default function PricingAddons() {
                 style={{ minHeight: 210 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLDivElement).style.borderColor =
-                    "color-mix(in srgb, var(--color-purple) 25%, transparent)";
+                    "color-mix(in srgb, var(--color-primary) 25%, transparent)";
                   (e.currentTarget as HTMLDivElement).style.transform =
                     "translateY(-2px)";
                 }}
@@ -59,7 +59,7 @@ export default function PricingAddons() {
                 }}
               >
                 <div style={{ marginBottom: 14 }}>
-                  <Icon size={28} style={{ color: "var(--color-purple)" }} />
+                  <Icon size={28} style={{ color: "var(--color-primary)" }} />
                 </div>
                 <div
                   style={{

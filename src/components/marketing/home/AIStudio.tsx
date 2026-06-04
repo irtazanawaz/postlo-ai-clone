@@ -86,7 +86,7 @@ export const PostWriterMockup = () => (
     <TitleBar
       label="AI Post Writer"
       icon={PenLine}
-      gradient="linear-gradient(90deg,var(--color-purple) 0%,var(--color-purple-soft) 100%)"
+      gradient="linear-gradient(90deg,var(--color-primary) 0%,var(--color-primary-soft) 100%)"
     />
     <div className="p-4 space-y-3">
       <div
@@ -101,7 +101,7 @@ export const PostWriterMockup = () => (
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 10,
-            color: "var(--color-purple)",
+            color: "var(--color-primary)",
             marginBottom: 6,
             letterSpacing: "0.12em",
             textTransform: "uppercase",
@@ -124,7 +124,7 @@ export const PostWriterMockup = () => (
       <div
         style={{
           background: "var(--color-dark4)",
-          border: "1px solid color-mix(in srgb, var(--color-purple) 25%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--color-primary) 25%, transparent)",
           borderRadius: 10,
           padding: "10px 12px",
         }}
@@ -170,7 +170,7 @@ export const PostWriterMockup = () => (
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 10,
-                color: "var(--color-purple)",
+                color: "var(--color-primary)",
               }}
             >
               {tag}
@@ -188,8 +188,8 @@ export const PostWriterMockup = () => (
                 fontSize: 10,
                 fontFamily: "var(--font-sans)",
                 fontWeight: 500,
-                background: active ? "var(--color-purple)" : "var(--color-border)",
-                border: `1px solid ${active ? "var(--color-purple)" : "var(--color-border)"}`,
+                background: active ? "var(--color-primary)" : "var(--color-border)",
+                border: `1px solid ${active ? "var(--color-primary)" : "var(--color-border)"}`,
                 color: active ? "#fff" : "var(--color-muted)",
               }}
             >
@@ -203,7 +203,7 @@ export const PostWriterMockup = () => (
           <div
             className="py-2 text-white flex items-center justify-center"
             style={{
-              background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
+              background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
               fontFamily: "var(--font-sans)",
               fontSize: 11,
               fontWeight: 600,
@@ -238,10 +238,10 @@ export const PostWriterMockup = () => (
 
 const IMAGE_GRID_CELLS = [
   { bg: "linear-gradient(135deg,rgba(255,107,74,0.157) 0%,rgba(255,179,71,0.157) 100%)", Icon: Camera },
-  { bg: "linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 16%,transparent) 0%,rgba(255,107,74,0.125) 100%)", Icon: Building2 },
-  { bg: "linear-gradient(135deg,rgba(59,139,255,0.125) 0%,color-mix(in srgb,var(--color-purple) 13%,transparent) 100%)", Icon: Sparkles },
+  { bg: "linear-gradient(135deg,color-mix(in srgb,var(--color-primary) 16%,transparent) 0%,rgba(255,107,74,0.125) 100%)", Icon: Building2 },
+  { bg: "linear-gradient(135deg,rgba(59,139,255,0.125) 0%,color-mix(in srgb,var(--color-primary) 13%,transparent) 100%)", Icon: Sparkles },
   { bg: "linear-gradient(135deg,rgba(34,212,107,0.125) 0%,rgba(59,139,255,0.125) 100%)", Icon: Leaf },
-  { bg: "linear-gradient(135deg,rgba(255,107,74,0.125) 0%,color-mix(in srgb,var(--color-purple) 16%,transparent) 100%)", Icon: Palette },
+  { bg: "linear-gradient(135deg,rgba(255,107,74,0.125) 0%,color-mix(in srgb,var(--color-primary) 16%,transparent) 100%)", Icon: Palette },
   { bg: "linear-gradient(135deg,rgba(245,197,66,0.125) 0%,rgba(255,107,74,0.125) 100%)", Icon: Zap },
 ];
 
@@ -291,7 +291,7 @@ export const ImageGenMockup = () => (
               color: "var(--color-muted)",
             }}
           >
-            Golden hour rooftop, creator at laptop, <span style={{ color: "var(--color-purple)" }}>cinematic light</span>
+            Golden hour rooftop, creator at laptop, <span style={{ color: "var(--color-primary)" }}>cinematic light</span>
           </p>
         </div>
         <div
@@ -375,7 +375,7 @@ export const VideoGenMockup = () => {
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 9,
-              color: "var(--color-purple)",
+              color: "var(--color-primary)",
               marginBottom: 4,
               letterSpacing: "1.5px",
               textTransform: "uppercase",
@@ -439,7 +439,7 @@ export const VideoGenMockup = () => {
           <div
             className="rounded-xl overflow-hidden relative flex flex-col items-center justify-center"
             style={{
-              background: "linear-gradient(102.6deg, rgba(59,139,255,0.14) 0%, color-mix(in srgb,var(--color-purple) 9%,transparent) 100%)",
+              background: "linear-gradient(102.6deg, rgba(59,139,255,0.14) 0%, color-mix(in srgb,var(--color-primary) 9%,transparent) 100%)",
               border: "1px solid var(--color-border)",
               minHeight: 120,
             }}
@@ -484,7 +484,7 @@ export const VideoGenMockup = () => {
                 style={{
                   width: `${progress}%`,
                   height: "100%",
-                  background: "linear-gradient(90deg,var(--color-purple),#3b8bff)",
+                  background: "linear-gradient(90deg,var(--color-primary),#3b8bff)",
                   transition: "width 0.08s linear",
                 }}
               />
@@ -495,7 +495,7 @@ export const VideoGenMockup = () => {
             onClick={() => { setProgress(0); setGenerating(true); }}
             className="w-full py-2.5 rounded-full text-white cursor-pointer transition-opacity hover:opacity-80"
             style={{
-              background: "linear-gradient(135deg,#3b8bff,var(--color-purple))",
+              background: "linear-gradient(135deg,#3b8bff,var(--color-primary))",
               fontFamily: "var(--font-sans)",
               fontSize: 12,
               fontWeight: 600,

@@ -84,15 +84,15 @@ export default function FileUpload({
         onDrop={onDrop}
         className="relative rounded-lg overflow-hidden cursor-pointer transition-all duration-300"
         style={{
-          border: `1px dashed ${dragging ? "#7B2FFF" : uploaded ? "rgba(123,47,255,0.3)" : "var(--color-border2)"}`,
-          background: dragging ? "rgba(123,47,255,0.06)" : "transparent",
+          border: `1px dashed ${dragging ? "var(--color-primary)" : uploaded ? "color-mix(in srgb,var(--color-primary) 30%,transparent)" : "var(--color-border2)"}`,
+          background: dragging ? "color-mix(in srgb,var(--color-primary) 6%,transparent)" : "transparent",
           minHeight: uploaded?.preview ? 125 : "auto",
         }}
         onMouseEnter={(e) => {
           if (!uploaded?.preview) {
-            (e.currentTarget as HTMLDivElement).style.borderColor = "#7B2FFF";
+            (e.currentTarget as HTMLDivElement).style.borderColor = "var(--color-primary)";
             (e.currentTarget as HTMLDivElement).style.background =
-              "rgba(123,47,255,0.04)";
+              "color-mix(in srgb,var(--color-primary) 4%,transparent)";
           }
         }}
         onMouseLeave={(e) => {
@@ -134,7 +134,7 @@ export default function FileUpload({
               }}
             >
               Drop files here or{" "}
-              <span style={{ color: "#7B2FFF", fontWeight: 500 }}>
+              <span style={{ color: "var(--color-primary)", fontWeight: 500 }}>
                 click to attach
               </span>
             </div>

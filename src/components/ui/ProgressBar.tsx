@@ -14,7 +14,7 @@ export default function ProgressBar({
   value,
   max = 100,
   gradient,
-  color = "#7B2FFF",
+  color = "var(--color-primary)",
   height = 6,
 }: ProgressBarProps) {
   const pct = Math.min(100, Math.max(0, (value / max) * 100));

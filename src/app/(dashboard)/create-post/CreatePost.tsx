@@ -383,7 +383,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
         style={{ background: "var(--color-dark2)" }}
       >
         <div className="flex flex-col items-center gap-3">
-          <div className="size-8 border-2 border-purple border-t-transparent rounded-full animate-spin" />
+          <div className="size-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
           <p
             style={{
               fontFamily: "var(--font-sans)",

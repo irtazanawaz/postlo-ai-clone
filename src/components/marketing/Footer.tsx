@@ -107,7 +107,7 @@ export default function Footer() {
                 <a
                   key={i}
                   href={href}
-                  className="flex items-center justify-center transition-all hover:-translate-y-0.5 hover:bg-purple/15 hover:border-purple/30"
+                  className="flex items-center justify-center transition-all hover:-translate-y-0.5 hover:bg-primary/15 hover:border-primary/30"
                   style={{
                     width: 34,
                     height: 34,

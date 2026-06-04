@@ -47,7 +47,7 @@ function CanvasIdle() {
 }
 
 function CanvasLoading() {
-  const dotColors = ["#00D4C8", "#7B6FFF", "var(--color-purple)"];
+  const dotColors = ["#00D4C8", "#7B6FFF", "var(--color-primary)"];
   return (
     <div
       className="flex flex-col items-center gap-5 w-full px-8"
@@ -98,7 +98,7 @@ function CanvasLoading() {
         <div
           className="h-full rounded-full"
           style={{
-            background: "linear-gradient(90deg, #00D4C8 0%, var(--color-purple) 100%)",
+            background: "linear-gradient(90deg, #00D4C8 0%, var(--color-primary) 100%)",
             animation: "bar-fill 2.5s ease-in-out infinite alternate",
           }}
         />
@@ -134,7 +134,7 @@ function CanvasResultImage({
           style={{
             aspectRatio: `${w} / ${h}`,
             border: "1px solid var(--color-border2)",
-            boxShadow: "0 4px 24px color-mix(in srgb,var(--color-purple) 20%,transparent)",
+            boxShadow: "0 4px 24px color-mix(in srgb,var(--color-primary) 20%,transparent)",
           }}
         >
           <img src={img.path} alt="" className="w-full h-full object-cover" />
@@ -262,9 +262,9 @@ export default function ImageCanvas({
             className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85"
             style={{
               fontFamily: "var(--font-sans)",
-              background: "var(--color-purple)",
+              background: "var(--color-primary)",
               color: "#fff",
-              boxShadow: "0 2px 16px color-mix(in srgb,var(--color-purple) 40%,transparent)",
+              boxShadow: "0 2px 16px color-mix(in srgb,var(--color-primary) 40%,transparent)",
             }}
           >
             Use in Post

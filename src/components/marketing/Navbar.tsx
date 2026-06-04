@@ -77,8 +77,8 @@ export default function Navbar() {
           </Link>
           <Link
             href={ctaHref}
-            className="btn-purple-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95 cursor-pointer"
-            style={{ background: "var(--color-purple)" }}
+            className="btn-primary-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95 cursor-pointer"
+            style={{ background: "var(--color-primary)" }}
           >
             Start Free →
           </Link>
@@ -144,7 +144,7 @@ export default function Navbar() {
             href={ctaHref}
             onClick={closeMobile}
             className="px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold mt-1 cursor-pointer"
-            style={{ background: "var(--color-purple)" }}
+            style={{ background: "var(--color-primary)" }}
           >
             Start Free →
           </Link>

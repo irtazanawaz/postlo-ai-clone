@@ -26,8 +26,8 @@ export default function Toggle({
           width,
           height,
           borderRadius: height / 2,
-          background: checked ? "var(--color-purple)" : "var(--color-dark4)",
-          boxShadow: `inset 0 0 0 1px ${checked ? "var(--color-purple)" : "var(--color-muted2)"}`,
+          background: checked ? "var(--color-primary)" : "var(--color-dark4)",
+          boxShadow: `inset 0 0 0 1px ${checked ? "var(--color-primary)" : "var(--color-muted2)"}`,
         }}
         onClick={() => onChange(!checked)}
       >

@@ -39,7 +39,7 @@ function CanvasIdle() {
 }
 
 function CanvasLoading() {
-  const dotColors = ["#00D4C8", "#7B6FFF", "#7B2FFF"];
+  const dotColors = ["#00D4C8", "#7B6FFF", "var(--color-primary)"];
   return (
     <div
       className="flex flex-col items-center gap-5 w-full px-8"
@@ -90,7 +90,7 @@ function CanvasLoading() {
         <div
           className="h-full rounded-full"
           style={{
-            background: "linear-gradient(90deg, #00D4C8 0%, #7B2FFF 100%)",
+            background: "linear-gradient(90deg, #00D4C8 0%, var(--color-primary) 100%)",
             animation: "bar-fill 2.5s ease-in-out infinite alternate",
           }}
         />
@@ -183,7 +183,7 @@ function CanvasResult({
           className="h-full rounded-full"
           style={{
             width: "58%",
-            background: "linear-gradient(90deg, #3B8BFF 0%, #7B2FFF 100%)",
+            background: "linear-gradient(90deg, #3B8BFF 0%, var(--color-primary) 100%)",
           }}
         />
       </div>
@@ -296,9 +296,9 @@ export default function VideoCanvas({
             className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85"
             style={{
               fontFamily: "var(--font-sans)",
-              background: "#7B2FFF",
+              background: "var(--color-primary)",
               color: "#fff",
-              boxShadow: "0 2px 16px rgba(123,47,255,0.4)",
+              boxShadow: "0 2px 16px color-mix(in srgb,var(--color-primary) 40%,transparent)",
             }}
           >
             Use in Post <ArrowRight size={13} />

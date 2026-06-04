@@ -28,12 +28,12 @@ function Timeline({ status }: { status: TicketData["status"] }) {
                   width: 28,
                   height: 28,
                   background: done
-                    ? "var(--color-purple)"
+                    ? "var(--color-primary)"
                     : active
                       ? "var(--color-dark3)"
                       : "var(--color-dark4)",
                   border: active
-                    ? "2px solid var(--color-purple)"
+                    ? "2px solid var(--color-primary)"
                     : done
                       ? "none"
                       : "2px solid var(--color-border2)",
@@ -42,7 +42,7 @@ function Timeline({ status }: { status: TicketData["status"] }) {
                 {done ? (
                   <CheckCircle2 size={14} color="#fff" />
                 ) : active ? (
-                  <Circle size={10} color="var(--color-purple)" fill="var(--color-purple)" />
+                  <Circle size={10} color="var(--color-primary)" fill="var(--color-primary)" />
                 ) : (
                   <Circle size={10} color="var(--color-border2)" />
                 )}
@@ -52,7 +52,7 @@ function Timeline({ status }: { status: TicketData["status"] }) {
                   className="flex-1 mx-1"
                   style={{
                     height: 2,
-                    background: done ? "var(--color-purple)" : "var(--color-border2)",
+                    background: done ? "var(--color-primary)" : "var(--color-border2)",
                     transition: "background 0.3s",
                   }}
                 />
@@ -99,7 +99,7 @@ function UpdatesList({ updates }: { updates: TicketData["updates"] }) {
           fontFamily: "var(--font-sans)",
           fontSize: 14,
           fontWeight: 700,
-          color: "var(--color-purple-soft)",
+          color: "var(--color-primary-soft)",
           marginBottom: 16,
         }}
       >
@@ -116,17 +116,17 @@ function UpdatesList({ updates }: { updates: TicketData["updates"] }) {
                   width: 22,
                   height: 22,
                   background: u.done
-                    ? "var(--color-purple)"
+                    ? "var(--color-primary)"
                     : u.active
                       ? "transparent"
                       : "var(--color-dark4)",
-                  border: u.active ? "2px solid var(--color-purple)" : "none",
+                  border: u.active ? "2px solid var(--color-primary)" : "none",
                 }}
               >
                 {u.done ? (
                   <CheckCircle2 size={12} color="#fff" />
                 ) : u.active ? (
-                  <Clock size={10} color="var(--color-purple)" />
+                  <Clock size={10} color="var(--color-primary)" />
                 ) : (
                   <Circle size={10} color="var(--color-border2)" />
                 )}
@@ -336,11 +336,11 @@ export default function DetailView({ ticket, onBack }: DetailViewProps) {
               style={{
                 width: 48,
                 height: 48,
-                background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
-                border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+                background: "color-mix(in srgb,var(--color-primary) 15%,transparent)",
+                border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
               }}
             >
-              <Ticket size={22} style={{ color: "var(--color-purple-soft)" }} />
+              <Ticket size={22} style={{ color: "var(--color-primary-soft)" }} />
             </div>
 
             <div className="flex-1 min-w-0">

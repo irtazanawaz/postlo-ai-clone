@@ -68,17 +68,17 @@ function BadgePill({ type }: { type: Badge }) {
   if (!type) return null;
   if (type === "new")
     return (
-      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-purple text-white">
+      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-primary text-white">
         New
       </span>
     );
   if (type === "ai")
     return (
       <span
-        className="text-[9px] font-bold px-2 py-0.5 rounded-full text-purple-soft"
+        className="text-[9px] font-bold px-2 py-0.5 rounded-full text-primary-soft"
         style={{
-          background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
-          border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+          background: "color-mix(in srgb,var(--color-primary) 15%,transparent)",
+          border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
         }}
       >
         AI
@@ -180,7 +180,7 @@ export default function Sidebar() {
           {NAV_SECTIONS.map(({ label, items }) => (
             <div key={label}>
               {!isCollapsed && (
-                <p className="px-2 mb-1.5 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "var(--color-purple-soft)" }}>
+                <p className="px-2 mb-1.5 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "var(--color-primary-soft)" }}>
                   {label}
                 </p>
               )}
@@ -196,7 +196,7 @@ export default function Sidebar() {
                       className={cn(
                         "flex items-center gap-3 px-3 py-2.5 rounded-[10px] transition-colors text-[13px] border",
                         active
-                          ? "bg-purple/15 border-purple/20 font-medium text-(--color-icon-default)"
+                          ? "bg-primary/15 border-primary/20 font-medium text-(--color-icon-default)"
                           : "border-transparent text-off-white font-normal hover:bg-(--hover-subtle)",
                         isCollapsed && "lg:justify-center lg:px-0",
                       )}
@@ -226,7 +226,7 @@ export default function Sidebar() {
           <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] transition-colors hover:bg-(--hover-subtle) cursor-pointer border border-white/10 text-[13px] font-medium text-off-white">
             <Plus className="size-4" /> New Post
           </button>
-          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] cursor-pointer transition-opacity hover:opacity-90 bg-purple text-[13px] font-semibold text-white">
+          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] cursor-pointer transition-opacity hover:opacity-90 bg-primary text-[13px] font-semibold text-white">
             <img src="/icons/✨.png" alt="" width={16} height={16} /> Generate
           </button>
         </div> */}
@@ -239,7 +239,7 @@ export default function Sidebar() {
           {/* Media Credits — disabled for now
           {!isCollapsed && (
             <div className="flex flex-col gap-2.5">
-              <p className="px-1 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "var(--color-purple-soft)" }}>
+              <p className="px-1 text-[10px] font-semibold tracking-[1.5px]" style={{ color: "var(--color-primary-soft)" }}>
                 MEDIA CREDITS
               </p>
               <div>
@@ -268,7 +268,7 @@ export default function Sidebar() {
                 <ProgressBar
                   value={42}
                   max={50}
-                  gradient="linear-gradient(90deg,#7B2FFF,#3B8BFF)"
+                  gradient="linear-gradient(90deg,var(--color-primary),#3B8BFF)"
                   height={4}
                 />
               </div>
@@ -288,7 +288,7 @@ export default function Sidebar() {
                 style={{
                   background: profileImage
                     ? "transparent"
-                    : "linear-gradient(to bottom right, var(--color-purple), #FF6B4A)",
+                    : "linear-gradient(to bottom right, var(--color-primary), #FF6B4A)",
                 }}
               >
                 {profileImage ? (
@@ -343,7 +343,7 @@ export default function Sidebar() {
                   router.push("/settings");
                 }}
                 className={cn(
-                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-icon-default) hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-icon-default) hover:bg-primary/15 border border-transparent hover:border-primary/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
                 )}
                 title={isCollapsed ? "Settings" : undefined}
@@ -357,7 +357,7 @@ export default function Sidebar() {
               <button
                 onClick={() => signOut(() => router.push("/sign-in"))}
                 className={cn(
-                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-icon-default) hover:bg-purple/15 border border-transparent hover:border-purple/20 transition-colors cursor-pointer text-[13px]",
+                  "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-icon-default) hover:bg-primary/15 border border-transparent hover:border-primary/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
                 )}
                 title={isCollapsed ? "Logout" : undefined}

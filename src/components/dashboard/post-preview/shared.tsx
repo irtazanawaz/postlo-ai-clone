@@ -79,7 +79,7 @@ export function Avatar({
     <div
       style={{
         ...baseStyle,
-        background: "linear-gradient(135deg,var(--color-purple),#FF6B4A)",
+        background: "linear-gradient(135deg,var(--color-primary),#FF6B4A)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -162,7 +162,7 @@ export function MediaSlider({
             style={{
               background: isFirst
                 ? "var(--color-dark4)"
-                : "var(--color-purple)",
+                : "var(--color-primary)",
             }}
           >
             <ArrowLeft
@@ -176,7 +176,7 @@ export function MediaSlider({
             disabled={isLast}
             className="absolute -right-2.5 top-1/2 -translate-y-1/2 size-6 rounded-full flex items-center justify-center z-10 disabled:pointer-events-none"
             style={{
-              background: isLast ? "var(--color-dark4)" : "var(--color-purple)",
+              background: isLast ? "var(--color-dark4)" : "var(--color-primary)",
             }}
           >
             <ArrowRight
@@ -195,7 +195,7 @@ export function MediaSlider({
                   width: idx === i ? 7 : 5,
                   height: idx === i ? 7 : 5,
                   background:
-                    idx === i ? "var(--color-purple)" : "var(--color-muted3)",
+                    idx === i ? "var(--color-primary)" : "var(--color-muted3)",
                 }}
               />
             ))}
@@ -210,7 +210,7 @@ export function Caption({
   text,
   username,
   lines = 8,
-  hashtagColor = "var(--color-purple)",
+  hashtagColor = "var(--color-primary)",
   expandable = false,
 }: {
   text: string;
@@ -307,7 +307,7 @@ export function EmptyMedia() {
       style={{
         aspectRatio: "1/1",
         background:
-          "linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 18%,transparent) 0%,rgba(255,107,74,0.12) 100%)",
+          "linear-gradient(135deg,color-mix(in srgb,var(--color-primary) 18%,transparent) 0%,rgba(255,107,74,0.12) 100%)",
         border: "1px solid var(--color-border)",
       }}
     >

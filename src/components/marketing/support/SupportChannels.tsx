@@ -48,21 +48,21 @@ export default function SupportChannels() {
                   setHoveredIndex(i);
                   (e.currentTarget as HTMLDivElement).style.transform = "translateY(-4px)";
                   (e.currentTarget as HTMLDivElement).style.borderColor =
-                    "color-mix(in srgb,var(--color-purple) 25%,transparent)";
+                    "color-mix(in srgb,var(--color-primary) 25%,transparent)";
                 }}
                 onMouseLeave={(e) => {
                   setHoveredIndex(null);
                   (e.currentTarget as HTMLDivElement).style.transform = "";
                   (e.currentTarget as HTMLDivElement).style.borderColor = ch.primary
-                    ? "color-mix(in srgb,var(--color-purple) 30%,transparent)"
+                    ? "color-mix(in srgb,var(--color-primary) 30%,transparent)"
                     : "var(--color-border)";
                 }}
                 style={{
                   background: ch.primary
-                    ? "linear-gradient(160deg,color-mix(in srgb,var(--color-purple) 10%,transparent),rgba(255,107,74,0.05))"
+                    ? "linear-gradient(160deg,color-mix(in srgb,var(--color-primary) 10%,transparent),rgba(255,107,74,0.05))"
                     : "var(--color-dark3)",
                   border: ch.primary
-                    ? `1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)`
+                    ? `1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)`
                     : "1px solid var(--color-border)",
                   borderRadius: 22,
                   padding: "36px 28px",
@@ -81,7 +81,7 @@ export default function SupportChannels() {
                       left: 0,
                       right: 0,
                       height: 2,
-                      background: "linear-gradient(90deg,var(--color-purple),#FF6B4A)",
+                      background: "linear-gradient(90deg,var(--color-primary),#FF6B4A)",
                     }}
                   />
                 )}
@@ -96,9 +96,9 @@ export default function SupportChannels() {
                     size={32}
                     style={{
                       color: isHovered
-                        ? "var(--color-purple)"
+                        ? "var(--color-primary)"
                         : ch.primary
-                          ? "var(--color-purple)"
+                          ? "var(--color-primary)"
                           : "var(--color-muted2)",
                       transition: "color 0.3s",
                     }}
