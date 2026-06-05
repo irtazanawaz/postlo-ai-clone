@@ -77,7 +77,7 @@ export default function SupportStatus() {
           </div>
           <div style={{ fontSize: 12, color: "var(--color-muted)" }}>
             Last checked: 2 min ago ·{" "}
-            <Link href="/support/ticket-status" style={{ color: "var(--color-purple)", textDecoration: "none" }}>
+            <Link href="/support/ticket-status" style={{ color: "var(--color-primary)", textDecoration: "none" }}>
               View status page →
             </Link>
           </div>

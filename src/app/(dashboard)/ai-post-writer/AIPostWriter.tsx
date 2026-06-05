@@ -34,6 +34,7 @@ const AIPostWriter = () => {
   const draft = useDraftAIPostStore();
   const postDraft = useDraftPostStore();
   const editGroupId = postDraft.editGroupId;
+  const isEditingDraft = !!editGroupId && !postDraft.editPostIsLive;
   const captionRef = useRef<HTMLTextAreaElement>(null);
 
   const initialSelectedAccounts = useMemo(
@@ -51,6 +52,22 @@ const AIPostWriter = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
+
+  const accountStates = useMemo(() => {
+    const states: Record<string, string> = {};
+    postDraft.editSelectedAccounts.forEach((account) => {
+      if (account.postState) states[account.accountId] = account.postState;
+    });
+    return states;
+  }, [postDraft.editSelectedAccounts]);
+
+  const accountDates = useMemo(() => {
+    const dates: Record<string, string> = {};
+    postDraft.editSelectedAccounts.forEach((account) => {
+      if (account.publishDate) dates[account.accountId] = account.publishDate;
+    });
+    return dates;
+  }, [postDraft.editSelectedAccounts]);
 
   const {
     idea,
@@ -93,11 +110,15 @@ const AIPostWriter = () => {
     handleCaptionChange,
     handleMediaChange,
     clearForm,
+    isSavingDraft,
   } = usePostForm({
     initialCaption: draft.caption,
     initialMedia: draft.uploadedMedia,
     editGroupId,
+    isEditingDraft,
     initialSelectedAccounts,
+    accountStates,
+    accountDates,
     onSyncDraft: (c, m) => {
       draft.setCaption(c);
       draft.setUploadedMedia(m);
@@ -162,7 +183,7 @@ const AIPostWriter = () => {
               className="flex items-center gap-1.5 rounded-full text-[11px] font-semibold"
               style={{
                 background:
-                  "linear-gradient(98.59deg,rgba(0,212,200,0.15) 0%,color-mix(in srgb,var(--color-purple) 10%,transparent) 100%)",
+                  "linear-gradient(98.59deg,rgba(0,212,200,0.15) 0%,color-mix(in srgb,var(--color-primary) 10%,transparent) 100%)",
                 border: "1px solid rgba(0,212,200,0.25)",
                 padding: "3px 8px 2px",
                 color: "#00D4C8",
@@ -251,9 +272,9 @@ const AIPostWriter = () => {
                   className="accent-ghost-btn flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] cursor-pointer hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{
                     fontFamily: "var(--font-sans)",
-                    color: "var(--color-purple-soft)",
-                    border: "1px solid color-mix(in srgb,var(--color-purple) 25%,transparent)",
-                    background: "color-mix(in srgb,var(--color-purple) 20%,transparent)",
+                    color: "var(--color-primary-soft)",
+                    border: "1px solid color-mix(in srgb,var(--color-primary) 25%,transparent)",
+                    background: "color-mix(in srgb,var(--color-primary) 20%,transparent)",
                   }}
                 >
                   <RefreshCw size={11} /> Regen
@@ -286,9 +307,12 @@ const AIPostWriter = () => {
               onMediaChange={handleMediaChange}
               onUploadStateChange={setIsMediaUploading}
               onPublish={handlePublish}
+               onSaveDraft={postDraft.editPostIsLive ? undefined : handleSaveDraft}
+              isSavingDraft={isSavingDraft}
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}
+              isDraftEdit={isEditingDraft}
               mediaKey={mediaKey}
               initialMedia={
                 uploadedMedia.length > 0 ? uploadedMedia : undefined
@@ -434,8 +458,8 @@ const AIPostWriter = () => {
                     onClick={() => setTone(t.value)}
                     className="px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-all"
                     style={{
-                      background: tone === t.value ? "var(--color-purple)" : "transparent",
-                      border: `1px solid ${tone === t.value ? "var(--color-purple)" : "var(--color-border)"}`,
+                      background: tone === t.value ? "var(--color-primary)" : "transparent",
+                      border: `1px solid ${tone === t.value ? "var(--color-primary)" : "var(--color-border)"}`,
                       color: tone === t.value ? "#ffffff" : "var(--color-muted3)",
                       fontFamily: "var(--font-sans)",
                     }}
@@ -452,8 +476,8 @@ const AIPostWriter = () => {
                     className="px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-all"
                     style={{
                       background:
-                        format === f.value ? "var(--color-purple)" : "transparent",
-                      border: `1px solid ${format === f.value ? "var(--color-purple)" : "var(--color-border)"}`,
+                        format === f.value ? "var(--color-primary)" : "transparent",
+                      border: `1px solid ${format === f.value ? "var(--color-primary)" : "var(--color-border)"}`,
                       color: format === f.value ? "#ffffff" : "var(--color-muted3)",
                       fontFamily: "var(--font-sans)",
                     }}
@@ -491,7 +515,7 @@ const AIPostWriter = () => {
                 )}
                 {generating && !aiCaption && (
                   <div className="flex gap-1">
-                    {["#00D4C8", "#7B6FFF", "var(--color-purple)"].map((color, i) => (
+                    {["#00D4C8", "#7B6FFF", "var(--color-primary)"].map((color, i) => (
                       <div
                         key={i}
                         className="rounded-full"
@@ -526,9 +550,9 @@ const AIPostWriter = () => {
                 disabled={generating || !aiCaption}
                 className="w-full py-2 mb-5 rounded-[10px] text-[12px] font-semibold cursor-pointer transition-all hover:opacity-90 flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
                 style={{
-                  background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
-                  border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
-                  color: "var(--color-purple-soft)",
+                  background: "color-mix(in srgb,var(--color-primary) 15%,transparent)",
+                  border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
+                  color: "var(--color-primary-soft)",
                   fontFamily: "var(--font-sans)",
                 }}
               >

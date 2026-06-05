@@ -96,7 +96,7 @@ export default function DropdownMenu({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex items-center justify-center size-8 rounded-lg cursor-pointer transition-all hover:bg-(--hover-subtle) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B2FFF]/60"
+        className="flex items-center justify-center size-8 rounded-lg cursor-pointer transition-all hover:bg-(--hover-subtle) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
         style={{ color: "var(--color-muted3)" }}
       >
         <MoreVertical size={16} />
@@ -141,7 +141,7 @@ export default function DropdownMenu({
                   className={`w-full flex items-center gap-2 text-left px-3 py-2 rounded-lg text-[13px] cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 ${
                     item.variant === "danger"
                       ? "hover:bg-[#FF4C51]/10 focus-visible:ring-[#FF4C51]/40"
-                      : "hover:bg-(--hover-subtle) focus-visible:ring-[#7B2FFF]/50"
+                      : "hover:bg-(--hover-subtle) focus-visible:ring-primary/50"
                   }`}
                   style={{
                     fontFamily: "var(--font-sans)",

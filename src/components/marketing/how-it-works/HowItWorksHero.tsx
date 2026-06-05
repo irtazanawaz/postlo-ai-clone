@@ -69,13 +69,13 @@ export default function HowItWorksHero() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 8,
-                background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
-                border: "1px solid color-mix(in srgb,var(--color-purple) 25%,transparent)",
+                background: "color-mix(in srgb,var(--color-primary) 12%,transparent)",
+                border: "1px solid color-mix(in srgb,var(--color-primary) 25%,transparent)",
                 padding: "6px 16px",
                 borderRadius: 100,
                 fontSize: 12,
                 fontWeight: 500,
-                color: "var(--color-purple-soft)",
+                color: "var(--color-primary-soft)",
                 letterSpacing: "0.5px",
                 marginBottom: 22,
               }}
@@ -85,7 +85,7 @@ export default function HowItWorksHero() {
                 style={{
                   width: 6,
                   height: 6,
-                  background: "var(--color-purple)",
+                  background: "var(--color-primary)",
                   borderRadius: "50%",
                   display: "inline-block",
                 }}
@@ -153,7 +153,7 @@ export default function HowItWorksHero() {
               <a
                 href={ctaHref}
                 style={{
-                  background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
+                  background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
                   color: "white",
                   padding: "16px 36px",
                   borderRadius: 100,
@@ -168,7 +168,7 @@ export default function HowItWorksHero() {
                   (e.currentTarget as HTMLAnchorElement).style.transform =
                     "translateY(-2px)";
                   (e.currentTarget as HTMLAnchorElement).style.boxShadow =
-                    "0 20px 60px color-mix(in srgb,var(--color-purple) 40%,transparent)";
+                    "0 20px 60px color-mix(in srgb,var(--color-primary) 40%,transparent)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.transform = "";

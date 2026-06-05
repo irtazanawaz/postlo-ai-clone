@@ -80,6 +80,7 @@ export interface GroupedPostsResponse {
     integrations: {
       id: string;
       postId: string;
+      state?: string;
       releaseURL?: string;
       providerIdentifier: string;
       name: string;

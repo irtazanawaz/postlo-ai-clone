@@ -104,6 +104,18 @@ function formatDate(iso: string): string {
 const THUMB_VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
 const THUMB_DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
 
+function resolveIntegrationState(
+  integration: GroupedPostsResponse["posts"][number]["integrations"][number],
+  groupState: string,
+): string {
+  // Use per-integration state when the backend provides it (new batch API)
+  if (integration.state) return integration.state.toUpperCase();
+  // Fallback: releaseURL present means the post was published
+  if (integration.releaseURL) return "PUBLISHED";
+  // Fallback: group-level state (old API / single-state groups)
+  return groupState.toUpperCase();
+}
+
 function transformGroupedPosts(
   groupedPosts: GroupedPostsResponse["posts"],
 ): PostGroup[] {
@@ -111,42 +123,45 @@ function transformGroupedPosts(
 
   groupedPosts.forEach((post) => {
     const groupId = post.group;
+    const groupState = post.state.toUpperCase();
 
-    if (!groups.has(groupId)) {
-      groups.set(groupId, {
-        id: groupId,
-        groupId: groupId,
-        title: post.title || "Untitled post",
-        thumbnail: post.thumbnail || undefined,
-        createdAt: post.publishDate,
-        platforms: [],
-        totalPlatforms: 0,
-        publishedCount: 0,
-        scheduledCount: 0,
-        failedCount: 0,
-        draftCount: 0,
-      });
-    }
-
-    const group = groups.get(groupId)!;
-
-    // Add each integration as a platform
     post.integrations.forEach((integration) => {
+      const state = resolveIntegrationState(integration, groupState);
+      const rowKey = `${groupId}__${state}`;
+
+      if (!groups.has(rowKey)) {
+        groups.set(rowKey, {
+          id: rowKey,
+          groupId: groupId,
+          title: post.title || "Untitled post",
+          thumbnail: post.thumbnail || undefined,
+          createdAt: post.publishDate,
+          platforms: [],
+          totalPlatforms: 0,
+          publishedCount: 0,
+          scheduledCount: 0,
+          failedCount: 0,
+          draftCount: 0,
+        });
+      }
+
+      const group = groups.get(rowKey)!;
+
       group.platforms.push({
-        id: integration.postId, // Use postId instead of integration.id for deletion
+        id: integration.postId,
         platform: integration.providerIdentifier,
         platformName:
           integration.providerIdentifier.charAt(0).toUpperCase() +
           integration.providerIdentifier.slice(1),
         accountName: integration.name,
         accountPicture: integration.picture || undefined,
-        status: post.state,
-        publishedAt: post.state === "PUBLISHED" ? post.publishDate : undefined,
-        scheduledAt: post.state === "QUEUE" ? post.publishDate : undefined,
+        status: state,
+        publishedAt: state === "PUBLISHED" ? post.publishDate : undefined,
+        scheduledAt: state === "QUEUE" ? post.publishDate : undefined,
         liveUrl: integration.releaseURL || undefined,
       });
 
-      switch (post.state.toUpperCase()) {
+      switch (state) {
         case "PUBLISHED":
           group.publishedCount++;
           break;
@@ -160,9 +175,9 @@ function transformGroupedPosts(
           group.draftCount++;
           break;
       }
-    });
 
-    group.totalPlatforms = group.platforms.length;
+      group.totalPlatforms = group.platforms.length;
+    });
   });
 
   return Array.from(groups.values()).sort(
@@ -305,7 +320,7 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
                     className="size-8 rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-[var(--color-surface-800)]"
                     style={{
                       background:
-                        "linear-gradient(135deg,var(--color-purple),#3B8BFF)",
+                        "linear-gradient(135deg,var(--color-primary),#3B8BFF)",
                     }}
                   >
                     {account.accountName?.[0]?.toUpperCase() ?? "?"}
@@ -327,7 +342,7 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
             <div
               className="size-8 rounded-full flex items-center justify-center text-[10px] font-bold border-2 border-[var(--color-surface-800)]"
               style={{
-                background: "var(--color-purple)",
+                background: "var(--color-primary)",
                 color: "#fff",
                 zIndex: 0,
               }}
@@ -485,16 +500,17 @@ function MyContentPage() {
             // Navigate to create-post with selected platforms for bulk edit
             useDraftPostStore.getState().clearDraft();
             useDraftPostStore.getState().setEditGroupId(postGroup.groupId);
+            useDraftPostStore.getState().setEditPostIds(selectedPlatforms);
             useDraftPostStore
               .getState()
               .setEditPostIsLive(
-                firstPlatform?.status.toUpperCase() === "DRAFT",
+                firstPlatform?.status.toUpperCase() !== "DRAFT",
               );
             useDraftPostStore.getState().setReturnPath("/my-content");
             router.push("/create-post");
           }
         } else {
-          // Edit entire group
+          // Edit entire group — no postId filter, show all
           const hasPublished = postGroup.platforms.some(
             (p) => p.status.toUpperCase() === "PUBLISHED",
           );
@@ -518,15 +534,27 @@ function MyContentPage() {
 
   const handleEdit = useCallback(
     (postGroup: PostGroup, selectedPlatforms?: string[]) => {
-      const hasNonEditable = postGroup.platforms.some(
-        (p) => !isPlatformEditable(p.platform),
-      );
-      if (hasNonEditable) {
-        setEditStatusPostGroup(postGroup);
-        setPendingEditAction(() => () => doEdit(postGroup, selectedPlatforms));
-      } else {
-        doEdit(postGroup, selectedPlatforms);
+      const platformsToEdit = selectedPlatforms
+        ? postGroup.platforms.filter((p) => selectedPlatforms.includes(p.id))
+        : postGroup.platforms;
+
+      const allUnpublished = platformsToEdit.every((p) => {
+        const s = p.status.toUpperCase();
+        return s === "DRAFT" || s === "QUEUE";
+      });
+
+      if (!allUnpublished) {
+        const hasNonEditable = platformsToEdit.some(
+          (p) => !isPlatformEditable(p.platform),
+        );
+        if (hasNonEditable) {
+          setEditStatusPostGroup(postGroup);
+          setPendingEditAction(() => () => doEdit(postGroup, selectedPlatforms));
+          return;
+        }
       }
+
+      doEdit(postGroup, selectedPlatforms);
     },
     [doEdit],
   );
@@ -614,13 +642,13 @@ function MyContentPage() {
             className="p-2 rounded-lg transition-opacity hover:opacity-70 cursor-pointer"
             style={{
               background:
-                "color-mix(in srgb,var(--color-purple) 12%,transparent)",
+                "color-mix(in srgb,var(--color-primary) 12%,transparent)",
               border:
-                "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+                "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
             }}
             title="View Details"
           >
-            <Eye size={15} style={{ color: "var(--color-purple-soft)" }} />
+            <Eye size={15} style={{ color: "var(--color-primary-soft)" }} />
           </button>
         ),
       },
@@ -655,7 +683,7 @@ function MyContentPage() {
                     fontFamily: "var(--font-sans)",
                     background:
                       statusFilter === f.value
-                        ? "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)"
+                        ? "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)"
                         : "transparent",
                     color:
                       statusFilter === f.value
@@ -663,15 +691,15 @@ function MyContentPage() {
                         : "var(--color-muted3)",
                     border:
                       statusFilter === f.value
-                        ? "1px solid var(--color-purple)"
+                        ? "1px solid var(--color-primary)"
                         : "1px solid var(--color-border2)",
                   }}
                   onMouseEnter={(e) => {
                     if (statusFilter !== f.value) {
                       e.currentTarget.style.background =
-                        "color-mix(in srgb,var(--color-purple) 8%,transparent)";
+                        "color-mix(in srgb,var(--color-primary) 8%,transparent)";
                       e.currentTarget.style.borderColor =
-                        "color-mix(in srgb,var(--color-purple) 35%,transparent)";
+                        "color-mix(in srgb,var(--color-primary) 35%,transparent)";
                     }
                   }}
                   onMouseLeave={(e) => {
@@ -827,6 +855,10 @@ function MyContentPage() {
           platformName: p.platformName,
         })) ?? []}
         isDeleting={!!deletingGroupId}
+        allUnpublished={deletePending?.postGroup.platforms.every((p) => {
+          const s = p.status.toUpperCase();
+          return s === "DRAFT" || s === "QUEUE";
+        })}
         onConfirm={() => {
           if (deletePending) handleDelete(deletePending.postGroup, deletePending.selectedPlatforms);
         }}

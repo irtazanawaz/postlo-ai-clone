@@ -56,7 +56,7 @@ const ConnectedAccounts = () => {
           style={{
             fontFamily: "var(--font-sans)",
             padding: "8px 16px 7px",
-            background: "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)",
+            background: "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
             borderRadius: 9,
             color: "#fff",
           }}

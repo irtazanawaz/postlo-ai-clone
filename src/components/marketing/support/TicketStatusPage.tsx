@@ -92,7 +92,7 @@ export default function TicketStatusPage() {
           style={{
             position: "absolute", width: 600, height: 600,
             left: -120, top: -150,
-            background: "var(--color-purple)", opacity: 0.08,
+            background: "var(--color-primary)", opacity: 0.08,
             filter: "blur(60px)", borderRadius: 300, pointerEvents: "none",
           }}
         />
@@ -107,7 +107,7 @@ export default function TicketStatusPage() {
 
         {loading && (
           <div className="flex flex-col items-center justify-center gap-4 min-h-[calc(100vh-210px)]">
-            <div className="size-10 border-2 border-[var(--color-purple)] border-t-transparent rounded-full animate-spin" />
+            <div className="size-10 border-2 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin" />
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: "var(--color-muted2)" }}>
               Looking up your ticket…
             </p>
@@ -127,9 +127,9 @@ export default function TicketStatusPage() {
               onClick={() => setError(null)}
               style={{
                 marginTop: 8,
-                background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
-                border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
-                color: "var(--color-purple-soft)",
+                background: "color-mix(in srgb,var(--color-primary) 15%,transparent)",
+                border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
+                color: "var(--color-primary-soft)",
                 padding: "8px 20px",
                 borderRadius: 8,
                 fontFamily: "var(--font-sans)",

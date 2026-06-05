@@ -30,7 +30,7 @@ export default function MediaCard({ item, onClick }: { item: GalleryItem; onClic
     if (!isVideo) onClick?.();
   };
 
-  const badgeColor = isDoc ? "#3B8BFF" : isVideo ? "#FF6B4A" : "var(--color-purple)";
+  const badgeColor = isDoc ? "#3B8BFF" : isVideo ? "#FF6B4A" : "var(--color-primary)";
   const badgeLabel = isDoc ? "DOC" : isVideo ? "VID" : "IMG";
 
   return (
@@ -38,7 +38,7 @@ export default function MediaCard({ item, onClick }: { item: GalleryItem; onClic
       onClick={handleClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="rounded-xl overflow-hidden cursor-pointer flex flex-col transition-all duration-200 hover:-translate-y-0.5 border border-border hover:border-purple/50 hover:shadow-[0_4px_20px_color-mix(in_srgb,var(--color-purple)_20%,transparent)]"
+      className="rounded-xl overflow-hidden cursor-pointer flex flex-col transition-all duration-200 hover:-translate-y-0.5 border border-border hover:border-primary/50 hover:shadow-[0_4px_20px_color-mix(in_srgb,var(--color-primary)_20%,transparent)]"
     >
       <div className="relative" style={{ aspectRatio: "1 / 1", background: "var(--color-dark3)" }}>
         {isDoc ? (

@@ -38,7 +38,7 @@ function PlatformTile({
   onConnect,
 }: PlatformTileProps) {
   const meta = PLATFORM_META[platform.identifier];
-  const color = meta?.color ?? "#7B2FFF";
+  const color = meta?.color ?? "var(--color-primary)";
 
   return (
     <button

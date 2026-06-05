@@ -7,9 +7,9 @@ import type { Toast } from "react-hot-toast";
 const PROGRESS_COLOR: Record<string, string> = {
   success: "linear-gradient(90deg, #22D46B, #00D4C8)",
   error: "linear-gradient(90deg, #ef4444, #f97316)",
-  loading: "linear-gradient(90deg, #7B2FFF, #00D4C8)",
-  blank: "linear-gradient(90deg, #7B2FFF, #00D4C8)",
-  custom: "linear-gradient(90deg, #7B2FFF, #00D4C8)",
+  loading: "linear-gradient(90deg, var(--color-primary), #00D4C8)",
+  blank: "linear-gradient(90deg, var(--color-primary), #00D4C8)",
+  custom: "linear-gradient(90deg, var(--color-primary), #00D4C8)",
 };
 
 interface ToastItemProps {
@@ -49,7 +49,7 @@ function ToastItem({ t, offset, paused, onHeight }: ToastItemProps) {
           background: "var(--color-dark3)",
           color: "var(--color-off-white)",
           padding: "8px 2px 8px 12px",
-          border: "1.5px solid rgba(123,47,255,0.5)",
+          border: "1.5px solid color-mix(in srgb,var(--color-primary) 50%,transparent)",
           borderRadius: "0.75rem",
           fontSize: "13px",
           fontFamily: "var(--font-sans)",
@@ -100,7 +100,7 @@ function ToastItem({ t, offset, paused, onHeight }: ToastItemProps) {
 export default function CustomToaster() {
   const { toasts, handlers } = useToaster({
     duration: 4000,
-    success: { iconTheme: { primary: "#7b2fff", secondary: "#fff" } },
+    success: { iconTheme: { primary: "var(--color-primary)", secondary: "#fff" } },
     error: { iconTheme: { primary: "#ef4444", secondary: "#fff" } },
   });
   const { startPause, endPause, calculateOffset, updateHeight } = handlers;

@@ -78,7 +78,7 @@ export default function ModeDropdown({ mode, onChange }: ModeDropdownProps) {
               fontFamily: "var(--font-sans)",
               fontSize: 12,
               fontWeight: 600,
-              color: nextMode === mode ? "var(--color-purple-soft)" : "var(--color-muted3)",
+              color: nextMode === mode ? "var(--color-primary-soft)" : "var(--color-muted3)",
             }}
           >
             {nextMode === "now" ? "Post Now" : nextMode === "schedule" ? "Schedule" : "Draft"}

@@ -29,7 +29,7 @@ const toStats = (data: OverviewResponse | undefined): StatItem[] => {
           : "—",
       sub: pct != null ? `${pct}% vs last month` : "No data yet",
       up: pct != null ? pct > 0 : null,
-      gradient: "var(--color-purple)",
+      gradient: "var(--color-primary)",
     },
     {
       Icon: Sparkles,
@@ -105,7 +105,7 @@ const toCredits = (data: OverviewResponse | undefined): CreditItem[] => {
       valueColor: "#8A88A0",
       used: video?.used ?? 0,
       max: video?.max ?? 50,
-      gradient: "linear-gradient(90deg,var(--color-purple),#00D4C8)",
+      gradient: "linear-gradient(90deg,var(--color-primary),#00D4C8)",
     },
   ];
 };

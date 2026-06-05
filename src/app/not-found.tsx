@@ -28,7 +28,7 @@ export default function NotFound() {
           height: 600,
           left: -100,
           top: -150,
-          background: "#7B2FFF",
+          background: "var(--color-primary)",
           opacity: 0.1,
           filter: "blur(80px)",
         }}
@@ -84,7 +84,7 @@ export default function NotFound() {
         >
           <span
             className="inline-block rounded-full size-[7px]"
-            style={{ background: "#7B2FFF" }}
+            style={{ background: "var(--color-primary)" }}
           />
           <span
             className="text-[11px] font-semibold uppercase tracking-[2px]"
@@ -100,7 +100,7 @@ export default function NotFound() {
             fontFamily: "var(--font-hero)",
             fontSize: "clamp(3rem,10vw,96px)",
             letterSpacing: "-2px",
-            background: "linear-gradient(135deg, var(--color-off-white) 40%, #7B2FFF)",
+            background: "linear-gradient(135deg, var(--color-off-white) 40%, var(--color-primary))",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             backgroundClip: "text",
@@ -133,7 +133,7 @@ export default function NotFound() {
           <Link
             href="/"
             className="inline-block px-8 py-3.5 rounded-full text-[14px] font-semibold tracking-[0.3px] text-white"
-            style={{ background: "linear-gradient(135deg,#7B2FFF,#5B0FDF)" }}
+            style={{ background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))" }}
           >
             ← Back to Home
           </Link>

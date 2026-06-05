@@ -19,7 +19,7 @@ export default function SupportHero() {
             height: 650,
             left: -120,
             top: -150,
-            background: "var(--color-purple)",
+            background: "var(--color-primary)",
             opacity: 0.12,
             filter: "blur(60px)",
             borderRadius: 325,

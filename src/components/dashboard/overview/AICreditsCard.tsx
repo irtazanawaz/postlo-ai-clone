@@ -25,7 +25,7 @@ export default function AICreditsCard({ credits }: Props) {
         <button
           className="text-xs transition-opacity hover:opacity-80 cursor-pointer"
           style={{
-            color: "var(--color-purple)",
+            color: "var(--color-primary)",
             fontFamily: "var(--font-sans)",
             fontWeight: 500,
           }}

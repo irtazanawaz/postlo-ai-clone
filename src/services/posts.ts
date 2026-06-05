@@ -4,6 +4,8 @@ import type {
   CreatePostResponse,
   PostDetailResponse,
   UpdatePostPayload,
+  BatchRequestPayload,
+  BatchPostResult,
 } from "@/types/posts";
 
 export async function createPost(
@@ -22,6 +24,27 @@ export async function updatePost(
 ): Promise<CreatePostResponse> {
   return apiRequest<CreatePostResponse>({
     url: `/posts/${groupId}`,
+    method: "PATCH",
+    data: payload,
+  });
+}
+
+export async function createBatchPost(
+  payload: BatchRequestPayload,
+): Promise<BatchPostResult[]> {
+  return apiRequest<BatchPostResult[]>({
+    url: "/posts/batch",
+    method: "POST",
+    data: payload,
+  });
+}
+
+export async function updateBatchPost(
+  groupId: string,
+  payload: BatchRequestPayload,
+): Promise<BatchPostResult[]> {
+  return apiRequest<BatchPostResult[]>({
+    url: `/posts/batch/${groupId}`,
     method: "PATCH",
     data: payload,
   });

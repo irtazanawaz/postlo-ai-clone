@@ -40,9 +40,9 @@ function PageTile({
       onClick={onSelect}
       className="flex flex-col rounded-xl overflow-hidden cursor-pointer transition-all focus:outline-none"
       style={{
-        border: selected ? "2px solid var(--color-purple)" : "2px solid transparent",
+        border: selected ? "2px solid var(--color-primary)" : "2px solid transparent",
         background: "var(--color-surface-800)",
-        boxShadow: selected ? "0 0 0 3px color-mix(in srgb,var(--color-purple) 13%,transparent)" : "none",
+        boxShadow: selected ? "0 0 0 3px color-mix(in srgb,var(--color-primary) 13%,transparent)" : "none",
       }}
     >
       <div
@@ -60,7 +60,7 @@ function PageTile({
         ) : (
           <div
             className="w-full h-full flex items-center justify-center font-bold"
-            style={{ background: "color-mix(in srgb,var(--color-purple) 13%,transparent)", fontSize: 36, color: "var(--color-purple)" }}
+            style={{ background: "color-mix(in srgb,var(--color-primary) 13%,transparent)", fontSize: 36, color: "var(--color-primary)" }}
           >
             {initial}
           </div>
@@ -186,7 +186,7 @@ export default function FacebookPageDialog({
           className="self-start px-6 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
           style={{
             fontFamily: "var(--font-sans)",
-            background: "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)",
+            background: "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
             color: "#fff",
           }}
         >

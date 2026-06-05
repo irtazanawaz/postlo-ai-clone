@@ -13,7 +13,7 @@ export default function ComingSoonPage({
   return (
     <main className="bg-[var(--color-dark)] text-off-white font-sans overflow-x-hidden">
       <section className="relative overflow-hidden px-6 sm:px-16 pt-28 sm:pt-28 pb-20 sm:pb-28 min-h-[calc(100vh-64px)] flex items-center">
-        <div className="absolute w-162.5 h-162.5 -left-35 -top-45 bg-purple opacity-12 blur-[60px] rounded-full pointer-events-none z-1" />
+        <div className="absolute w-162.5 h-162.5 -left-35 -top-45 bg-primary opacity-12 blur-[60px] rounded-full pointer-events-none z-1" />
         <div className="absolute w-130 h-130 -right-30 -bottom-35 bg-coral opacity-10 blur-[60px] rounded-full pointer-events-none z-2" />
 
         <div className="relative z-3 max-w-4xl mx-auto w-full">
@@ -51,8 +51,8 @@ export default function ComingSoonPage({
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
                 <Link
                   href="/"
-                  className="btn-purple-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95"
-                  style={{ background: "var(--color-purple)" }}
+                  className="btn-primary-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95"
+                  style={{ background: "var(--color-primary)" }}
                 >
                   Back to Home
                 </Link>

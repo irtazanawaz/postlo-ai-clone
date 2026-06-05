@@ -27,7 +27,7 @@ const TYPE_CONFIG: Record<
   NotificationType,
   { icon: React.ElementType; color: string; bg: string }
 > = {
-  post: { icon: Calendar, color: "var(--color-purple)", bg: "color-mix(in srgb,var(--color-purple) 12%,transparent)" },
+  post: { icon: Calendar, color: "var(--color-primary)", bg: "color-mix(in srgb,var(--color-primary) 12%,transparent)" },
   team: { icon: Users, color: "#28C76F", bg: "rgba(40,199,111,0.12)" },
   billing: { icon: CreditCard, color: "#FF9F43", bg: "rgba(255,159,67,0.12)" },
   schedule: { icon: Calendar, color: "#00CFE8", bg: "rgba(0,207,232,0.12)" },
@@ -87,7 +87,7 @@ function NotificationItem({ item }: { item: Notification }) {
       {!item.read && (
         <div
           className="shrink-0 mt-1.5 size-2 rounded-full"
-          style={{ background: "var(--color-purple)" }}
+          style={{ background: "var(--color-primary)" }}
         />
       )}
     </div>
@@ -128,17 +128,17 @@ export default function NotificationDropdown() {
           height: 34,
           borderRadius: 9,
           background: isOpen
-            ? "color-mix(in srgb,var(--color-purple) 12%,transparent)"
+            ? "color-mix(in srgb,var(--color-primary) 12%,transparent)"
             : hovered
-              ? "color-mix(in srgb,var(--color-purple) 8%,transparent)"
+              ? "color-mix(in srgb,var(--color-primary) 8%,transparent)"
               : "var(--color-surface-800)",
-          border: `1px solid ${isOpen ? "color-mix(in srgb,var(--color-purple) 30%,transparent)" : hovered ? "color-mix(in srgb,var(--color-purple) 20%,transparent)" : "var(--color-border)"}`,
+          border: `1px solid ${isOpen ? "color-mix(in srgb,var(--color-primary) 30%,transparent)" : hovered ? "color-mix(in srgb,var(--color-primary) 20%,transparent)" : "var(--color-border)"}`,
         }}
       >
         <Bell
           className="size-4"
           style={{
-            color: isOpen || hovered ? "var(--color-purple-soft)" : "var(--color-muted2)",
+            color: isOpen || hovered ? "var(--color-primary-soft)" : "var(--color-muted2)",
             transition: "color 0.15s ease",
           }}
         />
@@ -178,7 +178,7 @@ export default function NotificationDropdown() {
                 <span
                   className="flex items-center justify-center text-[10px] font-bold px-1.5 rounded-full"
                   style={{
-                    background: "var(--color-purple)",
+                    background: "var(--color-primary)",
                     color: "#fff",
                     minWidth: 18,
                     height: 18,
@@ -192,7 +192,7 @@ export default function NotificationDropdown() {
               className="flex items-center gap-1.5 text-[12px] cursor-pointer transition-all hover:opacity-70"
               style={{
                 fontFamily: "var(--font-sans)",
-                color: "var(--color-purple)",
+                color: "var(--color-primary)",
                 fontWeight: 500,
               }}
             >
@@ -206,11 +206,11 @@ export default function NotificationDropdown() {
               className="flex items-center justify-center rounded-2xl mb-1"
               style={{
                 width: 52, height: 52,
-                background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
-                border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+                background: "color-mix(in srgb,var(--color-primary) 12%,transparent)",
+                border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
               }}
             >
-              <Bell size={22} style={{ color: "var(--color-purple-soft)" }} />
+              <Bell size={22} style={{ color: "var(--color-primary-soft)" }} />
             </div>
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 700, background: "linear-gradient(99.02deg,#FF6B4A 0%,#FFB347 50%,#7B2FFF 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
               Coming Soon

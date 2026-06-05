@@ -101,7 +101,7 @@ const STATE_COLORS: Partial<Record<string, { color: string; dot: string }>> = {
 
 function apiPostToCalendar(post: ApiPost): ScheduledPost {
   const meta = PLATFORM_META[post.integration.providerIdentifier];
-  const hex = meta?.color ?? "#7B2FFF";
+  const hex = meta?.color ?? "var(--color-primary)";
   const stateOverride = STATE_COLORS[post.state];
   const content = stripHtml(post.content);
   const label = meta?.label ?? post.integration.name;

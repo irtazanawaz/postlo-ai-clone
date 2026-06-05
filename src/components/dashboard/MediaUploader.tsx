@@ -309,8 +309,8 @@ export default function MediaUploader({
         }
         className="relative size-15 rounded-[10px] flex flex-col items-center justify-center shrink-0 cursor-pointer hover:opacity-80 transition-opacity gap-1"
         style={{
-          background: "color-mix(in srgb,var(--color-purple) 10%,transparent)",
-          border: "1.5px solid color-mix(in srgb,var(--color-purple) 50%,transparent)",
+          background: "color-mix(in srgb,var(--color-primary) 10%,transparent)",
+          border: "1.5px solid color-mix(in srgb,var(--color-primary) 50%,transparent)",
           opacity: hasMediaInFiles || hasDocInFiles ? 0.3 : 1,
           pointerEvents: hasMediaInFiles || hasDocInFiles ? "none" : "auto",
         }}
@@ -401,11 +401,11 @@ export default function MediaUploader({
                 className="absolute inset-0 flex flex-col items-center justify-center gap-1"
                 style={{ background: "rgba(0,0,0,0.6)" }}
               >
-                <Loader size={14} color="var(--color-purple-soft)" className="animate-spin" />
+                <Loader size={14} color="var(--color-primary-soft)" className="animate-spin" />
                 <span
                   style={{
                     fontSize: 9,
-                    color: "var(--color-purple-soft)",
+                    color: "var(--color-primary-soft)",
                     fontFamily: "var(--font-sans)",
                   }}
                 >

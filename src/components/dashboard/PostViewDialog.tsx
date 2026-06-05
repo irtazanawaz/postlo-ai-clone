@@ -84,7 +84,7 @@ export default function PostViewDialog({ open, onClose, post, loading, onEdit }:
       {loading || !post ? (
         <div className="flex items-center justify-center min-h-75">
           <div className="flex flex-col items-center gap-3">
-            <div className="size-7 border-2 border-purple border-t-transparent rounded-full animate-spin" />
+            <div className="size-7 border-2 border-primary border-t-transparent rounded-full animate-spin" />
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--color-muted3)" }}>
               Loading post...
             </p>
@@ -122,12 +122,12 @@ export default function PostViewDialog({ open, onClose, post, loading, onEdit }:
                     onClick={() => { onClose(); onEdit(post); }}
                     className="flex items-center gap-1 px-2.5 py-1 rounded-lg transition-opacity hover:opacity-80 cursor-pointer"
                     style={{
-                      background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
-                      border: "1px solid color-mix(in srgb,var(--color-purple) 35%,transparent)",
+                      background: "color-mix(in srgb,var(--color-primary) 15%,transparent)",
+                      border: "1px solid color-mix(in srgb,var(--color-primary) 35%,transparent)",
                       fontFamily: "var(--font-sans)",
                       fontSize: 11,
                       fontWeight: 600,
-                      color: "var(--color-purple-soft)",
+                      color: "var(--color-primary-soft)",
                     }}
                   >
                     <Pencil size={11} />
@@ -144,7 +144,7 @@ export default function PostViewDialog({ open, onClose, post, loading, onEdit }:
                 uploadedMedia={uploadedMedia}
                 username={post.accountName}
                 avatarUrl={post.accountPicture || null}
-                accentColor={platformMeta?.color ?? "var(--color-purple)"}
+                accentColor={platformMeta?.color ?? "var(--color-primary)"}
                 expandable
               />
 

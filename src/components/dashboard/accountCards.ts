@@ -120,7 +120,7 @@ export function mapIntegrationsToAccounts(
 
   return Array.from(groups.entries()).map(([identifier, items]) => {
     const meta = PLATFORM_META[identifier];
-    const accentColor = meta?.color ?? "#7B2FFF";
+    const accentColor = meta?.color ?? "var(--color-primary)";
 
     const subAccounts: SubAccount[] = items.map((item) => ({
       id: item.id,

@@ -65,7 +65,7 @@ export function usePostPreview(selectedAccounts: Record<string, Set<string>>) {
           avatarUrl: account.avatarUrl ?? null,
           label: platform.label,
           Icon: platform.Icon,
-          color: PLATFORM_META[platformId]?.color ?? "#7B2FFF",
+          color: PLATFORM_META[platformId]?.color ?? "var(--color-primary)",
         });
       }
     }

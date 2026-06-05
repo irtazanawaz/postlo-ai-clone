@@ -15,14 +15,14 @@ export const AIRewriteButton = ({ isRewriting, onClick }: AIRewriteButtonProps) 
       className="accent-ghost-btn flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
       style={{
         fontFamily: "var(--font-sans)",
-        color: "var(--color-purple-soft)",
-        background: "color-mix(in srgb,var(--color-purple) 12%,transparent)",
-        border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+        color: "var(--color-primary-soft)",
+        background: "color-mix(in srgb,var(--color-primary) 12%,transparent)",
+        border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
       }}
     >
       {isRewriting ? (
         <>
-          <span className="size-3 border border-purple-soft border-t-transparent rounded-full animate-spin inline-block" />
+          <span className="size-3 border border-primary-soft border-t-transparent rounded-full animate-spin inline-block" />
           Rewriting…
         </>
       ) : (
@@ -46,8 +46,8 @@ export const AIRewritePanel = ({ open, suggestion, onUse, onDiscard }: AIRewrite
         <div
           className="rounded-lg p-4"
           style={{
-            background: "color-mix(in srgb,var(--color-purple) 6%,transparent)",
-            border: "1px solid color-mix(in srgb,var(--color-purple) 20%,transparent)",
+            background: "color-mix(in srgb,var(--color-primary) 6%,transparent)",
+            border: "1px solid color-mix(in srgb,var(--color-primary) 20%,transparent)",
           }}
         >
           <p
@@ -79,7 +79,7 @@ export const AIRewritePanel = ({ open, suggestion, onUse, onDiscard }: AIRewrite
             className="px-4 py-2 rounded-lg text-[13px] font-semibold cursor-pointer transition-opacity hover:opacity-80 text-white"
             style={{
               fontFamily: "var(--font-sans)",
-              background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
+              background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
             }}
           >
             Use this

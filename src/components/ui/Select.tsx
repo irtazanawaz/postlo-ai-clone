@@ -67,7 +67,7 @@ export default function Select({
             fontSize: 14,
             color: "var(--color-off-white)",
             background: "var(--color-dark4)",
-            border: `1px solid ${open ? "var(--color-purple)" : "var(--color-border2)"}`,
+            border: `1px solid ${open ? "var(--color-primary)" : "var(--color-border2)"}`,
             borderRadius: open ? "6px 6px 0 0" : 6,
           }}
         >
@@ -86,9 +86,9 @@ export default function Select({
           className="absolute left-0 right-0 z-50 overflow-hidden"
           style={{
             background: "var(--color-dark4)",
-            borderLeft: `1px solid ${open ? "var(--color-purple)" : "transparent"}`,
-            borderRight: `1px solid ${open ? "var(--color-purple)" : "transparent"}`,
-            borderBottom: `1px solid ${open ? "var(--color-purple)" : "transparent"}`,
+            borderLeft: `1px solid ${open ? "var(--color-primary)" : "transparent"}`,
+            borderRight: `1px solid ${open ? "var(--color-primary)" : "transparent"}`,
+            borderBottom: `1px solid ${open ? "var(--color-primary)" : "transparent"}`,
             borderTop: "none",
             borderRadius: "0 0 6px 6px",
             maxHeight: open ? `${options.length * 42}px` : 0,
@@ -112,12 +112,12 @@ export default function Select({
                   fontFamily: "var(--font-sans)",
                   color: isActive ? "#fff" : "var(--color-text-soft)",
                   background: isActive
-                    ? "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)"
+                    ? "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)"
                     : "transparent",
                 }}
                 onMouseEnter={(e) => {
                   if (!isActive)
-                    e.currentTarget.style.background = "color-mix(in srgb,var(--color-purple) 12%,transparent)";
+                    e.currentTarget.style.background = "color-mix(in srgb,var(--color-primary) 12%,transparent)";
                 }}
                 onMouseLeave={(e) => {
                   if (!isActive)
