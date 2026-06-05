@@ -19,8 +19,8 @@ const TABS: { key: FilterKey; icon: string; label: string }[] = [
 
 const BADGE: Record<"image" | "video" | "document", { label: string; color: string }> = {
   image: { label: "IMG", color: "var(--color-primary)" },
-  video: { label: "VID", color: "#FF6B4A" },
-  document: { label: "DOC", color: "#3B8BFF" },
+  video: { label: "VID", color: "var(--color-primary)" },
+  document: { label: "DOC", color: "var(--color-primary)" },
 };
 
 const EMPTY: Record<FilterKey, { icon: string; title: string; desc: string }> = {
