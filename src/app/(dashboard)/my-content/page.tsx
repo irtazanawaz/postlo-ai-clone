@@ -534,15 +534,27 @@ function MyContentPage() {
 
   const handleEdit = useCallback(
     (postGroup: PostGroup, selectedPlatforms?: string[]) => {
-      const hasNonEditable = postGroup.platforms.some(
-        (p) => !isPlatformEditable(p.platform),
-      );
-      if (hasNonEditable) {
-        setEditStatusPostGroup(postGroup);
-        setPendingEditAction(() => () => doEdit(postGroup, selectedPlatforms));
-      } else {
-        doEdit(postGroup, selectedPlatforms);
+      const platformsToEdit = selectedPlatforms
+        ? postGroup.platforms.filter((p) => selectedPlatforms.includes(p.id))
+        : postGroup.platforms;
+
+      const allUnpublished = platformsToEdit.every((p) => {
+        const s = p.status.toUpperCase();
+        return s === "DRAFT" || s === "QUEUE";
+      });
+
+      if (!allUnpublished) {
+        const hasNonEditable = platformsToEdit.some(
+          (p) => !isPlatformEditable(p.platform),
+        );
+        if (hasNonEditable) {
+          setEditStatusPostGroup(postGroup);
+          setPendingEditAction(() => () => doEdit(postGroup, selectedPlatforms));
+          return;
+        }
       }
+
+      doEdit(postGroup, selectedPlatforms);
     },
     [doEdit],
   );
@@ -843,6 +855,10 @@ function MyContentPage() {
           platformName: p.platformName,
         })) ?? []}
         isDeleting={!!deletingGroupId}
+        allUnpublished={deletePending?.postGroup.platforms.every((p) => {
+          const s = p.status.toUpperCase();
+          return s === "DRAFT" || s === "QUEUE";
+        })}
         onConfirm={() => {
           if (deletePending) handleDelete(deletePending.postGroup, deletePending.selectedPlatforms);
         }}
