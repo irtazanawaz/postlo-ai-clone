@@ -18,9 +18,10 @@ interface Props {
   platforms: PlatformDeleteEntry[];
   onConfirm: () => void;
   isDeleting?: boolean;
+  allUnpublished?: boolean;
 }
 
-export default function PlatformDeleteResultDialog({ open, onClose, platforms, onConfirm, isDeleting }: Props) {
+export default function PlatformDeleteResultDialog({ open, onClose, platforms, onConfirm, isDeleting, allUnpublished }: Props) {
   const deletable = platforms.filter((p) => isPlatformDeletable(p.platform));
   const notSupported = platforms.filter((p) => !isPlatformDeletable(p.platform));
 
@@ -28,12 +29,14 @@ export default function PlatformDeleteResultDialog({ open, onClose, platforms, o
     <Dialog open={open} onClose={onClose} title="Delete Post" maxWidth={440}>
       <div className="flex flex-col gap-4">
         <p style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-muted3)", lineHeight: 1.6 }}>
-          {notSupported.length > 0
-            ? "Some platforms don't support deletion — you'll need to remove those manually on the platform."
-            : "This will permanently delete the post from all selected platforms."}
+          {allUnpublished
+            ? "This will permanently delete the selected post(s). This action cannot be undone."
+            : notSupported.length > 0
+              ? "Some platforms don't support deletion — you'll need to remove those manually on the platform."
+              : "This will permanently delete the post from all selected platforms."}
         </p>
 
-        {[
+        {!allUnpublished && [
           { label: "Will be deleted from platforms", items: deletable, icon: <CheckCircle2 size={18} color="#22D46B" /> },
           { label: "Cannot be deleted from platforms", items: notSupported, icon: <XCircle size={18} color="#EF4444" /> },
         ].map(({ label, items, icon }) =>
@@ -59,6 +62,7 @@ export default function PlatformDeleteResultDialog({ open, onClose, platforms, o
 
         <button
           onClick={onConfirm}
+          disabled={isDeleting}
           className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
           style={{ background: "rgba(239,68,68,0.9)", fontFamily: "var(--font-sans)", color: "#fff" }}
         >
