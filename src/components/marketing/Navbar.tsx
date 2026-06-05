@@ -9,14 +9,16 @@ import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/landing-constants";
 import { useAuth } from "@clerk/nextjs";
 import ThemeToggle from "../ui/ThemeToggle";
+import Reveal from "./Reveal";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-  const { isSignedIn } = useAuth();
+  const { isSignedIn, isLoaded } = useAuth();
 
   const ctaHref = isSignedIn ? "/overview" : "/sign-in";
+  const ctaLabel = isLoaded ? (isSignedIn ? "Go to Dashboard" : "Start Free →") : "Start Free →";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -75,13 +77,18 @@ export default function Navbar() {
           >
             Support
           </Link>
-          <Link
-            href={ctaHref}
-            className="btn-primary-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95 cursor-pointer"
-            style={{ background: "var(--color-primary)" }}
-          >
-            Start Free →
-          </Link>
+          <Reveal>
+            <Link
+              href={ctaHref}
+              className={cn(
+                "btn-primary-glow inline-flex items-center justify-center min-w-38 px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-opacity duration-200 hover:opacity-90 active:scale-95 cursor-pointer",
+                !isLoaded && "opacity-0 pointer-events-none",
+              )}
+              style={{ background: "var(--color-primary)" }}
+            >
+              {ctaLabel}
+            </Link>
+          </Reveal>
           <ThemeToggle />
         </nav>
 
@@ -143,10 +150,13 @@ export default function Navbar() {
           <Link
             href={ctaHref}
             onClick={closeMobile}
-            className="px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold mt-1 cursor-pointer"
+            className={cn(
+              "inline-flex items-center justify-center min-w-38 px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold mt-1 cursor-pointer transition-opacity duration-200",
+              !isLoaded && "opacity-0 pointer-events-none",
+            )}
             style={{ background: "var(--color-primary)" }}
           >
-            Start Free →
+            {ctaLabel}
           </Link>
         </div>
       </div>
