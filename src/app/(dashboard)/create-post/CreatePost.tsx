@@ -216,7 +216,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                 }}
               >
                 <span
-                  style={{ color: "var(--color-dark)", fontSize: 11, fontWeight: 700 }}
+                  style={{ color: "#fff", fontSize: 11, fontWeight: 700 }}
                 >
                   Generate →
                 </span>

@@ -30,7 +30,7 @@ export default function MediaCard({ item, onClick }: { item: GalleryItem; onClic
     if (!isVideo) onClick?.();
   };
 
-  const badgeColor = isDoc ? "#3B8BFF" : isVideo ? "#FF6B4A" : "var(--color-primary)";
+  const badgeColor = "var(--color-primary)";
   const badgeLabel = isDoc ? "DOC" : isVideo ? "VID" : "IMG";
 
   return (

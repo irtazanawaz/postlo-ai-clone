@@ -7,7 +7,7 @@ import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
 import { useAIWriter } from "@/lib/hooks/useAIWriter";
 import { useAIRewrite } from "@/lib/hooks/useAIRewrite";
-import { RefreshCw, X, ImagePlus, Loader } from "lucide-react";
+import { RefreshCw, X, ImagePlus, Loader, Sparkles } from "lucide-react";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
@@ -495,7 +495,7 @@ const AIPostWriter = () => {
                   fontFamily: "var(--font-sans)",
                 }}
               >
-                ✨ {generating ? "Generating…" : "Generate Post"}
+                <Sparkles className="size-4" /> {generating ? "Generating…" : "Generate Post"}
               </button>
               <div
                 className="rounded-[10px] p-3 min-h-20 flex items-center justify-center"

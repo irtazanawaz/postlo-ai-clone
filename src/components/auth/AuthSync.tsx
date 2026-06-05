@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useAuth } from "@clerk/nextjs";
+import { useSWRConfig } from "swr";
 import {
   setTokenGetter,
   setBackendJwt,
@@ -28,6 +29,7 @@ if (typeof window !== "undefined") {
 export default function AuthSync() {
   const { getToken, isSignedIn } = useAuth();
   const setReady = useAuthStore((s) => s.setReady);
+  const { mutate: globalMutate } = useSWRConfig();
   const getTokenRef = useRef(getToken);
   getTokenRef.current = getToken;
 
@@ -88,6 +90,7 @@ export default function AuthSync() {
           }
           localStorage.setItem(KEYS.login, "1");
           setReady(true);
+          globalMutate(() => true);
         })
         .catch(() => {
           loggingIn = false;
@@ -95,7 +98,7 @@ export default function AuthSync() {
     } else if (localStorage.getItem(KEYS.login)) {
       setReady(true);
     }
-  }, [isSignedIn, getToken, setReady]);
+  }, [isSignedIn, getToken, setReady, globalMutate]);
 
   return null;
 }
