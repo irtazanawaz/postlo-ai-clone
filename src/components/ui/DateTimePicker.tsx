@@ -119,8 +119,8 @@ export default function DateTimePicker({ onChange }: DateTimePickerProps) {
       />
       <style>{`
         .rdp-month { width: 85vw !important; max-width: 100% !important; }
-        .rdp-selected button { background: #7B2FFF !important; color: #fff !important; box-shadow: 0 2px 16px rgba(123,47,255,0.45); width: 1.875rem !important; height: 1.875rem !important; min-width: 1.875rem !important; min-height: 1.875rem !important; border-radius: 9999px !important; padding: 0 !important; }
-        .rdp-today button { outline: 2px solid #7B2FFF; outline-offset: 1px; font-weight: 700; width: 1.875rem !important; height: 1.875rem !important; min-width: 1.875rem !important; min-height: 1.875rem !important; border-radius: 9999px !important; padding: 0 !important; }
+        .rdp-selected button { background: var(--color-primary) !important; color: #fff !important; box-shadow: 0 2px 16px color-mix(in srgb,var(--color-primary) 45%,transparent); width: 1.875rem !important; height: 1.875rem !important; min-width: 1.875rem !important; min-height: 1.875rem !important; border-radius: 9999px !important; padding: 0 !important; }
+        .rdp-today button { outline: 2px solid var(--color-primary); outline-offset: 1px; font-weight: 700; width: 1.875rem !important; height: 1.875rem !important; min-width: 1.875rem !important; min-height: 1.875rem !important; border-radius: 9999px !important; padding: 0 !important; }
         .rdp-disabled button { opacity: 0.2; cursor: not-allowed; pointer-events: none; }
       `}</style>
 

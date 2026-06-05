@@ -56,9 +56,9 @@ export default function EmojiPickerButton({
     <button
       className="flex items-center justify-center size-6.5 rounded-md"
       style={{
-        color: "var(--color-purple-soft)",
+        color: "var(--color-primary-soft)",
         background: "var(--color-emoji-btn-bg)",
-        border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+        border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
       }}
       disabled
     >
@@ -103,9 +103,9 @@ export default function EmojiPickerButton({
         onClick={toggle}
         className="flex items-center justify-center size-6.5 rounded-md cursor-pointer transition-opacity hover:opacity-80"
         style={{
-          color: "var(--color-purple-soft)",
+          color: "var(--color-primary-soft)",
           background: "var(--color-emoji-btn-bg)",
-          border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+          border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
         }}
         title="Insert emoji"
       >

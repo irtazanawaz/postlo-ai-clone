@@ -36,20 +36,20 @@ const Settings = () => {
                 fontFamily: "var(--font-sans)",
                 background:
                   tab === key
-                    ? "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)"
+                    ? "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)"
                     : "transparent",
                 color: tab === key ? "#ffffff" : "var(--color-muted3)",
                 border:
                   tab === key
-                    ? "1px solid var(--color-purple)"
+                    ? "1px solid var(--color-primary)"
                     : "1px solid var(--color-border2)",
               }}
               onMouseEnter={(e) => {
                 if (tab !== key) {
                   e.currentTarget.style.background =
-                    "color-mix(in srgb,var(--color-purple) 8%,transparent)";
+                    "color-mix(in srgb,var(--color-primary) 8%,transparent)";
                   e.currentTarget.style.borderColor =
-                    "color-mix(in srgb,var(--color-purple) 35%,transparent)";
+                    "color-mix(in srgb,var(--color-primary) 35%,transparent)";
                 }
               }}
               onMouseLeave={(e) => {

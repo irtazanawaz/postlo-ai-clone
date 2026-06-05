@@ -249,8 +249,8 @@ export default function SupportContact() {
                       display: "inline-flex",
                       alignItems: "center",
                       gap: 8,
-                      background: "color-mix(in srgb,var(--color-purple) 10%,transparent)",
-                      border: "1px solid color-mix(in srgb,var(--color-purple) 25%,transparent)",
+                      background: "color-mix(in srgb,var(--color-primary) 10%,transparent)",
+                      border: "1px solid color-mix(in srgb,var(--color-primary) 25%,transparent)",
                       borderRadius: 10,
                       padding: "10px 18px",
                       marginBottom: 20,
@@ -266,7 +266,7 @@ export default function SupportContact() {
                         fontFamily: "var(--font-sans)",
                         fontSize: 14,
                         fontWeight: 700,
-                        color: "var(--color-purple-soft)",
+                        color: "var(--color-primary-soft)",
                         letterSpacing: "0.05em",
                       }}
                     >
@@ -291,9 +291,9 @@ export default function SupportContact() {
                 <button
                   onClick={() => { setSent(false); setTicketNumber(null); }}
                   style={{
-                    background: "color-mix(in srgb,var(--color-purple) 15%,transparent)",
-                    border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
-                    color: "var(--color-purple-soft)",
+                    background: "color-mix(in srgb,var(--color-primary) 15%,transparent)",
+                    border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
+                    color: "var(--color-primary-soft)",
                     padding: "8px 16px",
                     borderRadius: 8,
                     fontFamily: "var(--font-sans)",
@@ -381,15 +381,15 @@ export default function SupportContact() {
                           padding: 10,
                           background:
                             priority === p
-                              ? "color-mix(in srgb,var(--color-purple) 12%,transparent)"
+                              ? "color-mix(in srgb,var(--color-primary) 12%,transparent)"
                               : "var(--color-dark4)",
-                          border: `1px solid ${priority === p ? "var(--color-purple)" : "var(--color-border)"}`,
+                          border: `1px solid ${priority === p ? "var(--color-primary)" : "var(--color-border)"}`,
                           borderRadius: 10,
                           textAlign: "center",
                           cursor: "pointer",
                           fontSize: 12,
                           fontWeight: 500,
-                          color: priority === p ? "var(--color-purple-soft)" : "var(--color-muted2)",
+                          color: priority === p ? "var(--color-primary-soft)" : "var(--color-muted2)",
                           transition: "all 0.2s",
                         }}
                       >
@@ -448,17 +448,17 @@ export default function SupportContact() {
                       style={{
                         marginTop: 8,
                         padding: 8,
-                        background: "color-mix(in srgb,var(--color-purple) 8%,transparent)",
-                        border: "1px solid color-mix(in srgb,var(--color-purple) 20%,transparent)",
+                        background: "color-mix(in srgb,var(--color-primary) 8%,transparent)",
+                        border: "1px solid color-mix(in srgb,var(--color-primary) 20%,transparent)",
                         borderRadius: 8,
                         fontSize: 12,
-                        color: "var(--color-purple-soft)",
+                        color: "var(--color-primary-soft)",
                         display: "flex",
                         alignItems: "center",
                         gap: 8,
                       }}
                     >
-                      <div className="size-4 border-2 border-purple border-t-transparent rounded-full animate-spin" />
+                      <div className="size-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                       Uploading file...
                     </div>
                   )}
@@ -486,8 +486,8 @@ export default function SupportContact() {
                     width: "100%",
                     background:
                       !canSubmit || sending
-                        ? "color-mix(in srgb, var(--color-purple) 40%, transparent)"
-                        : "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
+                        ? "color-mix(in srgb, var(--color-primary) 40%, transparent)"
+                        : "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
                     color: "white",
                     border: "none",
                     padding: 15,
@@ -518,21 +518,21 @@ export default function SupportContact() {
                 gap: 12,
                 padding: "16px 18px",
                 background:
-                  "linear-gradient(135deg,color-mix(in srgb,var(--color-purple) 15%,transparent),rgba(255,107,74,0.08))",
-                border: "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+                  "linear-gradient(135deg,color-mix(in srgb,var(--color-primary) 15%,transparent),rgba(255,107,74,0.08))",
+                border: "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
                 borderRadius: 14,
                 cursor: "pointer",
                 transition: "all 0.3s",
               }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLDivElement).style.borderColor =
-                  "var(--color-purple)";
+                  "var(--color-primary)";
                 (e.currentTarget as HTMLDivElement).style.transform =
                   "translateY(-2px)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLDivElement).style.borderColor =
-                  "color-mix(in srgb,var(--color-purple) 30%,transparent)";
+                  "color-mix(in srgb,var(--color-primary) 30%,transparent)";
                 (e.currentTarget as HTMLDivElement).style.transform = "";
               }}
             >
@@ -595,9 +595,9 @@ export default function SupportContact() {
                     }}
                     onMouseEnter={(e) => {
                       (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                        "color-mix(in srgb,var(--color-purple) 25%,transparent)";
+                        "color-mix(in srgb,var(--color-primary) 25%,transparent)";
                       (e.currentTarget as HTMLAnchorElement).style.background =
-                        "color-mix(in srgb,var(--color-purple) 7%,transparent)";
+                        "color-mix(in srgb,var(--color-primary) 7%,transparent)";
                     }}
                     onMouseLeave={(e) => {
                       (e.currentTarget as HTMLAnchorElement).style.borderColor =

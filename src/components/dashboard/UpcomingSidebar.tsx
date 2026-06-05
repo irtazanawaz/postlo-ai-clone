@@ -126,7 +126,7 @@ export default function UpcomingSidebar({
         <button
           onClick={onAdd}
           className="flex items-center gap-1 px-2 py-1 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors text-[11px] font-semibold"
-          style={{ fontFamily: "var(--font-sans)", color: "#7B2FFF" }}
+          style={{ fontFamily: "var(--font-sans)", color: "var(--color-primary)" }}
         >
           <Plus size={11} /> Add
         </button>

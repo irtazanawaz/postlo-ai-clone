@@ -50,7 +50,7 @@ export default function PostPreview({
     uploadedMedia,
     username: activeEntry?.username ?? "username",
     avatarUrl: activeEntry?.avatarUrl ?? null,
-    accentColor: activeEntry?.color ?? "var(--color-purple)",
+    accentColor: activeEntry?.color ?? "var(--color-primary)",
     expandable: true,
   };
 
@@ -100,7 +100,7 @@ export default function PostPreview({
                       type="button"
                       onClick={() => { setSelectedAccountId(entry.accountId); setDropdownOpen(false); }}
                       className="w-full flex items-center gap-2 px-3 py-2 transition-colors hover:bg-white/5 text-left"
-                      style={{ background: isActive ? "color-mix(in srgb,var(--color-purple) 12%,transparent)" : "transparent" }}
+                      style={{ background: isActive ? "color-mix(in srgb,var(--color-primary) 12%,transparent)" : "transparent" }}
                     >
                       <div
                         className="flex items-center justify-center rounded-md shrink-0"
@@ -121,7 +121,7 @@ export default function PostPreview({
                         </p>
                       </div>
                       {isActive && (
-                        <div className="size-1.5 rounded-full shrink-0" style={{ background: "var(--color-purple)" }} />
+                        <div className="size-1.5 rounded-full shrink-0" style={{ background: "var(--color-primary)" }} />
                       )}
                     </button>
                   );

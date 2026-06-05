@@ -21,8 +21,8 @@ export default function RadioOption({
       <div
         className="size-4 rounded-full flex items-center justify-center shrink-0"
         style={{
-          border: `2px solid ${checked ? "#7B2FFF" : "var(--color-border2)"}`,
-          background: checked ? "#7B2FFF" : "transparent",
+          border: `2px solid ${checked ? "var(--color-primary)" : "var(--color-border2)"}`,
+          background: checked ? "var(--color-primary)" : "transparent",
         }}
       >
         {checked && <div className="size-1.5 rounded-full bg-white" />}

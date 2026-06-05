@@ -27,19 +27,19 @@ export default function TabSwitcher({
             style={{
               padding: "9px 20px 8px",
               borderRadius: 100,
-              background: isActive ? "#7b2fff" : "transparent",
+              background: isActive ? "var(--color-primary)" : "transparent",
               border: isActive
-                ? "1px solid #7b2fff"
+                ? "1px solid var(--color-primary)"
                 : "1px solid var(--color-border)",
               color: isActive ? "#ffffff" : "var(--color-muted2)",
             }}
             onMouseEnter={(e) => {
               if (isActive) {
                 e.currentTarget.style.boxShadow =
-                  "0 0 16px rgba(123,47,255,0.5)";
+                  "0 0 16px color-mix(in srgb,var(--color-primary) 50%,transparent)";
               } else {
-                e.currentTarget.style.background = "rgba(123,47,255,0.1)";
-                e.currentTarget.style.borderColor = "rgba(123,47,255,0.3)";
+                e.currentTarget.style.background = "color-mix(in srgb,var(--color-primary) 10%,transparent)";
+                e.currentTarget.style.borderColor = "color-mix(in srgb,var(--color-primary) 30%,transparent)";
                 e.currentTarget.style.color = "var(--color-off-white)";
               }
             }}

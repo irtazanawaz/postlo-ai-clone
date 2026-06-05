@@ -29,16 +29,16 @@ function BoardTile({
       onClick={onSelect}
       className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all focus:outline-none"
       style={{
-        background: selected ? "rgba(123,47,255,0.15)" : "var(--color-dark4)",
-        border: selected ? "1.5px solid #7B2FFF" : "1.5px solid transparent",
-        boxShadow: selected ? "0 0 0 3px rgba(123,47,255,0.12)" : "none",
+        background: selected ? "color-mix(in srgb,var(--color-primary) 15%,transparent)" : "var(--color-dark4)",
+        border: selected ? "1.5px solid var(--color-primary)" : "1.5px solid transparent",
+        boxShadow: selected ? "0 0 0 3px color-mix(in srgb,var(--color-primary) 12%,transparent)" : "none",
       }}
     >
       <div
         className="size-8 rounded-lg flex items-center justify-center shrink-0 font-bold text-[13px]"
         style={{
-          background: selected ? "#7B2FFF33" : "var(--color-surface-800)",
-          color: selected ? "#B78FFF" : "var(--color-muted)",
+          background: selected ? "color-mix(in srgb,var(--color-primary) 20%,transparent)" : "var(--color-surface-800)",
+          color: selected ? "var(--color-primary-soft)" : "var(--color-muted)",
         }}
       >
         {board.name.charAt(0).toUpperCase()}
@@ -57,7 +57,7 @@ function BoardTile({
       {selected && (
         <span
           className="shrink-0 size-4 rounded-full flex items-center justify-center"
-          style={{ background: "#7B2FFF" }}
+          style={{ background: "var(--color-primary)" }}
         >
           <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
             <path
@@ -162,7 +162,7 @@ export default function PinterestBoardDialog({
             className="flex-1 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
               fontFamily: "var(--font-sans)",
-              background: "linear-gradient(106.53deg,#7B2FFF 0%,#5B0FDF 100%)",
+              background: "linear-gradient(106.53deg,var(--color-primary) 0%,var(--color-primary-dark) 100%)",
               color: "#fff",
             }}
           >

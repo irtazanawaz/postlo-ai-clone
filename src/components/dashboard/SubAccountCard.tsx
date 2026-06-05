@@ -177,9 +177,9 @@ export default function SubAccountCard({
                 className="px-3.5 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{
                   fontFamily: "var(--font-sans)",
-                  border: "1px solid #7B2FFF40",
+                  border: "1px solid color-mix(in srgb,var(--color-primary) 25%,transparent)",
                   color: "#fff",
-                  background: "#7B2FFF33",
+                  background: "color-mix(in srgb,var(--color-primary) 20%,transparent)",
                 }}
               >
                 Reconnect

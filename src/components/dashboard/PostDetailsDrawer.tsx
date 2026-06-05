@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, Check, Edit, Trash2, ExternalLink } from "lucide-react";
-import { PLATFORM_META } from "@/components/dashboard/accountCards";
+import { X, Check, Edit, Trash2 } from "lucide-react";
 
 const PLATFORM_ICON_SRC: Record<string, string> = {
   instagram: "/icons/instagram.png",
@@ -278,6 +277,33 @@ export default function PostDetailsDrawer({
                 {postGroup.title || "Untitled post"}
               </p>
             </div>
+            <button
+              onClick={handleEditPost}
+              disabled={!postGroup || selectedPlatforms.size !== postGroup.platforms.length || isEditing || isDeleting}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-[12px] shrink-0 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+              style={{
+                fontFamily: "var(--font-sans)",
+                background: postGroup && selectedPlatforms.size === postGroup.platforms.length && !isEditing && !isDeleting
+                  ? "var(--color-primary)"
+                  : "var(--color-dark4)",
+                color: postGroup && selectedPlatforms.size === postGroup.platforms.length && !isEditing && !isDeleting
+                  ? "#fff"
+                  : "var(--color-muted3)",
+                border: `1px solid ${postGroup && selectedPlatforms.size === postGroup.platforms.length && !isEditing && !isDeleting ? "var(--color-primary)" : "var(--color-border)"}`,
+              }}
+            >
+              {isEditing ? (
+                <>
+                  <div className="size-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  Editing...
+                </>
+              ) : (
+                <>
+                  <Edit size={13} />
+                  Edit
+                </>
+              )}
+            </button>
           </div>
         </div>
 
@@ -300,14 +326,14 @@ export default function PostDetailsDrawer({
             className="flex items-center gap-2 text-sm font-medium hover:opacity-80 transition-opacity"
             style={{
               fontFamily: "var(--font-sans)",
-              color: "var(--color-purple-soft)",
+              color: "var(--color-primary-soft)",
             }}
           >
             <div
               className="size-5 rounded border flex items-center justify-center"
               style={{
-                background: selectAll ? "var(--color-purple)" : "transparent",
-                borderColor: selectAll ? "var(--color-purple)" : "var(--color-muted3)",
+                background: selectAll ? "var(--color-primary)" : "transparent",
+                borderColor: selectAll ? "var(--color-primary)" : "var(--color-muted3)",
                 borderWidth: "1.5px",
               }}
             >
@@ -339,8 +365,8 @@ export default function PostDetailsDrawer({
                 <div
                   className="size-5 rounded border flex items-center justify-center shrink-0"
                   style={{
-                    background: isSelected ? "var(--color-purple)" : "transparent",
-                    borderColor: isSelected ? "var(--color-purple)" : "var(--color-muted3)",
+                    background: isSelected ? "var(--color-primary)" : "transparent",
+                    borderColor: isSelected ? "var(--color-primary)" : "var(--color-muted3)",
                     borderWidth: "1.5px",
                   }}
                 >
@@ -359,7 +385,7 @@ export default function PostDetailsDrawer({
                     ) : (
                       <div
                         className="size-10 rounded-full flex items-center justify-center text-white text-sm font-bold"
-                        style={{ background: "linear-gradient(135deg,var(--color-purple),#3B8BFF)" }}
+                        style={{ background: "linear-gradient(135deg,var(--color-primary),#3B8BFF)" }}
                       >
                         {platform.accountName?.[0]?.toUpperCase() ?? "?"}
                       </div>
@@ -420,42 +446,17 @@ export default function PostDetailsDrawer({
 
         {/* Actions */}
         <div
-          className="grid grid-cols-2 gap-3 p-6 shrink-0"
+          className="p-6 shrink-0"
           style={{ borderTop: "1px solid var(--color-border)" }}
         >
           <button
-            onClick={handleEditPost}
-            disabled={!postGroup || selectedPlatforms.size !== postGroup.platforms.length || isEditing || isDeleting}
-            className="flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{
-              fontFamily: "var(--font-sans)",
-              background: postGroup && selectedPlatforms.size === postGroup.platforms.length && !isEditing && !isDeleting
-                ? "var(--color-purple)" 
-                : "var(--color-dark4)",
-              color: postGroup && selectedPlatforms.size === postGroup.platforms.length && !isEditing && !isDeleting ? "#fff" : "var(--color-muted3)",
-              border: `1px solid ${postGroup && selectedPlatforms.size === postGroup.platforms.length && !isEditing && !isDeleting ? "var(--color-purple)" : "var(--color-border)"}`,
-            }}
-          >
-            {isEditing ? (
-              <>
-                <div className="size-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                Editing...
-              </>
-            ) : (
-              <>
-                <Edit size={16} />
-                Edit All
-              </>
-            )}
-          </button>
-          <button
             onClick={handleDeletePost}
             disabled={selectedPlatforms.size === 0 || isDeleting || isEditing}
-            className="flex items-center justify-center gap-2 py-3 rounded-lg font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center justify-center gap-2 py-3 w-full rounded-lg font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
               fontFamily: "var(--font-sans)",
               background: selectedPlatforms.size > 0 && !isDeleting && !isEditing
-                ? "rgba(239,68,68,0.1)" 
+                ? "rgba(239,68,68,0.1)"
                 : "var(--color-dark4)",
               color: selectedPlatforms.size > 0 && !isDeleting && !isEditing ? "#EF4444" : "var(--color-muted3)",
               border: `1px solid ${selectedPlatforms.size > 0 && !isDeleting && !isEditing ? "rgba(239,68,68,0.3)" : "var(--color-border)"}`,

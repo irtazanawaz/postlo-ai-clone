@@ -8,7 +8,7 @@ export default function HowItWorksCta() {
   const ctaHref = isSignedIn ? "/overview" : "/sign-in";
   return (
     <section className="px-6 sm:px-16 py-20 sm:py-28 text-center relative overflow-hidden">
-      <div className="absolute w-175 h-175 bg-purple rounded-full blur-[60px] opacity-[0.1] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute w-175 h-175 bg-primary rounded-full blur-[60px] opacity-[0.1] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
       <Reveal>
         <div className="relative z-10 max-w-165 mx-auto">
           <p className="text-[11px] font-semibold leading-3.5 tracking-[2.5px] uppercase text-coral mb-3.5">
@@ -50,13 +50,13 @@ export default function HowItWorksCta() {
                 href={ctaHref}
                 className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-white no-underline transition-all duration-300"
                 style={{
-                  background: "linear-gradient(135deg,var(--color-purple),var(--color-purple-dark))",
+                  background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.transform =
                     "translateY(-2px)";
                   (e.currentTarget as HTMLAnchorElement).style.boxShadow =
-                    "0 20px 60px color-mix(in srgb,var(--color-purple) 40%,transparent)";
+                    "0 20px 60px color-mix(in srgb,var(--color-primary) 40%,transparent)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.transform = "";

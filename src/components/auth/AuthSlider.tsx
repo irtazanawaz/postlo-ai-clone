@@ -24,7 +24,7 @@ function ConnectedPlatformsCard() {
       <TitleBar
         label="Connected Platforms"
         icon={FiLink}
-        gradient="linear-gradient(90deg,var(--color-purple),#FF6B4A)"
+        gradient="linear-gradient(90deg,var(--color-primary),#FF6B4A)"
       />
       <div className="p-5">
         <PlatformsVisual />
@@ -79,7 +79,7 @@ export default function AuthSlider() {
           height: 700,
           left: -140,
           top: -180,
-          background: "var(--color-purple)",
+          background: "var(--color-primary)",
           opacity: 0.18,
           filter: "blur(80px)",
         }}
@@ -104,7 +104,7 @@ export default function AuthSlider() {
           left: "50%",
           top: "35%",
           transform: "translateX(-50%)",
-          background: "var(--color-purple)",
+          background: "var(--color-primary)",
           opacity: 0.07,
           filter: "blur(60px)",
         }}

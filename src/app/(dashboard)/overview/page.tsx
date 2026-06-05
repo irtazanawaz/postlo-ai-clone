@@ -38,7 +38,7 @@ function DateRangeDropdown({ value, onChange }: { value: DateRange; onChange: (v
         className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl cursor-pointer transition-all hover:opacity-90"
         style={{
           background: "var(--color-surface-800)",
-          border: `1px solid ${open ? "color-mix(in srgb,var(--color-purple) 50%,transparent)" : "var(--color-border2)"}`,
+          border: `1px solid ${open ? "color-mix(in srgb,var(--color-primary) 50%,transparent)" : "var(--color-border2)"}`,
           fontFamily: "var(--font-sans)",
         }}
       >
@@ -72,11 +72,11 @@ function DateRangeDropdown({ value, onChange }: { value: DateRange; onChange: (v
               className="w-full whitespace-nowrap flex items-center justify-between px-4 py-2.5 text-[13px] cursor-pointer transition-colors hover:bg-(--hover-subtle)"
               style={{
                 fontFamily: "var(--font-sans)",
-                color: opt.value === value ? "var(--color-purple-soft)" : "var(--color-off-white)",
+                color: opt.value === value ? "var(--color-primary-soft)" : "var(--color-off-white)",
               }}
             >
               {opt.label}
-              {opt.value === value && <Check size={13} style={{ color: "var(--color-purple-soft)" }} />}
+              {opt.value === value && <Check size={13} style={{ color: "var(--color-primary-soft)" }} />}
             </button>
           ))}
         </div>

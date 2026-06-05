@@ -18,7 +18,7 @@ function CellVal({
         fontFamily: "var(--font-hero)",
         fontWeight: 700,
         fontSize: 15,
-        color: highlight ? "var(--color-purple)" : "var(--color-off-white)",
+        color: highlight ? "var(--color-primary)" : "var(--color-off-white)",
       }}
     >
       {val}
@@ -94,7 +94,7 @@ export default function PricingCompare() {
                       fontSize: 15,
                       padding: "16px 24px 20px",
                       textAlign: "center",
-                      color: "var(--color-purple)",
+                      color: "var(--color-primary)",
                       borderBottom: "1px solid var(--color-border)",
                     }}
                   >
@@ -128,7 +128,7 @@ export default function PricingCompare() {
                           fontSize: 11,
                           letterSpacing: "2px",
                           textTransform: "uppercase",
-                          color: "var(--color-purple)",
+                          color: "var(--color-primary)",
                           borderBottom: "1px solid var(--color-border)",
                         }}
                       >

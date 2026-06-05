@@ -6,13 +6,13 @@ const TermsPage = () => {
   return (
     <main className="bg-[var(--color-dark)] text-off-white font-sans overflow-x-hidden">
       <section className="relative overflow-hidden px-6 sm:px-16 pt-28 sm:pt-36 pb-10 sm:pb-14">
-        <div className="absolute w-162.5 h-162.5 -left-35 -top-45 bg-purple opacity-12 blur-[60px] rounded-full pointer-events-none z-1" />
+        <div className="absolute w-162.5 h-162.5 -left-35 -top-45 bg-primary opacity-12 blur-[60px] rounded-full pointer-events-none z-1" />
         <div className="absolute w-130 h-130 -right-30 -bottom-35 bg-coral opacity-10 blur-[60px] rounded-full pointer-events-none z-2" />
 
         <div className="relative z-3 max-w-4xl mx-auto py-8">
           <Reveal>
             <div className="text-center">
-              <p className="inline-flex items-center gap-2 bg-purple/10 border border-purple/22 px-3.5 py-1.5 rounded-full text-xs font-medium text-purple-soft tracking-[0.5px] mb-4.5">
+              <p className="inline-flex items-center gap-2 bg-primary/10 border border-primary/22 px-3.5 py-1.5 rounded-full text-xs font-medium text-primary-soft tracking-[0.5px] mb-4.5">
                 Effective: {EFFECTIVE_DATE}
               </p>
               <h1
@@ -38,7 +38,7 @@ const TermsPage = () => {
               questions, contact us at{" "}
               <a
                 href="mailto:support@postlo.ai"
-                className="text-purple-soft font-medium hover:opacity-90"
+                className="text-primary-soft font-medium hover:opacity-90"
               >
                 support@postlo.ai
               </a>
@@ -89,7 +89,7 @@ const TermsPage = () => {
                       href="https://www.tiktok.com/legal/terms-of-service"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-purple-soft font-medium hover:opacity-90"
+                      className="text-primary-soft font-medium hover:opacity-90"
                     >
                       TikTok&apos;s Terms of Service
                     </a>

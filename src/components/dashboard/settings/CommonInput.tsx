@@ -37,7 +37,7 @@ export default function CommonInput({
     isPassword && showToggle ? (visible ? "text" : "password") : type;
 
   const borderColor = error ? "#EF4444" : warn ? "#F5A623" : "var(--color-border2)";
-  const focusBorderColor = error ? "#EF4444" : warn ? "#F5A623" : "var(--color-purple)";
+  const focusBorderColor = error ? "#EF4444" : warn ? "#F5A623" : "var(--color-primary)";
 
   return (
     <div className="flex flex-col gap-1.5">

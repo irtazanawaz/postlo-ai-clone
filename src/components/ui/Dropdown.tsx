@@ -43,9 +43,9 @@ export default function Dropdown({
         onClick={() => setOpen((p) => !p)}
         className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[11px] font-medium cursor-pointer transition-all"
         style={{
-          background: isActive ? "color-mix(in srgb,var(--color-purple) 15%,transparent)" : "var(--color-dark4)",
-          border: `1px solid ${open ? "var(--color-purple)" : isActive ? "color-mix(in srgb,var(--color-purple) 40%,transparent)" : "var(--color-border)"}`,
-          color: isActive ? "var(--color-purple-soft)" : selected ? "var(--color-off-white)" : "var(--color-off-white)",
+          background: isActive ? "color-mix(in srgb,var(--color-primary) 15%,transparent)" : "var(--color-dark4)",
+          border: `1px solid ${open ? "var(--color-primary)" : isActive ? "color-mix(in srgb,var(--color-primary) 40%,transparent)" : "var(--color-border)"}`,
+          color: isActive ? "var(--color-primary-soft)" : selected ? "var(--color-off-white)" : "var(--color-off-white)",
           fontFamily: "var(--font-sans)",
         }}
       >
@@ -79,12 +79,12 @@ export default function Dropdown({
               className="w-full whitespace-nowrap flex items-center justify-between p-2.5 text-[12px] cursor-pointer transition-colors hover:bg-(--hover-subtle)"
               style={{
                 fontFamily: "var(--font-sans)",
-                color: opt.value === value ? "var(--color-purple-soft)" : "var(--color-off-white)",
+                color: opt.value === value ? "var(--color-primary-soft)" : "var(--color-off-white)",
               }}
             >
               {opt.label}
               {opt.value === value && (
-                <Check size={13} style={{ color: "var(--color-purple-soft)" }} />
+                <Check size={13} style={{ color: "var(--color-primary-soft)" }} />
               )}
             </button>
           ))}

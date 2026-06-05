@@ -78,7 +78,7 @@ function Avatar({ member }: { member: TeamMember }) {
           height: size + ring * 2,
           borderRadius: 9999,
           padding: ring,
-          background: "color-mix(in srgb,var(--color-purple) 55%,transparent)",
+          background: "color-mix(in srgb,var(--color-primary) 55%,transparent)",
           boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
         }}
       >
@@ -184,7 +184,7 @@ export default function TeamsTab() {
               fontFamily: "var(--font-sans)",
               padding: "8px 16px 7px",
               background:
-                "linear-gradient(106.53deg, var(--color-purple) 0%, var(--color-purple-dark) 100%)",
+                "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
               borderRadius: 9,
               color: "#fff",
             }}

@@ -36,11 +36,11 @@ export default function ThemeToggle() {
           height: 28,
           borderRadius: 999,
           background: isDark
-            ? "color-mix(in srgb,var(--color-purple) 30%,var(--color-dark3))"
-            : "color-mix(in srgb,var(--color-purple) 13%,transparent)",
+            ? "color-mix(in srgb,var(--color-primary) 30%,var(--color-dark3))"
+            : "color-mix(in srgb,var(--color-primary) 13%,transparent)",
           border: isDark
-            ? "1px solid color-mix(in srgb,var(--color-purple) 55%,transparent)"
-            : "1px solid color-mix(in srgb,var(--color-purple) 30%,transparent)",
+            ? "1px solid color-mix(in srgb,var(--color-primary) 55%,transparent)"
+            : "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)",
           transition: "left 0.22s cubic-bezier(0.4,0,0.2,1)",
           pointerEvents: "none",
         }}
@@ -57,7 +57,7 @@ export default function ThemeToggle() {
         <Sun
           size={14}
           style={{
-            color: !isDark ? "var(--color-purple)" : "var(--color-muted2)",
+            color: !isDark ? "var(--color-primary)" : "var(--color-muted2)",
             transition: "color 0.2s",
           }}
         />
@@ -74,7 +74,7 @@ export default function ThemeToggle() {
         <Moon
           size={14}
           style={{
-            color: isDark ? "var(--color-purple-soft)" : "var(--color-muted2)",
+            color: isDark ? "var(--color-primary-soft)" : "var(--color-muted2)",
             transition: "color 0.2s",
           }}
         />

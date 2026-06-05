@@ -249,7 +249,7 @@ function DayCellPosts({
             e.stopPropagation();
             setAnchor(e.currentTarget.getBoundingClientRect());
           }}
-          className="text-left hover:text-purple-soft pt-0.5 transition-colors flex items-center gap-0.5"
+          className="text-left hover:text-primary-soft pt-0.5 transition-colors flex items-center gap-0.5"
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 10,

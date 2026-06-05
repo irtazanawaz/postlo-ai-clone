@@ -272,7 +272,7 @@ export default function TimeBadgePicker({
                     nextPeriod === "AM"
                       ? "1px solid var(--color-input-border)"
                       : "none",
-                  color: period === nextPeriod ? "#7B2FFF" : "var(--color-muted2)",
+                  color: period === nextPeriod ? "var(--color-primary)" : "var(--color-muted2)",
                 }}
               >
                 {nextPeriod}
