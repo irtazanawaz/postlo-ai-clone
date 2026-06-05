@@ -34,6 +34,7 @@ const AIPostWriter = () => {
   const draft = useDraftAIPostStore();
   const postDraft = useDraftPostStore();
   const editGroupId = postDraft.editGroupId;
+  const isEditingDraft = !!editGroupId && !postDraft.editPostIsLive;
   const captionRef = useRef<HTMLTextAreaElement>(null);
 
   const initialSelectedAccounts = useMemo(
@@ -51,6 +52,22 @@ const AIPostWriter = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
+
+  const accountStates = useMemo(() => {
+    const states: Record<string, string> = {};
+    postDraft.editSelectedAccounts.forEach((account) => {
+      if (account.postState) states[account.accountId] = account.postState;
+    });
+    return states;
+  }, [postDraft.editSelectedAccounts]);
+
+  const accountDates = useMemo(() => {
+    const dates: Record<string, string> = {};
+    postDraft.editSelectedAccounts.forEach((account) => {
+      if (account.publishDate) dates[account.accountId] = account.publishDate;
+    });
+    return dates;
+  }, [postDraft.editSelectedAccounts]);
 
   const {
     idea,
@@ -98,7 +115,10 @@ const AIPostWriter = () => {
     initialCaption: draft.caption,
     initialMedia: draft.uploadedMedia,
     editGroupId,
+    isEditingDraft,
     initialSelectedAccounts,
+    accountStates,
+    accountDates,
     onSyncDraft: (c, m) => {
       draft.setCaption(c);
       draft.setUploadedMedia(m);
@@ -292,6 +312,7 @@ const AIPostWriter = () => {
               uploadedMedia={uploadedMedia}
               isPublishing={isPublishing}
               isEditMode={!!editGroupId}
+              isDraftEdit={isEditingDraft}
               mediaKey={mediaKey}
               initialMedia={
                 uploadedMedia.length > 0 ? uploadedMedia : undefined
