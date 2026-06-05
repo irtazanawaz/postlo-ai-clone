@@ -236,9 +236,9 @@ export const AI_STUDIO_TOOLS = [
     label: "AI Post Writer",
     badgeText: "+ Powered by GPT-4 & Claude",
     badge: {
-      bg: "linear-gradient(97.62deg,rgba(123,47,255,0.18) 0%,rgba(255,107,74,0.1) 100%)",
-      border: "rgba(123,47,255,0.28)",
-      color: "#C4A0FF",
+      bg: "linear-gradient(97.62deg,color-mix(in srgb,var(--color-secondary) 15%,transparent) 0%,rgba(255,107,74,0.1) 100%)",
+      border: "color-mix(in srgb,var(--color-secondary) 35%,transparent)",
+      color: "var(--color-secondary)",
     },
     title: "TURN YOUR IDEA INTO PLATFORM-READY CAPTIONS",
     description:
@@ -258,7 +258,7 @@ export const AI_STUDIO_TOOLS = [
     badge: {
       bg: "linear-gradient(96.11deg,rgba(255,107,74,0.18) 0%,rgba(255,179,71,0.1) 100%)",
       border: "rgba(255,107,74,0.28)",
-      color: "#FFAA90",
+      color: "var(--color-primary-dark)",
     },
     title: "GENERATE SOCIAL MEDIA VISUALS FROM A SIMPLE PROMPT",
     description:
@@ -276,9 +276,9 @@ export const AI_STUDIO_TOOLS = [
     label: "AI Video Generator",
     badgeText: "+ Powered by Sora & Runway",
     badge: {
-      bg: "linear-gradient(97.89deg,rgba(59,139,255,0.18) 0%,rgba(123,47,255,0.1) 100%)",
-      border: "rgba(59,139,255,0.28)",
-      color: "#90BCFF",
+      bg: "linear-gradient(97.89deg,rgba(59,139,255,0.18) 0%,color-mix(in srgb,var(--color-secondary) 10%,transparent) 100%)",
+      border: "rgba(59,139,255,0.35)",
+      color: "#3B8BFF",
     },
     title: "CREATE SHORT-FORM VIDEOS WITHOUT A COMPLEX EDITING WORKFLOW",
     description:

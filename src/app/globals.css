@@ -29,15 +29,15 @@
     var(--color-primary) 12%,
     transparent
   );
-  --color-ai-banner-bg: linear-gradient(
-    92.46deg,
-    rgba(0, 212, 200, 0.08) 0%,
-    color-mix(in srgb, var(--color-primary) 10%, transparent) 100%
+  --color-ai-banner-bg: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  --color-ai-banner-border: color-mix(in srgb, var(--color-primary) 80%, transparent);
+  --color-ai-banner-accent: var(--color-primary);
+  --color-ai-banner-btn: var(--color-primary);
+  --color-generate-btn: linear-gradient(
+    106.53deg,
+    var(--color-primary) 0%,
+    var(--color-primary-dark) 100%
   );
-  --color-ai-banner-border: #00d4c82e;
-  --color-ai-banner-accent: #00d4c8;
-  --color-ai-banner-btn: linear-gradient(106.06deg, #00d4c8 0%, #3b8bff 100%);
-  --color-generate-btn: linear-gradient(97.38deg, #00d4c8 0%, #3b8bff 100%);
   --color-media-image-bg: linear-gradient(
     135deg,
     color-mix(in srgb, var(--color-primary) 25%, transparent) 0%,
@@ -86,6 +86,7 @@
   --navbar-bg-idle: rgba(10, 10, 15, 0.75);
   --navbar-bg-scrolled: rgba(10, 10, 15, 0.92);
   --color-overlay-subtle: rgba(18, 18, 26, 0.25);
+  --color-step-number: var(--color-dark3);
   --color-empty-icon-bg: var(--color-dark4);
   --color-empty-icon-border: var(--color-border2);
   --color-empty-icon: var(--color-muted2);
@@ -125,6 +126,7 @@
   --navbar-bg-idle: rgba(248, 248, 250, 0.82);
   --navbar-bg-scrolled: rgba(248, 248, 250, 0.97);
   --color-overlay-subtle: rgba(255, 255, 255, 0.55);
+  --color-step-number: rgba(0, 0, 0, 0.22);
   --color-empty-icon-bg: color-mix(
     in srgb,
     var(--color-primary) 12%,

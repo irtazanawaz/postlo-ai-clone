@@ -203,7 +203,7 @@ export const PostWriterMockup = () => (
           <div
             className="py-2 text-white flex items-center justify-center"
             style={{
-              background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
+              background: "var(--color-primary)",
               fontFamily: "var(--font-sans)",
               fontSize: 11,
               fontWeight: 600,
@@ -297,7 +297,7 @@ export const ImageGenMockup = () => (
         <div
           className="shrink-0"
           style={{
-            background: "linear-gradient(112.19deg,#FF6B4A 0%,#FFB347 100%)",
+            background: "var(--color-primary)",
             fontFamily: "var(--font-sans)",
             fontSize: 10,
             fontWeight: 600,
@@ -495,7 +495,7 @@ export const VideoGenMockup = () => {
             onClick={() => { setProgress(0); setGenerating(true); }}
             className="w-full py-2.5 rounded-full text-white cursor-pointer transition-opacity hover:opacity-80"
             style={{
-              background: "linear-gradient(135deg,#3b8bff,var(--color-primary))",
+              background: "var(--color-primary)",
               fontFamily: "var(--font-sans)",
               fontSize: 12,
               fontWeight: 600,
@@ -588,7 +588,7 @@ export default function AIStudio() {
                             fontSize: 100,
                             lineHeight: "80px",
                             letterSpacing: "-5px",
-                            color: "var(--color-dark3)",
+                            color: "var(--color-step-number)",
                             userSelect: "none",
                             pointerEvents: "none",
                             zIndex: 0,

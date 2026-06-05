@@ -18,7 +18,7 @@ import {
 } from "@/lib/api";
 import Image from "next/image";
 import Empty from "@/components/ui/Empty";
-import { ImageIcon } from "lucide-react";
+import { ImageIcon, Sparkles } from "lucide-react";
 
 const ASPECT_RATIOS: AspectRatio[] = ["1:1", "16:9", "9:16", "4:5"];
 const VARIATION_OPTIONS: Variations[] = [1, 2, 4];
@@ -208,7 +208,7 @@ const AIImageStudio = () => {
               color: "#ffffff",
             }}
           >
-            ✨ Generate Image
+            <Sparkles className="size-4" /> Generate Image
           </button>
         </div>
 
