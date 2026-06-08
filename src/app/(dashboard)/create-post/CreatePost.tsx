@@ -48,6 +48,12 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
+  const lockedAccountIds = useMemo(
+    () => new Set(draft.groupLockedAccountIds.map((e) => e.accountId)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+
   const setPendingMedia = useMediaTransferStore((s) => s.setPendingMedia);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -277,6 +283,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
               initialMedia={
                 uploadedMedia.length > 0 ? uploadedMedia : undefined
               }
+              lockedAccountIds={lockedAccountIds}
             />
           </div>
         </div>
@@ -311,6 +318,17 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
           editPostIds.length > 0
             ? data.posts.filter((p) => editPostIds.includes(p.id))
             : data.posts;
+
+        const lockedPosts =
+          editPostIds.length > 0
+            ? data.posts.filter((p) => !editPostIds.includes(p.id))
+            : [];
+        useDraftPostStore.getState().setGroupLockedAccountIds(
+          lockedPosts.map((p) => ({
+            platformId: p.integration.providerIdentifier,
+            accountId: p.integration.id,
+          })),
+        );
         const firstPost = posts[0];
         if (!firstPost) {
           router.push(useDraftPostStore.getState().returnPath);

@@ -39,6 +39,7 @@ export interface PostComposerProps {
   isDraftEdit?: boolean;
   mediaKey?: number;
   initialMedia?: MediaItem[];
+  lockedAccountIds?: Set<string>;
 }
 
 export default function PostComposer({
@@ -59,6 +60,7 @@ export default function PostComposer({
   isDraftEdit = false,
   mediaKey,
   initialMedia,
+  lockedAccountIds,
 }: PostComposerProps) {
   const [showDraftConfirm, setShowDraftConfirm] = useState(false);
   const { platforms: fetchedPlatforms, isLoading } = usePublishPlatforms();
@@ -157,6 +159,7 @@ export default function PostComposer({
             onToggleAccount={onToggleAccount}
             onScheduleModeChange={onAccountScheduleModeChange}
             onScheduledAtChange={onAccountScheduledAtChange}
+            lockedAccountIds={lockedAccountIds}
           />
         )}
       </div>

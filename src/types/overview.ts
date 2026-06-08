@@ -82,6 +82,7 @@ export interface GroupedPostsResponse {
       postId: string;
       state?: string;
       releaseURL?: string;
+      content?: string;
       providerIdentifier: string;
       name: string;
       picture?: string;
