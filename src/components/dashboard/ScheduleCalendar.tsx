@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -171,11 +171,7 @@ function DayCellPosts({
 
   return (
     <div
-      className="flex flex-col gap-1"
-      style={{
-        opacity: disabled ? 0.4 : 1,
-        pointerEvents: disabled ? "none" : undefined,
-      }}
+      className={`flex flex-col gap-1 ${disabled ? "opacity-40 pointer-events-none" : ""}`}
     >
       {visibleGroups.map((g) => {
         const hasMultiple = g.posts.length > 1;
@@ -193,48 +189,30 @@ function DayCellPosts({
                   onPostClick(g.posts[0].id);
                 }
               }}
-              className="flex items-center gap-1 px-1.5 rounded-[4px] w-full overflow-hidden shrink-0 cursor-pointer hover:brightness-110 transition-all"
-              style={{ background: g.color, height: 18 }}
+              className="flex items-center gap-1 px-1.5 rounded-[4px] w-full overflow-hidden shrink-0 cursor-pointer hover:brightness-110 transition-all h-4.5"
+              style={{ background: g.color }}
             >
               <span
-                className="shrink-0 rounded-full"
-                style={{ width: 5, height: 5, background: g.dot }}
+                className="shrink-0 rounded-full size-1.25"
+                style={{ background: g.dot }}
               />
-              <span
-                className="truncate flex-1"
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  fontSize: 10,
-                  fontWeight: 500,
-                  color: "var(--color-off-white)",
-                }}
-              >
+              <span className="truncate flex-1 font-sans text-[10px] font-medium text-off-white">
                 {g.label}
               </span>
               {hasMultiple && (
                 <>
-                  <span
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontSize: 9,
-                      fontWeight: 700,
-                      color: "var(--color-off-white)",
-                      opacity: 0.8,
-                    }}
-                  >
+                  <span className="font-sans text-[9px] font-bold text-off-white opacity-80">
                     {g.posts.length}
                   </span>
                   {isExpanded ? (
                     <ChevronDown
                       size={10}
-                      color="var(--color-off-white)"
-                      style={{ flexShrink: 0 }}
+                      className="text-off-white shrink-0"
                     />
                   ) : (
                     <ChevronRight
                       size={10}
-                      color="var(--color-off-white)"
-                      style={{ flexShrink: 0 }}
+                      className="text-off-white shrink-0"
                     />
                   )}
                 </>
@@ -249,12 +227,7 @@ function DayCellPosts({
             e.stopPropagation();
             setAnchor(e.currentTarget.getBoundingClientRect());
           }}
-          className="text-left hover:text-primary-soft pt-0.5 transition-colors flex items-center gap-0.5"
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: 10,
-            color: "var(--color-muted3)",
-          }}
+          className="text-left hover:text-primary-soft pt-0.5 transition-colors flex items-center gap-0.5 font-sans text-[10px] text-muted3"
         >
           {hiddenGroups.length} more{" "}
           <ChevronRight size={12} className="pt-px" />
@@ -272,7 +245,7 @@ function DayCellPosts({
         expandedGroup &&
         createPortal(
           <div
-            className="fixed flex flex-col gap-0.5 rounded-lg p-1.5 overflow-y-auto"
+            className="fixed flex flex-col gap-0.5 rounded-lg p-1.5 overflow-y-auto max-w-40 max-h-38.75 bg-surface-800 border border-input-border shadow-[0_4px_16px_rgba(0,0,0,0.4)] z-100"
             style={{
               top: Math.min(
                 expandedAnchor.rect.bottom + 2,
@@ -280,12 +253,6 @@ function DayCellPosts({
               ),
               left: expandedAnchor.rect.left,
               minWidth: Math.max(expandedAnchor.rect.width, 120),
-              maxWidth: 160,
-              maxHeight: 155,
-              background: "var(--color-surface-800)",
-              border: "1px solid var(--color-input-border)",
-              boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
-              zIndex: 100,
             }}
           >
             {expandedGroup.posts.map((post) => (
@@ -297,22 +264,13 @@ function DayCellPosts({
                   setExpandedAnchor(null);
                   onPostClick(post.id);
                 }}
-                className="flex items-center gap-1 px-1.5 rounded-[4px] cursor-pointer hover:brightness-125 transition-all"
-                style={{ background: "var(--color-border)", height: 16 }}
+                className="flex items-center gap-1 px-1.5 rounded-[4px] cursor-pointer hover:brightness-125 transition-all bg-border h-4"
               >
                 <span
-                  className="rounded-full shrink-0"
-                  style={{ width: 3, height: 3, background: expandedGroup.dot }}
+                  className="rounded-full shrink-0 size-0.75"
+                  style={{ background: expandedGroup.dot }}
                 />
-                <span
-                  className="truncate"
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: 9,
-                    fontWeight: 500,
-                    color: "var(--color-text-soft)",
-                  }}
-                >
+                <span className="truncate font-sans text-[9px] font-medium text-text-soft">
                   {post.title.startsWith(`${expandedGroup.label} — `)
                     ? post.title.slice(expandedGroup.label.length + 3)
                     : post.title || "No content"}
@@ -377,7 +335,9 @@ export default function ScheduleCalendar({
     } else {
       useDraftPostStore.getState().clearDraft();
       useDraftPostStore.getState().setEditGroupId(post.group);
-      useDraftPostStore.getState().setEditPostIsLive(post.state.toUpperCase() === "DRAFT");
+      useDraftPostStore
+        .getState()
+        .setEditPostIsLive(post.state.toUpperCase() === "DRAFT");
       useDraftPostStore.getState().setReturnPath("/schedule");
       router.push("/create-post");
     }
@@ -406,33 +366,21 @@ export default function ScheduleCalendar({
           }
         }
       `}</style>
-      <div
-        className="flex-1 rounded-xl overflow-hidden min-w-0"
-        style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-border)" }}
-      >
+      <div className="flex-1 rounded-xl overflow-hidden min-w-0 bg-surface-800 border border-border">
         {/* Month navigation */}
         <div className="flex items-center justify-between px-5 py-4 shrink-0">
           <button
             onClick={() => setViewDate(new Date(year, month - 1, 1))}
-            className="flex items-center justify-center border border-[var(--color-border)] bg-[var(--color-dark4)] size-10 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors"
-            style={{ color: "var(--color-off-white)" }}
+            className="flex items-center justify-center border border-border bg-dark4 size-10 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors text-off-white"
           >
             <ChevronLeft size={18} />
           </button>
-          <span
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontWeight: 700,
-              fontSize: 15,
-              color: "var(--color-off-white)",
-            }}
-          >
+          <span className="font-sans font-bold text-[15px] text-off-white">
             {MONTH_NAMES[month]} {year}
           </span>
           <button
             onClick={() => setViewDate(new Date(year, month + 1, 1))}
-            className="flex items-center justify-center border border-[var(--color-border)] bg-[var(--color-dark4)] size-10 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors"
-            style={{ color: "var(--color-off-white)" }}
+            className="flex items-center justify-center border border-border bg-dark4 size-10 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors text-off-white"
           >
             <ChevronRight size={18} />
           </button>
@@ -442,13 +390,7 @@ export default function ScheduleCalendar({
           {WEEKDAYS.map((d) => (
             <div
               key={d}
-              className="py-2 text-center"
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 11,
-                fontWeight: 600,
-                color: "var(--color-placeholder)",
-              }}
+              className="py-2 text-center font-sans text-[11px] font-semibold text-placeholder"
             >
               {d}
             </div>
@@ -457,11 +399,7 @@ export default function ScheduleCalendar({
 
         <div className="px-3 py-2 flex flex-col gap-2">
           {weeks.map((week, wi) => (
-            <div
-              key={wi}
-              className="grid grid-cols-7 gap-2"
-              style={{ minHeight: 90 }}
-            >
+            <div key={wi} className="grid grid-cols-7 gap-2 min-h-22.5">
               {week.map((cell, di) => {
                 const dateStr = toDateStr(cell.year, cell.month, cell.day);
                 const dayPosts = postsByDate[dateStr] ?? [];
@@ -469,20 +407,10 @@ export default function ScheduleCalendar({
                 return (
                   <div
                     key={di}
-                    className="flex flex-col gap-0.5 p-1.5 overflow-hidden rounded-lg cursor-pointer transition-all hover:brightness-90"
-                    style={{
-                      background: cell.isCurrentMonth ? "var(--color-dark4)" : "var(--color-dark3)",
-                      border: "1px solid #00000000",
-                    }}
+                    className={`flex flex-col gap-0.5 p-1.5 overflow-hidden rounded-lg cursor-pointer transition-all hover:brightness-90 border border-transparent ${cell.isCurrentMonth ? "bg-dark4" : "bg-dark3"}`}
                   >
                     <span
-                      className="self-start flex items-center justify-center size-6 rounded-full text-[12px] font-medium mb-0.5"
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                        color: cell.isCurrentMonth ? "var(--color-off-white)" : "var(--color-placeholder)",
-                        background: "transparent",
-                        flexShrink: 0,
-                      }}
+                      className={`self-start flex items-center justify-center size-6 rounded-full text-[12px] font-medium mb-0.5 font-sans shrink-0 ${cell.isCurrentMonth ? "text-off-white" : "text-placeholder"}`}
                     >
                       {cell.day}
                     </span>
@@ -501,14 +429,13 @@ export default function ScheduleCalendar({
                           />
                           {(wi + di) % 3 !== 0 && (
                             <div
-                              className="h-3.5 rounded animate-pulse"
+                              className="h-3.5 rounded animate-pulse w-[85%]"
                               style={{
                                 background:
                                   "linear-gradient(90deg, color-mix(in srgb,var(--color-off-white) 8%,transparent) 0%, color-mix(in srgb,var(--color-off-white) 18%,transparent) 50%, color-mix(in srgb,var(--color-off-white) 8%,transparent) 100%)",
                                 backgroundSize: "200% 100%",
                                 animation: "shimmer 1.5s ease-in-out infinite",
                                 animationDelay: `${(wi * 7 + di) * 0.05 + 0.1}s`,
-                                width: "85%",
                               }}
                             />
                           )}

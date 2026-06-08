@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -11,7 +11,10 @@ import { getPostGroup } from "@/services/posts";
 import PostComposer from "@/components/dashboard/PostComposer";
 import PostPreview from "@/components/dashboard/PostPreview";
 import EmojiPickerButton from "@/components/ui/EmojiPickerButton";
-import { AIRewriteButton, AIRewritePanel } from "@/components/ui/AIRewritePanel";
+import {
+  AIRewriteButton,
+  AIRewritePanel,
+} from "@/components/ui/AIRewritePanel";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import { MAX_CAPTION_LENGTH } from "@/lib/validation/publishPost";
 import toast from "react-hot-toast";
@@ -34,13 +37,13 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     () =>
       accountEntries.length > 0
         ? accountEntries.reduce<Record<string, Set<string>>>(
-          (acc, { platformId, accountId }) => {
-            const set = acc[platformId] ?? new Set<string>();
-            set.add(accountId);
-            return { ...acc, [platformId]: set };
-          },
-          {},
-        )
+            (acc, { platformId, accountId }) => {
+              const set = acc[platformId] ?? new Set<string>();
+              set.add(accountId);
+              return { ...acc, [platformId]: set };
+            },
+            {},
+          )
         : undefined,
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
@@ -54,7 +57,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
 
   const accountStates = useMemo(() => {
     const states: Record<string, string> = {};
-    draft.editSelectedAccounts.forEach(account => {
+    draft.editSelectedAccounts.forEach((account) => {
       if (account.postState) {
         states[account.accountId] = account.postState;
       }
@@ -64,7 +67,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
 
   const accountDates = useMemo(() => {
     const dates: Record<string, string> = {};
-    draft.editSelectedAccounts.forEach(account => {
+    draft.editSelectedAccounts.forEach((account) => {
       if (account.publishDate) {
         dates[account.accountId] = account.publishDate;
       }
@@ -129,62 +132,35 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     );
   }, [selectedAccounts, editGroupId]);
 
-  const { isRewriting, suggestion: rewriteSuggestion, handleRewrite, clearSuggestion } = useAIRewrite(caption);
+  const {
+    isRewriting,
+    suggestion: rewriteSuggestion,
+    handleRewrite,
+    clearSuggestion,
+  } = useAIRewrite(caption);
 
   return (
-    <div
-      className="p-3 sm:p-4 lg:p-6 min-h-full"
-      style={{ background: "var(--color-dark2)" }}
-    >
+    <div className="p-3 sm:p-4 lg:p-6 min-h-full bg-dark2">
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-4 items-start">
-        <div
-          className="rounded-2xl border border-border overflow-visible"
-          style={{ background: "var(--color-surface-800)" }}
-        >
-          <div
-            className="flex items-center px-4 sm:px-5 py-4"
-            style={{ borderBottom: "1px solid var(--color-border)" }}
-          >
-            <span
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontWeight: 600,
-                fontSize: 14,
-                color: "var(--color-off-white)",
-              }}
-            >
+        <div className="rounded-2xl border border-border overflow-visible bg-surface-800">
+          <div className="flex items-center px-4 sm:px-5 py-4 border-b border-border">
+            <span className="font-sans font-semibold text-sm text-off-white">
               {editGroupId ? "Edit Post" : "Compose Post"}
             </span>
           </div>
 
           <div className="p-4 sm:p-5 flex flex-col gap-5">
-            <div
-              className="flex flex-col sm:flex-row sm:items-center sm:justify-between rounded-lg px-4 py-3.5 gap-3"
-              style={{
-                background: "var(--color-ai-banner-bg)",
-                border: "1px solid var(--color-ai-banner-border)",
-              }}
-            >
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between rounded-lg px-4 py-3.5 gap-3 bg-ai-banner-bg border border-ai-banner-border">
               <div className="flex items-center gap-3">
-                <FaPenToSquare size={22} className="shrink-0" style={{ color: "var(--color-ai-banner-accent)" }} />
+                <FaPenToSquare
+                  size={22}
+                  className="shrink-0 text-ai-banner-accent"
+                />
                 <div>
-                  <p
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontWeight: 600,
-                      fontSize: 13,
-                      color: "var(--color-ai-banner-accent)",
-                    }}
-                  >
+                  <p className="font-sans font-semibold text-[13px] text-ai-banner-accent">
                     AI Post Writer
                   </p>
-                  <p
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontSize: 11,
-                      color: "var(--color-muted3)",
-                    }}
-                  >
+                  <p className="font-sans text-[11px] text-muted3">
                     Describe your idea — AI writes the full caption
                   </p>
                 </div>
@@ -209,28 +185,16 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                   );
                   router.push("/ai-post-writer");
                 }}
-                className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold"
-                style={{
-                  background: "var(--color-ai-banner-btn)",
-                  fontFamily: "var(--font-sans)",
-                }}
+                className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold bg-ai-banner-btn font-sans"
               >
-                <span
-                  style={{ color: "#fff", fontSize: 11, fontWeight: 700 }}
-                >
+                <span className="text-white text-[11px] font-bold">
                   Generate →
                 </span>
               </button>
             </div>
 
             <div
-              className="rounded-lg overflow-hidden transition-colors"
-              style={{
-                background: "var(--color-dark4)",
-                border: validationErrors.caption
-                  ? "1px solid #EF4444"
-                  : "1px solid var(--color-border)",
-              }}
+              className={`rounded-lg overflow-hidden transition-colors bg-dark4 border ${validationErrors.caption ? "border-[#EF4444]" : "border-border"}`}
             >
               <textarea
                 ref={textareaRef}
@@ -239,43 +203,29 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                 rows={7}
                 maxLength={MAX_CAPTION_LENGTH}
                 placeholder="What do you want to share today? Write your caption here..."
-                className="w-full bg-transparent outline-none resize-none placeholder:text-[var(--color-placeholder)]"
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  fontSize: 14,
-                  color: "var(--color-off-white)",
-                  lineHeight: 1.7,
-                  padding: "16px",
-                }}
+                className="w-full bg-transparent outline-none resize-none placeholder:text-placeholder font-sans text-sm text-off-white leading-[1.7] p-4"
               />
-              <div
-                className="flex items-center gap-2 px-3 py-2"
-                style={{ borderTop: "1px solid var(--color-border)" }}
-              >
+              <div className="flex items-center gap-2 px-3 py-2 border-t border-border">
                 <EmojiPickerButton
                   textareaRef={textareaRef}
                   value={caption}
                   onChange={handleCaptionChange}
                 />
-                <AIRewriteButton isRewriting={isRewriting} onClick={handleRewrite} />
+                <AIRewriteButton
+                  isRewriting={isRewriting}
+                  onClick={handleRewrite}
+                />
               </div>
             </div>
             {validationErrors.caption && (
-              <p
-                className="text-[12px]"
-                style={{ color: "#F87171", fontFamily: "var(--font-sans)" }}
-              >
+              <p className="text-[12px] text-[#F87171] font-sans">
                 {validationErrors.caption}
               </p>
             )}
 
             <div className="flex items-center justify-between">
               <span
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  fontSize: 11,
-                  color: isCaptionLimitReached ? "#F59E0B" : "var(--color-muted)",
-                }}
+                className={`font-sans text-[11px] ${isCaptionLimitReached ? "text-[#F59E0B]" : "text-muted"}`}
               >
                 {caption.length} / {MAX_CAPTION_LENGTH.toLocaleString()}
               </span>
@@ -285,12 +235,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                   draft.clearDraft();
                   clearSuggestion();
                 }}
-                className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-(--hover-subtle)"
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  color: "var(--color-muted3)",
-                  border: "1px solid var(--color-border)",
-                }}
+                className="px-3 py-1 rounded-md text-[12px] cursor-pointer hover:bg-(--hover-subtle) font-sans text-muted3 border border-border"
               >
                 Clear
               </button>
@@ -299,15 +244,15 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
             <AIRewritePanel
               open={!!rewriteSuggestion}
               suggestion={rewriteSuggestion}
-              onUse={(text) => { handleCaptionChange(text); clearSuggestion(); }}
+              onUse={(text) => {
+                handleCaptionChange(text);
+                clearSuggestion();
+              }}
               onDiscard={clearSuggestion}
             />
 
             {isCaptionLimitReached && !validationErrors.caption && (
-              <p
-                className="text-[12px] -mt-3"
-                style={{ color: "#F59E0B", fontFamily: "var(--font-sans)" }}
-              >
+              <p className="text-[12px] -mt-3 text-[#F59E0B] font-sans">
                 Maximum 2200 characters reached.
               </p>
             )}
@@ -352,10 +297,7 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
   const router = useRouter();
   const draft = useDraftPostStore();
   const editGroupId = draft.editGroupId;
-  const needsFetch =
-    !!editGroupId &&
-    draft.editSelectedAccounts.length === 0;
-
+  const needsFetch = !!editGroupId && draft.editSelectedAccounts.length === 0;
 
   useEffect(() => {
     if (!needsFetch || !editGroupId) return;
@@ -365,9 +307,10 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
       .then((data) => {
         if (cancelled) return;
         const { editPostIds } = useDraftPostStore.getState();
-        const posts = editPostIds.length > 0
-          ? data.posts.filter((p) => editPostIds.includes(p.id))
-          : data.posts;
+        const posts =
+          editPostIds.length > 0
+            ? data.posts.filter((p) => editPostIds.includes(p.id))
+            : data.posts;
         const firstPost = posts[0];
         if (!firstPost) {
           router.push(useDraftPostStore.getState().returnPath);
@@ -409,21 +352,10 @@ const CreatePost = ({ initialCaption }: CreatePostProps) => {
 
   if (needsFetch) {
     return (
-      <div
-        className="min-h-full flex items-center justify-center"
-        style={{ background: "var(--color-dark2)" }}
-      >
+      <div className="min-h-full flex items-center justify-center bg-dark2">
         <div className="flex flex-col items-center gap-3">
           <div className="size-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-          <p
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 13,
-              color: "var(--color-muted3)",
-            }}
-          >
-            Loading post…
-          </p>
+          <p className="font-sans text-[13px] text-muted3">Loading post…</p>
         </div>
       </div>
     );
