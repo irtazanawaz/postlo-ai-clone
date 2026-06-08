@@ -1,29 +1,49 @@
 "use client";
 
 import { Heart, MessageCircle, Send, Bookmark } from "lucide-react";
-import { Avatar, MediaSlider, Caption, EmptyMedia, type LayoutProps } from "./shared";
+import {
+  Avatar,
+  MediaSlider,
+  Caption,
+  EmptyMedia,
+  type LayoutProps,
+} from "./shared";
 
-export default function InstagramLayout({ caption, uploadedMedia, username, avatarUrl, expandable }: LayoutProps) {
+export default function InstagramLayout({
+  caption,
+  uploadedMedia,
+  username,
+  avatarUrl,
+  expandable,
+}: LayoutProps) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
         <Avatar url={avatarUrl} name={username} size={28} />
-        <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600, color: "var(--color-off-white)" }}>
+        <span className="font-sans text-[11px] font-semibold text-off-white">
           @{username}
         </span>
-
       </div>
 
-      {uploadedMedia.length > 0 ? <MediaSlider media={uploadedMedia} aspectRatio="1/1" /> : <EmptyMedia />}
+      {uploadedMedia.length > 0 ? (
+        <MediaSlider media={uploadedMedia} aspectRatio="1/1" />
+      ) : (
+        <EmptyMedia />
+      )}
 
       <div className="flex items-center gap-3">
-        <Heart size={17} color="var(--color-off-white)" />
-        <MessageCircle size={17} color="var(--color-off-white)" />
-        <Send size={15} color="var(--color-off-white)" style={{ transform: "rotate(-30deg)" }} />
-        <Bookmark size={17} color="var(--color-off-white)" style={{ marginLeft: "auto" }} />
+        <Heart size={17} className="text-off-white" />
+        <MessageCircle size={17} className="text-off-white" />
+        <Send size={15} className="text-off-white -rotate-[30deg]" />
+        <Bookmark size={17} className="text-off-white ml-auto" />
       </div>
 
-      <Caption text={caption} username={username} hashtagColor="#3B8BFF" expandable={expandable} />
+      <Caption
+        text={caption}
+        username={username}
+        hashtagColor="#3B8BFF"
+        expandable={expandable}
+      />
     </div>
   );
 }

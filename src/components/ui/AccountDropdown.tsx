@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Lock } from "lucide-react";
 import { ACCOUNT_POPOVER_ATTR } from "@/components/ui/AnchoredPopover";
 import DateBadgePicker from "@/components/ui/DateBadgePicker";
 import ModeDropdown from "@/components/ui/ModeDropdown";
@@ -24,6 +24,7 @@ export interface AccountDropdownProps {
   isActive: boolean;
   items: AccountDropdownItem[];
   selectedIds: Set<string>;
+  lockedIds?: Set<string>;
   onToggleItem: (id: string) => void;
   schedules?: Record<string, AccountScheduleDraft>;
   onScheduleChange?: (
@@ -74,18 +75,49 @@ function CheckIcon() {
 function AccountItem({
   item,
   checked,
+  locked,
   onToggle,
   schedule,
   onScheduleChange,
 }: {
   item: AccountDropdownItem;
   checked: boolean;
+  locked: boolean;
   onToggle: () => void;
   schedule: AccountScheduleDraft;
   onScheduleChange: (patch: Partial<AccountScheduleDraft>) => void;
 }) {
   const isScheduled = schedule.mode === "schedule";
   const isDraft = schedule.mode === "draft";
+
+  if (locked) {
+    return (
+      <div
+        className="flex items-center gap-2.5 px-3 py-2.5 opacity-50"
+        style={{ borderBottom: "1px solid var(--color-border)" }}
+      >
+        <div
+          className="w-[22px] h-[22px] rounded-[6px] shrink-0 flex items-center justify-center border-2"
+          style={{ borderColor: "var(--color-checkbox-border)" }}
+        >
+          <Lock size={11} className="text-muted3" />
+        </div>
+        <ItemAvatar item={item} />
+        <span
+          className="flex-1 min-w-0 truncate text-[12px] text-[var(--color-text-soft)]"
+          style={{ fontFamily: "var(--font-sans)", fontWeight: 500 }}
+        >
+          @{item.username}
+        </span>
+        <span
+          className="shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold"
+          style={{ background: "rgba(255,255,255,0.05)", color: "var(--color-muted1)" }}
+        >
+          Already in group
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -173,6 +205,7 @@ export default function AccountDropdown({
   isActive,
   items,
   selectedIds,
+  lockedIds,
   onToggleItem,
   schedules = {},
   onScheduleChange,
@@ -257,6 +290,7 @@ export default function AccountDropdown({
               key={item.id}
               item={item}
               checked={selectedIds.has(item.id)}
+              locked={lockedIds?.has(item.id) ?? false}
               onToggle={() => onToggleItem(item.id)}
               schedule={schedules[item.id] ?? DEFAULT_SCHEDULE_DRAFT}
               onScheduleChange={(patch) => onScheduleChange?.(item.id, patch)}

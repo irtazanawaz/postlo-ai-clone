@@ -8,12 +8,10 @@ import PublishToAccounts, {
   type PlatformEntry,
 } from "@/components/dashboard/PublishToAccounts";
 import Empty from "@/components/ui/Empty";
+import SaveAsDraftConfirmDialog from "@/components/dashboard/SaveAsDraftConfirmDialog";
 import { usePublishPlatforms } from "@/lib/hooks/usePublishPlatforms";
 import type { MediaItem } from "@/types/media";
-import type {
-  AccountScheduleSettings,
-  ScheduleMode,
-} from "@/types/publish";
+import type { AccountScheduleSettings, ScheduleMode } from "@/types/publish";
 
 export interface PostComposerProps {
   platforms?: PlatformEntry[];
@@ -41,6 +39,7 @@ export interface PostComposerProps {
   isDraftEdit?: boolean;
   mediaKey?: number;
   initialMedia?: MediaItem[];
+  lockedAccountIds?: Set<string>;
 }
 
 export default function PostComposer({
@@ -61,7 +60,9 @@ export default function PostComposer({
   isDraftEdit = false,
   mediaKey,
   initialMedia,
+  lockedAccountIds,
 }: PostComposerProps) {
+  const [showDraftConfirm, setShowDraftConfirm] = useState(false);
   const { platforms: fetchedPlatforms, isLoading } = usePublishPlatforms();
   const platforms = platformsProp ?? fetchedPlatforms;
 
@@ -140,8 +141,10 @@ export default function PostComposer({
                 href="/connected-accounts"
                 className="px-4 py-2 rounded-lg text-[12px] font-semibold text-primary-soft hover:opacity-80 transition-opacity"
                 style={{
-                  background: "color-mix(in srgb,var(--color-primary) 12%,transparent)",
-                  border: "1px solid color-mix(in srgb,var(--color-primary) 25%,transparent)",
+                  background:
+                    "color-mix(in srgb,var(--color-primary) 12%,transparent)",
+                  border:
+                    "1px solid color-mix(in srgb,var(--color-primary) 25%,transparent)",
                 }}
               >
                 Connect Account
@@ -156,45 +159,61 @@ export default function PostComposer({
             onToggleAccount={onToggleAccount}
             onScheduleModeChange={onAccountScheduleModeChange}
             onScheduledAtChange={onAccountScheduledAtChange}
+            lockedAccountIds={lockedAccountIds}
           />
         )}
       </div>
 
-      <div className={`grid gap-4 ${onSaveDraft ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"}`}>
+      <div
+        className={`grid gap-4 ${onSaveDraft ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"}`}
+      >
         <button
           type="button"
           onClick={onPublish}
           disabled={isPublishing}
           className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
           style={{
-            background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
+            background:
+              "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
             fontFamily: "var(--font-sans)",
           }}
         >
           {isPublishing
             ? isEditMode
-              ? isDraftEdit ? "Publishing..." : "Updating..."
+              ? isDraftEdit
+                ? "Publishing..."
+                : "Updating..."
               : "Publishing..."
             : isEditMode
-              ? isDraftEdit ? `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}` : "Update Post"
+              ? isDraftEdit
+                ? `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`
+                : "Update Post"
               : `Publish to ${selectedAccountCount} Account${selectedAccountCount !== 1 ? "s" : ""}`}
         </button>
         {onSaveDraft && (
           <button
             type="button"
-            onClick={onSaveDraft}
-            disabled={isSavingDraft || isPublishing}
+            onClick={() => setShowDraftConfirm(true)}
+            disabled={isPublishing}
             className="draft-btn shrink-0 px-4 py-3.5 w-full rounded-[14px] font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
               fontFamily: "var(--font-sans)",
               color: "var(--color-primary-soft)",
-              border: "1px solid color-mix(in srgb,var(--color-primary) 60%,transparent)",
+              border:
+                "1px solid color-mix(in srgb,var(--color-primary) 60%,transparent)",
             }}
           >
-            {isSavingDraft ? "Saving…" : "Save as Draft"}
+            Save as Draft
           </button>
         )}
       </div>
+
+      <SaveAsDraftConfirmDialog
+        open={showDraftConfirm}
+        isSavingDraft={isSavingDraft}
+        onClose={() => setShowDraftConfirm(false)}
+        onConfirm={() => onSaveDraft?.()}
+      />
     </>
   );
 }
