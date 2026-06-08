@@ -9,6 +9,11 @@ export interface EditAccountEntry {
   publishDate?: string;
 }
 
+export interface LockedAccountEntry {
+  platformId: string;
+  accountId: string;
+}
+
 interface DraftPostStore {
   caption: string;
   uploadedMedia: MediaItem[];
@@ -17,6 +22,7 @@ interface DraftPostStore {
   editSelectedAccounts: EditAccountEntry[];
   editPostIds: string[];
   draftSelectedAccounts: EditAccountEntry[];
+  groupLockedAccountIds: LockedAccountEntry[];
   returnPath: string;
   setCaption: (caption: string) => void;
   setUploadedMedia: (media: MediaItem[]) => void;
@@ -25,6 +31,7 @@ interface DraftPostStore {
   setEditSelectedAccounts: (accounts: EditAccountEntry[]) => void;
   setEditPostIds: (ids: string[]) => void;
   setDraftSelectedAccounts: (accounts: EditAccountEntry[]) => void;
+  setGroupLockedAccountIds: (ids: LockedAccountEntry[]) => void;
   setReturnPath: (path: string) => void;
   clearDraft: () => void;
 }
@@ -39,6 +46,7 @@ export const useDraftPostStore = create<DraftPostStore>()(
       editSelectedAccounts: [],
       editPostIds: [],
       draftSelectedAccounts: [],
+      groupLockedAccountIds: [],
       returnPath: "/recent-posts",
       setCaption: (caption) => set({ caption }),
       setUploadedMedia: (uploadedMedia) => set({ uploadedMedia }),
@@ -49,6 +57,8 @@ export const useDraftPostStore = create<DraftPostStore>()(
       setEditPostIds: (editPostIds) => set({ editPostIds }),
       setDraftSelectedAccounts: (draftSelectedAccounts) =>
         set({ draftSelectedAccounts }),
+      setGroupLockedAccountIds: (groupLockedAccountIds) =>
+        set({ groupLockedAccountIds }),
       setReturnPath: (returnPath) => set({ returnPath }),
       clearDraft: () =>
         set({
@@ -59,6 +69,7 @@ export const useDraftPostStore = create<DraftPostStore>()(
           editSelectedAccounts: [],
           editPostIds: [],
           draftSelectedAccounts: [],
+          groupLockedAccountIds: [],
           returnPath: "/recent-posts",
         }),
     }),

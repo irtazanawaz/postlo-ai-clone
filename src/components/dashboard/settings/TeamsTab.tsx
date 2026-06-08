@@ -58,8 +58,6 @@ const ROLE_STYLES: Record<Role, { color: string; bg: string }> = {
 };
 
 function Avatar({ member }: { member: TeamMember }) {
-  const size = 36;
-  const ring = 3;
   const initials = (
     member.initials ??
     member.name
@@ -72,39 +70,23 @@ function Avatar({ member }: { member: TeamMember }) {
   if (member.avatar) {
     return (
       <div
-        className="shrink-0"
+        className="shrink-0 size-10.5 rounded-full p-0.75 shadow-[0_8px_20px_rgba(0,0,0,0.25)]"
         style={{
-          width: size + ring * 2,
-          height: size + ring * 2,
-          borderRadius: 9999,
-          padding: ring,
           background: "color-mix(in srgb,var(--color-primary) 55%,transparent)",
-          boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
         }}
       >
         <Image
           src={member.avatar}
           alt={member.name}
-          width={size}
-          height={size}
+          width={36}
+          height={36}
           className="rounded-full object-cover"
         />
       </div>
     );
   }
   return (
-    <div
-      className="shrink-0 rounded-full flex items-center justify-center"
-      style={{
-        width: size + ring * 2,
-        height: size + ring * 2,
-        background: "#7367F029",
-        color: "#7367F0",
-        fontSize: 14,
-        fontWeight: 800,
-        letterSpacing: "0.6px",
-      }}
-    >
+    <div className="shrink-0 rounded-full flex items-center justify-center size-10.5 bg-[#7367F029] text-[#7367F0] text-[14px] font-extrabold tracking-[0.6px]">
       {initials}
     </div>
   );
@@ -162,31 +144,17 @@ export default function TeamsTab() {
 
   return (
     <>
-      <div
-        className="overflow-hidden"
-        style={{
-          background: "var(--color-surface-800)",
-        boxShadow: "0px 0px 1.5px rgba(15,20,34,0.4)",
-          borderRadius: 6,
-        }}
-      >
-        <div
-          className="flex justify-end px-6 py-5"
-          style={{ borderBottom: "1px solid var(--color-border2)" }}
-        >
+      <div className="overflow-hidden bg-surface-800 shadow-[0px_0px_1.5px_rgba(15,20,34,0.4)] rounded-sm">
+        <div className="flex justify-end px-6 py-5 border-b border-border2">
           <button
             onClick={() => {
               setEditingMember(null);
               openDialog();
             }}
-            className="flex items-center gap-2 text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90"
+            className="flex items-center gap-2 text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-white"
             style={{
-              fontFamily: "var(--font-sans)",
-              padding: "8px 16px 7px",
               background:
                 "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
-              borderRadius: 9,
-              color: "#fff",
             }}
           >
             + Add another member
@@ -197,64 +165,21 @@ export default function TeamsTab() {
           className="overflow-x-auto"
           style={{ WebkitOverflowScrolling: "touch" } as any}
         >
-          <div style={{ minWidth: 560 }}>
+          <div className="min-w-140">
             <div
-              className="grid items-center px-6 py-3 bg-[var(--color-dark4)]"
-              style={{
-                gridTemplateColumns: "1fr 120px 140px 72px",
-                gap: 16,
-                borderBottom: "1px solid var(--color-border2)",
-              }}
+              className="grid items-center px-6 py-3 bg-dark4 gap-4 border-b border-border2"
+              style={{ gridTemplateColumns: "1fr 120px 140px 72px" }}
             >
-              <p
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  fontSize: 15,
-                  fontWeight: 500,
-                  color: "var(--color-text-soft)",
-                  textTransform: "capitalize",
-                  letterSpacing: "0.5px",
-                }}
-              >
+              <p className="font-sans text-[15px] font-medium text-text-soft capitalize tracking-[0.5px]">
                 Team
               </p>
-              <p
-                className="text-center"
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  fontSize: 15,
-                  fontWeight: 500,
-                  color: "var(--color-muted3)",
-                  textTransform: "capitalize",
-                  letterSpacing: "0.5px",
-                }}
-              >
+              <p className="text-center font-sans text-[15px] font-medium text-muted3 capitalize tracking-[0.5px]">
                 Role
               </p>
-              <p
-                className="text-center"
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  fontSize: 15,
-                  fontWeight: 500,
-                  color: "var(--color-muted3)",
-                  textTransform: "capitalize",
-                  letterSpacing: "0.5px",
-                }}
-              >
+              <p className="text-center font-sans text-[15px] font-medium text-muted3 capitalize tracking-[0.5px]">
                 Issued Date
               </p>
-              <p
-                className="text-center"
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  fontSize: 15,
-                  fontWeight: 500,
-                  color: "var(--color-muted3)",
-                  textTransform: "capitalize",
-                  letterSpacing: "0.5px",
-                }}
-              >
+              <p className="text-center font-sans text-[15px] font-medium text-muted3 capitalize tracking-[0.5px]">
                 Actions
               </p>
             </div>
@@ -262,26 +187,13 @@ export default function TeamsTab() {
             {members.map((member, i) => (
               <div
                 key={member.id}
-                className="grid items-center px-6 py-4"
-                style={{
-                  gridTemplateColumns: "1fr 120px 140px 72px",
-                  gap: 16,
-                  borderBottom:
-                    i < members.length - 1 ? "1px solid var(--color-border2)" : "none",
-                }}
+                className={`grid items-center px-6 py-4 gap-4 ${i < members.length - 1 ? "border-b border-border2" : ""}`}
+                style={{ gridTemplateColumns: "1fr 120px 140px 72px" }}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Avatar member={member} />
                   <div className="min-w-0">
-                    <p
-                      className="truncate"
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                        fontSize: 14,
-                        fontWeight: 500,
-                        color: "var(--color-text-soft)",
-                      }}
-                    >
+                    <p className="truncate font-sans text-[14px] font-medium text-text-soft">
                       {member.name}
                     </p>
                   </div>
@@ -289,11 +201,8 @@ export default function TeamsTab() {
 
                 <div className="flex justify-center">
                   <span
-                    className="text-[12px] font-semibold"
+                    className="text-[12px] font-semibold font-sans py-1.5 px-2.5 rounded-md"
                     style={{
-                      fontFamily: "var(--font-sans)",
-                      padding: "6px 10px",
-                      borderRadius: 8,
                       color: ROLE_STYLES[member.role].color,
                       background: ROLE_STYLES[member.role].bg,
                     }}
@@ -303,13 +212,7 @@ export default function TeamsTab() {
                 </div>
 
                 <div className="flex justify-center">
-                  <span
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontSize: 13,
-                      color: "var(--color-text-soft)",
-                    }}
-                  >
+                  <span className="font-sans text-[13px] text-text-soft">
                     {member.issuedDate}
                   </span>
                 </div>
@@ -319,7 +222,7 @@ export default function TeamsTab() {
                     items={[
                       {
                         label: "Edit role",
-                        icon: <Pencil size={15} style={{ color: "var(--color-muted3)" }} />,
+                        icon: <Pencil size={15} className="text-muted3" />,
                         onClick: () => handleEditRole(member),
                       },
                       {

@@ -39,6 +39,7 @@ interface PublishToAccountsProps {
     accountId: string,
     value: string,
   ) => void;
+  lockedAccountIds?: Set<string>;
 }
 
 const EMPTY_DRAFT_SCHEDULE: AccountScheduleDraft = {
@@ -54,6 +55,7 @@ export default function PublishToAccounts({
   onToggleAccount,
   onScheduleModeChange,
   onScheduledAtChange,
+  lockedAccountIds,
 }: PublishToAccountsProps) {
   const selectedAccountIds = useMemo(
     () =>
@@ -99,6 +101,7 @@ export default function PublishToAccounts({
               items={accounts}
               selectedIds={selectedIds}
               schedules={schedules}
+              lockedIds={lockedAccountIds}
               onToggleItem={(accountId) => onToggleAccount(id, accountId)}
               onScheduleChange={(accountId, patch) => {
                 if (patch.mode) {

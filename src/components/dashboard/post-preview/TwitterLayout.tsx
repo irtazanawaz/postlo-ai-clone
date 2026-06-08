@@ -10,9 +10,15 @@ const ACTIONS = [
   { Icon: BarChart2, name: "analytics" },
 ];
 
-export default function TwitterLayout({ caption, uploadedMedia, username, avatarUrl }: LayoutProps) {
+export default function TwitterLayout({
+  caption,
+  uploadedMedia,
+  username,
+  avatarUrl,
+}: LayoutProps) {
   const handle = username.toLowerCase().replace(/\s+/g, "_");
-  const displayText = caption.length > 280 ? caption.slice(0, 277) + "…" : caption;
+  const displayText =
+    caption.length > 280 ? caption.slice(0, 277) + "…" : caption;
 
   return (
     <div className="flex gap-2.5">
@@ -21,22 +27,32 @@ export default function TwitterLayout({ caption, uploadedMedia, username, avatar
       </div>
       <div className="flex flex-col gap-1.5 min-w-0 flex-1">
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span style={{ fontFamily: "var(--font-sans)", fontSize: 11.5, fontWeight: 700, color: "var(--color-off-white)" }}>
+          <span className="font-sans text-[11.5px] font-bold text-off-white">
             {username}
           </span>
-          <span style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "var(--color-muted3)" }}>
+          <span className="font-sans text-[10px] text-muted3">
             @{handle} · 1h
           </span>
         </div>
-        <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "var(--color-muted2)", lineHeight: 1.55, whiteSpace: "pre-line" }}>
-          {displayText || <span style={{ color: "var(--color-placeholder)" }}>Caption will appear here…</span>}
+        <p className="font-sans text-[11px] text-muted2 leading-[1.55] whitespace-pre-line">
+          {displayText || (
+            <span className="text-placeholder">Caption will appear here…</span>
+          )}
         </p>
         {uploadedMedia.length > 0 && (
-          <MediaSlider media={uploadedMedia} aspectRatio="16/9" borderRadius={8} />
+          <MediaSlider
+            media={uploadedMedia}
+            aspectRatio="16/9"
+            borderRadius={8}
+          />
         )}
         <div className="flex items-center gap-4 pt-1">
           {ACTIONS.map(({ Icon, name }) => (
-            <button key={name} type="button" className="transition-colors hover:text-[#1D9BF0]" style={{ color: "var(--color-muted3)" }}>
+            <button
+              key={name}
+              type="button"
+              className="text-muted3 transition-colors hover:text-[#1D9BF0]"
+            >
               <Icon size={14} />
             </button>
           ))}

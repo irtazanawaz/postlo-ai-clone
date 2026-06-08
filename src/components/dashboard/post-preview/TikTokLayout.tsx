@@ -1,7 +1,16 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { Heart, MessageCircle, Bookmark, Share2, Music2, Play, Pause, Maximize } from "lucide-react";
+import {
+  Heart,
+  MessageCircle,
+  Bookmark,
+  Share2,
+  Music2,
+  Play,
+  Pause,
+  Maximize,
+} from "lucide-react";
 import { isVideo, mediaSrc, Avatar, type LayoutProps } from "./shared";
 
 const SIDEBAR_ACTIONS = [
@@ -33,8 +42,13 @@ export default function TikTokLayout({
   function togglePlay() {
     const v = videoRef.current;
     if (!v) return;
-    if (v.paused) { v.play(); setIsPlaying(true); }
-    else { v.pause(); setIsPlaying(false); }
+    if (v.paused) {
+      v.play();
+      setIsPlaying(true);
+    } else {
+      v.pause();
+      setIsPlaying(false);
+    }
   }
 
   function handleSeek(e: React.ChangeEvent<HTMLInputElement>) {
@@ -50,14 +64,7 @@ export default function TikTokLayout({
 
   return (
     <div className="w-full">
-      <div
-        className="relative overflow-hidden select-none w-full"
-        style={{
-          aspectRatio: "9/16",
-          background: "#0a0a0a",
-          borderRadius: 12,
-        }}
-      >
+      <div className="relative overflow-hidden select-none w-full aspect-[9/16] bg-[#0a0a0a] rounded-lg">
         {firstMedia ? (
           isVideo(firstMedia) ? (
             <>
@@ -74,15 +81,14 @@ export default function TikTokLayout({
                     setTotalSecs(v.duration);
                   }
                 }}
-                onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+                onTimeUpdate={(e) =>
+                  setCurrentTime(e.currentTarget.currentTime)
+                }
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
               />
               {/* Custom player bar */}
-              <div
-                className="absolute inset-x-0 bottom-0 flex flex-col"
-                style={{ background: "rgba(0,0,0,0.55)", paddingBottom: 6 }}
-              >
+              <div className="absolute inset-x-0 bottom-0 flex flex-col bg-black/55 pb-1.5">
                 <input
                   type="range"
                   min={0}
@@ -90,19 +96,29 @@ export default function TikTokLayout({
                   step={0.1}
                   value={currentTime}
                   onChange={handleSeek}
-                  className="w-full"
-                  style={{ height: 3, accentColor: "#fff", cursor: "pointer", marginBottom: 4 }}
+                  className="w-full h-0.75 accent-white cursor-pointer mb-1"
                 />
                 <div className="flex items-center justify-between px-2">
                   <div className="flex items-center gap-2">
-                    <button onClick={togglePlay} style={{ color: "#fff", lineHeight: 0 }}>
-                      {isPlaying ? <Pause size={14} fill="#fff" strokeWidth={0} /> : <Play size={14} fill="#fff" strokeWidth={0} />}
+                    <button
+                      onClick={togglePlay}
+                      className="text-white leading-[0]"
+                    >
+                      {isPlaying ? (
+                        <Pause size={14} fill="#fff" strokeWidth={0} />
+                      ) : (
+                        <Play size={14} fill="#fff" strokeWidth={0} />
+                      )}
                     </button>
-                    <span style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "#fff", fontWeight: 600, letterSpacing: "0.3px" }}>
-                      {formatDuration(currentTime)}&nbsp;<span style={{ opacity: 0.5 }}>|</span>&nbsp;{duration}
+                    <span className="font-sans text-[11px] text-white font-semibold tracking-[0.3px]">
+                      {formatDuration(currentTime)}&nbsp;
+                      <span className="opacity-50">|</span>&nbsp;{duration}
                     </span>
                   </div>
-                  <button onClick={handleFullscreen} style={{ color: "#fff", lineHeight: 0 }}>
+                  <button
+                    onClick={handleFullscreen}
+                    className="text-white leading-[0]"
+                  >
                     <Maximize size={13} strokeWidth={2} />
                   </button>
                 </div>
@@ -119,20 +135,15 @@ export default function TikTokLayout({
         ) : (
           <div
             className="w-full h-full flex flex-col items-center justify-center gap-3"
-            style={{ background: "linear-gradient(160deg,#1a0a1e 0%,#0d0d14 50%,#0a1a14 100%)" }}
+            style={{
+              background:
+                "linear-gradient(160deg,#1a0a1e 0%,#0d0d14 50%,#0a1a14 100%)",
+            }}
           >
-            <div
-              className="flex items-center justify-center rounded-full"
-              style={{
-                width: 56,
-                height: 56,
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.1)",
-              }}
-            >
-              <Music2 size={26} color="rgba(255,255,255,0.35)" />
+            <div className="flex items-center justify-center rounded-full size-14 bg-white/6 border border-white/10">
+              <Music2 size={26} className="text-white/35" />
             </div>
-            <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "rgba(255,255,255,0.25)" }}>
+            <p className="font-sans text-[11px] text-white/25">
               Upload a video or image
             </p>
           </div>
@@ -140,31 +151,18 @@ export default function TikTokLayout({
 
         {/* Bottom gradient */}
         <div
-          className="absolute inset-x-0 bottom-0"
+          className="absolute inset-x-0 bottom-0 h-[55%] pointer-events-none"
           style={{
-            height: "55%",
-            background: "linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.22) 65%, transparent 100%)",
-            pointerEvents: "none",
+            background:
+              "linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.22) 65%, transparent 100%)",
           }}
         />
 
         <div className="absolute right-2 bottom-14 flex flex-col items-center gap-4">
-          <div className="flex flex-col items-center" style={{ marginBottom: 4 }}>
+          <div className="flex flex-col items-center mb-1">
             <div className="relative">
               <Avatar url={avatarUrl} name={username} size={36} />
-              <div
-                className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center justify-center rounded-full"
-                style={{
-                  width: 18,
-                  height: 18,
-                  background: "#EE1D52",
-                  border: "1.5px solid #0a0a0a",
-                  fontSize: 11,
-                  color: "#fff",
-                  fontWeight: 700,
-                  lineHeight: 1,
-                }}
-              >
+              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center justify-center rounded-full size-[18px] bg-[#EE1D52] border-[1.5px] border-[#0a0a0a] text-[11px] text-white font-bold leading-none">
                 +
               </div>
             </div>
@@ -172,72 +170,34 @@ export default function TikTokLayout({
 
           {SIDEBAR_ACTIONS.map(({ Icon, label }) => (
             <div key={label} className="flex flex-col items-center gap-0.5">
-              <div
-                className="flex items-center justify-center rounded-full"
-                style={{ width: 36, height: 36, background: "rgba(255,255,255,0.12)" }}
-              >
-                <Icon size={18} color="#fff" strokeWidth={2} />
+              <div className="flex items-center justify-center rounded-full size-9 bg-white/12">
+                <Icon size={18} className="text-white" strokeWidth={2} />
               </div>
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 10, color: "#fff", fontWeight: 500 }}>
+              <span className="font-sans text-[10px] text-white font-medium">
                 {label}
               </span>
             </div>
           ))}
         </div>
 
-        <div
-          className="absolute inset-x-0 bottom-0 px-3 pb-3"
-          style={{ paddingRight: 56, pointerEvents: "none" }}
-        >
-          <p
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 12,
-              fontWeight: 700,
-              color: "#fff",
-              marginBottom: 3,
-            }}
-          >
+        <div className="absolute inset-x-0 bottom-0 px-3 pb-3 pr-14 pointer-events-none">
+          <p className="font-sans text-xs font-bold text-white mb-0.75">
             @{username}
           </p>
-          <p
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 11,
-              color: "rgba(255,255,255,0.88)",
-              lineHeight: 1.45,
-              display: "-webkit-box",
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
-              marginBottom: 8,
-            }}
-          >
+          <p className="font-sans text-[11px] text-white/88 leading-[1.45] line-clamp-2 mb-2">
             {caption || "Your caption will appear here…"}
           </p>
           <div className="flex items-center gap-2">
             <div
-              className="shrink-0 rounded-full flex items-center justify-center"
+              className="shrink-0 rounded-full flex items-center justify-center size-[22px] border-2 border-white/15"
               style={{
-                width: 22,
-                height: 22,
                 background: "linear-gradient(135deg,#333,#111)",
-                border: "2px solid rgba(255,255,255,0.15)",
                 animation: "tiktok-spin 4s linear infinite",
               }}
             >
-              <div className="rounded-full" style={{ width: 7, height: 7, background: "#fff", opacity: 0.8 }} />
+              <div className="rounded-full size-[7px] bg-white opacity-80" />
             </div>
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 10,
-                color: "rgba(255,255,255,0.65)",
-                overflow: "hidden",
-                whiteSpace: "nowrap",
-                textOverflow: "ellipsis",
-              }}
-            >
+            <p className="font-sans text-[10px] text-white/65 truncate">
               Original sound – {username}
             </p>
           </div>

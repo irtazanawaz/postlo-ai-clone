@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Plus } from "lucide-react";
 import { FaInstagram, FaLinkedin, FaTwitter, FaFacebook } from "react-icons/fa";
@@ -23,7 +23,11 @@ const BADGE_CFG: Record<
   published: { label: "Published", bg: "#22D46B1F", color: "#22D46B" },
   error: { label: "Failed", bg: "#EF44441F", color: "#EF4444" },
   "ai-draft": { label: "AI Draft", bg: "#00D4C81A", color: "#00D4C8" },
-  draft: { label: "Draft", bg: "var(--color-placeholder)33", color: "var(--color-muted3)" },
+  draft: {
+    label: "Draft",
+    bg: "var(--color-placeholder)33",
+    color: "var(--color-muted3)",
+  },
   "ai-video": { label: "AI Video", bg: "#00D4C81A", color: "#00D4C8" },
 };
 
@@ -47,20 +51,8 @@ const UpcomingItem = ({ item }: { item: UpcomingPost }) => {
   const Icon = typeof icon !== "string" ? (icon as React.ElementType) : null;
 
   return (
-    <div
-      className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors hover:bg-(--hover-subtle)"
-      style={{ borderBottom: "1px solid var(--color-border)" }}
-    >
-      <span
-        className="shrink-0 pt-0.5"
-        style={{
-          fontFamily: "var(--font-sans)",
-          fontSize: 10,
-          color: "var(--color-muted3)",
-          minWidth: 85,
-          lineHeight: 1.4,
-        }}
-      >
+    <div className="flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors hover:bg-(--hover-subtle) border-b border-border">
+      <span className="shrink-0 pt-0.5 font-sans text-[10px] text-muted3 min-w-[85px] leading-[1.4]">
         {item.dateLabel}
       </span>
 
@@ -72,31 +64,18 @@ const UpcomingItem = ({ item }: { item: UpcomingPost }) => {
           alt={item.platform}
           width={18}
           height={18}
-          style={{ flexShrink: 0, marginTop: 2, objectFit: "contain" }}
+          className="shrink-0 mt-0.5 object-contain"
         />
       )}
 
       {/* Title + badge */}
       <div className="flex-1 flex items-start justify-between gap-2">
-        <p
-          className="flex-1 line-clamp-3"
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: 11,
-            fontWeight: 500,
-            color: "var(--color-off-white)",
-            lineHeight: 1.45,
-          }}
-        >
+        <p className="flex-1 line-clamp-3 font-sans text-[11px] font-medium text-off-white leading-[1.45]">
           {item.title}
         </p>
         <span
-          className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold"
-          style={{
-            background: badge.bg,
-            color: badge.color,
-            fontFamily: "var(--font-sans)",
-          }}
+          className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold font-sans"
+          style={{ background: badge.bg, color: badge.color }}
         >
           {badge.label}
         </span>
@@ -115,18 +94,11 @@ export default function UpcomingSidebar({
   onAdd,
 }: UpcomingSidebarProps) {
   return (
-    <div
-      className="shrink-0 w-full flex flex-col rounded-xl h-full overflow-y-auto"
-      style={{ background: "var(--color-surface-800)" }}
-    >
-      <div
-        className="flex items-center justify-end px-4 py-3 shrink-0"
-        style={{ borderBottom: "1px solid var(--color-border)" }}
-      >
+    <div className="shrink-0 w-full flex flex-col rounded-xl h-full overflow-y-auto bg-surface-800">
+      <div className="flex items-center justify-end px-4 py-3 shrink-0 border-b border-border">
         <button
           onClick={onAdd}
-          className="flex items-center gap-1 px-2 py-1 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors text-[11px] font-semibold"
-          style={{ fontFamily: "var(--font-sans)", color: "var(--color-primary)" }}
+          className="flex items-center gap-1 px-2 py-1 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors text-[11px] font-semibold font-sans text-primary"
         >
           <Plus size={11} /> Add
         </button>

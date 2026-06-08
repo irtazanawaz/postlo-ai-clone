@@ -53,6 +53,12 @@ const AIPostWriter = () => {
     [],
   );
 
+  const lockedAccountIds = useMemo(
+    () => new Set(postDraft.groupLockedAccountIds.map((e) => e.accountId)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+
   const accountStates = useMemo(() => {
     const states: Record<string, string> = {};
     postDraft.editSelectedAccounts.forEach((account) => {
@@ -317,6 +323,7 @@ const AIPostWriter = () => {
               initialMedia={
                 uploadedMedia.length > 0 ? uploadedMedia : undefined
               }
+              lockedAccountIds={lockedAccountIds}
             />
           </div>
         </div>
