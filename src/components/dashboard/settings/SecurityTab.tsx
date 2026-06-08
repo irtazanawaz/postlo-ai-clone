@@ -119,24 +119,11 @@ export default function SecurityTab() {
 
   if (!isLoaded) {
     return (
-      <div
-        className="overflow-hidden"
-        style={{
-          background: "var(--color-surface-800)",
-          boxShadow: "0px 4px 20px rgba(15,20,34,0.4)",
-          borderRadius: 6,
-        }}
-      >
+      <div className="overflow-hidden bg-surface-800 shadow-[0px_4px_20px_rgba(15,20,34,0.4)] rounded-sm">
         <div className="px-6 py-6 flex items-center justify-center min-h-100">
           <div className="flex flex-col items-center gap-3">
             <div className="size-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 13,
-                color: "var(--color-muted3)",
-              }}
-            >
+            <p className="font-sans text-[13px] text-muted3">
               Loading security settings...
             </p>
           </div>
@@ -146,25 +133,9 @@ export default function SecurityTab() {
   }
 
   return (
-    <div
-      className="overflow-hidden"
-      style={{
-        background: "var(--color-surface-800)",
-        boxShadow: "0px 0px 1.5px rgba(15,20,34,0.4)",
-        borderRadius: 6,
-      }}
-    >
+    <div className="overflow-hidden bg-surface-800 shadow-[0px_0px_1.5px_rgba(15,20,34,0.4)] rounded-sm">
       <div className="px-6 py-6">
-        <p
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: 18,
-            fontWeight: 500,
-            lineHeight: "24px",
-            color: "var(--color-text-soft)",
-            marginBottom: 20,
-          }}
-        >
+        <p className="font-sans text-[18px] font-medium leading-6 text-text-soft mb-5">
           Profile Details
         </p>
 
@@ -208,29 +179,16 @@ export default function SecurityTab() {
           </div>
 
           <div>
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 13,
-                fontWeight: 600,
-                color: "var(--color-text-soft)",
-                marginBottom: 8,
-              }}
-            >
+            <p className="font-sans text-[13px] font-semibold text-text-soft mb-2">
               Password Requirements:
             </p>
             <ul className="flex flex-col gap-1.5">
               {PASSWORD_REQUIREMENTS.map((req) => (
                 <li
                   key={req}
-                  className="flex items-start gap-2"
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: 13,
-                    color: "var(--color-text-soft)",
-                  }}
+                  className="flex items-start gap-2 font-sans text-[13px] text-text-soft"
                 >
-                  <span style={{ color: "var(--color-muted3)", marginTop: 1 }}>•</span>
+                  <span className="text-muted3 mt-px">•</span>
                   {req}
                 </li>
               ))}
@@ -241,14 +199,10 @@ export default function SecurityTab() {
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="flex flex-row justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="flex flex-row justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-white"
               style={{
-                fontFamily: "var(--font-sans)",
-                padding: "8px 16px 7px",
                 background:
                   "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
-                borderRadius: 9,
-                color: "#fff",
               }}
             >
               {isSaving ? "Saving..." : "Save Changes"}
@@ -256,14 +210,7 @@ export default function SecurityTab() {
             <button
               onClick={handleCancel}
               disabled={isSaving}
-              className="flex flex-row items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60"
-              style={{
-                fontFamily: "var(--font-sans)",
-                padding: "8px 16px 7px",
-                background: "rgba(168,170,174,0.16)",
-                borderRadius: 6,
-                color: "var(--color-off-white)",
-              }}
+              className="flex flex-row items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 font-sans pt-2 px-4 pb-1.75 bg-[rgba(168,170,174,0.16)] rounded-sm text-off-white"
             >
               Cancel
             </button>

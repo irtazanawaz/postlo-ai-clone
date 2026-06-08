@@ -133,7 +133,7 @@ function transformGroupedPosts(
         groups.set(rowKey, {
           id: rowKey,
           groupId: groupId,
-          title: post.title || "Untitled post",
+          title: integration.content || post.title || "Untitled post",
           thumbnail: post.thumbnail || undefined,
           createdAt: post.publishDate,
           platforms: [],

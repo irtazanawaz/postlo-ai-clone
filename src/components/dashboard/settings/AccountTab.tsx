@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
@@ -144,24 +144,11 @@ export default function AccountTab() {
 
   if (isLoading) {
     return (
-      <div
-        className="overflow-hidden"
-        style={{
-          background: "var(--color-surface-800)",
-          boxShadow: "0px 0px 1.5px rgba(15,20,34,0.4)",
-          borderRadius: 6,
-        }}
-      >
+      <div className="overflow-hidden bg-surface-800 shadow-[0px_0px_1.5px_rgba(15,20,34,0.4)] rounded-sm">
         <div className="px-6 py-6 flex items-center justify-center min-h-[400px]">
           <div className="flex flex-col items-center gap-3">
             <div className="size-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 13,
-                color: "var(--color-muted3)",
-              }}
-            >
+            <p className="font-sans text-[13px] text-muted3">
               Loading account details...
             </p>
           </div>
@@ -171,28 +158,9 @@ export default function AccountTab() {
   }
 
   return (
-    <div
-      className="overflow-hidden"
-      style={{
-        background: "var(--color-surface-800)",
-        boxShadow: "0px 0px 1.5px rgba(15,20,34,0.4)",
-        borderRadius: 6,
-      }}
-    >
-      <div
-        className="px-6 py-6"
-        style={{ borderBottom: "1px solid var(--color-border2)" }}
-      >
-        <p
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: 18,
-            fontWeight: 500,
-            lineHeight: "24px",
-            color: "var(--color-muted2)",
-            marginBottom: 20,
-          }}
-        >
+    <div className="overflow-hidden bg-surface-800 shadow-[0px_0px_1.5px_rgba(15,20,34,0.4)] rounded-sm">
+      <div className="px-6 py-6 border-b border-border2">
+        <p className="font-sans text-[18px] font-medium leading-6 text-muted2 mb-5">
           Profile Details
         </p>
         <ProfileUpload />
@@ -250,14 +218,10 @@ export default function AccountTab() {
           <button
             onClick={handleSave}
             disabled={isSaving || !hasChanges}
-            className="flex flex-row justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex flex-row justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-white"
             style={{
-              fontFamily: "var(--font-sans)",
-              padding: "8px 16px 7px",
               background:
                 "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
-              borderRadius: 9,
-              color: "#fff",
             }}
           >
             {isSaving ? "Saving..." : "Save Changes"}
@@ -265,14 +229,7 @@ export default function AccountTab() {
           <button
             onClick={handleCancel}
             disabled={isSaving || !hasChanges}
-            className="flex flex-row items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed"
-            style={{
-              fontFamily: "var(--font-sans)",
-              padding: "8px 16px 7px",
-              background: "rgba(168,170,174,0.16)",
-              borderRadius: 6,
-              color: "var(--color-off-white)",
-            }}
+            className="flex flex-row items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed font-sans pt-2 px-4 pb-1.75 bg-[rgba(168,170,174,0.16)] rounded-sm text-off-white"
           >
             Cancel
           </button>

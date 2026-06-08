@@ -52,19 +52,8 @@ const SAVED_CARDS = [
 ];
 
 const btnPrimary: React.CSSProperties = {
-  fontFamily: "var(--font-sans)",
-  padding: "8px 16px 7px",
-  background: "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
-  borderRadius: 9,
-  color: "#fff",
-};
-
-const btnGhost: React.CSSProperties = {
-  fontFamily: "var(--font-sans)",
-  padding: "8px 16px 7px",
-  background: "rgba(168,170,174,0.16)",
-  borderRadius: 6,
-  color: "var(--color-off-white)",
+  background:
+    "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
 };
 
 const CurrentPlanPanel = () => {
@@ -72,24 +61,9 @@ const CurrentPlanPanel = () => {
   const price = PRICING_PLANS[CURRENT_PLAN].m;
 
   return (
-    <div
-      className="overflow-hidden flex flex-col"
-      style={{
-        background: "var(--color-surface-800)",
-        boxShadow: "0px 0px 1.5px rgba(15,20,34,0.4)",
-        borderRadius: 6,
-      }}
-    >
+    <div className="overflow-hidden flex flex-col bg-surface-800 shadow-[0px_0px_1.5px_rgba(15,20,34,0.4)] rounded-sm">
       <div className="px-6 pt-5 pb-10">
-        <p
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: 18,
-            fontWeight: 500,
-            lineHeight: "24px",
-            color: "var(--color-text-soft)",
-          }}
-        >
+        <p className="font-sans text-[18px] font-medium leading-6 text-text-soft">
           Current Plan
         </p>
       </div>
@@ -97,134 +71,52 @@ const CurrentPlanPanel = () => {
       <div className="px-6 pb-5 flex flex-col gap-5">
         <div className="flex flex-col gap-3">
           <div>
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 15,
-                fontWeight: 600,
-                color: "var(--color-text-soft)",
-              }}
-            >
+            <p className="font-sans text-[15px] font-semibold text-text-soft">
               Your Current Plan is {plan.label}
             </p>
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 15,
-                color: "var(--color-text-soft)",
-                marginTop: 4,
-              }}
-            >
+            <p className="font-sans text-[15px] text-text-soft mt-1">
               {plan.desc}
             </p>
           </div>
 
           <div>
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 15,
-                color: "var(--color-text-soft)",
-              }}
-            >
+            <p className="font-sans text-[15px] text-text-soft">
               Active until Dec 09, 2026
             </p>
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 15,
-                color: "var(--color-text-soft)",
-                marginTop: 3,
-              }}
-            >
+            <p className="font-sans text-[15px] text-text-soft mt-0.75">
               We will send you a notification upon Subscription expiration
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 15,
-                fontWeight: 500,
-                color: "var(--color-text-soft)",
-              }}
-            >
+            <p className="font-sans text-[15px] font-medium text-text-soft">
               ${price} Per Month
             </p>
-            <span
-              className="text-[11px] font-semibold"
-              style={{
-                padding: "5px 10px",
-                background: "#7367F029",
-                borderRadius: 4,
-                color: "#7367F0",
-              }}
-            >
+            <span className="text-[11px] font-semibold py-1.25 px-2.5 bg-[#7367F029] rounded-[4px] text-[#7367F0]">
               {price === 0 ? "Free" : "Popular"}
             </span>
           </div>
 
-          <p
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 13,
-              color: "var(--color-text-soft)",
-            }}
-          >
-            {plan.period}
-          </p>
+          <p className="font-sans text-[13px] text-text-soft">{plan.period}</p>
         </div>
 
         <div className="flex flex-col gap-5 py-8">
-          <div
-            className="rounded-md px-3.5 py-2.5 text-[#FF9F43]"
-            style={{ background: "#FF9F4329" }}
-          >
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 15,
-                paddingBottom: 3,
-              }}
-            >
+          <div className="rounded-md px-3.5 py-2.5 text-[#FF9F43] bg-[#FF9F4329]">
+            <p className="font-sans text-[15px] pb-0.75">
               We need your attention!
             </p>
-            <p style={{ fontFamily: "var(--font-sans)", fontSize: 15 }}>
-              Your plan requires update
-            </p>
+            <p className="font-sans text-[15px]">Your plan requires update</p>
           </div>
 
-          <div className="text-[var(--color-text-soft)]">
+          <div className="text-text-soft">
             <div className="flex items-center justify-between mb-3">
-              <p style={{ fontFamily: "var(--font-sans)", fontSize: 15 }}>
-                Days
-              </p>
-              <p style={{ fontFamily: "var(--font-sans)", fontSize: 15 }}>
-                24 of 30 Days
-              </p>
+              <p className="font-sans text-[15px]">Days</p>
+              <p className="font-sans text-[15px]">24 of 30 Days</p>
             </div>
-            <div
-              className="h-1.5 overflow-hidden"
-              style={{ background: "var(--color-input-border)", borderRadius: 30 }}
-            >
-              <div
-                className="h-full"
-                style={{
-                  width: "80%",
-                  background: "#7367F0",
-                  boxShadow: "0px 2px 4px rgba(15,20,34,0.4)",
-                  borderRadius: 30,
-                }}
-              />
+            <div className="h-1.5 overflow-hidden bg-input-border rounded-[30px]">
+              <div className="h-full w-4/5 bg-[#7367F0] shadow-[0px_2px_4px_rgba(15,20,34,0.4)] rounded-[30px]" />
             </div>
-            <p
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: 15,
-                marginTop: 6,
-              }}
-            >
+            <p className="font-sans text-[15px] mt-1.5">
               6 days remaining until your plan requires update
             </p>
           </div>
@@ -232,15 +124,12 @@ const CurrentPlanPanel = () => {
 
         <div className="flex items-center gap-3 pt-1">
           <button
-            className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90"
+            className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-white"
             style={btnPrimary}
           >
             Save Changes
           </button>
-          <button
-            className="flex items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80"
-            style={btnGhost}
-          >
+          <button className="flex items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 font-sans pt-2 px-4 pb-1.75 bg-[rgba(168,170,174,0.16)] rounded-sm text-off-white">
             Cancel
           </button>
         </div>
@@ -263,38 +152,15 @@ const PaymentMethodsPanel = () => {
     setCardForm((prev) => ({ ...prev, [k]: v }));
 
   return (
-    <div
-      className="overflow-hidden"
-      style={{
-        background: "var(--color-surface-800)",
-        boxShadow: "0px 0px 1.5px rgba(15,20,34,0.4)",
-        borderRadius: 6,
-      }}
-    >
+    <div className="overflow-hidden bg-surface-800 shadow-[0px_0px_1.5px_rgba(15,20,34,0.4)] rounded-sm">
       <div className="px-6 py-5">
-        <p
-          style={{
-            fontFamily: "var(--font-sans)",
-            fontSize: 18,
-            fontWeight: 500,
-            lineHeight: "24px",
-            color: "var(--color-text-soft)",
-          }}
-        >
+        <p className="font-sans text-[18px] font-medium leading-6 text-text-soft">
           Payment Methods
         </p>
       </div>
       <div className="px-6 pb-5 grid grid-cols-1 gap-6">
         <div>
-          <p
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 15,
-              fontWeight: 500,
-              color: "var(--color-text-soft)",
-              marginBottom: 12,
-            }}
-          >
+          <p className="font-sans text-[15px] font-medium text-text-soft mb-3">
             My Card
           </p>
           <div className="flex flex-col gap-3">
@@ -363,15 +229,12 @@ const PaymentMethodsPanel = () => {
 
         <div className="flex items-center gap-3 pt-3">
           <button
-            className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90"
+            className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-white"
             style={btnPrimary}
           >
             Save Changes
           </button>
-          <button
-            className="flex items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80"
-            style={btnGhost}
-          >
+          <button className="flex items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 font-sans pt-2 px-4 pb-1.75 bg-[rgba(168,170,174,0.16)] rounded-sm text-off-white">
             Cancel
           </button>
         </div>
@@ -392,29 +255,11 @@ export default function BillingTab() {
       <div className="flex justify-end">
         <button
           onClick={() => setYearly((v) => !v)}
-          className="flex items-center gap-2 text-[13px] font-semibold cursor-pointer transition-all px-4 py-2 rounded-lg"
-          style={{
-            fontFamily: "var(--font-sans)",
-            background: yearly
-              ? "color-mix(in srgb,var(--color-primary) 15%,transparent)"
-              : "var(--color-border)",
-            border: "1px solid var(--color-input-border)",
-            color: yearly ? "var(--color-primary-soft)" : "var(--color-muted3)",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = yearly
-              ? "color-mix(in srgb,var(--color-primary) 25%,transparent)"
-              : "var(--color-hover-subtle)";
-            e.currentTarget.style.borderColor = yearly
-              ? "color-mix(in srgb,var(--color-primary) 40%,transparent)"
-              : "var(--color-border2)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = yearly
-              ? "color-mix(in srgb,var(--color-primary) 15%,transparent)"
-              : "var(--color-border)";
-            e.currentTarget.style.borderColor = "var(--color-input-border)";
-          }}
+          className={`flex items-center gap-2 text-[13px] font-semibold cursor-pointer transition-all px-4 py-2 rounded-lg font-sans border border-input-border ${
+            yearly
+              ? "bg-[color-mix(in_srgb,var(--color-primary)_15%,transparent)] text-primary-soft hover:bg-[color-mix(in_srgb,var(--color-primary)_25%,transparent)] hover:border-[color-mix(in_srgb,var(--color-primary)_40%,transparent)]"
+              : "bg-border text-muted3 hover:bg-(--color-hover-subtle) hover:border-border2"
+          }`}
         >
           {yearly ? "Yearly billing" : "Monthly billing"}
         </button>
