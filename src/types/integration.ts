@@ -48,6 +48,7 @@ export interface Integration {
   refreshNeeded: boolean;
   type: string;
   board?: string;
+  internalId?: string;
 }
 
 export interface IntegrationsListResponse {
