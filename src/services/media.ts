@@ -132,6 +132,30 @@ export function uploadMedia(
   return uploadMultipart(file, onProgress);
 }
 
+export async function uploadThumbnailSimple(
+  file: File,
+): Promise<{ id: string; path: string }> {
+  const formData = new FormData();
+  formData.append("file", file);
+  return apiRequest<{ id: string; path: string }>({
+    url: "/media/upload-simple",
+    method: "POST",
+    data: formData,
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+}
+
+export async function linkThumbnailToVideo(
+  videoId: string,
+  thumbnailUrl: string,
+): Promise<void> {
+  await apiRequest({
+    url: "/media/information",
+    method: "POST",
+    data: { id: videoId, alt: "", thumbnail: thumbnailUrl },
+  });
+}
+
 export async function uploadDocument(file: File): Promise<MediaItem> {
   const formData = new FormData();
   formData.append("file", file);
