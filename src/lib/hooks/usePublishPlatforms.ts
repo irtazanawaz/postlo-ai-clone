@@ -40,7 +40,9 @@ export function usePublishPlatforms(): {
           id: item.id,
           username: item.name,
           avatarUrl: item.picture,
-          board: item.board,
+          board: item.identifier === "pinterest"
+            ? (item.internalId ?? item.board)
+            : item.board,
         })),
       };
     });

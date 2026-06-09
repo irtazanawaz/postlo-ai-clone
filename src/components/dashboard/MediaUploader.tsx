@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, X, Loader, FileText, Clapperboard } from "lucide-react";
 import toast from "react-hot-toast";
-import { uploadMedia, uploadDocument } from "@/services/media";
+import { uploadMedia, uploadDocument, uploadThumbnailSimple, linkThumbnailToVideo } from "@/services/media";
 import { ApiError } from "@/lib/api";
 import type { MediaItem } from "@/types/media";
 import MediaPickerDialog from "@/components/dashboard/MediaPickerDialog";
@@ -51,6 +51,38 @@ const AI_ACTIONS = [
 
 function isVideoEntry(file: File | undefined, previewUrl: string) {
   return file?.type?.startsWith("video/") || VIDEO_URL_RE.test(previewUrl);
+}
+
+function captureVideoThumbnail(blobUrl: string): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    const video = document.createElement("video");
+    video.src = blobUrl;
+    video.muted = true;
+    video.preload = "metadata";
+    video.crossOrigin = "anonymous";
+
+    video.addEventListener("loadedmetadata", () => {
+      video.currentTime = Math.min(1, video.duration / 2);
+    });
+
+    video.addEventListener(
+      "seeked",
+      () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext("2d")?.drawImage(video, 0, 0);
+        canvas.toBlob(
+          (blob) => (blob ? resolve(blob) : reject(new Error("Blank frame"))),
+          "image/jpeg",
+          0.85,
+        );
+      },
+      { once: true },
+    );
+
+    video.addEventListener("error", reject);
+  });
 }
 
 function toInitialEntries(media: MediaItem[]): FileEntry[] {
@@ -173,9 +205,24 @@ export default function MediaUploader({
       for (const entry of newEntries) {
         if (!entry.file) continue;
         try {
-          const mediaItem = await uploadMedia(entry.file, (progress) =>
+          let mediaItem = await uploadMedia(entry.file, (progress) =>
             updateEntry(entry.previewUrl, { progress }),
           );
+
+          if (entry.file.type.startsWith("video/") && mediaItem.id) {
+            try {
+              const thumbnailBlob = await captureVideoThumbnail(entry.previewUrl);
+              const thumbnailFile = new File([thumbnailBlob], "thumbnail.jpg", {
+                type: "image/jpeg",
+              });
+              const { path: thumbnailPath } = await uploadThumbnailSimple(thumbnailFile);
+              await linkThumbnailToVideo(mediaItem.id, thumbnailPath);
+              mediaItem = { ...mediaItem, thumbnail: thumbnailPath };
+            } catch {
+              // thumbnail failure is non-fatal — video still uploads
+            }
+          }
+
           updateEntry(entry.previewUrl, {
             status: "done",
             mediaItem,

@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, MessageCircle, Send, Bookmark } from "lucide-react";
+import { Heart, MessageCircle, Repeat2, Send, Bookmark } from "lucide-react";
 import {
   Avatar,
   MediaSlider,
@@ -34,7 +34,8 @@ export default function InstagramLayout({
       <div className="flex items-center gap-3">
         <Heart size={17} className="text-off-white" />
         <MessageCircle size={17} className="text-off-white" />
-        <Send size={15} className="text-off-white -rotate-[30deg]" />
+        <Repeat2 size={17} className="text-off-white" />
+        <Send size={15} className="text-off-white -rotate-12" />
         <Bookmark size={17} className="text-off-white ml-auto" />
       </div>
 
