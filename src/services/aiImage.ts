@@ -85,7 +85,7 @@ export async function generateImage(
       saveToGallery: params.saveToGallery ?? false,
       extraInputs: {
         resolution: "1 MP",
-        input_images: params.imageUrl ? [params.imageUrl] : [],
+        ...(params.imageUrl && { imageUrl: params.imageUrl }),
         output_format: "webp",
         output_quality: 80,
         safety_tolerance: 2,
