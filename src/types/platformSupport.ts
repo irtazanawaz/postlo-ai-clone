@@ -22,16 +22,15 @@ const NON_SUPPORTED_PLATFORMS = new Set([
   "medium",
   "linkedin",
   "linkedin-page",
+  "youtube",
 ]);
 
 const NON_DELETABLE_PLATFORMS = new Set([
   "instagram",
   "instagram-standalone",
   "tiktok",
-  "x",
   "threads",
-  "pinterest",
-  "medium",
+  "youtube",
 ]);
 
 export function isPlatformEditable(platformId: string): boolean {
