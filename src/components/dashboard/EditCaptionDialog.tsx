@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import Dialog from "@/components/ui/Dialog";
 import { AIRewriteButton, AIRewritePanel } from "@/components/ui/AIRewritePanel";
 import { getPostGroup, updatePost } from "@/services/posts";
-import { rewriteCaption } from "@/services/aiPost";
+import { rewriteCaptionAction } from "@/actions/aiPost";
 import type { PostDetailResponse, UpdatePostPayload, PostSettings } from "@/types/posts";
 
 export interface EditCaptionDialogProps {
@@ -90,7 +90,7 @@ export default function EditCaptionDialog({
     if (!caption.trim()) return;
     setIsRewriting(true);
     try {
-      const rewritten = await rewriteCaption(caption);
+      const rewritten = await rewriteCaptionAction(caption);
       setSuggestion(rewritten);
     } catch {
       toast.error("AI rewrite failed. Please try again.");
