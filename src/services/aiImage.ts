@@ -7,6 +7,7 @@ export interface GenerateImageParams {
   aspectRatio: ImageAspectRatio;
   variations: number;
   saveToGallery?: boolean;
+  imageUrl?: string;
 }
 
 export interface GeneratedImage {
@@ -84,7 +85,7 @@ export async function generateImage(
       saveToGallery: params.saveToGallery ?? false,
       extraInputs: {
         resolution: "1 MP",
-        input_images: [],
+        ...(params.imageUrl && { imageUrl: params.imageUrl }),
         output_format: "webp",
         output_quality: 80,
         safety_tolerance: 2,

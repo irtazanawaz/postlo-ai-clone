@@ -20,6 +20,16 @@ const SIDEBAR_ACTIONS = [
   { Icon: Share2, label: "Share" },
 ];
 
+function renderCaption(text: string) {
+  return text.split(/(\s+)/).map((token, i) =>
+    token.startsWith("#") ? (
+      <span key={i} style={{ color: "#4DD9E8" }}>{token}</span>
+    ) : (
+      <span key={i}>{token}</span>
+    )
+  );
+}
+
 function formatDuration(seconds: number): string {
   const m = Math.floor(seconds / 60);
   const s = Math.floor(seconds % 60);
@@ -185,20 +195,12 @@ export default function TikTokLayout({
             @{username}
           </p>
           <p className="font-sans text-[11px] text-white/88 leading-[1.45] line-clamp-2 mb-2">
-            {caption || "Your caption will appear here…"}
+            {caption ? renderCaption(caption) : "Your caption will appear here…"}
           </p>
-          <div className="flex items-center gap-2">
-            <div
-              className="shrink-0 rounded-full flex items-center justify-center size-[22px] border-2 border-white/15"
-              style={{
-                background: "linear-gradient(135deg,#333,#111)",
-                animation: "tiktok-spin 4s linear infinite",
-              }}
-            >
-              <div className="rounded-full size-[7px] bg-white opacity-80" />
-            </div>
-            <p className="font-sans text-[10px] text-white/65 truncate">
-              Original sound – {username}
+          <div className="flex items-center gap-1.5">
+            <Music2 size={12} className="shrink-0 text-white" />
+            <p className="font-sans text-[10px] text-white truncate">
+              Original sound - {username}
             </p>
           </div>
         </div>
