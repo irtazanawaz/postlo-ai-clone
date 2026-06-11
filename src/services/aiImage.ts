@@ -85,7 +85,10 @@ export async function generateImage(
       saveToGallery: params.saveToGallery ?? false,
       extraInputs: {
         resolution: "1 MP",
-        ...(params.imageUrl && { imageUrl: params.imageUrl }),
+        ...(params.imageUrl && {
+          image_prompt: params.imageUrl,
+          image_prompt_strength: 0.1,
+        }),
         output_format: "webp",
         output_quality: 80,
         safety_tolerance: 2,
