@@ -189,7 +189,7 @@ export default function ImageCanvas({
 
   return (
     <div
-      className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[var(--color-surface-800)] rounded-xl border border-[var(--color-border)] px-4"
+      className="flex-1 min-h-0 min-w-0 flex flex-col overflow-hidden bg-[var(--color-surface-800)] rounded-xl border border-[var(--color-border)] px-4"
       style={{ paddingBottom: "16px" }}
     >
       <div className="flex items-center justify-between py-3.5">
