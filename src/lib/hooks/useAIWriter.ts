@@ -5,11 +5,11 @@ import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import {
   uploadImageForAI,
-  generateAICaption,
   ApiError,
   type PostFormat,
   type PostTone,
 } from "@/lib/api";
+import { generateAICaptionAction } from "@/actions/aiPost";
 import toast from "react-hot-toast";
 
 export function useAIWriter() {
@@ -84,7 +84,7 @@ export function useAIWriter() {
     setAiCaption("");
     try {
       const validImages = contextImages.filter((img) => img.path);
-      const generated = await generateAICaption({
+      const generated = await generateAICaptionAction({
         research: idea.trim(),
         tone,
         format,
