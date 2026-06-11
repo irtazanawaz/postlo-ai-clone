@@ -492,7 +492,7 @@
     gap: 1.25rem;
     padding: 1.25rem;
   }
-  @media (min-width: 1025px) {
+  @media (min-width: 1024px) {
     .ai-page-layout {
       flex-direction: row;
       height: 100%;

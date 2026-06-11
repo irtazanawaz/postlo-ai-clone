@@ -1,27 +1,27 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useSWRConfig } from "swr";
 import toast from "react-hot-toast";
 import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import ImageCanvas, {
   type CanvasState,
   type AspectRatio,
-  type Variations,
 } from "@/components/dashboard/ImageCanvas";
 import { useApiQuery } from "@/lib/api/useApi";
 import {
   generateImage,
   generatedImagesUrl,
+  uploadImageForAI,
   type GeneratedImage,
   type GalleryResponse,
+  type MediaItem,
 } from "@/lib/api";
 import Image from "next/image";
 import Empty from "@/components/ui/Empty";
-import { ImageIcon, Sparkles } from "lucide-react";
+import { ImageIcon, ImagePlus, Loader, Sparkles, X } from "lucide-react";
 
 const ASPECT_RATIOS: AspectRatio[] = ["1:1", "16:9", "9:16", "4:5"];
-const VARIATION_OPTIONS: Variations[] = [1, 2, 4];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -69,8 +69,10 @@ const AIImageStudio = () => {
   const { mutate } = useSWRConfig();
   const [prompt, setPrompt] = useState("");
   const [aspectRatio, setAspectRatio] = useState<AspectRatio>("1:1");
-  const [variations, setVariations] = useState<Variations>(1);
   const [canvasState, setCanvasState] = useState<CanvasState>("idle");
+  const [referenceImage, setReferenceImage] = useState<MediaItem | null>(null);
+  const [imageUploading, setImageUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [result, setResult] = useState<{
     aspectRatio: AspectRatio;
     images: GeneratedImage[];
@@ -79,6 +81,21 @@ const AIImageStudio = () => {
     images: [],
   });
 
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    if (!file) return;
+    setImageUploading(true);
+    try {
+      const uploaded = await uploadImageForAI(file);
+      setReferenceImage(uploaded);
+    } catch {
+      toast.error("Failed to upload reference image. Please try again.");
+    } finally {
+      setImageUploading(false);
+    }
+  };
+
   const { data: galleryData, isLoading: galleryLoading } =
     useApiQuery<GalleryResponse>(generatedImagesUrl(1));
   const recentImages = galleryData?.results.slice(0, 4) ?? [];
@@ -86,7 +103,7 @@ const AIImageStudio = () => {
   const runGenerate = async () => {
     setCanvasState("loading");
     try {
-      const images = await generateImage({ prompt, aspectRatio, variations });
+      const images = await generateImage({ prompt, aspectRatio, variations: 1, imageUrl: referenceImage?.path });
       setResult({ aspectRatio, images });
       setCanvasState("result");
       toast.success("Image generated!");
@@ -112,7 +129,7 @@ const AIImageStudio = () => {
   return (
     <div className="ai-page-layout">
       <div
-        className="shrink-0 rounded-xl flex flex-col overflow-y-auto pb-2 min-w-[320px] w-full max-w-full xl:max-w-[320px]"
+        className="shrink-0 rounded-xl flex flex-col overflow-y-auto pb-2 w-full min-w-[280px] lg:max-w-[320px]"
         style={{ border: "1px solid var(--color-border)", background: "var(--color-surface-800)" }}
       >
         <div className="p-5 flex flex-col gap-5">
@@ -143,28 +160,68 @@ const AIImageStudio = () => {
 
           <div>
             <SectionLabel>Describe your image</SectionLabel>
-            <textarea
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value.slice(0, 500))}
-              placeholder="Futuristic minimalist desk setup, golden hour lighting, coffee mug, subtle neon purple and teal accents, 4K, ultra detailed"
-              rows={4}
-              className="w-full rounded-xl resize-none outline-none transition-all"
-              style={{
-                background: "var(--color-dark4)",
-                border: "1px solid var(--color-border)",
-                fontFamily: "var(--font-sans)",
-                fontSize: 13,
-                color: "var(--color-off-white)",
-                lineHeight: 1.65,
-                padding: "10px 14px",
-              }}
-              onFocus={(e) =>
-                (e.currentTarget.style.borderColor = "rgba(0,212,200,0.4)")
-              }
-              onBlur={(e) =>
-                (e.currentTarget.style.borderColor = "var(--color-border)")
-              }
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleImageUpload}
             />
+            <div
+              className="w-full rounded-xl flex flex-col gap-2.5 transition-all"
+              style={{ background: "var(--color-dark4)", border: "1px solid var(--color-border)", padding: "10px 14px" }}
+            >
+              <textarea
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value.slice(0, 500))}
+                placeholder="Futuristic minimalist desk setup, golden hour lighting, coffee mug, subtle neon purple and teal accents, 4K, ultra detailed"
+                rows={4}
+                className="w-full resize-none outline-none bg-transparent"
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: 13,
+                  color: "var(--color-off-white)",
+                  lineHeight: 1.65,
+                }}
+              />
+              <div className="flex items-center gap-2">
+                {!referenceImage && (
+                  <button
+                    type="button"
+                    disabled={imageUploading}
+                    onClick={() => fileInputRef.current?.click()}
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 -ml-1.5 rounded-md shrink-0 cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
+                    style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-input-border)" }}
+                  >
+                    {imageUploading
+                      ? <Loader size={11} color="var(--color-muted3)" className="animate-spin" />
+                      : <ImagePlus size={14} color="var(--color-muted3)" />}
+                  </button>
+                )}
+                {referenceImage && (
+                  <div
+                    className="relative rounded-md overflow-hidden shrink-0"
+                    style={{ width: 46, height: 46, border: "1px solid var(--color-border2)" }}
+                  >
+                    <Image
+                      src={referenceImage.thumbnail || referenceImage.path}
+                      alt="Reference image"
+                      fill
+                      sizes="46px"
+                      className="object-cover"
+                      unoptimized
+                    />
+                    <button
+                      onClick={() => setReferenceImage(null)}
+                      className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity cursor-pointer"
+                      style={{ background: "rgba(0,0,0,0.6)" }}
+                    >
+                      <X size={14} color="white" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
           <div>
@@ -177,21 +234,6 @@ const AIImageStudio = () => {
                   onClick={() => setAspectRatio(r)}
                 >
                   {r}
-                </SelectPill>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <SectionLabel>Variations</SectionLabel>
-            <div className="flex gap-1.5">
-              {VARIATION_OPTIONS.map((v) => (
-                <SelectPill
-                  key={v}
-                  active={variations === v}
-                  onClick={() => setVariations(v)}
-                >
-                  {v}
                 </SelectPill>
               ))}
             </div>
