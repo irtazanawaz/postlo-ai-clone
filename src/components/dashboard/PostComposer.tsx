@@ -160,6 +160,7 @@ export default function PostComposer({
             onScheduleModeChange={onAccountScheduleModeChange}
             onScheduledAtChange={onAccountScheduledAtChange}
             lockedAccountIds={lockedAccountIds}
+            uploadedMedia={uploadedMedia}
           />
         )}
       </div>

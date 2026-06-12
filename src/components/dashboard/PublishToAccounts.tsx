@@ -9,6 +9,8 @@ import {
   type AccountScheduleSettings,
   type ScheduleMode,
 } from "@/types/publish";
+import type { MediaItem } from "@/types/media";
+import { getPlatformMediaRestriction } from "@/lib/platformMediaSupport";
 
 export interface ConnectedAccount {
   id: string;
@@ -40,6 +42,7 @@ interface PublishToAccountsProps {
     value: string,
   ) => void;
   lockedAccountIds?: Set<string>;
+  uploadedMedia?: MediaItem[];
 }
 
 const EMPTY_DRAFT_SCHEDULE: AccountScheduleDraft = {
@@ -56,6 +59,7 @@ export default function PublishToAccounts({
   onScheduleModeChange,
   onScheduledAtChange,
   lockedAccountIds,
+  uploadedMedia = [],
 }: PublishToAccountsProps) {
   const selectedAccountIds = useMemo(
     () =>
@@ -91,6 +95,8 @@ export default function PublishToAccounts({
             accounts.find((account) => selectedIds.has(account.id))?.username ??
             accounts[0]?.username ??
             "username";
+          const disabledReason =
+            getPlatformMediaRestriction(id, uploadedMedia) ?? undefined;
 
           return (
             <AccountDropdown
@@ -102,6 +108,7 @@ export default function PublishToAccounts({
               selectedIds={selectedIds}
               schedules={schedules}
               lockedIds={lockedAccountIds}
+              disabledReason={disabledReason}
               onToggleItem={(accountId) => onToggleAccount(id, accountId)}
               onScheduleChange={(accountId, patch) => {
                 if (patch.mode) {
