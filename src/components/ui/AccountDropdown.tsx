@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronDown, Lock } from "lucide-react";
+import { AlertTriangle, ChevronDown, Lock } from "lucide-react";
 import { ACCOUNT_POPOVER_ATTR } from "@/components/ui/AnchoredPopover";
 import DateBadgePicker from "@/components/ui/DateBadgePicker";
 import ModeDropdown from "@/components/ui/ModeDropdown";
@@ -25,6 +25,7 @@ export interface AccountDropdownProps {
   items: AccountDropdownItem[];
   selectedIds: Set<string>;
   lockedIds?: Set<string>;
+  disabledReason?: string;
   onToggleItem: (id: string) => void;
   schedules?: Record<string, AccountScheduleDraft>;
   onScheduleChange?: (
@@ -97,15 +98,14 @@ function AccountItem({
         style={{ borderBottom: "1px solid var(--color-border)" }}
       >
         <div
-          className="w-[22px] h-[22px] rounded-[6px] shrink-0 flex items-center justify-center border-2"
+          className="w-5.5 h-5.5 rounded-sm shrink-0 flex items-center justify-center border-2"
           style={{ borderColor: "var(--color-checkbox-border)" }}
         >
           <Lock size={11} className="text-muted3" />
         </div>
         <ItemAvatar item={item} />
         <span
-          className="flex-1 min-w-0 truncate text-[12px] text-[var(--color-text-soft)]"
-          style={{ fontFamily: "var(--font-sans)", fontWeight: 500 }}
+          className="flex-1 min-w-0 truncate text-[12px] text-text-soft font-sans font-medium"
         >
           @{item.username}
         </span>
@@ -131,7 +131,7 @@ function AccountItem({
             event.stopPropagation();
             onToggle();
           }}
-          className="w-[22px] h-[22px] rounded-[6px] shrink-0 flex items-center justify-center cursor-pointer transition-all border-2"
+          className="w-5.5 h-5.5 rounded-sm shrink-0 flex items-center justify-center cursor-pointer transition-all border-2"
           style={{
             background: checked ? "var(--color-primary)" : "transparent",
             borderColor: checked ? "var(--color-primary)" : "var(--color-checkbox-border)",
@@ -143,8 +143,7 @@ function AccountItem({
         <ItemAvatar item={item} />
 
         <span
-          className="flex-1 min-w-0 truncate text-[12px] text-[var(--color-text-soft)]"
-          style={{ fontFamily: "var(--font-sans)", fontWeight: 500 }}
+          className="flex-1 min-w-0 truncate text-[12px] text-text-soft font-sans font-medium"
         >
           @{item.username}
         </span>
@@ -206,6 +205,7 @@ export default function AccountDropdown({
   items,
   selectedIds,
   lockedIds,
+  disabledReason,
   onToggleItem,
   schedules = {},
   onScheduleChange,
@@ -240,12 +240,12 @@ export default function AccountDropdown({
   return (
     <div
       ref={containerRef}
-      className="relative w-full font-[family-name:var(--font-sans)]"
+      className="relative w-full font-sans group"
     >
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
-        className="flex items-center gap-2 w-full px-4 py-3 cursor-pointer transition-colors rounded-t-[10px]"
+        onClick={() => { if (!disabledReason) setOpen((v) => !v); }}
+        className={`flex items-center gap-2 w-full px-4 py-3 transition-colors rounded-t-[10px] ${disabledReason ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}`}
         style={{
           background: active ? "var(--color-accent-surface)" : "var(--color-input-bg)",
           border: active ? "1.5px solid color-mix(in srgb,var(--color-primary) 30%,transparent)" : "1.5px solid var(--color-input-border)",
@@ -263,17 +263,41 @@ export default function AccountDropdown({
           color={active ? "var(--color-primary-soft)" : "var(--color-off-white)"}
         />
         <span
-          className={`flex-1 text-left truncate text-[13px] ${active ? "text-[var(--color-off-white)]" : "text-[var(--color-muted2)]"}`}
+          className={`flex-1 text-left truncate text-[13px] ${active ? "text-(--color-off-white)" : "text-(--color-muted2)"}`}
         >
           @ {displayName}
         </span>
         <ChevronDown
           size={18}
-          className={`shrink-0 text-[var(--color-muted2)] transition-transform duration-200 ${open ? "rotate-180" : "rotate-0"}`}
+          className={`shrink-0 text-(--color-muted2) transition-transform duration-200 ${open ? "rotate-180" : "rotate-0"}`}
         />
       </button>
 
-      {open && items.length > 0 && (
+      {disabledReason && (
+        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-max max-w-56 opacity-0 scale-95 origin-bottom group-hover:opacity-100 group-hover:scale-100 pointer-events-none transition-all duration-200 z-50">
+          <div
+            className="relative flex items-center gap-2 p-2 rounded-lg text-[11px] leading-snug font-sans font-medium text-[#F59E0B]"
+            style={{
+              background: "var(--color-surface-800)",
+              border: "1px solid rgba(245,158,11,0.35)",
+              boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
+            }}
+          >
+            <AlertTriangle size={16} className="shrink-0 mt-px" />
+            <span>{disabledReason}</span>
+            <div
+              className="absolute -bottom-1.25 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45"
+              style={{
+                background: "var(--color-surface-800)",
+                borderRight: "1px solid rgba(245,158,11,0.35)",
+                borderBottom: "1px solid rgba(245,158,11,0.35)",
+              }}
+            />
+          </div>
+        </div>
+      )}
+
+      {open && !disabledReason && items.length > 0 && (
         <div
           className="absolute left-0 right-0 z-50 rounded-b-[10px] overflow-hidden"
           style={{
