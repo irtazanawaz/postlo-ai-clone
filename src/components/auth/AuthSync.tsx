@@ -23,7 +23,10 @@ let loggingIn = false;
 
 if (typeof window !== "undefined") {
   const jwt = localStorage.getItem(KEYS.jwt);
-  if (jwt) setBackendJwt(jwt);
+  if (jwt) {
+    setBackendJwt(jwt);
+    document.cookie = `postlo_backend_jwt=${jwt}; path=/; max-age=${30 * 24 * 60 * 60}; SameSite=Lax`;
+  }
 }
 
 export default function AuthSync() {
@@ -45,6 +48,7 @@ export default function AuthSync() {
         localStorage.removeItem(KEYS.jwt);
         localStorage.removeItem(KEYS.login);
         localStorage.removeItem(KEYS.register);
+        document.cookie = "postlo_backend_jwt=; path=/; max-age=0; SameSite=Lax";
         registering = false;
         loggingIn = false;
       }
@@ -87,6 +91,7 @@ export default function AuthSync() {
           if (res.data?.jwt) {
             setBackendJwt(res.data.jwt);
             localStorage.setItem(KEYS.jwt, res.data.jwt);
+            document.cookie = `postlo_backend_jwt=${res.data.jwt}; path=/; max-age=${30 * 24 * 60 * 60}; SameSite=Lax`;
           }
           localStorage.setItem(KEYS.login, "1");
           setReady(true);

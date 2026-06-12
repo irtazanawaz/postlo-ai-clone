@@ -8,6 +8,7 @@ import { uploadMedia, uploadDocument, uploadThumbnailSimple, linkThumbnailToVide
 import { ApiError } from "@/lib/api";
 import type { MediaItem } from "@/types/media";
 import MediaPickerDialog from "@/components/dashboard/MediaPickerDialog";
+import MediaPreviewDialog from "@/components/ui/MediaPreviewDialog";
 import { BiPalette } from "react-icons/bi";
 
 interface FileEntry {
@@ -111,6 +112,7 @@ export default function MediaUploader({
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [galleryHovered, setGalleryHovered] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const onMediaChangeRef = useRef(onMediaChange);
   const onUploadStateChangeRef = useRef(onUploadStateChange);
@@ -313,12 +315,18 @@ export default function MediaUploader({
     (f) => !DOC_EXT_RE.test(f.file?.name ?? f.previewUrl),
   );
 
+  const doneFiles = files.filter((f) => f.status === "done");
   const showFiles =
     files.length > MAX_VISIBLE ? files.slice(0, MAX_VISIBLE - 1) : files;
   const overflowFile =
     files.length > MAX_VISIBLE ? files[MAX_VISIBLE - 1] : null;
   const overflowCount =
     files.length > MAX_VISIBLE ? files.length - (MAX_VISIBLE - 1) : 0;
+
+  const openLightbox = (previewUrl: string) => {
+    const idx = doneFiles.findIndex((f) => f.previewUrl === previewUrl);
+    if (idx !== -1) setLightboxIndex(idx);
+  };
 
   return (
     <div className="flex items-center gap-2 flex-wrap">
@@ -401,6 +409,7 @@ export default function MediaUploader({
           style={{ width: 60, height: 60 }}
           onMouseEnter={() => setHoveredIndex(i)}
           onMouseLeave={() => setHoveredIndex(null)}
+          onClick={() => status === "done" && openLightbox(previewUrl)}
         >
           {/* Image/video clipped independently so the X button is not clipped */}
           <div
@@ -496,12 +505,13 @@ export default function MediaUploader({
 
       {overflowFile && (
         <div
-          className="relative shrink-0 rounded-[10px] overflow-hidden"
+          className="relative shrink-0 rounded-[10px] overflow-hidden cursor-pointer"
           style={{
             width: 60,
             height: 60,
             border: "1px solid var(--color-border)",
           }}
+          onClick={() => overflowFile && openLightbox(overflowFile.previewUrl)}
         >
           {(
             overflowFile.file
@@ -599,6 +609,19 @@ export default function MediaUploader({
           setFiles((prev) => [...prev, ...newEntries]);
         }}
       />
+
+      {lightboxIndex !== null && (
+        <MediaPreviewDialog
+          items={doneFiles.map((f) => ({
+            previewUrl: f.previewUrl,
+            name: f.file?.name,
+          }))}
+          index={Math.min(lightboxIndex, doneFiles.length - 1)}
+          onClose={() => setLightboxIndex(null)}
+          onChange={setLightboxIndex}
+        />
+      )}
     </div>
+
   );
 }
