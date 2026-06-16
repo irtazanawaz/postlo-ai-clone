@@ -1,7 +1,184 @@
-import { SignIn } from "@clerk/nextjs";
+"use client";
 
-const SignInPage = () => {
-  return <SignIn />;
-};
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { z } from "zod";
+import toast from "react-hot-toast";
+import { FcGoogle } from "react-icons/fc";
+import { FaApple, FaFacebook } from "react-icons/fa";
+import ThemeLogo from "@/components/ui/ThemeLogo";
+import CommonInput from "@/components/dashboard/settings/CommonInput";
+import Checkbox from "@/components/ui/Checkbox";
+import { publicClient } from "@/lib/api/axios";
+import { useAuthStore } from "@/lib/stores/authStore";
+import type { AuthResponse } from "@/types/auth";
 
-export default SignInPage;
+const schema = z.object({
+  email: z
+    .string()
+    .min(1, "Email is required")
+    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Enter a valid email address"),
+  password: z.string().min(1, "Password is required"),
+});
+
+type FormData = z.infer<typeof schema>;
+type FormErrors = Partial<Record<keyof FormData, string>>;
+
+const SOCIAL = [
+  { icon: <FcGoogle size={17} />, label: "Google" },
+  { icon: <FaApple size={17} className="text-off-white" />, label: "Apple" },
+  {
+    icon: <FaFacebook size={17} style={{ color: "#1877F2" }} />,
+    label: "Facebook",
+  },
+] as const;
+
+export default function SignInPage() {
+  const router = useRouter();
+  const setAuth = useAuthStore((s) => s.setAuth);
+
+  const [form, setForm] = useState<FormData>({ email: "", password: "" });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [rememberMe, setRememberMe] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const set = (key: keyof FormData) => (v: string) => {
+    setForm((prev) => ({ ...prev, [key]: v }));
+    if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
+
+  const validate = (): boolean => {
+    const result = schema.safeParse(form);
+    if (result.success) {
+      setErrors({});
+      return true;
+    }
+    const e: FormErrors = {};
+    for (const issue of result.error.issues) {
+      const f = issue.path[0] as keyof FormData;
+      if (!e[f]) e[f] = issue.message;
+    }
+    setErrors(e);
+    return false;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+    setIsLoading(true);
+    try {
+      const res = await publicClient.post<AuthResponse>("/auth/login", {
+        email: form.email,
+        password: form.password,
+      });
+      setAuth(res.data.jwt, res.data.user);
+      router.push("/overview");
+    } catch (err: any) {
+      const msg: string = err?.response?.data?.message ?? "";
+      if (err?.response?.status === 401) {
+        setErrors({ password: "Incorrect email or password" });
+      } else if (err?.response?.status === 429) {
+        toast.error("Too many attempts. Please try again later.");
+      } else {
+        toast.error(msg || "Sign in failed. Please try again.");
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="w-full max-w-100">
+      <div className="flex justify-center mb-8 lg:hidden">
+        <ThemeLogo height={26} priority />
+      </div>
+
+      <div className="mb-6">
+        <h1
+          className="mb-1 font-medium text-off-white"
+          style={{ fontFamily: "var(--font-hero)", fontSize: 26 }}
+        >
+          Welcome Back 👋🏻
+        </h1>
+        <p className="font-sans text-[13px] text-muted2">
+          Please enter the sign in information.
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <CommonInput
+          label="Email Address"
+          value={form.email}
+          onChange={set("email")}
+          placeholder="Enter your email"
+          type="email"
+          error={errors.email}
+        />
+        <CommonInput
+          label="Password"
+          value={form.password}
+          onChange={set("password")}
+          placeholder="••••••••••"
+          type="password"
+          showToggle
+          error={errors.password}
+        />
+
+        <div className="flex items-center justify-between">
+          <Checkbox
+            checked={rememberMe}
+            onChange={setRememberMe}
+            label="Remember Me"
+          />
+          <Link
+            href="/forgot-password"
+            className="font-sans text-[13px] text-off-white hover:opacity-70 transition-opacity"
+          >
+            Forgot Password
+          </Link>
+        </div>
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full py-2.5 mt-1 rounded-[9px] font-sans text-sm font-semibold text-white bg-primary cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {isLoading ? "Signing in..." : "Login"}
+        </button>
+      </form>
+
+      <div className="flex items-center gap-3 my-5">
+        <div className="flex-1 h-px bg-border2" />
+        <span className="font-sans text-xs text-muted2 whitespace-nowrap">
+          Or sign in with
+        </span>
+        <div className="flex-1 h-px bg-border2" />
+      </div>
+
+      <div className="grid grid-cols-3 gap-2.5">
+        {SOCIAL.map(({ icon, label }) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => toast(`${label} sign-in coming soon`)}
+            className="flex items-center justify-center gap-2 py-2.5 rounded-[9px] border border-border2 bg-dark3 font-sans text-[13px] font-medium text-off-white transition-colors hover:bg-white/5 cursor-pointer"
+          >
+            {icon}
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <p className="font-sans text-[13px] text-muted2 text-center mt-6">
+        Don&apos;t have an account?{" "}
+        <Link
+          href="/sign-up"
+          className="font-semibold text-off-white hover:opacity-80 transition-opacity"
+        >
+          Signup
+        </Link>
+      </p>
+    </div>
+  );
+}

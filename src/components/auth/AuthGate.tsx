@@ -16,6 +16,7 @@ const PUBLIC_PREFIXES = [
   "/support",
   "/sign-in",
   "/sign-up",
+  "/forgot-password",
 ];
 
 function isPublicRoute(pathname: string) {
