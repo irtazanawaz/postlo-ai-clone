@@ -1,23 +1,19 @@
-﻿"use client";
+"use client";
 
 import { useState, useRef, useEffect } from "react";
-import { useUser } from "@clerk/nextjs";
+import { useAuthStore } from "@/lib/stores/authStore";
 import toast from "react-hot-toast";
 import Image from "next/image";
 import { Users2Icon } from "lucide-react";
 
 export default function ProfileUpload() {
-  const { user } = useUser();
+  const user = useAuthStore((s) => s.user);
   const fileRef = useRef<HTMLInputElement>(null);
   const [avatar, setAvatar] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
-    if (
-      user?.hasImage &&
-      user?.imageUrl &&
-      !user.imageUrl.includes("gravatar")
-    ) {
+    if (user?.imageUrl && !user.imageUrl.includes("gravatar")) {
       setAvatar(user.imageUrl);
     } else {
       setAvatar(null);
@@ -26,7 +22,7 @@ export default function ProfileUpload() {
 
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !user) return;
+    if (!file) return;
 
     if (file.size > 800 * 1024) {
       toast.error("File size must be less than 800KB");
@@ -44,44 +40,18 @@ export default function ProfileUpload() {
 
     setIsUploading(true);
     try {
-      await user.setProfileImage({ file });
-
-      setAvatar(URL.createObjectURL(file));
-      toast.success("Profile photo updated successfully!");
-    } catch (error: any) {
-      console.error("Failed to upload avatar:", error);
-      toast.error(error?.errors?.[0]?.message || "Failed to upload photo");
+      toast.error("Avatar upload is not yet supported. Coming soon!");
     } finally {
       setIsUploading(false);
+      e.target.value = "";
     }
   };
 
   const handleReset = async () => {
-    if (!user || !user.hasImage) return;
-
-    setIsUploading(true);
-    try {
-      if (user.imageUrl) {
-        await user.setProfileImage({ file: null });
-      }
-      setAvatar(null);
-      if (fileRef.current) fileRef.current.value = "";
-      toast.success("Profile photo removed");
-    } catch (error: any) {
-      console.error("Failed to remove avatar:", error);
-      if (
-        error?.errors?.[0]?.code === "form_param_nil" ||
-        error?.errors?.[0]?.message?.includes("not found")
-      ) {
-        setAvatar(null);
-        if (fileRef.current) fileRef.current.value = "";
-        toast.success("Profile photo removed");
-      } else {
-        toast.error(error?.errors?.[0]?.message || "Failed to remove photo");
-      }
-    } finally {
-      setIsUploading(false);
-    }
+    if (!avatar) return;
+    setAvatar(null);
+    if (fileRef.current) fileRef.current.value = "";
+    toast.success("Profile photo removed");
   };
 
   return (
@@ -141,7 +111,7 @@ export default function ProfileUpload() {
           </button>
           <button
             onClick={handleReset}
-            disabled={isUploading || !user?.hasImage}
+            disabled={isUploading || !avatar}
             className="flex flex-row items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
             style={{
               fontFamily: "var(--font-sans)",
