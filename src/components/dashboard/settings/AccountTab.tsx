@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useUser } from "@clerk/nextjs";
 import toast from "react-hot-toast";
 import { z } from "zod";
 import CommonInput from "./CommonInput";
@@ -57,7 +56,6 @@ const DEFAULT_FORM: AccountFormData = {
 };
 
 export default function AccountTab() {
-  const { isLoaded, user } = useUser();
   const isReady = useAuthStore((s) => s.isReady);
   const [form, setForm] = useState<AccountFormData>(DEFAULT_FORM);
   const [originalForm, setOriginalForm] =
@@ -125,10 +123,6 @@ export default function AccountTab() {
       });
 
       await mutate(updatedProfile, { revalidate: false });
-      await user?.update({
-        firstName: form.firstName,
-        lastName: form.lastName,
-      });
       toast.success("Profile updated successfully!");
     } catch (error: any) {
       toast.error(error?.message || "Failed to update profile");

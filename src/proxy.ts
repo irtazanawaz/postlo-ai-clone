@@ -1,28 +1,39 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { NextRequest, NextResponse } from "next/server";
 
-// Public routes — everything else requires auth
-const isPublicRoute = createRouteMatcher([
+const PUBLIC_PATHS = [
   "/",
   "/how-it-works",
   "/pricing",
   "/privacy",
   "/terms",
   "/support",
-  "/support/(.*)",
-  "/sign-in(.*)",
-  "/sign-up(.*)",
-  "/forgot-password(.*)",
-]);
+  "/sign-in",
+  "/sign-up",
+  "/forgot-password",
+  "/auth",
+];
 
-export default clerkMiddleware(async (auth, req) => {
-  if (!isPublicRoute(req)) {
-    await auth.protect();
+function isPublic(pathname: string) {
+  return PUBLIC_PATHS.some((p) =>
+    p === "/"
+      ? pathname === "/"
+      : pathname === p || pathname.startsWith(p + "/"),
+  );
+}
+
+export default function middleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  if (!isPublic(pathname)) {
+    const token = req.cookies.get("auth");
+    if (!token) {
+      return NextResponse.redirect(new URL("/sign-in", req.url));
+    }
   }
-});
+  return NextResponse.next();
+}
 
 export const config = {
   matcher: [
-    // Skip Next.js internals and static files
     "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
     "/(api|trpc)(.*)",
   ],

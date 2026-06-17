@@ -1,11 +1,11 @@
 ﻿"use client";
 
-import { useAuth } from "@clerk/nextjs";
+import { useAuthStore } from "@/lib/stores/authStore";
 import Reveal from "@/components/marketing/Reveal";
 
 export default function HowItWorksHero() {
-  const { isSignedIn } = useAuth();
-  const ctaHref = isSignedIn ? "/overview" : "/sign-in";
+  const user = useAuthStore((s) => s.user);
+  const ctaHref = user ? "/overview" : "/sign-in";
   return (
     <>
       <section

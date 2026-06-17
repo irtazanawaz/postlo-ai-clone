@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import Reveal from "@/components/marketing/Reveal";
-import { useAuth } from "@clerk/nextjs";
+import { useAuthStore } from "@/lib/stores/authStore";
 
 export default function CTA() {
-  const { isSignedIn } = useAuth();
-  const ctaHref = isSignedIn ? "/overview" : "/sign-in";
+  const user = useAuthStore((s) => s.user);
+  const ctaHref = user ? "/overview" : "/sign-in";
   return (
     <section
       className="relative overflow-hidden"

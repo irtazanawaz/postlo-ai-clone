@@ -1,28 +1,58 @@
-export type AuthProvider = "EMAIL" | "GOOGLE" | "APPLE" | "FACEBOOK";
+export type AuthProvider = "LOCAL" | "GOOGLE" | "APPLE";
+
+export type UserTier = "FREE" | "STARTER" | "PRO" | "ULTIMATE" | string;
+export type UserRole = "ADMIN" | "MEMBER" | "OWNER" | string;
 
 export interface AuthUser {
   id: string;
-  firstName: string;
-  lastName: string;
+  clerkId: string | null;
   email: string;
-  imageUrl: string | null;
-  role: string;
-  provider: AuthProvider;
-  organization?: string;
-  phoneNumber?: string;
-  address?: string;
-  createdAt?: string;
+  providerName: AuthProvider;
+  providerId: string;
+  name: string;
+  lastName: string;
+  isSuperAdmin: boolean;
+  bio: string | null;
+  audience: number;
+  pictureId: string | null;
+  imageUrl?: string | null;
+  timezone: number;
+  createdAt: string;
+  updatedAt: string;
+  lastReadNotifications: string;
+  inviteId: string | null;
+  activated: boolean;
+  account: unknown | null;
+  connectedAccount: boolean;
+  lastOnline: string;
+  ip: string;
+  agent: string;
+  sendSuccessEmails: boolean;
+  sendFailureEmails: boolean;
+  organization: string | null;
+  phoneNumber: string | null;
+  address: string | null;
+  iat: number;
+  orgId: string;
+  totalChannels: number;
+  tier: UserTier;
+  role: UserRole;
+  isLifetime: boolean;
+  admin: boolean;
+  impersonate: boolean;
+  isTrailing: boolean;
+  allowTrial: boolean;
+  publicApi: string;
 }
 
-export interface AuthResponse {
-  success: boolean;
-  jwt: string;
-  user: AuthUser;
-  isNewUser?: boolean;
+export interface OAuthStartResponse {
+  url: string;
 }
 
-/** @deprecated Clerk-era shape — remove after migration */
-export interface AuthTokenResponse {
-  login: boolean;
-  jwt: string;
+export interface OAuthCallbackMessage {
+  type: "oauth_callback";
+  provider: string;
+  code?: string;
+  state?: string;
+  error?: string;
 }

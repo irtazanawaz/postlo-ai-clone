@@ -7,7 +7,7 @@ const BACKEND_URL = (
   process.env.API_BASE_URL ?? process.env.NEXT_PUBLIC_API_BASE_URL ?? ""
 ).replace(/\/$/, "");
 
-const JWT_COOKIE = "postlo_backend_jwt";
+const JWT_COOKIE = "auth";
 
 async function authHeader(): Promise<Record<string, string>> {
   const store = await cookies();

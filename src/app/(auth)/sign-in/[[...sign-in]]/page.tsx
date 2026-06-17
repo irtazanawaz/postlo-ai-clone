@@ -11,8 +11,8 @@ import ThemeLogo from "@/components/ui/ThemeLogo";
 import CommonInput from "@/components/dashboard/settings/CommonInput";
 import Checkbox from "@/components/ui/Checkbox";
 import { publicClient } from "@/lib/api/axios";
+import { loginAction } from "@/actions/auth";
 import { useAuthStore } from "@/lib/stores/authStore";
-import type { AuthResponse } from "@/types/auth";
 
 const schema = z.object({
   email: z
@@ -24,15 +24,6 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>;
 type FormErrors = Partial<Record<keyof FormData, string>>;
-
-const SOCIAL = [
-  { icon: <FcGoogle size={17} />, label: "Google" },
-  { icon: <FaApple size={17} className="text-off-white" />, label: "Apple" },
-  {
-    icon: <FaFacebook size={17} style={{ color: "#1877F2" }} />,
-    label: "Facebook",
-  },
-] as const;
 
 export default function SignInPage() {
   const router = useRouter();
@@ -50,10 +41,7 @@ export default function SignInPage() {
 
   const validate = (): boolean => {
     const result = schema.safeParse(form);
-    if (result.success) {
-      setErrors({});
-      return true;
-    }
+    if (result.success) { setErrors({}); return true; }
     const e: FormErrors = {};
     for (const issue of result.error.issues) {
       const f = issue.path[0] as keyof FormData;
@@ -63,33 +51,58 @@ export default function SignInPage() {
     return false;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validate()) return;
     setIsLoading(true);
     try {
-      const res = await publicClient.post<AuthResponse>("/auth/login", {
-        email: form.email,
-        password: form.password,
-      });
-      setAuth(res.data.jwt, res.data.user);
-      router.push("/overview");
-    } catch (err: any) {
-      const msg: string = err?.response?.data?.message ?? "";
-      if (err?.response?.status === 401) {
-        setErrors({ password: "Incorrect email or password" });
-      } else if (err?.response?.status === 429) {
-        toast.error("Too many attempts. Please try again later.");
-      } else {
-        toast.error(msg || "Sign in failed. Please try again.");
+      const result = await loginAction({ email: form.email, password: form.password });
+      if (result.error) {
+        if (result.status === 401) setErrors({ password: "Incorrect email or password" });
+        else if (result.status === 429) toast.error("Too many attempts. Please try again later.");
+        else toast.error(result.error);
+        return;
       }
+      setAuth(result.data!.user);
+      router.push("/overview");
+    } catch {
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     }
   };
 
+  const handleSocialSignIn = async (provider: "google" | "apple") => {
+    try {
+      const res = await publicClient.get<{ url: string }>(
+        `/auth/oauth/${provider}`,
+      );
+      window.location.href = res.data.url;
+    } catch {
+      toast.error(`${provider} sign-in is unavailable. Please try again.`);
+    }
+  };
+
+  const SOCIAL = [
+    {
+      icon: <FcGoogle size={17} />,
+      label: "Google",
+      onClick: () => handleSocialSignIn("google"),
+    },
+    {
+      icon: <FaApple size={17} className="text-off-white" />,
+      label: "Apple",
+      onClick: () => handleSocialSignIn("apple"),
+    },
+    {
+      icon: <FaFacebook size={17} style={{ color: "#1877F2" }} />,
+      label: "Facebook",
+      onClick: () => toast("Facebook sign-in coming soon"),
+    },
+  ];
+
   return (
-    <div className="w-full max-w-100">
+    <div className="w-full max-w-120">
       <div className="flex justify-center mb-8 lg:hidden">
         <ThemeLogo height={26} priority />
       </div>
@@ -111,7 +124,7 @@ export default function SignInPage() {
           label="Email Address"
           value={form.email}
           onChange={set("email")}
-          placeholder="Enter your email"
+          placeholder="Enter your email address"
           type="email"
           error={errors.email}
         />
@@ -157,11 +170,11 @@ export default function SignInPage() {
       </div>
 
       <div className="grid grid-cols-3 gap-2.5">
-        {SOCIAL.map(({ icon, label }) => (
+        {SOCIAL.map(({ icon, label, onClick }) => (
           <button
             key={label}
             type="button"
-            onClick={() => toast(`${label} sign-in coming soon`)}
+            onClick={onClick}
             className="flex items-center justify-center gap-2 py-2.5 rounded-[9px] border border-border2 bg-dark3 font-sans text-[13px] font-medium text-off-white transition-colors hover:bg-white/5 cursor-pointer"
           >
             {icon}

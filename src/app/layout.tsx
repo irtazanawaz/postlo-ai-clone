@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import CustomToaster from "@/components/ui/CustomToaster";
-import { ClerkProvider } from "@clerk/nextjs";
 import CustomCursor from "@/components/marketing/CustomCursor";
 import Providers from "./providers";
 import "./globals.css";
@@ -27,17 +26,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <ClerkProvider>
-      <html lang="en" suppressHydrationWarning>
-        <body
-          className={`${dmSans.variable} ${afacad.variable} antialiased`}
-          suppressHydrationWarning
-        >
-          <CustomCursor />
-          <Providers>{children}</Providers>
-          <CustomToaster />
-        </body>
-      </html>
-    </ClerkProvider>
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`${dmSans.variable} ${afacad.variable} antialiased`}
+        suppressHydrationWarning
+      >
+        <CustomCursor />
+        <Providers>{children}</Providers>
+        <CustomToaster />
+      </body>
+    </html>
   );
 }

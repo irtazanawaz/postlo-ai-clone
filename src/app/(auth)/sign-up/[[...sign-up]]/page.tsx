@@ -11,18 +11,18 @@ import ThemeLogo from "@/components/ui/ThemeLogo";
 import CommonInput from "@/components/dashboard/settings/CommonInput";
 import Checkbox from "@/components/ui/Checkbox";
 import { publicClient } from "@/lib/api/axios";
+import { registerAction } from "@/actions/auth";
 import { useAuthStore } from "@/lib/stores/authStore";
-import type { AuthResponse } from "@/types/auth";
 
 const schema = z.object({
-  fullName: z
+  firstName: z
     .string()
-    .min(2, "Full name must be at least 2 characters")
-    .max(50, "Full name is too long")
-    .regex(
-      /^[a-zA-Z\s\-']+$/,
-      "Name can only contain letters, spaces, or hyphens",
-    ),
+    .min(1, "First name is required")
+    .max(10, "First name must be 10 characters or less"),
+  lastName: z
+    .string()
+    .min(1, "Last name is required")
+    .max(10, "Last name must be 10 characters or less"),
   email: z
     .string()
     .min(1, "Email is required")
@@ -32,29 +32,33 @@ const schema = z.object({
     .min(8, "Password must be at least 8 characters")
     .regex(/[a-z]/, "Must contain at least one lowercase letter")
     .regex(/[\d\W\s]/, "Must contain at least one number or symbol"),
-  terms: z.literal(true, "You must agree to the Terms & Conditions"),
+  organization: z.string().optional(),
+  terms: z
+    .boolean()
+    .refine((v) => v === true, {
+      message: "You must agree to the Terms & Conditions",
+    }),
 });
 
-type FormData = { fullName: string; email: string; password: string };
+type FormData = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  organization: string;
+};
 type FormErrors = Partial<Record<keyof FormData | "terms", string>>;
-
-const SOCIAL = [
-  { icon: <FcGoogle size={17} />, label: "Google" },
-  { icon: <FaApple size={17} className="text-off-white" />, label: "Apple" },
-  {
-    icon: <FaFacebook size={17} style={{ color: "#1877F2" }} />,
-    label: "Facebook",
-  },
-] as const;
 
 export default function SignUpPage() {
   const router = useRouter();
   const setAuth = useAuthStore((s) => s.setAuth);
 
   const [form, setForm] = useState<FormData>({
-    fullName: "",
+    firstName: "",
+    lastName: "",
     email: "",
     password: "",
+    organization: "",
   });
   const [terms, setTerms] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -80,40 +84,69 @@ export default function SignUpPage() {
     return false;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validate()) return;
     setIsLoading(true);
 
-    const nameParts = form.fullName.trim().split(/\s+/);
-    const firstName = nameParts[0];
-    const lastName = nameParts.slice(1).join(" ") || nameParts[0];
-
     try {
-      const res = await publicClient.post<AuthResponse>("/auth/register", {
-        firstName,
-        lastName,
+      const result = await registerAction({
+        name: form.firstName,
+        lastName: form.lastName,
         email: form.email,
         password: form.password,
+        organization: form.organization || undefined,
       });
-      setAuth(res.data.jwt, res.data.user);
-      router.push("/overview");
-    } catch (err: any) {
-      const msg: string = err?.response?.data?.message ?? "";
-      if (err?.response?.status === 409) {
-        setErrors({ email: "An account with this email already exists" });
-      } else if (err?.response?.status === 400) {
-        toast.error(msg || "Please check your details and try again.");
-      } else {
-        toast.error(msg || "Sign up failed. Please try again.");
+      if (result.error) {
+        if (result.status === 409)
+          setErrors({ email: "An account with this email already exists" });
+        else toast.error(result.error);
+        return;
       }
+      if (result.data?.activate) {
+        router.push("/auth/activate");
+        return;
+      }
+      setAuth(result.data!.user!);
+      router.push("/overview");
+    } catch {
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     }
   };
 
+  const handleSocialSignIn = async (provider: "google" | "apple") => {
+    try {
+      const res = await publicClient.get<{ url: string }>(
+        `/auth/oauth/${provider}`,
+      );
+      window.location.href = res.data.url;
+    } catch {
+      toast.error(`${provider} sign-up is unavailable. Please try again.`);
+    }
+  };
+
+  const SOCIAL = [
+    {
+      icon: <FcGoogle size={17} />,
+      label: "Google",
+      onClick: () => handleSocialSignIn("google"),
+    },
+    {
+      icon: <FaApple size={17} className="text-off-white" />,
+      label: "Apple",
+      onClick: () => handleSocialSignIn("apple"),
+    },
+    {
+      icon: <FaFacebook size={17} style={{ color: "#1877F2" }} />,
+      label: "Facebook",
+      onClick: () => toast("Facebook sign-up coming soon"),
+    },
+  ];
+
   return (
-    <div className="w-full max-w-100">
+    <div className="w-full max-w-120">
       <div className="flex justify-center mb-8 lg:hidden">
         <ThemeLogo height={26} priority />
       </div>
@@ -131,29 +164,46 @@ export default function SignUpPage() {
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <CommonInput
+            label="First Name"
+            value={form.firstName}
+            onChange={set("firstName")}
+            placeholder="Enter your first name"
+            error={errors.firstName}
+          />
+          <CommonInput
+            label="Last Name"
+            value={form.lastName}
+            onChange={set("lastName")}
+            placeholder="Enter your last name"
+            error={errors.lastName}
+          />
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-1 gap-3">
+          <CommonInput
+            label="Email Address"
+            value={form.email}
+            onChange={set("email")}
+            placeholder="Enter your email address"
+            type="email"
+            error={errors.email}
+          />
+          <CommonInput
+            label="Password"
+            value={form.password}
+            onChange={set("password")}
+            placeholder="••••••••••"
+            type="password"
+            showToggle
+            error={errors.password}
+          />
+        </div>
         <CommonInput
-          label="Full Name"
-          value={form.fullName}
-          onChange={set("fullName")}
-          placeholder="Enter your full name"
-          error={errors.fullName}
-        />
-        <CommonInput
-          label="Email Address"
-          value={form.email}
-          onChange={set("email")}
-          placeholder="Enter your email"
-          type="email"
-          error={errors.email}
-        />
-        <CommonInput
-          label="Password"
-          value={form.password}
-          onChange={set("password")}
-          placeholder="••••••••••"
-          type="password"
-          showToggle
-          error={errors.password}
+          label="Organization"
+          value={form.organization}
+          onChange={set("organization")}
+          placeholder="Your company or organization (optional)"
         />
 
         <div className="flex flex-col gap-1">
@@ -201,11 +251,11 @@ export default function SignUpPage() {
       </div>
 
       <div className="grid grid-cols-3 gap-2.5">
-        {SOCIAL.map(({ icon, label }) => (
+        {SOCIAL.map(({ icon, label, onClick }) => (
           <button
             key={label}
             type="button"
-            onClick={() => toast(`${label} sign-up coming soon`)}
+            onClick={onClick}
             className="flex items-center justify-center gap-2 py-2.5 rounded-[9px] border border-border2 bg-dark3 font-sans text-[13px] font-medium text-off-white transition-colors hover:bg-white/5 cursor-pointer"
           >
             {icon}
