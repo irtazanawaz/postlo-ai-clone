@@ -23,6 +23,9 @@ function isPublic(pathname: string) {
 
 export default function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  if (pathname.startsWith("/api/")) return NextResponse.next();
+
   if (!isPublic(pathname)) {
     const token = req.cookies.get("auth");
     if (!token) {

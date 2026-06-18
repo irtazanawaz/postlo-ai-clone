@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import type { AuthUser } from "@/types/auth";
+import type { AuthUser, AuthProvider } from "@/types/auth";
 
 const API = process.env.NEXT_PUBLIC_API_BASE_URL!;
 const COOKIE_NAME = "auth";
@@ -14,14 +14,13 @@ export type ActionResult<T = void> = {
 };
 
 function parseErrorMessage(body: Record<string, unknown>): string {
-  const msg = body?.message;
+  const msg = body?.message ?? body?.error;
   return Array.isArray(msg) ? (msg[0] as string) : (msg as string) ?? "Something went wrong";
 }
 
 function errorResult<T>(error: string, status: number): ActionResult<T> {
   return { error, status };
 }
-
 
 function extractJwtFromResponse(res: Response): string | null {
   const setCookie = res.headers.get("set-cookie");
@@ -32,10 +31,10 @@ function extractJwtFromResponse(res: Response): string | null {
   return res.headers.get(COOKIE_NAME) ?? res.headers.get("Auth") ?? null;
 }
 
-async function setAuthCookie(jwt: string) {
+async function setAuthCookie(jwt: string): Promise<void> {
   const store = await cookies();
   store.set(COOKIE_NAME, jwt, {
-    httpOnly: false,
+    httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     maxAge: MAX_AGE,
@@ -46,7 +45,7 @@ async function setAuthCookie(jwt: string) {
 async function fetchCurrentUser(jwt: string): Promise<AuthUser | null> {
   try {
     const res = await fetch(`${API}/user/self`, {
-      headers: { Cookie: `${COOKIE_NAME}=${jwt}` },
+      headers: { Authorization: `Bearer ${jwt}` },
     });
     if (!res.ok) return null;
     return res.json();
@@ -59,20 +58,26 @@ export async function loginAction(data: {
   email: string;
   password: string;
 }): Promise<ActionResult<{ user: AuthUser }>> {
-  const res = await fetch(`${API}/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ provider: "LOCAL", ...data }),
-  });
+  try {
+    const res = await fetch(`${API}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ provider: "LOCAL", ...data }),
+    });
 
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) return errorResult(parseErrorMessage(body), res.status);
+    const rawText = await res.text().catch(() => "");
+    let body: Record<string, unknown> = {};
+    try { body = rawText ? JSON.parse(rawText) : {}; } catch { body = { message: rawText }; }
+    if (!res.ok) return errorResult(parseErrorMessage(body), res.status);
 
-  const jwt = extractJwtFromResponse(res);
-  if (jwt) await setAuthCookie(jwt);
-  const user = await fetchCurrentUser(jwt ?? "");
-  if (!user) return errorResult("Login succeeded but session could not be loaded", 500);
-  return { data: { user } };
+    const jwt = extractJwtFromResponse(res);
+    if (jwt) await setAuthCookie(jwt);
+    const user = await fetchCurrentUser(jwt ?? "");
+    if (!user) return errorResult("Login succeeded but session could not be loaded", 500);
+    return { data: { user } };
+  } catch {
+    return errorResult("Something went wrong. Please try again.", 500);
+  }
 }
 
 export async function registerAction(data: {
@@ -111,6 +116,66 @@ export async function getCurrentUserAction(): Promise<ActionResult<{ user: AuthU
   return { data: { user } };
 }
 
+export async function signOutAction(): Promise<void> {
+  const store = await cookies();
+  store.delete(COOKIE_NAME);
+}
+
+export async function oauthCallbackAction(
+  provider: "google" | "apple",
+  code: string,
+): Promise<ActionResult<{ user?: AuthUser; registrationToken?: string }>> {
+  const res = await fetch(`${API}/auth/oauth/${provider}/exists`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code }),
+  });
+
+  if (!res.ok) return errorResult(`${provider} sign-in failed`, res.status);
+
+  const body = await res.json().catch(() => ({})) as { token?: string };
+
+  if (body.token) {
+    return { data: { registrationToken: body.token } };
+  }
+
+  const jwt = extractJwtFromResponse(res);
+  if (jwt) await setAuthCookie(jwt);
+  const user = await fetchCurrentUser(jwt ?? "");
+  if (!user) return errorResult("Sign-in succeeded but session could not be loaded", 500);
+  return { data: { user } };
+}
+
+export async function oauthRegisterAction(
+  provider: AuthProvider,
+  providerToken: string,
+): Promise<ActionResult<{ user: AuthUser }>> {
+  const res = await fetch(`${API}/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ provider, providerToken }),
+  });
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    return errorResult(parseErrorMessage(body), res.status);
+  }
+
+  const jwt = extractJwtFromResponse(res);
+  if (jwt) await setAuthCookie(jwt);
+  const user = await fetchCurrentUser(jwt ?? "");
+  if (!user) return errorResult("Registration succeeded but session could not be loaded", 500);
+  return { data: { user } };
+}
+
+export async function resendActivationAction(email: string): Promise<void> {
+  await fetch(`${API}/auth/resend-activation`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  }).catch(() => {});
+}
+
 export async function forgotPasswordAction(email: string): Promise<void> {
   await fetch(`${API}/auth/forgot`, {
     method: "POST",
@@ -126,7 +191,7 @@ export async function resetPasswordAction(
   const res = await fetch(`${API}/auth/forgot-return`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ token, password }),
+    body: JSON.stringify({ token, password, repeatPassword: password }),
   });
 
   if (!res.ok) {

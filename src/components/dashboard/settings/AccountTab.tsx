@@ -57,6 +57,8 @@ const DEFAULT_FORM: AccountFormData = {
 
 export default function AccountTab() {
   const isReady = useAuthStore((s) => s.isReady);
+  const user = useAuthStore((s) => s.user);
+  const setAuth = useAuthStore((s) => s.setAuth);
   const [form, setForm] = useState<AccountFormData>(DEFAULT_FORM);
   const [originalForm, setOriginalForm] =
     useState<AccountFormData>(DEFAULT_FORM);
@@ -64,6 +66,7 @@ export default function AccountTab() {
     Partial<Record<keyof AccountFormData, string>>
   >({});
   const [isSaving, setIsSaving] = useState(false);
+  const [pendingPictureId, setPendingPictureId] = useState<string | null | undefined>(undefined);
 
   const {
     data: profile,
@@ -73,7 +76,7 @@ export default function AccountTab() {
     refreshInterval: 300_000,
   });
 
-  const hasChanges = JSON.stringify(form) !== JSON.stringify(originalForm);
+  const hasChanges = JSON.stringify(form) !== JSON.stringify(originalForm) || pendingPictureId !== undefined;
 
   useEffect(() => {
     if (!profile) return;
@@ -120,9 +123,25 @@ export default function AccountTab() {
         organization: form.organization,
         phoneNumber: form.phone,
         address: form.address,
+        ...(pendingPictureId !== undefined && { profilePictureId: pendingPictureId }),
       });
 
       await mutate(updatedProfile, { revalidate: false });
+
+      if (user) {
+        setAuth({
+          ...user,
+          name: updatedProfile.name,
+          lastName: updatedProfile.lastName,
+          organization: updatedProfile.organization || null,
+          phoneNumber: updatedProfile.phoneNumber || null,
+          address: updatedProfile.address || null,
+          imageUrl: updatedProfile.picture?.path ?? user.imageUrl,
+          pictureId: updatedProfile.picture?.id ?? user.pictureId,
+        });
+      }
+
+      setPendingPictureId(undefined);
       toast.success("Profile updated successfully!");
     } catch (error: any) {
       toast.error(error?.message || "Failed to update profile");
@@ -134,12 +153,13 @@ export default function AccountTab() {
   const handleCancel = () => {
     setForm(originalForm);
     setErrors({});
+    setPendingPictureId(undefined);
   };
 
   if (isLoading) {
     return (
       <div className="overflow-hidden bg-surface-800 shadow-[0px_0px_1.5px_rgba(15,20,34,0.4)] rounded-sm">
-        <div className="px-6 py-6 flex items-center justify-center min-h-[400px]">
+        <div className="px-6 py-6 flex items-center justify-center min-h-100">
           <div className="flex flex-col items-center gap-3">
             <div className="size-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
             <p className="font-sans text-[13px] text-muted3">
@@ -157,7 +177,10 @@ export default function AccountTab() {
         <p className="font-sans text-[18px] font-medium leading-6 text-muted2 mb-5">
           Profile Details
         </p>
-        <ProfileUpload />
+        <ProfileUpload
+          currentPicture={profile?.picture?.path ?? null}
+          onPictureChange={setPendingPictureId}
+        />
       </div>
 
       <div className="px-6 py-6">

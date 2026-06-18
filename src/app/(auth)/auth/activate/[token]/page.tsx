@@ -30,12 +30,12 @@ export default function ActivateTokenPage() {
       </div>
 
       {status === "loading" && (
-        <>
+        <div className="flex flex-col items-center">
           <Spinner size="lg" />
           <p className="font-sans text-[13px] text-muted2 mt-4">
             Activating your account…
           </p>
-        </>
+        </div>
       )}
 
       {status === "success" && (
