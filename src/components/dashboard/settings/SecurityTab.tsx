@@ -86,7 +86,6 @@ export default function SecurityTab() {
         setErrors({});
       }
     } catch (error: any) {
-      console.error("Failed to update password:", error);
       const msg: string = error?.message || "";
       if (msg.toLowerCase().includes("required")) {
         setErrors((prev) => ({

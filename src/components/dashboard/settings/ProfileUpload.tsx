@@ -1,24 +1,24 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { useAuthStore } from "@/lib/stores/authStore";
 import toast from "react-hot-toast";
 import Image from "next/image";
 import { Users2Icon } from "lucide-react";
+import { uploadThumbnailSimple } from "@/services/media";
 
-export default function ProfileUpload() {
-  const user = useAuthStore((s) => s.user);
+interface ProfileUploadProps {
+  currentPicture: string | null;
+  onPictureChange: (mediaId: string | null) => void;
+}
+
+export default function ProfileUpload({ currentPicture, onPictureChange }: ProfileUploadProps) {
   const fileRef = useRef<HTMLInputElement>(null);
-  const [avatar, setAvatar] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(currentPicture);
   const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
-    if (user?.imageUrl && !user.imageUrl.includes("gravatar")) {
-      setAvatar(user.imageUrl);
-    } else {
-      setAvatar(null);
-    }
-  }, [user]);
+    setPreviewUrl(currentPicture);
+  }, [currentPicture]);
 
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -26,6 +26,7 @@ export default function ProfileUpload() {
 
     if (file.size > 800 * 1024) {
       toast.error("File size must be less than 800KB");
+      e.target.value = "";
       return;
     }
 
@@ -40,18 +41,22 @@ export default function ProfileUpload() {
 
     setIsUploading(true);
     try {
-      toast.error("Avatar upload is not yet supported. Coming soon!");
+      const media = await uploadThumbnailSimple(file);
+      setPreviewUrl(media.path);
+      onPictureChange(media.id);
+      toast.success("Photo ready — click Save Changes to apply.");
+    } catch {
+      toast.error("Failed to upload photo. Please try again.");
     } finally {
       setIsUploading(false);
       e.target.value = "";
     }
   };
 
-  const handleReset = async () => {
-    if (!avatar) return;
-    setAvatar(null);
+  const handleReset = () => {
+    setPreviewUrl(null);
+    onPictureChange(null);
     if (fileRef.current) fileRef.current.value = "";
-    toast.success("Profile photo removed");
   };
 
   return (
@@ -63,12 +68,12 @@ export default function ProfileUpload() {
           height: 100,
           borderRadius: 6,
           background: "transparent",
-          border: !avatar ? "2px solid color-mix(in srgb,var(--color-primary) 60%,transparent)" : "none",
+          border: !previewUrl ? "2px solid color-mix(in srgb,var(--color-primary) 60%,transparent)" : "none",
         }}
       >
-        {avatar ? (
+        {previewUrl ? (
           <Image
-            src={avatar}
+            src={previewUrl}
             alt="avatar"
             width={100}
             height={100}
@@ -101,28 +106,29 @@ export default function ProfileUpload() {
             style={{
               fontFamily: "var(--font-sans)",
               padding: "8px 16px 7px",
-              background:
-                "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
+              background: "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
               borderRadius: 9,
               color: "#fff",
             }}
           >
             {isUploading ? "Uploading..." : "Upload new photo"}
           </button>
-          <button
-            onClick={handleReset}
-            disabled={isUploading || !avatar}
-            className="flex flex-row items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
-            style={{
-              fontFamily: "var(--font-sans)",
-              padding: "8px 16px 7px",
-              background: "rgba(168,170,174,0.16)",
-              borderRadius: 6,
-              color: "var(--color-off-white)",
-            }}
-          >
-            Reset
-          </button>
+          {previewUrl && (
+            <button
+              onClick={handleReset}
+              disabled={isUploading}
+              className="flex flex-row items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
+              style={{
+                fontFamily: "var(--font-sans)",
+                padding: "8px 16px 7px",
+                background: "rgba(168,170,174,0.16)",
+                borderRadius: 6,
+                color: "var(--color-off-white)",
+              }}
+            >
+              Reset
+            </button>
+          )}
         </div>
         <p
           style={{

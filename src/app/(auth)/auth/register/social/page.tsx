@@ -5,12 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import ThemeLogo from "@/components/ui/ThemeLogo";
 import Spinner from "@/components/ui/Spinner";
-import apiClient, {
-  publicClient,
-  extractAndSetAuthCookie,
-} from "@/lib/api/axios";
+import { oauthRegisterAction } from "@/actions/auth";
 import { useAuthStore } from "@/lib/stores/authStore";
-import type { AuthUser, AuthProvider } from "@/types/auth";
+import type { AuthProvider } from "@/types/auth";
 
 function SocialRegisterInner() {
   const router = useRouter();
@@ -24,34 +21,33 @@ function SocialRegisterInner() {
   useEffect(() => {
     if (!token) { setError("Invalid registration link."); return; }
 
-    publicClient
-      .post("/auth/register", { provider, providerToken: token })
-      .then(async (res) => {
-        extractAndSetAuthCookie(res.headers);
-        const userRes = await apiClient.get<AuthUser>("/users/self");
-        setAuth(userRes.data);
-        router.push("/overview");
+    oauthRegisterAction(provider, token)
+      .then((result) => {
+        if (result.error) {
+          toast.error(result.error);
+          setError(result.error);
+          return;
+        }
+        if (result.data?.user) {
+          setAuth(result.data.user);
+          router.push("/overview");
+        }
       })
-      .catch((err: any) => {
-        const raw = err?.response?.data;
-        const msg = typeof raw === "string" ? raw : raw?.message ?? "";
-        toast.error(msg || "Registration failed. Please try again.");
-        setError(msg || "Registration failed. Please try again.");
+      .catch(() => {
+        const msg = "Registration failed. Please try again.";
+        toast.error(msg);
+        setError(msg);
       });
   }, []);
 
   if (error) {
-    return (
-      <p className="font-sans text-[13px] text-red-400 text-center">{error}</p>
-    );
+    return <p className="font-sans text-[13px] text-red-400 text-center">{error}</p>;
   }
 
   return (
     <>
       <Spinner size="lg" />
-      <p className="font-sans text-[13px] text-muted2 mt-4">
-        Creating your account…
-      </p>
+      <p className="font-sans text-[13px] text-muted2 mt-4">Creating your account…</p>
     </>
   );
 }

@@ -5,12 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import ThemeLogo from "@/components/ui/ThemeLogo";
 import Spinner from "@/components/ui/Spinner";
-import apiClient, {
-  publicClient,
-  extractAndSetAuthCookie,
-} from "@/lib/api/axios";
+import { oauthCallbackAction } from "@/actions/auth";
 import { useAuthStore } from "@/lib/stores/authStore";
-import type { AuthUser } from "@/types/auth";
 
 function GoogleCallbackInner() {
   const router = useRouter();
@@ -22,35 +18,29 @@ function GoogleCallbackInner() {
     const code = params.get("code");
     if (!code) { setError("Missing authorization code."); return; }
 
-    publicClient
-      .post<{ token?: string }>("/auth/oauth/google/exists", { code })
-      .then(async (res) => {
-        if (res.data.token) {
-          router.push(
-            `/auth/register/social?provider=google&token=${res.data.token}`,
-          );
+    oauthCallbackAction("google", code)
+      .then((result) => {
+        if (result.error) { setError(result.error); return; }
+        if (result.data?.registrationToken) {
+          router.push(`/auth/register/social?provider=google&token=${result.data.registrationToken}`);
           return;
         }
-        extractAndSetAuthCookie(res.headers);
-        const userRes = await apiClient.get<AuthUser>("/users/self");
-        setAuth(userRes.data);
-        router.push("/overview");
+        if (result.data?.user) {
+          setAuth(result.data.user);
+          router.push("/overview");
+        }
       })
       .catch(() => setError("Google sign-in failed. Please try again."));
   }, []);
 
   if (error) {
-    return (
-      <p className="font-sans text-[13px] text-red-400 text-center">{error}</p>
-    );
+    return <p className="font-sans text-[13px] text-red-400 text-center">{error}</p>;
   }
 
   return (
     <>
       <Spinner size="lg" />
-      <p className="font-sans text-[13px] text-muted2 mt-4">
-        Signing you in with Google…
-      </p>
+      <p className="font-sans text-[13px] text-muted2 mt-4">Signing you in with Google…</p>
     </>
   );
 }
