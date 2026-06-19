@@ -8,6 +8,8 @@ import Spinner from "@/components/ui/Spinner";
 import { oauthCallbackAction } from "@/actions/auth";
 import { useAuthStore } from "@/lib/stores/authStore";
 
+const usedCodes = new Set<string>();
+
 function GoogleCallbackInner() {
   const router = useRouter();
   const params = useSearchParams();
@@ -16,6 +18,8 @@ function GoogleCallbackInner() {
 
   useEffect(() => {
     const code = params.get("code");
+    if (!code || usedCodes.has(code)) return;
+    usedCodes.add(code);
     if (!code) { setError("Missing authorization code."); return; }
 
     oauthCallbackAction("google", code)

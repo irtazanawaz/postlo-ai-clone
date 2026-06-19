@@ -143,15 +143,25 @@ export async function oauthCallbackAction(
   provider: "google" | "apple",
   code: string,
 ): Promise<ActionResult<{ user?: AuthUser; registrationToken?: string }>> {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const redirect_uri = `${appUrl}/auth/callback/${provider}`;
+
   const res = await fetch(`${API}/auth/oauth/${provider}/exists`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ code }),
+    body: JSON.stringify({ code, redirect_uri }),
   });
 
-  if (!res.ok) return errorResult(`${provider} sign-in failed`, res.status);
+  const rawText = await res.text().catch(() => "");
+  console.log(`[oauth/${provider}] status:`, res.status, "body:", rawText);
 
-  const body = await res.json().catch(() => ({})) as { token?: string; data?: { token?: string } };
+  if (!res.ok) {
+    let message = `${provider} sign-in failed`;
+    try { const b = JSON.parse(rawText); message = b.message ?? b.error ?? message; } catch {}
+    return errorResult(message, res.status);
+  }
+
+  const body = JSON.parse(rawText || "{}") as { token?: string; data?: { token?: string } };
   const registrationToken = body.token ?? body.data?.token;
 
   if (registrationToken) {
