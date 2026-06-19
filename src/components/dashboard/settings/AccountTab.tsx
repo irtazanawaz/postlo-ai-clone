@@ -136,8 +136,8 @@ export default function AccountTab() {
           organization: updatedProfile.organization || null,
           phoneNumber: updatedProfile.phoneNumber || null,
           address: updatedProfile.address || null,
-          imageUrl: updatedProfile.picture?.path ?? user.imageUrl,
-          pictureId: updatedProfile.picture?.id ?? user.pictureId,
+          pictureUrl: updatedProfile.picture?.path ?? null,
+          pictureId: updatedProfile.picture?.id ?? null,
         });
       }
 

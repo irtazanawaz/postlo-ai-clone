@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { z } from "zod";
 import toast from "react-hot-toast";
 import { FcGoogle } from "react-icons/fc";
-import { FaApple, FaFacebook } from "react-icons/fa";
 import { MailIcon } from "lucide-react";
 import ThemeLogo from "@/components/ui/ThemeLogo";
 import CommonInput from "@/components/dashboard/settings/CommonInput";
@@ -104,20 +103,14 @@ export default function SignInPage() {
     }
   };
 
-  const handleSocialSignIn = async (provider: "google" | "apple") => {
+  const handleGoogleSignIn = async () => {
     try {
-      const res = await publicClient.get<{ url: string }>(`/auth/oauth/${provider}`);
-      window.location.href = res.data.url;
+      const res = await publicClient.get<{ success: boolean; data: { url: string } }>(`/auth/oauth/google`);
+      window.location.href = res.data.data.url;
     } catch {
-      toast.error(`${provider} sign-in is unavailable. Please try again.`);
+      toast.error("Google sign-in is unavailable. Please try again.");
     }
   };
-
-  const SOCIAL = [
-    { icon: <FcGoogle size={17} />, label: "Google", onClick: () => handleSocialSignIn("google") },
-    { icon: <FaApple size={17} className="text-off-white" />, label: "Apple", onClick: () => handleSocialSignIn("apple") },
-    { icon: <FaFacebook size={17} style={{ color: "#1877F2" }} />, label: "Facebook", onClick: () => toast("Facebook sign-in coming soon") },
-  ];
 
   if (view === "unverified") {
     return (
@@ -229,19 +222,14 @@ export default function SignInPage() {
         <div className="flex-1 h-px bg-border2" />
       </div>
 
-      <div className="grid grid-cols-3 gap-2.5">
-        {SOCIAL.map(({ icon, label, onClick }) => (
-          <button
-            key={label}
-            type="button"
-            onClick={onClick}
-            className="flex items-center justify-center gap-2 py-2.5 rounded-[9px] border border-border2 bg-dark3 font-sans text-[13px] font-medium text-off-white transition-colors hover:bg-white/5 cursor-pointer"
-          >
-            {icon}
-            {label}
-          </button>
-        ))}
-      </div>
+      <button
+        type="button"
+        onClick={handleGoogleSignIn}
+        className="w-fit min-w-48 md:min-w-70 mx-auto flex items-center justify-center gap-2 py-2.5 rounded-[9px] border border-border2 bg-dark3 font-sans text-[14px] font-medium text-off-white transition-colors hover:bg-white/5 cursor-pointer"
+      >
+        <FcGoogle size={20} />
+        Google
+      </button>
 
       <p className="font-sans text-[13px] text-muted2 text-center mt-6">
         Don&apos;t have an account?{" "}

@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Plug } from "lucide-react";
 import MediaUploader from "@/components/dashboard/MediaUploader";

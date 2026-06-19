@@ -48,7 +48,8 @@ async function fetchCurrentUser(jwt: string): Promise<AuthUser | null> {
       headers: { Authorization: `Bearer ${jwt}` },
     });
     if (!res.ok) return null;
-    return res.json();
+    const json = await res.json();
+    return json.data ?? json;
   } catch {
     return null;
   }
@@ -94,8 +95,16 @@ export async function registerAction(data: {
   });
 
   if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    return errorResult(parseErrorMessage(body), res.status);
+    const text = await res.text().catch(() => "");
+    let message = "Something went wrong";
+    try {
+      const body = JSON.parse(text);
+      message = parseErrorMessage(body);
+    } catch {
+      const plain = text.replace(/<[^>]*>/g, "").trim();
+      if (plain) message = plain;
+    }
+    return errorResult(message, res.status);
   }
 
   const body = await res.json().catch(() => ({})) as { activate?: boolean };
@@ -118,6 +127,15 @@ export async function getCurrentUserAction(): Promise<ActionResult<{ user: AuthU
 
 export async function signOutAction(): Promise<void> {
   const store = await cookies();
+  const jwt = store.get(COOKIE_NAME)?.value;
+
+  if (jwt) {
+    await fetch(`${API}/auth/logout`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${jwt}` },
+    }).catch(() => {});
+  }
+
   store.delete(COOKIE_NAME);
 }
 
@@ -125,18 +143,29 @@ export async function oauthCallbackAction(
   provider: "google" | "apple",
   code: string,
 ): Promise<ActionResult<{ user?: AuthUser; registrationToken?: string }>> {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const redirect_uri = `${appUrl}/auth/callback/${provider}`;
+
   const res = await fetch(`${API}/auth/oauth/${provider}/exists`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ code }),
+    body: JSON.stringify({ code, redirect_uri }),
   });
 
-  if (!res.ok) return errorResult(`${provider} sign-in failed`, res.status);
+  const rawText = await res.text().catch(() => "");
+  console.log(`[oauth/${provider}] status:`, res.status, "body:", rawText);
 
-  const body = await res.json().catch(() => ({})) as { token?: string };
+  if (!res.ok) {
+    let message = `${provider} sign-in failed`;
+    try { const b = JSON.parse(rawText); message = b.message ?? b.error ?? message; } catch {}
+    return errorResult(message, res.status);
+  }
 
-  if (body.token) {
-    return { data: { registrationToken: body.token } };
+  const body = JSON.parse(rawText || "{}") as { token?: string; data?: { token?: string } };
+  const registrationToken = body.token ?? body.data?.token;
+
+  if (registrationToken) {
+    return { data: { registrationToken } };
   }
 
   const jwt = extractJwtFromResponse(res);
@@ -205,7 +234,7 @@ export async function resetPasswordAction(
 
 export async function activateAccountAction(
   code: string,
-): Promise<ActionResult<{ user: AuthUser }>> {
+): Promise<ActionResult<{ user?: AuthUser }>> {
   const res = await fetch(`${API}/auth/activate`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -214,12 +243,15 @@ export async function activateAccountAction(
 
   if (!res.ok) return errorResult("Activation failed", res.status);
 
-  const body = await res.json().catch(() => ({})) as { can?: boolean };
-  if (!body.can) return errorResult("Invalid or already used link", 400);
+  const body = await res.json().catch(() => ({})) as { success?: boolean };
+  if (!body.success) return errorResult("Invalid or already used link", 400);
 
   const jwt = extractJwtFromResponse(res);
-  if (jwt) await setAuthCookie(jwt);
-  const user = await fetchCurrentUser(jwt ?? "");
-  if (!user) return errorResult("Activation succeeded but session could not be loaded", 500);
-  return { data: { user } };
+  if (jwt) {
+    await setAuthCookie(jwt);
+    const user = await fetchCurrentUser(jwt);
+    if (user) return { data: { user } };
+  }
+
+  return { data: {} };
 }
