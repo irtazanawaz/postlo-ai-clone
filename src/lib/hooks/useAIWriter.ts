@@ -57,6 +57,11 @@ export function useAIWriter() {
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
     if (fileInputRef.current) fileInputRef.current.value = "";
+    const oversized = files.find((f) => f.size > 5 * 1024 * 1024);
+    if (oversized) {
+      toast.error("Maximum image size is 5 MB.");
+      return;
+    }
     const toUpload = files.slice(0, MAX_CONTEXT_IMAGES - contextImages.length);
     if (!toUpload.length) return;
     setImageUploading(true);

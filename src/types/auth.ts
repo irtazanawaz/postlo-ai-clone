@@ -15,7 +15,7 @@ export interface AuthUser {
   bio: string | null;
   audience: number;
   pictureId: string | null;
-  imageUrl?: string | null;
+  pictureUrl: string | null;
   timezone: number;
   createdAt: string;
   updatedAt: string;

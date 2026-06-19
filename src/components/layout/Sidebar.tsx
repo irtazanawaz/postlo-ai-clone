@@ -19,6 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useAuthStore } from "@/lib/stores/authStore";
+import { signOutAction } from "@/actions/auth";
 import { cn } from "@/lib/utils";
 import { useSidebarStore } from "@/lib/stores/sidebarStore";
 // import ProgressBar from "@/components/ui/ProgressBar"; // unused while Media Credits is disabled
@@ -94,6 +95,12 @@ export default function Sidebar() {
   const user = useAuthStore((s) => s.user);
   const clearAuth = useAuthStore((s) => s.clearAuth);
 
+  const handleLogout = async () => {
+    await signOutAction().catch(() => {});
+    clearAuth();
+    router.push("/sign-in");
+  };
+
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -111,8 +118,7 @@ export default function Sidebar() {
   const displayName =
     [user?.name, user?.lastName].filter(Boolean).join(" ") || user?.email || "User";
   const role = user?.role ?? "Owner";
-  const profileImage =
-    user?.imageUrl && !user.imageUrl.includes("gravatar") ? user.imageUrl : null;
+  const profileImage = user?.pictureUrl ?? null;
 
   return (
     <>
@@ -351,7 +357,7 @@ export default function Sidebar() {
                 {!isCollapsed && "Settings"}
               </button>
               <button
-                onClick={() => { clearAuth(); router.push("/sign-in"); }}
+                onClick={handleLogout}
                 className={cn(
                   "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-icon-default) hover:bg-primary/15 border border-transparent hover:border-primary/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",

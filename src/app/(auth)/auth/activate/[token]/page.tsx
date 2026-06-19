@@ -17,9 +17,13 @@ export default function ActivateTokenPage() {
   useEffect(() => {
     activateAccountAction(token).then((result) => {
       if (result.error) { setStatus("error"); return; }
-      setAuth(result.data!.user);
       setStatus("success");
-      setTimeout(() => router.push("/overview"), 1500);
+      if (result.data?.user) {
+        setAuth(result.data.user);
+        setTimeout(() => router.push("/overview"), 1500);
+      } else {
+        setTimeout(() => router.push("/sign-in"), 1500);
+      }
     });
   }, [token]);
 
