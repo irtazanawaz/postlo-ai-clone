@@ -70,37 +70,3 @@ export async function saveGeneratedImages(
   });
 }
 
-export async function generateImage(
-  params: GenerateImageParams,
-): Promise<GeneratedImage[]> {
-  const response = await apiRequest<{ urls: string[] }>({
-    url: "/media/replicate/generate-image",
-    method: "POST",
-    timeout: 120_000,
-    data: {
-      prompt: params.prompt,
-      model: "black-forest-labs/flux-2-pro",
-      aspectRatio: params.aspectRatio,
-      variations: params.variations,
-      saveToGallery: params.saveToGallery ?? false,
-      extraInputs: {
-        resolution: "1 MP",
-        ...(params.imageUrl && {
-          image_prompt: params.imageUrl,
-          image_prompt_strength: 0.1,
-        }),
-        output_format: "webp",
-        output_quality: 80,
-        safety_tolerance: 2,
-      },
-    },
-  });
-  return response.urls.map((url, index) => ({
-    id: `temp-${Date.now()}-${index}`,
-    name: `Generated Image ${index + 1}`,
-    url,
-    path: url,
-    thumbnail: null,
-    alt: params.prompt,
-  }));
-}

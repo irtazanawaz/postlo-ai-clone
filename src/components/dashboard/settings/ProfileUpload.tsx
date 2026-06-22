@@ -1,35 +1,32 @@
-﻿"use client";
+"use client";
 
 import { useState, useRef, useEffect } from "react";
-import { useUser } from "@clerk/nextjs";
 import toast from "react-hot-toast";
 import Image from "next/image";
 import { Users2Icon } from "lucide-react";
+import { uploadThumbnailSimple } from "@/services/media";
 
-export default function ProfileUpload() {
-  const { user } = useUser();
+interface ProfileUploadProps {
+  currentPicture: string | null;
+  onPictureChange: (mediaId: string | null) => void;
+}
+
+export default function ProfileUpload({ currentPicture, onPictureChange }: ProfileUploadProps) {
   const fileRef = useRef<HTMLInputElement>(null);
-  const [avatar, setAvatar] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(currentPicture);
   const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
-    if (
-      user?.hasImage &&
-      user?.imageUrl &&
-      !user.imageUrl.includes("gravatar")
-    ) {
-      setAvatar(user.imageUrl);
-    } else {
-      setAvatar(null);
-    }
-  }, [user]);
+    setPreviewUrl(currentPicture);
+  }, [currentPicture]);
 
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !user) return;
+    if (!file) return;
 
     if (file.size > 800 * 1024) {
       toast.error("File size must be less than 800KB");
+      e.target.value = "";
       return;
     }
 
@@ -44,44 +41,22 @@ export default function ProfileUpload() {
 
     setIsUploading(true);
     try {
-      await user.setProfileImage({ file });
-
-      setAvatar(URL.createObjectURL(file));
-      toast.success("Profile photo updated successfully!");
-    } catch (error: any) {
-      console.error("Failed to upload avatar:", error);
-      toast.error(error?.errors?.[0]?.message || "Failed to upload photo");
+      const media = await uploadThumbnailSimple(file);
+      setPreviewUrl(media.path);
+      onPictureChange(media.id);
+      toast.success("Photo ready — click Save Changes to apply.");
+    } catch {
+      toast.error("Failed to upload photo. Please try again.");
     } finally {
       setIsUploading(false);
+      e.target.value = "";
     }
   };
 
-  const handleReset = async () => {
-    if (!user || !user.hasImage) return;
-
-    setIsUploading(true);
-    try {
-      if (user.imageUrl) {
-        await user.setProfileImage({ file: null });
-      }
-      setAvatar(null);
-      if (fileRef.current) fileRef.current.value = "";
-      toast.success("Profile photo removed");
-    } catch (error: any) {
-      console.error("Failed to remove avatar:", error);
-      if (
-        error?.errors?.[0]?.code === "form_param_nil" ||
-        error?.errors?.[0]?.message?.includes("not found")
-      ) {
-        setAvatar(null);
-        if (fileRef.current) fileRef.current.value = "";
-        toast.success("Profile photo removed");
-      } else {
-        toast.error(error?.errors?.[0]?.message || "Failed to remove photo");
-      }
-    } finally {
-      setIsUploading(false);
-    }
+  const handleReset = () => {
+    setPreviewUrl(null);
+    onPictureChange(null);
+    if (fileRef.current) fileRef.current.value = "";
   };
 
   return (
@@ -93,12 +68,12 @@ export default function ProfileUpload() {
           height: 100,
           borderRadius: 6,
           background: "transparent",
-          border: !avatar ? "2px solid color-mix(in srgb,var(--color-primary) 60%,transparent)" : "none",
+          border: !previewUrl ? "2px solid color-mix(in srgb,var(--color-primary) 60%,transparent)" : "none",
         }}
       >
-        {avatar ? (
+        {previewUrl ? (
           <Image
-            src={avatar}
+            src={previewUrl}
             alt="avatar"
             width={100}
             height={100}
@@ -131,28 +106,29 @@ export default function ProfileUpload() {
             style={{
               fontFamily: "var(--font-sans)",
               padding: "8px 16px 7px",
-              background:
-                "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
+              background: "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
               borderRadius: 9,
               color: "#fff",
             }}
           >
             {isUploading ? "Uploading..." : "Upload new photo"}
           </button>
-          <button
-            onClick={handleReset}
-            disabled={isUploading || !user?.hasImage}
-            className="flex flex-row items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
-            style={{
-              fontFamily: "var(--font-sans)",
-              padding: "8px 16px 7px",
-              background: "rgba(168,170,174,0.16)",
-              borderRadius: 6,
-              color: "var(--color-off-white)",
-            }}
-          >
-            Reset
-          </button>
+          {previewUrl && (
+            <button
+              onClick={handleReset}
+              disabled={isUploading}
+              className="flex flex-row items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80 disabled:opacity-60 disabled:cursor-not-allowed whitespace-nowrap"
+              style={{
+                fontFamily: "var(--font-sans)",
+                padding: "8px 16px 7px",
+                background: "rgba(168,170,174,0.16)",
+                borderRadius: 6,
+                color: "var(--color-off-white)",
+              }}
+            >
+              Reset
+            </button>
+          )}
         </div>
         <p
           style={{

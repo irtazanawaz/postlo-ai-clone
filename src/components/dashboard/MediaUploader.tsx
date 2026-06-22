@@ -113,6 +113,8 @@ export default function MediaUploader({
   const [galleryHovered, setGalleryHovered] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
 
   const onMediaChangeRef = useRef(onMediaChange);
   const onUploadStateChangeRef = useRef(onUploadStateChange);
@@ -156,6 +158,15 @@ export default function MediaUploader({
       if (entry.previewUrl.startsWith("blob:"))
         URL.revokeObjectURL(entry.previewUrl);
       return prev.filter((_, i) => i !== index);
+    });
+  }, []);
+
+  const moveFile = useCallback((from: number, to: number) => {
+    setFiles((prev) => {
+      const next = [...prev];
+      const [item] = next.splice(from, 1);
+      next.splice(to, 0, item);
+      return next;
     });
   }, []);
 
@@ -328,6 +339,16 @@ export default function MediaUploader({
     if (idx !== -1) setLightboxIndex(idx);
   };
 
+  const handleLightboxReorder = useCallback(
+    (from: number, to: number) => {
+      const fromIdx = files.findIndex((f) => f.previewUrl === doneFiles[from]?.previewUrl);
+      const toIdx = files.findIndex((f) => f.previewUrl === doneFiles[to]?.previewUrl);
+      if (fromIdx !== -1 && toIdx !== -1) moveFile(fromIdx, toIdx);
+      setLightboxIndex(to);
+    },
+    [files, doneFiles, moveFile],
+  );
+
   return (
     <div className="flex items-center gap-2 flex-wrap">
       {AI_ACTIONS.map(({ type, route, Icon }) => (
@@ -406,10 +427,22 @@ export default function MediaUploader({
         <div
           key={previewUrl}
           className="relative shrink-0 cursor-pointer"
-          style={{ width: 60, height: 60 }}
+          style={{
+            width: 60,
+            height: 60,
+            borderRadius: 10,
+            opacity: dragIndex === i ? 0.45 : 1,
+            boxShadow: dragOverIndex === i && dragIndex !== i ? "0 0 0 2px var(--color-primary)" : undefined,
+            transition: "box-shadow 0.1s, opacity 0.1s",
+          }}
           onMouseEnter={() => setHoveredIndex(i)}
           onMouseLeave={() => setHoveredIndex(null)}
           onClick={() => status === "done" && openLightbox(previewUrl)}
+          draggable={status === "done"}
+          onDragStart={(e) => { e.dataTransfer.effectAllowed = "move"; setDragIndex(i); }}
+          onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; setDragOverIndex(i); }}
+          onDrop={(e) => { e.preventDefault(); if (dragIndex !== null && dragIndex !== i) moveFile(dragIndex, i); setDragIndex(null); setDragOverIndex(null); }}
+          onDragEnd={() => { setDragIndex(null); setDragOverIndex(null); }}
         >
           {/* Image/video clipped independently so the X button is not clipped */}
           <div
@@ -619,6 +652,7 @@ export default function MediaUploader({
           index={Math.min(lightboxIndex, doneFiles.length - 1)}
           onClose={() => setLightboxIndex(null)}
           onChange={setLightboxIndex}
+          onReorder={handleLightboxReorder}
         />
       )}
     </div>

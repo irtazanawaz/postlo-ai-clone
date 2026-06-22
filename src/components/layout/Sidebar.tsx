@@ -18,10 +18,11 @@ import {
   Images,
   type LucideIcon,
 } from "lucide-react";
-import { useClerk, useUser } from "@clerk/nextjs";
+import { useAuthStore } from "@/lib/stores/authStore";
+import { signOutAction } from "@/actions/auth";
 import { cn } from "@/lib/utils";
+import LogoutConfirmDialog from "@/components/ui/LogoutConfirmDialog";
 import { useSidebarStore } from "@/lib/stores/sidebarStore";
-// import ProgressBar from "@/components/ui/ProgressBar"; // unused while Media Credits is disabled
 import { RiLogoutCircleRLine } from "react-icons/ri";
 import { GoPencil } from "react-icons/go";
 import type { IconType } from "react-icons";
@@ -36,30 +37,30 @@ const NAV_SECTIONS: { label: string; items: { href: string; label: string; icon:
   {
     label: "WORKSPACE",
     items: [
-      { href: "/overview",        label: "Overview",       icon: LayoutDashboard, badge: null },
+      { href: "/overview", label: "Overview", icon: LayoutDashboard, badge: null },
     ],
   },
   {
     label: "CONTENT MANAGEMENT",
     items: [
-      { href: "/create-post",     label: "Create Post",    icon: GoPencil,         badge: "new" },
-      { href: "/my-content",      label: "My Content",     icon: FileText,        badge: null },
-      { href: "/media-gallery",   label: "Media Gallery",  icon: Images,          badge: null },
+      { href: "/create-post", label: "Create Post", icon: GoPencil, badge: "new" },
+      { href: "/my-content", label: "My Content", icon: FileText, badge: null },
+      { href: "/media-gallery", label: "Media Gallery", icon: Images, badge: null },
     ],
   },
   {
     label: "SOCIAL PUBLISHING",
     items: [
-      { href: "/schedule",           label: "Schedule",           icon: CalendarDays, badge: null },
-      { href: "/connected-accounts", label: "Connected Accounts", icon: FiLink,        badge: null },
+      { href: "/schedule", label: "Schedule", icon: CalendarDays, badge: null },
+      { href: "/connected-accounts", label: "Connected Accounts", icon: FiLink, badge: null },
     ],
   },
   {
     label: "AI TOOLS",
     items: [
-      { href: "/ai-post-writer",     label: "AI Post Writer",     icon: FaPenToSquare,         badge: "ai" },
-      { href: "/ai-image-studio",    label: "AI Image Studio",    icon: BiPalette,       badge: "ai" },
-      { href: "/ai-video-generator", label: "AI Video Generator", icon: Clapperboard,badge: "ai" },
+      { href: "/ai-post-writer", label: "AI Post Writer", icon: FaPenToSquare, badge: "ai" },
+      { href: "/ai-image-studio", label: "AI Image Studio", icon: BiPalette, badge: "ai" },
+      { href: "/ai-video-generator", label: "AI Video Generator", icon: Clapperboard, badge: "ai" },
     ],
   },
 ];
@@ -91,8 +92,21 @@ export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const { isOpen, isCollapsed, close, toggleCollapse } = useSidebarStore();
-  const { signOut } = useClerk();
-  const { user } = useUser();
+  const user = useAuthStore((s) => s.user);
+  const clearAuth = useAuthStore((s) => s.clearAuth);
+
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [prevUser, setPrevUser] = useState(user);
+  const displayUser = loggingOut ? prevUser : user;
+
+  const handleLogout = async () => {
+    setPrevUser(user);
+    setLoggingOut(true);
+    await signOutAction().catch(() => { });
+    clearAuth();
+    router.push("/sign-in");
+  };
 
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -107,16 +121,11 @@ export default function Sidebar() {
   }, []);
 
   const initials =
-    user?.firstName?.[0] ??
-    user?.emailAddresses?.[0]?.emailAddress?.[0]?.toUpperCase() ??
-    "U";
+    displayUser?.name?.[0]?.toUpperCase() ?? displayUser?.email?.[0]?.toUpperCase() ?? "U";
   const displayName =
-    user?.fullName ?? user?.emailAddresses?.[0]?.emailAddress ?? "User";
-  const role = (user?.publicMetadata?.role as string) ?? "Owner";
-  const profileImage =
-    user?.hasImage && user?.imageUrl && !user.imageUrl.includes("gravatar")
-      ? user.imageUrl
-      : null;
+    [displayUser?.name, displayUser?.lastName].filter(Boolean).join(" ") || displayUser?.email || "User";
+  const role = displayUser?.role ?? "Owner";
+  const profileImage = displayUser?.pictureUrl ?? null;
 
   return (
     <>
@@ -355,7 +364,7 @@ export default function Sidebar() {
                 {!isCollapsed && "Settings"}
               </button>
               <button
-                onClick={() => signOut(() => router.push("/sign-in"))}
+                onClick={() => setLogoutConfirmOpen(true)}
                 className={cn(
                   "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-icon-default) hover:bg-primary/15 border border-transparent hover:border-primary/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
@@ -372,6 +381,12 @@ export default function Sidebar() {
           </div>
         </div>
       </aside>
+      <LogoutConfirmDialog
+        open={logoutConfirmOpen}
+        isLoading={loggingOut}
+        onClose={() => setLogoutConfirmOpen(false)}
+        onConfirm={handleLogout}
+      />
     </>
   );
 }

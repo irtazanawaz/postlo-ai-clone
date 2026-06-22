@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useCallback, useRef } from "react";
+import { useEffect, useCallback, useRef, useState } from "react";
 import { X, ArrowLeft, ArrowRight } from "lucide-react";
 
 const VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
@@ -16,6 +16,7 @@ interface MediaPreviewDialogProps {
   index: number;
   onClose: () => void;
   onChange: (index: number) => void;
+  onReorder?: (from: number, to: number) => void;
 }
 
 export default function MediaPreviewDialog({
@@ -23,6 +24,7 @@ export default function MediaPreviewDialog({
   index,
   onClose,
   onChange,
+  onReorder,
 }: MediaPreviewDialogProps) {
   const total = items.length;
   const current = items[index];
@@ -30,6 +32,8 @@ export default function MediaPreviewDialog({
   const isLast = index === total - 1;
   const hasMany = total > 1;
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
 
   const prev = useCallback(() => onChange(index - 1), [index, onChange]);
   const next = useCallback(() => onChange(index + 1), [index, onChange]);
@@ -168,28 +172,56 @@ export default function MediaPreviewDialog({
             ))}
           </div>
 
-          {/* Thumbnail filmstrip */}
+          {/* Thumbnail filmstrip — drag to reorder when onReorder is provided */}
           <div
-            className="flex items-center gap-2 pb-5 px-4 overflow-x-auto max-w-full"
+            className="flex items-center gap-2 py-5 px-4 overflow-x-auto max-w-full"
             style={{ scrollbarWidth: "none" }}
           >
             {items.map((item, i) => {
               const thumbIsVideo = VIDEO_RE.test(item.previewUrl);
               const thumbIsDoc = DOC_RE.test(item.previewUrl);
+              const isDragging = dragIndex === i;
+              const isDropTarget = dragOverIndex === i && dragIndex !== null && dragIndex !== i;
               return (
                 <button
                   key={i}
                   ref={(el) => { thumbRefs.current[i] = el; }}
+                  draggable={!!onReorder}
                   onClick={() => onChange(i)}
-                  className="shrink-0 rounded-lg overflow-hidden cursor-pointer transition-all"
+                  onDragStart={(e) => {
+                    e.dataTransfer.effectAllowed = "move";
+                    setDragIndex(i);
+                  }}
+                  onDragOver={(e) => {
+                    if (dragIndex === null || !onReorder) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "move";
+                    if (dragOverIndex !== i) setDragOverIndex(i);
+                  }}
+                  onDragLeave={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragOverIndex(null);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    if (dragIndex !== null && dragIndex !== i) onReorder?.(dragIndex, i);
+                    setDragIndex(null);
+                    setDragOverIndex(null);
+                  }}
+                  onDragEnd={() => {
+                    setDragIndex(null);
+                    setDragOverIndex(null);
+                  }}
+                  className="shrink-0 rounded-lg overflow-hidden transition-all"
                   style={{
                     width: 56,
                     height: 56,
-                    border:
-                      i === index
-                        ? "2px solid var(--color-primary)"
-                        : "1px solid rgba(255,255,255,0.12)",
-                    opacity: i === index ? 1 : 0.45,
+                    border: i === index
+                      ? "2px solid var(--color-primary)"
+                      : "1px solid rgba(255,255,255,0.12)",
+                    opacity: isDragging ? 0.4 : i === index ? 1 : 0.45,
+                    cursor: onReorder ? (isDragging ? "grabbing" : "grab") : "pointer",
+                    boxShadow: isDropTarget ? "0 0 0 2px var(--color-primary)" : undefined,
+                    userSelect: "none",
                   }}
                 >
                   {thumbIsDoc ? (

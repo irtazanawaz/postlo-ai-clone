@@ -1,5 +1,10 @@
 import { apiRequest } from "@/lib/api/request";
 
+export interface ProfilePicture {
+  id: string;
+  path: string;
+}
+
 export interface UserProfile {
   name: string;
   lastName: string;
@@ -7,6 +12,9 @@ export interface UserProfile {
   organization: string;
   phoneNumber: string;
   address: string;
+  picture: ProfilePicture | null;
+  hasSocialAccount: boolean;
+  hasPosted: boolean;
 }
 
 export interface UpdateProfileParams {
@@ -16,6 +24,7 @@ export interface UpdateProfileParams {
   organization?: string;
   phoneNumber?: string;
   address?: string;
+  profilePictureId?: string | null;
 }
 
 export interface UpdatePasswordParams {

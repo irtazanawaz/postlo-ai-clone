@@ -7,7 +7,7 @@ const BACKEND_URL = (
   process.env.API_BASE_URL ?? process.env.NEXT_PUBLIC_API_BASE_URL ?? ""
 ).replace(/\/$/, "");
 
-const JWT_COOKIE = "postlo_backend_jwt";
+const JWT_COOKIE = "auth";
 
 async function authHeader(): Promise<Record<string, string>> {
   const store = await cookies();
@@ -21,6 +21,31 @@ function extractContentText(item: ContentItem): string {
   if (typeof item === "string") return item;
   if (typeof item.content === "string") return item.content;
   return (item.content as { content?: string })?.content ?? "";
+}
+
+export async function uploadAIContextImageAction(
+  formData: FormData,
+): Promise<{ id: string; path: string }> {
+  const file = formData.get("file") as File;
+  if (!file) throw new Error("No file provided");
+  const out = new FormData();
+  out.append("file", file, file.name);
+  out.append("preventSave", "true");
+  const res = await fetch(`${BACKEND_URL}/media/upload-simple`, {
+    method: "POST",
+    headers: { ...(await authHeader()) },
+    body: out,
+    signal: AbortSignal.timeout(60_000),
+  });
+  const rawText = await res.text().catch(() => "");
+  if (!res.ok) {
+    let message = `Upload failed (${res.status})`;
+    try { const b = JSON.parse(rawText); message = b.message ?? b.error ?? message; } catch {}
+    throw new Error(message);
+  }
+  const json = JSON.parse(rawText || "{}");
+  const data = (json?.data ?? json) as { id: string; path: string };
+  return data;
 }
 
 export async function rewriteCaptionAction(content: string): Promise<string> {

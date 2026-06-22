@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { HERO_PLATFORMS } from "@/lib/landing-constants";
 import Reveal from "@/components/marketing/Reveal";
-import { useAuth } from "@clerk/nextjs";
+import { useAuthStore } from "@/lib/stores/authStore";
 
 export default function Hero() {
-  const { isSignedIn } = useAuth();
-  const ctaHref = isSignedIn ? "/overview" : "/sign-in";
+  const user = useAuthStore((s) => s.user);
+  const ctaHref = user ? "/overview" : "/sign-in";
 
   return (
     <section

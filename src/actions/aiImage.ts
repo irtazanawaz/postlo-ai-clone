@@ -7,7 +7,7 @@ const BACKEND_URL = (
   process.env.API_BASE_URL ?? process.env.NEXT_PUBLIC_API_BASE_URL ?? ""
 ).replace(/\/$/, "");
 
-const JWT_COOKIE = "postlo_backend_jwt";
+const JWT_COOKIE = "auth";
 
 async function authHeader(): Promise<Record<string, string>> {
   const store = await cookies();
@@ -52,7 +52,8 @@ export async function generateImageAction(params: {
     throw new Error(err.message ?? `Image generation failed (${res.status})`);
   }
 
-  const data = await res.json() as { urls: string[] };
+  const json = await res.json();
+  const data = (json?.data ?? json) as { urls: string[] };
   return data.urls.map((url, i) => ({
     id: `temp-${Date.now()}-${i}`,
     name: `Generated Image ${i + 1}`,
@@ -79,7 +80,9 @@ export async function uploadReferenceImageAction(
   });
 
   if (!res.ok) throw new Error(`Upload failed (${res.status})`);
-  return res.json() as Promise<{ id: string; path: string }>;
+  const json = await res.json();
+  const data = (json?.data ?? json) as { id: string; path: string };
+  return data;
 }
 
 export async function saveGeneratedImagesAction(

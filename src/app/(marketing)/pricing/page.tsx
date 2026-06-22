@@ -1,17 +1,73 @@
-﻿"use client";
+import type { Metadata } from "next";
+import PricingClient from "@/components/marketing/pricing/PricingClient";
+import JsonLd from "@/components/marketing/JsonLd";
 
-import { useState } from "react";
-import PricingHero from "@/components/marketing/pricing/PricingHero";
-import PricingCards from "@/components/marketing/pricing/PricingCards";
-import PricingCompare from "@/components/marketing/pricing/PricingCompare";
-import PricingAddons from "@/components/marketing/pricing/PricingAddons";
-import PricingTestimonials from "@/components/marketing/pricing/PricingTestimonials";
-import PricingFaq from "@/components/marketing/pricing/PricingFaq";
-import PricingCta from "@/components/marketing/pricing/PricingCta";
+export const metadata: Metadata = {
+  title: "Pricing – Postlo AI Plans & Features",
+  description:
+    "Choose the right Postlo AI plan for your team. Flexible monthly and yearly pricing for AI post writing, image & video generation, social media scheduling, and multi-platform publishing.",
+  alternates: {
+    canonical: "https://postlo.ai/pricing",
+  },
+  openGraph: {
+    url: "https://postlo.ai/pricing",
+    title: "Pricing – Postlo AI Plans & Features",
+    description:
+      "Flexible monthly and yearly pricing for AI social media management. Start free — no credit card required.",
+  },
+};
 
-const PricingPage = () => {
-  const [yearly, setYearly] = useState(false);
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://postlo.ai",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Pricing",
+      item: "https://postlo.ai/pricing",
+    },
+  ],
+};
 
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "Postlo AI",
+  description:
+    "AI-powered social media management platform — write posts, generate images & videos, schedule and publish to every major social platform.",
+  url: "https://postlo.ai",
+  brand: {
+    "@type": "Brand",
+    name: "Postlo AI",
+  },
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Free Plan",
+      price: "0",
+      priceCurrency: "USD",
+      priceValidUntil: "2027-01-01",
+      availability: "https://schema.org/InStock",
+      url: "https://postlo.ai/pricing",
+    },
+    {
+      "@type": "Offer",
+      name: "Pro Plan",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: "https://postlo.ai/pricing",
+    },
+  ],
+};
+
+export default function PricingPage() {
   return (
     <main
       style={{
@@ -21,15 +77,9 @@ const PricingPage = () => {
         overflowX: "hidden",
       }}
     >
-      <PricingHero yearly={yearly} setYearly={setYearly} />
-      <PricingCards yearly={yearly} />
-      <PricingCompare />
-      <PricingAddons />
-      <PricingTestimonials />
-      <PricingFaq />
-      <PricingCta />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={productSchema} />
+      <PricingClient />
     </main>
   );
-};
-
-export default PricingPage;
+}
