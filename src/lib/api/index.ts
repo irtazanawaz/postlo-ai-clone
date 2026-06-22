@@ -1,18 +1,14 @@
 export {
   ApiError,
-  apiGet,
   apiRequest,
   fetcher,
-  mutationFetcher,
 } from "./request";
-export { generateAICaption } from "@/services/aiPost";
 export type {
   GenerateCaptionParams,
   PostFormat,
   PostTone,
 } from "@/services/aiPost";
 export {
-  generateImage,
   saveGeneratedImages,
   galleryUrl,
   generatedImagesUrl,
@@ -29,10 +25,8 @@ export {
   uploadMedia,
   uploadImage,
   uploadVideo,
-  uploadImageForAI,
   uploadDocument,
 } from "@/services/media";
-export { createPost } from "@/services/posts";
 export {
   connectSocial,
   connectProvider,

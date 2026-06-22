@@ -8,16 +8,6 @@ import type {
   BatchPostResult,
 } from "@/types/posts";
 
-export async function createPost(
-  payload: CreatePostPayload,
-): Promise<CreatePostResponse> {
-  return apiRequest<CreatePostResponse>({
-    url: "/posts",
-    method: "POST",
-    data: payload,
-  });
-}
-
 export async function updatePost(
   groupId: string,
   payload: UpdatePostPayload,

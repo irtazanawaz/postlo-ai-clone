@@ -1,4 +1,18 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /sign-in
+Disallow: /sign-up
+Disallow: /overview
+Disallow: /create-post
+Disallow: /my-content
+Disallow: /media-gallery
+Disallow: /schedule
+Disallow: /connected-accounts
+Disallow: /ai-post-writer
+Disallow: /ai-image-studio
+Disallow: /ai-video-generator
+Disallow: /settings
+Disallow: /support/ticket-status
 
-Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://postlo.ai/sitemap.xml
