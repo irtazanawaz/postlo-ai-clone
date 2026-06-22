@@ -52,7 +52,8 @@ export async function generateImageAction(params: {
     throw new Error(err.message ?? `Image generation failed (${res.status})`);
   }
 
-  const data = await res.json() as { urls: string[] };
+  const json = await res.json();
+  const data = (json?.data ?? json) as { urls: string[] };
   return data.urls.map((url, i) => ({
     id: `temp-${Date.now()}-${i}`,
     name: `Generated Image ${i + 1}`,
@@ -79,7 +80,9 @@ export async function uploadReferenceImageAction(
   });
 
   if (!res.ok) throw new Error(`Upload failed (${res.status})`);
-  return res.json() as Promise<{ id: string; path: string }>;
+  const json = await res.json();
+  const data = (json?.data ?? json) as { id: string; path: string };
+  return data;
 }
 
 export async function saveGeneratedImagesAction(

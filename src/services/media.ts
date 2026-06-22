@@ -104,9 +104,6 @@ export async function uploadImageForAI(file: File): Promise<MediaItem> {
     url: "/media/upload-simple",
     method: "POST",
     data: formData,
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
   });
 
   return {
