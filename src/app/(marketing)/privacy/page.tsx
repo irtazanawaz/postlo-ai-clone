@@ -1,4 +1,20 @@
-﻿import Reveal from "@/components/marketing/Reveal";
+﻿import type { Metadata } from "next";
+import Reveal from "@/components/marketing/Reveal";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy – Postlo AI",
+  description:
+    "Read Postlo AI's privacy policy. Learn how we collect, use, and protect your personal data when you use our AI social media management platform.",
+  alternates: {
+    canonical: "https://postlo.ai/privacy",
+  },
+  openGraph: {
+    url: "https://postlo.ai/privacy",
+    title: "Privacy Policy – Postlo AI",
+    description:
+      "Read Postlo AI's privacy policy. Learn how we collect, use, and protect your personal data.",
+  },
+};
 
 const EFFECTIVE_DATE = "April 10, 2026";
 
