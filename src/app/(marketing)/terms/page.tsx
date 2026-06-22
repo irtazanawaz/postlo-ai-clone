@@ -1,4 +1,20 @@
-﻿import Reveal from "@/components/marketing/Reveal";
+﻿import type { Metadata } from "next";
+import Reveal from "@/components/marketing/Reveal";
+
+export const metadata: Metadata = {
+  title: "Terms of Service – Postlo AI",
+  description:
+    "Read Postlo AI's terms of service. These terms govern your access to our AI social media management platform, AI tools, scheduling, and multi-platform publishing services.",
+  alternates: {
+    canonical: "https://postlo.ai/terms",
+  },
+  openGraph: {
+    url: "https://postlo.ai/terms",
+    title: "Terms of Service – Postlo AI",
+    description:
+      "Read Postlo AI's terms of service governing access to our AI social media management platform.",
+  },
+};
 
 const EFFECTIVE_DATE = "April 10, 2026";
 
