@@ -23,6 +23,31 @@ function extractContentText(item: ContentItem): string {
   return (item.content as { content?: string })?.content ?? "";
 }
 
+export async function uploadAIContextImageAction(
+  formData: FormData,
+): Promise<{ id: string; path: string }> {
+  const file = formData.get("file") as File;
+  if (!file) throw new Error("No file provided");
+  const out = new FormData();
+  out.append("file", file, file.name);
+  out.append("preventSave", "true");
+  const res = await fetch(`${BACKEND_URL}/media/upload-simple`, {
+    method: "POST",
+    headers: { ...(await authHeader()) },
+    body: out,
+    signal: AbortSignal.timeout(60_000),
+  });
+  const rawText = await res.text().catch(() => "");
+  if (!res.ok) {
+    let message = `Upload failed (${res.status})`;
+    try { const b = JSON.parse(rawText); message = b.message ?? b.error ?? message; } catch {}
+    throw new Error(message);
+  }
+  const json = JSON.parse(rawText || "{}");
+  const data = (json?.data ?? json) as { id: string; path: string };
+  return data;
+}
+
 export async function rewriteCaptionAction(content: string): Promise<string> {
   const res = await fetch(`${BACKEND_URL}/posts/ai-rewrite`, {
     method: "POST",

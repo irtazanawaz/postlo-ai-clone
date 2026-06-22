@@ -4,12 +4,11 @@ import { useState, useEffect, useRef } from "react";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import {
-  uploadImageForAI,
   ApiError,
   type PostFormat,
   type PostTone,
 } from "@/lib/api";
-import { generateAICaptionAction } from "@/actions/aiPost";
+import { generateAICaptionAction, uploadAIContextImageAction } from "@/actions/aiPost";
 import toast from "react-hot-toast";
 
 export function useAIWriter() {
@@ -67,13 +66,18 @@ export function useAIWriter() {
     setImageUploading(true);
     try {
       const uploaded = await Promise.all(
-        toUpload.map((f) => uploadImageForAI(f)),
+        toUpload.map(async (f) => {
+          const fd = new FormData();
+          fd.append("file", f);
+          const res = await uploadAIContextImageAction(fd);
+          return { id: res.id, path: res.path, alt: "", thumbnail: "", thumbnailTimestamp: 0 };
+        }),
       );
       setContextImages((prev) =>
         [...prev, ...uploaded].slice(0, MAX_CONTEXT_IMAGES),
       );
     } catch (err) {
-      const msg = err instanceof ApiError ? err.message : "";
+      const msg = err instanceof ApiError ? err.message : (err instanceof Error ? err.message : "");
       toast.error(msg || "Failed to upload image. Please try again.");
     } finally {
       setImageUploading(false);
