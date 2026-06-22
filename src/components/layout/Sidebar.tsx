@@ -21,8 +21,8 @@ import {
 import { useAuthStore } from "@/lib/stores/authStore";
 import { signOutAction } from "@/actions/auth";
 import { cn } from "@/lib/utils";
+import LogoutConfirmDialog from "@/components/ui/LogoutConfirmDialog";
 import { useSidebarStore } from "@/lib/stores/sidebarStore";
-// import ProgressBar from "@/components/ui/ProgressBar"; // unused while Media Credits is disabled
 import { RiLogoutCircleRLine } from "react-icons/ri";
 import { GoPencil } from "react-icons/go";
 import type { IconType } from "react-icons";
@@ -37,30 +37,30 @@ const NAV_SECTIONS: { label: string; items: { href: string; label: string; icon:
   {
     label: "WORKSPACE",
     items: [
-      { href: "/overview",        label: "Overview",       icon: LayoutDashboard, badge: null },
+      { href: "/overview", label: "Overview", icon: LayoutDashboard, badge: null },
     ],
   },
   {
     label: "CONTENT MANAGEMENT",
     items: [
-      { href: "/create-post",     label: "Create Post",    icon: GoPencil,         badge: "new" },
-      { href: "/my-content",      label: "My Content",     icon: FileText,        badge: null },
-      { href: "/media-gallery",   label: "Media Gallery",  icon: Images,          badge: null },
+      { href: "/create-post", label: "Create Post", icon: GoPencil, badge: "new" },
+      { href: "/my-content", label: "My Content", icon: FileText, badge: null },
+      { href: "/media-gallery", label: "Media Gallery", icon: Images, badge: null },
     ],
   },
   {
     label: "SOCIAL PUBLISHING",
     items: [
-      { href: "/schedule",           label: "Schedule",           icon: CalendarDays, badge: null },
-      { href: "/connected-accounts", label: "Connected Accounts", icon: FiLink,        badge: null },
+      { href: "/schedule", label: "Schedule", icon: CalendarDays, badge: null },
+      { href: "/connected-accounts", label: "Connected Accounts", icon: FiLink, badge: null },
     ],
   },
   {
     label: "AI TOOLS",
     items: [
-      { href: "/ai-post-writer",     label: "AI Post Writer",     icon: FaPenToSquare,         badge: "ai" },
-      { href: "/ai-image-studio",    label: "AI Image Studio",    icon: BiPalette,       badge: "ai" },
-      { href: "/ai-video-generator", label: "AI Video Generator", icon: Clapperboard,badge: "ai" },
+      { href: "/ai-post-writer", label: "AI Post Writer", icon: FaPenToSquare, badge: "ai" },
+      { href: "/ai-image-studio", label: "AI Image Studio", icon: BiPalette, badge: "ai" },
+      { href: "/ai-video-generator", label: "AI Video Generator", icon: Clapperboard, badge: "ai" },
     ],
   },
 ];
@@ -95,8 +95,15 @@ export default function Sidebar() {
   const user = useAuthStore((s) => s.user);
   const clearAuth = useAuthStore((s) => s.clearAuth);
 
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [prevUser, setPrevUser] = useState(user);
+  const displayUser = loggingOut ? prevUser : user;
+
   const handleLogout = async () => {
-    await signOutAction().catch(() => {});
+    setPrevUser(user);
+    setLoggingOut(true);
+    await signOutAction().catch(() => { });
     clearAuth();
     router.push("/sign-in");
   };
@@ -114,11 +121,11 @@ export default function Sidebar() {
   }, []);
 
   const initials =
-    user?.name?.[0]?.toUpperCase() ?? user?.email?.[0]?.toUpperCase() ?? "U";
+    displayUser?.name?.[0]?.toUpperCase() ?? displayUser?.email?.[0]?.toUpperCase() ?? "U";
   const displayName =
-    [user?.name, user?.lastName].filter(Boolean).join(" ") || user?.email || "User";
-  const role = user?.role ?? "Owner";
-  const profileImage = user?.pictureUrl ?? null;
+    [displayUser?.name, displayUser?.lastName].filter(Boolean).join(" ") || displayUser?.email || "User";
+  const role = displayUser?.role ?? "Owner";
+  const profileImage = displayUser?.pictureUrl ?? null;
 
   return (
     <>
@@ -357,7 +364,7 @@ export default function Sidebar() {
                 {!isCollapsed && "Settings"}
               </button>
               <button
-                onClick={handleLogout}
+                onClick={() => setLogoutConfirmOpen(true)}
                 className={cn(
                   "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[var(--color-muted3)] hover:text-(--color-icon-default) hover:bg-primary/15 border border-transparent hover:border-primary/20 transition-colors cursor-pointer text-[13px]",
                   isCollapsed && "lg:justify-center lg:px-2",
@@ -374,6 +381,12 @@ export default function Sidebar() {
           </div>
         </div>
       </aside>
+      <LogoutConfirmDialog
+        open={logoutConfirmOpen}
+        isLoading={loggingOut}
+        onClose={() => setLogoutConfirmOpen(false)}
+        onConfirm={handleLogout}
+      />
     </>
   );
 }

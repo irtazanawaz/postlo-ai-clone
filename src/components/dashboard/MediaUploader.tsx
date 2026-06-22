@@ -339,6 +339,16 @@ export default function MediaUploader({
     if (idx !== -1) setLightboxIndex(idx);
   };
 
+  const handleLightboxReorder = useCallback(
+    (from: number, to: number) => {
+      const fromIdx = files.findIndex((f) => f.previewUrl === doneFiles[from]?.previewUrl);
+      const toIdx = files.findIndex((f) => f.previewUrl === doneFiles[to]?.previewUrl);
+      if (fromIdx !== -1 && toIdx !== -1) moveFile(fromIdx, toIdx);
+      setLightboxIndex(to);
+    },
+    [files, doneFiles, moveFile],
+  );
+
   return (
     <div className="flex items-center gap-2 flex-wrap">
       {AI_ACTIONS.map(({ type, route, Icon }) => (
@@ -642,6 +652,7 @@ export default function MediaUploader({
           index={Math.min(lightboxIndex, doneFiles.length - 1)}
           onClose={() => setLightboxIndex(null)}
           onChange={setLightboxIndex}
+          onReorder={handleLightboxReorder}
         />
       )}
     </div>

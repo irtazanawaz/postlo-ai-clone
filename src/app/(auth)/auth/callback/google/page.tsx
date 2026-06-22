@@ -42,20 +42,20 @@ function GoogleCallbackInner() {
   }
 
   return (
-    <>
+    <div className="flex flex-col items-center gap-4">
       <Spinner size="lg" />
-      <p className="font-sans text-[13px] text-muted2 mt-4">Signing you in with Google…</p>
-    </>
+      <p className="font-sans text-[13px] text-muted2">Signing you in with Google…</p>
+    </div>
   );
 }
 
 export default function GoogleCallbackPage() {
   return (
-    <div className="w-full max-w-120 text-center">
+    <div className="flex flex-col items-center justify-center text-center">
       <div className="flex justify-center mb-8 lg:hidden">
         <ThemeLogo height={26} priority />
       </div>
-      <Suspense fallback={<Spinner size="lg" />}>
+      <Suspense fallback={<div className="flex flex-col items-center gap-4"><Spinner size="lg" /></div>}>
         <GoogleCallbackInner />
       </Suspense>
     </div>

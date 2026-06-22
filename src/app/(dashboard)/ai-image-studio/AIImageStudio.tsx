@@ -256,14 +256,16 @@ const AIImageStudio = ({
                       border: "1px solid var(--color-border2)",
                     }}
                   >
-                    <Image
-                      src={referenceImage.thumbnail || referenceImage.path}
-                      alt="Reference image"
-                      fill
-                      sizes="46px"
-                      className="object-cover"
-                      unoptimized
-                    />
+                    {(referenceImage.thumbnail || referenceImage.path) && (
+                      <Image
+                        src={referenceImage.thumbnail || referenceImage.path}
+                        alt="Reference image"
+                        fill
+                        sizes="46px"
+                        className="object-cover"
+                        unoptimized
+                      />
+                    )}
                     <button
                       onClick={() => setReferenceImage(null)}
                       className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity cursor-pointer"
