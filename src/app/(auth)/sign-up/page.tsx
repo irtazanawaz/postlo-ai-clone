@@ -52,7 +52,6 @@ export default function SignUpPage() {
   const setAuth = useAuthStore((s) => s.setAuth);
 
   const [step, setStep] = useState<"form" | "success">("form");
-  const [needsActivation, setNeedsActivation] = useState(false);
 
   const [form, setForm] = useState<FormData>({
     firstName: "",
@@ -107,7 +106,6 @@ export default function SignUpPage() {
         return;
       }
       if (result.data?.activate) {
-        setNeedsActivation(true);
         setStep("success");
         return;
       }
@@ -134,61 +132,40 @@ export default function SignUpPage() {
 
   if (step === "success") {
     return (
-      <div className="w-full max-w-120 flex flex-col items-center text-center gap-6">
-        <div className="flex justify-center mb-2 lg:hidden">
+      <div className="w-full max-w-120 text-center">
+        <div className="flex justify-center mb-8 lg:hidden">
           <ThemeLogo height={26} priority />
         </div>
 
-        <div
-          className="flex items-center justify-center rounded-full size-16"
-          style={{
-            background:
-              "color-mix(in srgb, var(--color-primary) 12%, transparent)",
-            border:
-              "1px solid color-mix(in srgb, var(--color-primary) 30%, transparent)",
-          }}
-        >
-          <CheckCircle
-            size={30}
-            color="var(--color-primary)"
-            strokeWidth={1.8}
-          />
+        <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              stroke="var(--color-primary)"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <h1
-            className="font-medium text-off-white"
-            style={{ fontFamily: "var(--font-hero)", fontSize: 26 }}
-          >
-            Account Created!
-          </h1>
-          <p className="font-sans text-[13px] text-muted2 max-w-80 mx-auto leading-relaxed">
-            A verification email has been sent to{" "}
-            <span className="font-medium text-off-white">{form.email}</span>.
-            Please check your inbox.
-          </p>
-        </div>
-
-        <button
-          onClick={() =>
-            needsActivation
-              ? router.push("/auth/activate")
-              : router.push("/overview")
-          }
-          className="w-full max-w-72 py-2.5 rounded-[9px] font-sans text-sm font-semibold text-white bg-primary cursor-pointer transition-opacity hover:opacity-90"
+        <h1
+          className="mb-2 font-medium text-off-white"
+          style={{ fontFamily: "var(--font-hero)", fontSize: 22 }}
         >
-          {needsActivation ? "Verify Email" : "Go to Dashboard"}
-        </button>
-
-        <p className="font-sans text-[13px] text-muted2">
-          Already verified?{" "}
-          <Link
-            href="/sign-in"
-            className="font-semibold text-off-white hover:opacity-80 transition-opacity"
-          >
-            Sign in
-          </Link>
+          Verify Your Email
+        </h1>
+        <p className="font-sans text-[13px] text-muted2 mb-6">
+          We&apos;ve sent an activation link to your email address. Click the
+          link to activate your account and start using Postlo.
         </p>
+
+        <Link
+          href="/sign-in"
+          className="font-sans text-[13px] text-muted2 hover:text-off-white transition-colors"
+        >
+          Back to Sign In
+        </Link>
       </div>
     );
   }
