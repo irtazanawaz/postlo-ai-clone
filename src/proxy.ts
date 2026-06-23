@@ -11,6 +11,9 @@ const PUBLIC_PATHS = [
   "/sign-up",
   "/forgot-password",
   "/auth",
+  "/sitemap.xml",
+  "/robots.txt",
+  "/og.png",
 ];
 
 function isPublic(pathname: string) {
