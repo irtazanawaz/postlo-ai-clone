@@ -1,4 +1,9 @@
-﻿import AuthSlider from "@/components/auth/AuthSlider";
+﻿import type { Metadata } from "next";
+import AuthSlider from "@/components/auth/AuthSlider";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default function AuthLayout({
   children,

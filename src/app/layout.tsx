@@ -48,7 +48,7 @@ export const metadata: Metadata = {
       "Write posts, generate images & videos with AI, then publish to every platform — in one place.",
     images: [
       {
-        url: "/images/Logo.png",
+        url: "/og.png",
         width: 1200,
         height: 630,
         alt: "Postlo AI – AI Social Media Management Platform",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     title: "Postlo AI – AI Social Media Scheduler & Content Creator",
     description:
       "Write posts, generate images & videos with AI, then publish to every platform — in one place.",
-    images: ["/images/Logo.png"],
+    images: ["/og.png"],
   },
   robots: {
     index: true,
