@@ -14,6 +14,7 @@ const PUBLIC_PATHS = [
   "/sitemap.xml",
   "/robots.txt",
   "/og.png",
+  "/studio",
 ];
 
 function isPublic(pathname: string) {
