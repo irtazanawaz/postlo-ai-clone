@@ -15,6 +15,7 @@ const PUBLIC_PATHS = [
   "/robots.txt",
   "/og.png",
   "/studio",
+  "/blogs",
 ];
 
 function isPublic(pathname: string) {

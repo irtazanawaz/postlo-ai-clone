@@ -84,7 +84,7 @@ export default function AccountTab() {
       firstName: profile.name || "",
       lastName: profile.lastName || "",
       email: profile.email || "",
-      organization: profile.organization || "",
+      organization: (profile.organization === "N/A" ? "" : profile.organization) || "",
       phone: profile.phoneNumber || "",
       address: profile.address || "",
     };
@@ -119,25 +119,30 @@ export default function AccountTab() {
       const updatedProfile = await updateUserProfile({
         firstName: form.firstName,
         lastName: form.lastName,
-        email: form.email,
         organization: form.organization,
         phoneNumber: form.phone,
         address: form.address,
         ...(pendingPictureId !== undefined && { profilePictureId: pendingPictureId }),
       });
 
-      await mutate(updatedProfile, { revalidate: false });
+      const merged = {
+        ...updatedProfile,
+        organization: form.organization || updatedProfile.organization,
+        phoneNumber: form.phone || updatedProfile.phoneNumber,
+        address: form.address || updatedProfile.address,
+      };
+      await mutate(merged, { revalidate: false });
 
       if (user) {
         setAuth({
           ...user,
-          name: updatedProfile.name,
-          lastName: updatedProfile.lastName,
-          organization: updatedProfile.organization || null,
-          phoneNumber: updatedProfile.phoneNumber || null,
-          address: updatedProfile.address || null,
-          pictureUrl: updatedProfile.picture?.path ?? null,
-          pictureId: updatedProfile.picture?.id ?? null,
+          name: merged.name,
+          lastName: merged.lastName,
+          organization: merged.organization || null,
+          phoneNumber: merged.phoneNumber || null,
+          address: merged.address || null,
+          pictureUrl: merged.picture?.path ?? null,
+          pictureId: merged.picture?.id ?? null,
         });
       }
 
@@ -207,6 +212,8 @@ export default function AccountTab() {
             onChange={set("email")}
             placeholder="Email"
             type="email"
+            disabled
+            // hint="Email address cannot be changed."
             error={errors.email}
           />
           <CommonInput

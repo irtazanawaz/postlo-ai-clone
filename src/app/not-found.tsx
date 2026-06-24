@@ -65,8 +65,8 @@ export default function NotFound() {
             "opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)",
         }}
       >
-        <div className="mb-12">
-          <Link href="/">
+        <div className="mb-12 flex justify-center">
+          <Link href="/" className="inline-flex">
             <ThemeLogo
               alt="Postlo.ai"
               height={27}

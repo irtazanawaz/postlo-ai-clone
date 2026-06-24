@@ -12,6 +12,7 @@ import Empty from "@/components/ui/Empty";
 import Table, { Column } from "@/components/ui/Table";
 import Pagination from "@/components/ui/Pagination";
 import PostDetailsDrawer from "@/components/dashboard/PostDetailsDrawer";
+import PostThumbnail from "@/components/dashboard/PostThumbnail";
 import toast from "react-hot-toast";
 import type { GroupedPostsResponse } from "@/types/overview";
 import { deletePost, deletePostsFromGroup } from "@/services/posts";
@@ -101,9 +102,6 @@ function formatDate(iso: string): string {
   });
 }
 
-const THUMB_VIDEO_RE = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i;
-const THUMB_DOC_RE = /\.(pdf|docx?|pptx?)(\?|$)/i;
-
 function resolveIntegrationState(
   integration: GroupedPostsResponse["posts"][number]["integrations"][number],
   groupState: string,
@@ -186,104 +184,9 @@ function transformGroupedPosts(
 }
 
 function PostPreviewCell({ postGroup }: { postGroup: PostGroup }) {
-  const [mediaError, setMediaError] = useState(false);
-  const thumbnail = postGroup.thumbnail;
-  const isVideo = thumbnail ? THUMB_VIDEO_RE.test(thumbnail) : false;
-  const isDoc = thumbnail ? THUMB_DOC_RE.test(thumbnail) : false;
-
-  const fallback = (
-    <div
-      className="size-12 rounded-lg flex items-center justify-center shrink-0"
-      style={{
-        background: "var(--color-dark4)",
-        border: "1px solid var(--color-border)",
-      }}
-    >
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--color-placeholder)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <circle cx="8.5" cy="8.5" r="1.5" />
-        <polyline points="21 15 16 10 5 21" />
-      </svg>
-    </div>
-  );
-
   return (
     <div className="flex items-center gap-3">
-      {thumbnail && !mediaError ? (
-        isDoc ? (
-          <div
-            className="size-12 rounded-lg flex flex-col items-center justify-center gap-0.5 shrink-0"
-            style={{
-              background: "var(--color-dark4)",
-              border: "1px solid var(--color-border)",
-            }}
-          >
-            <span className="text-[18px] leading-none">
-              {/\.pdf(\?|$)/i.test(thumbnail)
-                ? "📄"
-                : /\.pptx?(\?|$)/i.test(thumbnail)
-                  ? "📊"
-                  : "📝"}
-            </span>
-            <span
-              className="text-[7px] font-bold uppercase"
-              style={{
-                color: "var(--color-muted3)",
-                fontFamily: "var(--font-sans)",
-              }}
-            >
-              {/\.pdf(\?|$)/i.test(thumbnail)
-                ? "PDF"
-                : /\.pptx?(\?|$)/i.test(thumbnail)
-                  ? "PPT"
-                  : "DOC"}
-            </span>
-          </div>
-        ) : isVideo ? (
-          <div
-            className="relative size-12 rounded-lg overflow-hidden shrink-0"
-            style={{ border: "1px solid var(--color-border)" }}
-          >
-            <video
-              src={thumbnail}
-              muted
-              playsInline
-              preload="metadata"
-              className="w-full h-full object-cover"
-              onError={() => setMediaError(true)}
-            />
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div
-                className="flex items-center justify-center rounded-full"
-                style={{ width: 20, height: 20, background: "rgba(0,0,0,0.6)" }}
-              >
-                <svg width="7" height="7" viewBox="0 0 24 24" fill="#fff">
-                  <polygon points="5,3 19,12 5,21" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <img
-            src={thumbnail}
-            alt="Post preview"
-            className="size-12 rounded-lg object-cover shrink-0"
-            style={{ border: "1px solid var(--color-border)" }}
-            onError={() => setMediaError(true)}
-          />
-        )
-      ) : (
-        fallback
-      )}
+      <PostThumbnail thumbnail={postGroup.thumbnail} size={48} />
       <div className="flex-1 min-w-0 max-w-125">
         <p className="text-[13px] font-medium text-[var(--color-off-white)] leading-[1.4] line-clamp-2 wrap-break">
           {postGroup.title || "Untitled post"}
