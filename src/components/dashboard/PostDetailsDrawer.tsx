@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { X, Check, Edit, Trash2 } from "lucide-react";
+import PostThumbnail from "@/components/dashboard/PostThumbnail";
 
 const PLATFORM_ICON_SRC: Record<string, string> = {
   instagram: "/icons/instagram.png",
@@ -174,97 +175,7 @@ export default function PostDetailsDrawer({
 
         <div className="p-6 shrink-0" style={{ borderBottom: "1px solid var(--color-border)" }}>
           <div className="flex items-center gap-4">
-            {postGroup.thumbnail ? (
-              (() => {
-                const isVideo = /\.(mp4|mov|webm|mkv|avi)(\?|$)/i.test(postGroup.thumbnail);
-                const isDoc = /\.(pdf|docx?|pptx?)(\?|$)/i.test(postGroup.thumbnail);
-                
-                if (isDoc) {
-                  return (
-                    <div
-                      className="size-16 rounded-lg flex flex-col items-center justify-center gap-0.5 shrink-0"
-                      style={{
-                        background: "var(--color-dark4)",
-                        border: "1px solid var(--color-border)",
-                      }}
-                    >
-                      <span className="text-[24px] leading-none">
-                        {/\.pdf(\?|$)/i.test(postGroup.thumbnail)
-                          ? "📄"
-                          : /\.pptx?(\?|$)/i.test(postGroup.thumbnail)
-                            ? "📊"
-                            : "📝"}
-                      </span>
-                      <span
-                        className="text-[8px] font-bold uppercase"
-                        style={{ color: "var(--color-muted3)", fontFamily: "var(--font-sans)" }}
-                      >
-                        {/\.pdf(\?|$)/i.test(postGroup.thumbnail)
-                          ? "PDF"
-                          : /\.pptx?(\?|$)/i.test(postGroup.thumbnail)
-                            ? "PPT"
-                            : "DOC"}
-                      </span>
-                    </div>
-                  );
-                } else if (isVideo) {
-                  return (
-                    <div
-                      className="relative size-16 rounded-lg overflow-hidden shrink-0"
-                      style={{ border: "1px solid var(--color-border)" }}
-                    >
-                      <video
-                        src={postGroup.thumbnail}
-                        muted
-                        playsInline
-                        preload="metadata"
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <div
-                          className="flex items-center justify-center rounded-full"
-                          style={{ width: 24, height: 24, background: "rgba(0,0,0,0.6)" }}
-                        >
-                          <svg width="8" height="8" viewBox="0 0 24 24" fill="#fff">
-                            <polygon points="5,3 19,12 5,21" />
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                } else {
-                  return (
-                    <img
-                      src={postGroup.thumbnail}
-                      alt="Post preview"
-                      className="size-16 rounded-lg object-cover shrink-0"
-                      style={{ border: "1px solid var(--color-border)" }}
-                    />
-                  );
-                }
-              })()
-            ) : (
-              <div
-                className="size-16 rounded-lg flex items-center justify-center shrink-0"
-                style={{
-                  background: "var(--color-dark4)",
-                  border: "1px solid var(--color-border)",
-                }}
-              >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="var(--color-placeholder)"
-                  strokeWidth="1.5"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <circle cx="8.5" cy="8.5" r="1.5" />
-                  <polyline points="21 15 16 10 5 21" />
-                </svg>
-              </div>
-            )}
+            <PostThumbnail thumbnail={postGroup.thumbnail} size={64} />
             <div className="flex-1 min-w-0">
               <p
                 className="text-sm font-medium line-clamp-3"

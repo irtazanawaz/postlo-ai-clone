@@ -20,7 +20,6 @@ export interface UserProfile {
 export interface UpdateProfileParams {
   firstName?: string;
   lastName?: string;
-  email?: string;
   organization?: string;
   phoneNumber?: string;
   address?: string;
