@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogSlugs = await sanityFetch<BLOGS_SITEMAP_QUERY_RESULT>({
     query: BLOGS_SITEMAP_QUERY,
     tags: ["blog"],
+    revalidate: 3600,
   });
 
   const blogEntries: MetadataRoute.Sitemap = blogSlugs.map(({ slug, _updatedAt }) => ({
