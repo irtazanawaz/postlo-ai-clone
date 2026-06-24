@@ -5,7 +5,6 @@ export const POSTS_PER_PAGE = 9;
 
 const DEFAULT_PARAMS = {} as QueryParams;
 
-// Typed fetcher with ISR revalidation + cache tags
 export async function sanityFetch<T>({
   query,
   params = DEFAULT_PARAMS,
@@ -25,7 +24,6 @@ export async function sanityFetch<T>({
   });
 }
 
-// Server-only — reads draft content (preview mode only)
 export async function sanityFetchDraft<T>({
   query,
   params = DEFAULT_PARAMS,
