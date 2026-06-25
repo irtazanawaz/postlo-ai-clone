@@ -29,6 +29,7 @@ interface UsePostFormOptions {
   initialSelectedAccounts?: Record<string, Set<string>>;
   accountStates?: Record<string, string>;
   accountDates?: Record<string, string>;
+  initialScheduledAt?: string;
   onSyncDraft?: (caption: string, uploadedMedia: MediaItem[]) => void;
   onSuccess?: () => void;
   onDraftSaved?: () => void;
@@ -79,10 +80,12 @@ export function usePostForm({
   initialSelectedAccounts,
   accountStates = {},
   accountDates = {},
+  initialScheduledAt,
   onSyncDraft,
   onSuccess,
   onDraftSaved,
 }: UsePostFormOptions = {}) {
+  const initialScheduledAtRef = useRef(initialScheduledAt);
   const [caption, setCaption] = useState(initialCaption);
   const [selectedAccounts, setSelectedAccounts] = useState<
     Record<string, Set<string>>
@@ -100,10 +103,11 @@ export function usePostForm({
             const scheduledAt = mode === "schedule" ? (accountDates[accountId] ?? "") : "";
             settings[accountId] = { mode, scheduledAt };
           } else {
-            // Fallback to default logic for new accounts
-            const defaultSchedule = isEditingDraft 
+            const defaultSchedule = isEditingDraft
               ? { mode: "draft" as ScheduleMode, scheduledAt: "" }
-              : EMPTY_ACCOUNT_SCHEDULE;
+              : initialScheduledAt
+                ? { mode: "schedule" as ScheduleMode, scheduledAt: initialScheduledAt }
+                : EMPTY_ACCOUNT_SCHEDULE;
             settings[accountId] = defaultSchedule;
           }
         }
@@ -173,10 +177,9 @@ export function usePostForm({
       }
       
       // Fallback to default logic
-      const defaultSchedule = isEditingDraft 
-        ? { mode: "draft" as ScheduleMode, scheduledAt: "" }
-        : EMPTY_ACCOUNT_SCHEDULE;
-      return { ...prev, [accountId]: defaultSchedule };
+      if (isEditingDraft) return { ...prev, [accountId]: { mode: "draft" as ScheduleMode, scheduledAt: "" } };
+      if (initialScheduledAtRef.current) return { ...prev, [accountId]: { mode: "schedule" as ScheduleMode, scheduledAt: initialScheduledAtRef.current } };
+      return { ...prev, [accountId]: EMPTY_ACCOUNT_SCHEDULE };
     });
 
     setSelectedAccounts((prev) => {
