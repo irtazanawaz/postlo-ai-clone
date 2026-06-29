@@ -4,12 +4,11 @@ import { useState, useEffect, useRef } from "react";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import {
-  uploadImageForAI,
-  generateAICaption,
   ApiError,
   type PostFormat,
   type PostTone,
 } from "@/lib/api";
+import { generateAICaptionAction, uploadAIContextImageAction } from "@/actions/aiPost";
 import toast from "react-hot-toast";
 
 export function useAIWriter() {
@@ -57,18 +56,28 @@ export function useAIWriter() {
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
     if (fileInputRef.current) fileInputRef.current.value = "";
+    const oversized = files.find((f) => f.size > 5 * 1024 * 1024);
+    if (oversized) {
+      toast.error("Maximum image size is 5 MB.");
+      return;
+    }
     const toUpload = files.slice(0, MAX_CONTEXT_IMAGES - contextImages.length);
     if (!toUpload.length) return;
     setImageUploading(true);
     try {
       const uploaded = await Promise.all(
-        toUpload.map((f) => uploadImageForAI(f)),
+        toUpload.map(async (f) => {
+          const fd = new FormData();
+          fd.append("file", f);
+          const res = await uploadAIContextImageAction(fd);
+          return { id: res.id, path: res.path, alt: "", thumbnail: "", thumbnailTimestamp: 0 };
+        }),
       );
       setContextImages((prev) =>
         [...prev, ...uploaded].slice(0, MAX_CONTEXT_IMAGES),
       );
     } catch (err) {
-      const msg = err instanceof ApiError ? err.message : "";
+      const msg = err instanceof ApiError ? err.message : (err instanceof Error ? err.message : "");
       toast.error(msg || "Failed to upload image. Please try again.");
     } finally {
       setImageUploading(false);
@@ -84,7 +93,7 @@ export function useAIWriter() {
     setAiCaption("");
     try {
       const validImages = contextImages.filter((img) => img.path);
-      const generated = await generateAICaption({
+      const generated = await generateAICaptionAction({
         research: idea.trim(),
         tone,
         format,

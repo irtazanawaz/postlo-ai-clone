@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import toast from "react-hot-toast";
-import { rewriteCaption } from "@/services/aiPost";
+import { rewriteCaptionAction } from "@/actions/aiPost";
 
 export const useAIRewrite = (caption: string) => {
   const captionRef = useRef(caption);
@@ -18,7 +18,7 @@ export const useAIRewrite = (caption: string) => {
     try {
       setIsRewriting(true);
       setSuggestion(null);
-      const result = await rewriteCaption(caption.trim());
+      const result = await rewriteCaptionAction(caption.trim());
       setSuggestion(result);
     } catch {
       toast.error("Failed to rewrite caption. Please try again.");

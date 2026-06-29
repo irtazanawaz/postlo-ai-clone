@@ -1,12 +1,10 @@
-﻿"use client";
+"use client";
 
 import ThemeLogo from "@/components/ui/ThemeLogo";
-import { useAuth } from "@clerk/nextjs";
 import { usePathname } from "next/navigation";
 import { useAuthStore } from "@/lib/stores/authStore";
 import Spinner from "@/components/ui/Spinner";
 
-// Must stay in sync with middleware.ts public routes
 const PUBLIC_PREFIXES = [
   "/",
   "/how-it-works",
@@ -16,25 +14,26 @@ const PUBLIC_PREFIXES = [
   "/support",
   "/sign-in",
   "/sign-up",
+  "/forgot-password",
+  "/auth",
+  "/blogs",
+  "/studio",
 ];
 
 function isPublicRoute(pathname: string) {
   return PUBLIC_PREFIXES.some((p) =>
-    p === "/"
-      ? pathname === "/"
-      : pathname === p || pathname.startsWith(p + "/"),
+    p === "/" ? pathname === "/" : pathname === p || pathname.startsWith(p + "/"),
   );
 }
 
 export default function AuthGate() {
-  const { isLoaded, isSignedIn } = useAuth();
   const isReady = useAuthStore((s) => s.isReady);
   const pathname = usePathname();
-  const show = !isPublicRoute(pathname) && !(isLoaded && isSignedIn && isReady);
+  const show = !isPublicRoute(pathname) && !isReady;
 
   return (
     <div
-      className="fixed inset-0 z-9999 flex flex-col items-center justify-center gap-4 pointer-events-none"
+      className="fixed inset-0 z-9999 flex flex-col items-center justify-center gap-4"
       style={{
         background: "var(--color-dark)",
         opacity: show ? 1 : 0,
@@ -42,11 +41,7 @@ export default function AuthGate() {
         pointerEvents: show ? "all" : "none",
       }}
     >
-      <ThemeLogo
-        alt="Postlo"
-        height={30}
-        priority
-      />
+      <ThemeLogo alt="Postlo" height={30} priority />
       <Spinner size="lg" />
     </div>
   );

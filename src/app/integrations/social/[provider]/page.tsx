@@ -1,7 +1,14 @@
+import { Suspense } from "react";
 import OAuthCallback from "./OAuthCallback";
 
+export const dynamic = "force-dynamic";
+
 const OAuthCallbackPage = () => {
-  return <OAuthCallback />;
+  return (
+    <Suspense>
+      <OAuthCallback />
+    </Suspense>
+  );
 };
 
 export default OAuthCallbackPage;

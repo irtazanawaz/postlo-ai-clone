@@ -75,8 +75,12 @@ export async function apiRequest<TResponse>(
   config: AxiosRequestConfig,
 ): Promise<TResponse> {
   try {
-    const response = await apiClient.request<TResponse>(config);
-    return response.data;
+    const response = await apiClient.request(config);
+    const body = response.data;
+    if (body && typeof body === "object" && "success" in body && "data" in body) {
+      return body.data as TResponse;
+    }
+    return body as TResponse;
   } catch (error) {
     throw normalizeError(error);
   }

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Palette, RefreshCw, ImageDown, ArrowRight } from "lucide-react";
 import toast from "react-hot-toast";
-import { saveGeneratedImages } from "@/lib/api";
+import { saveGeneratedImagesAction } from "@/actions/aiImage";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 
@@ -163,7 +163,7 @@ export default function ImageCanvas({
     if (!canSave || isSaving) return;
     setIsSaving(true);
     try {
-      await saveGeneratedImages(safeImages.map((img) => img.url ?? img.path));
+      await saveGeneratedImagesAction(safeImages.map((img) => img.url ?? img.path));
       toast.success("Saved to gallery!");
       onSaveSuccess?.();
     } catch {

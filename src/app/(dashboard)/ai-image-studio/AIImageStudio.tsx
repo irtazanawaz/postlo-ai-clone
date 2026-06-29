@@ -10,18 +10,21 @@ import ImageCanvas, {
 } from "@/components/dashboard/ImageCanvas";
 import { useApiQuery } from "@/lib/api/useApi";
 import {
-  generateImage,
   generatedImagesUrl,
-  uploadImageForAI,
   type GeneratedImage,
   type GalleryResponse,
   type MediaItem,
 } from "@/lib/api";
+import {
+  generateImageAction,
+  uploadReferenceImageAction,
+} from "@/actions/aiImage";
 import Image from "next/image";
 import Empty from "@/components/ui/Empty";
 import { ImageIcon, ImagePlus, Loader, Sparkles, X } from "lucide-react";
 
 const ASPECT_RATIOS: AspectRatio[] = ["1:1", "16:9", "9:16", "4:5"];
+const MAX_PROMPT_LENGTH = 2500;
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -55,8 +58,12 @@ function SelectPill({
       className="flex-1 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all"
       style={{
         fontFamily: "var(--font-sans)",
-        background: active ? "color-mix(in srgb,var(--color-primary) 12%,transparent)" : "var(--color-dark4)",
-        border: active ? "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)" : "1px solid var(--color-border)",
+        background: active
+          ? "color-mix(in srgb,var(--color-primary) 12%,transparent)"
+          : "var(--color-dark4)",
+        border: active
+          ? "1px solid color-mix(in srgb,var(--color-primary) 30%,transparent)"
+          : "1px solid var(--color-border)",
         color: active ? "var(--color-primary-soft)" : "var(--color-muted3)",
       }}
     >
@@ -65,7 +72,11 @@ function SelectPill({
   );
 }
 
-const AIImageStudio = () => {
+const AIImageStudio = ({
+  initialGallery,
+}: {
+  initialGallery?: GalleryResponse | null;
+}) => {
   const { mutate } = useSWRConfig();
   const [prompt, setPrompt] = useState("");
   const [aspectRatio, setAspectRatio] = useState<AspectRatio>("1:1");
@@ -85,10 +96,22 @@ const AIImageStudio = () => {
     const file = e.target.files?.[0];
     if (fileInputRef.current) fileInputRef.current.value = "";
     if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Maximum image size is 5 MB.");
+      return;
+    }
     setImageUploading(true);
     try {
-      const uploaded = await uploadImageForAI(file);
-      setReferenceImage(uploaded);
+      const fd = new FormData();
+      fd.append("file", file);
+      const uploaded = await uploadReferenceImageAction(fd);
+      setReferenceImage({
+        id: uploaded.id,
+        path: uploaded.path,
+        alt: "",
+        thumbnail: "",
+        thumbnailTimestamp: 0,
+      });
     } catch {
       toast.error("Failed to upload reference image. Please try again.");
     } finally {
@@ -97,13 +120,19 @@ const AIImageStudio = () => {
   };
 
   const { data: galleryData, isLoading: galleryLoading } =
-    useApiQuery<GalleryResponse>(generatedImagesUrl(1));
+    useApiQuery<GalleryResponse>(generatedImagesUrl(1), undefined, {
+      fallbackData: initialGallery ?? undefined,
+    });
   const recentImages = galleryData?.results.slice(0, 4) ?? [];
 
   const runGenerate = async () => {
     setCanvasState("loading");
     try {
-      const images = await generateImage({ prompt, aspectRatio, variations: 1, imageUrl: referenceImage?.path });
+      const images = await generateImageAction({
+        prompt,
+        aspectRatio,
+        imageUrl: referenceImage?.path,
+      });
       setResult({ aspectRatio, images });
       setCanvasState("result");
       toast.success("Image generated!");
@@ -125,14 +154,18 @@ const AIImageStudio = () => {
     runGenerate();
   };
   const isGenerating = canvasState === "loading";
+  const isPromptLimitReached = prompt.length >= MAX_PROMPT_LENGTH;
 
   return (
     <div className="ai-page-layout">
       <div
-        className="shrink-0 rounded-xl flex flex-col overflow-y-auto pb-2 w-full min-w-[280px] lg:max-w-[320px]"
-        style={{ border: "1px solid var(--color-border)", background: "var(--color-surface-800)" }}
+        className="shrink-0 rounded-xl flex flex-col overflow-y-auto pb-2 w-full min-w-[280px] lg:max-w-[400px]"
+        style={{
+          border: "1px solid var(--color-border)",
+          background: "var(--color-surface-800)",
+        }}
       >
-        <div className="p-5 flex flex-col gap-5">
+        <div className="px-5 py-4 flex flex-col gap-5">
           <div className="flex items-center justify-between">
             <span
               style={{
@@ -169,13 +202,20 @@ const AIImageStudio = () => {
             />
             <div
               className="w-full rounded-xl flex flex-col gap-2.5 transition-all"
-              style={{ background: "var(--color-dark4)", border: "1px solid var(--color-border)", padding: "10px 14px" }}
+              style={{
+                background: "var(--color-dark4)",
+                border: "1px solid var(--color-border)",
+                padding: "10px 14px",
+              }}
             >
               <textarea
                 value={prompt}
-                onChange={(e) => setPrompt(e.target.value.slice(0, 500))}
+                onChange={(e) =>
+                  setPrompt(e.target.value.slice(0, MAX_PROMPT_LENGTH))
+                }
                 placeholder="Futuristic minimalist desk setup, golden hour lighting, coffee mug, subtle neon purple and teal accents, 4K, ultra detailed"
-                rows={4}
+                rows={6}
+                maxLength={MAX_PROMPT_LENGTH}
                 className="w-full resize-none outline-none bg-transparent"
                 style={{
                   fontFamily: "var(--font-sans)",
@@ -191,26 +231,41 @@ const AIImageStudio = () => {
                     disabled={imageUploading}
                     onClick={() => fileInputRef.current?.click()}
                     className="flex items-center gap-1.5 px-2.5 py-1.5 -ml-1.5 rounded-md shrink-0 cursor-pointer transition-opacity hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
-                    style={{ background: "var(--color-surface-800)", border: "1px solid var(--color-input-border)" }}
+                    style={{
+                      background: "var(--color-surface-800)",
+                      border: "1px solid var(--color-input-border)",
+                    }}
                   >
-                    {imageUploading
-                      ? <Loader size={11} color="var(--color-muted3)" className="animate-spin" />
-                      : <ImagePlus size={14} color="var(--color-muted3)" />}
+                    {imageUploading ? (
+                      <Loader
+                        size={11}
+                        color="var(--color-muted3)"
+                        className="animate-spin"
+                      />
+                    ) : (
+                      <ImagePlus size={14} color="var(--color-muted3)" />
+                    )}
                   </button>
                 )}
                 {referenceImage && (
                   <div
                     className="relative rounded-md overflow-hidden shrink-0"
-                    style={{ width: 46, height: 46, border: "1px solid var(--color-border2)" }}
+                    style={{
+                      width: 46,
+                      height: 46,
+                      border: "1px solid var(--color-border2)",
+                    }}
                   >
-                    <Image
-                      src={referenceImage.thumbnail || referenceImage.path}
-                      alt="Reference image"
-                      fill
-                      sizes="46px"
-                      className="object-cover"
-                      unoptimized
-                    />
+                    {(referenceImage.thumbnail || referenceImage.path) && (
+                      <Image
+                        src={referenceImage.thumbnail || referenceImage.path}
+                        alt="Reference image"
+                        fill
+                        sizes="46px"
+                        className="object-cover"
+                        unoptimized
+                      />
+                    )}
                     <button
                       onClick={() => setReferenceImage(null)}
                       className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity cursor-pointer"
@@ -220,8 +275,18 @@ const AIImageStudio = () => {
                     </button>
                   </div>
                 )}
+                <span
+                  className={`ml-auto font-sans text-[11px] ${isPromptLimitReached ? "text-[#F59E0B]" : "text-muted3"}`}
+                >
+                  {prompt.length}/{MAX_PROMPT_LENGTH}
+                </span>
               </div>
             </div>
+            {isPromptLimitReached && (
+              <p className="text-[11px] mt-1 text-[#F59E0B] font-sans">
+                Maximum 2,500 characters reached.
+              </p>
+            )}
           </div>
 
           <div>
@@ -262,7 +327,10 @@ const AIImageStudio = () => {
                 <div
                   key={i}
                   className="rounded-xl animate-pulse"
-                  style={{ aspectRatio: "1/1", background: "var(--color-dark4)" }}
+                  style={{
+                    aspectRatio: "1/1",
+                    background: "var(--color-dark4)",
+                  }}
                 />
               ))}
             </div>

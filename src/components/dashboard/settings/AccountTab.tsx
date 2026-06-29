@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useUser } from "@clerk/nextjs";
 import toast from "react-hot-toast";
 import { z } from "zod";
 import CommonInput from "./CommonInput";
@@ -57,8 +56,9 @@ const DEFAULT_FORM: AccountFormData = {
 };
 
 export default function AccountTab() {
-  const { isLoaded, user } = useUser();
   const isReady = useAuthStore((s) => s.isReady);
+  const user = useAuthStore((s) => s.user);
+  const setAuth = useAuthStore((s) => s.setAuth);
   const [form, setForm] = useState<AccountFormData>(DEFAULT_FORM);
   const [originalForm, setOriginalForm] =
     useState<AccountFormData>(DEFAULT_FORM);
@@ -66,6 +66,7 @@ export default function AccountTab() {
     Partial<Record<keyof AccountFormData, string>>
   >({});
   const [isSaving, setIsSaving] = useState(false);
+  const [pendingPictureId, setPendingPictureId] = useState<string | null | undefined>(undefined);
 
   const {
     data: profile,
@@ -75,7 +76,7 @@ export default function AccountTab() {
     refreshInterval: 300_000,
   });
 
-  const hasChanges = JSON.stringify(form) !== JSON.stringify(originalForm);
+  const hasChanges = JSON.stringify(form) !== JSON.stringify(originalForm) || pendingPictureId !== undefined;
 
   useEffect(() => {
     if (!profile) return;
@@ -83,7 +84,7 @@ export default function AccountTab() {
       firstName: profile.name || "",
       lastName: profile.lastName || "",
       email: profile.email || "",
-      organization: profile.organization || "",
+      organization: (profile.organization === "N/A" ? "" : profile.organization) || "",
       phone: profile.phoneNumber || "",
       address: profile.address || "",
     };
@@ -118,17 +119,34 @@ export default function AccountTab() {
       const updatedProfile = await updateUserProfile({
         firstName: form.firstName,
         lastName: form.lastName,
-        email: form.email,
         organization: form.organization,
         phoneNumber: form.phone,
         address: form.address,
+        ...(pendingPictureId !== undefined && { profilePictureId: pendingPictureId }),
       });
 
-      await mutate(updatedProfile, { revalidate: false });
-      await user?.update({
-        firstName: form.firstName,
-        lastName: form.lastName,
-      });
+      const merged = {
+        ...updatedProfile,
+        organization: form.organization || updatedProfile.organization,
+        phoneNumber: form.phone || updatedProfile.phoneNumber,
+        address: form.address || updatedProfile.address,
+      };
+      await mutate(merged, { revalidate: false });
+
+      if (user) {
+        setAuth({
+          ...user,
+          name: merged.name,
+          lastName: merged.lastName,
+          organization: merged.organization || null,
+          phoneNumber: merged.phoneNumber || null,
+          address: merged.address || null,
+          pictureUrl: merged.picture?.path ?? null,
+          pictureId: merged.picture?.id ?? null,
+        });
+      }
+
+      setPendingPictureId(undefined);
       toast.success("Profile updated successfully!");
     } catch (error: any) {
       toast.error(error?.message || "Failed to update profile");
@@ -140,12 +158,13 @@ export default function AccountTab() {
   const handleCancel = () => {
     setForm(originalForm);
     setErrors({});
+    setPendingPictureId(undefined);
   };
 
   if (isLoading) {
     return (
       <div className="overflow-hidden bg-surface-800 shadow-[0px_0px_1.5px_rgba(15,20,34,0.4)] rounded-sm">
-        <div className="px-6 py-6 flex items-center justify-center min-h-[400px]">
+        <div className="px-6 py-6 flex items-center justify-center min-h-100">
           <div className="flex flex-col items-center gap-3">
             <div className="size-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
             <p className="font-sans text-[13px] text-muted3">
@@ -163,7 +182,10 @@ export default function AccountTab() {
         <p className="font-sans text-[18px] font-medium leading-6 text-muted2 mb-5">
           Profile Details
         </p>
-        <ProfileUpload />
+        <ProfileUpload
+          currentPicture={profile?.picture?.path ?? null}
+          onPictureChange={setPendingPictureId}
+        />
       </div>
 
       <div className="px-6 py-6">
@@ -190,6 +212,8 @@ export default function AccountTab() {
             onChange={set("email")}
             placeholder="Email"
             type="email"
+            disabled
+            // hint="Email address cannot be changed."
             error={errors.email}
           />
           <CommonInput

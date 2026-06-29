@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
-import { useUser } from "@clerk/nextjs";
+import { useAuthStore } from "@/lib/stores/authStore";
 import toast from "react-hot-toast";
 import { z } from "zod";
 import CommonInput from "./CommonInput";
@@ -46,7 +46,7 @@ type PasswordErrors = Partial<Record<keyof PasswordForm, string>>;
 const EMPTY: PasswordForm = { current: "", newPass: "", confirm: "" };
 
 export default function SecurityTab() {
-  const { isLoaded, user } = useUser();
+  const isReady = useAuthStore((s) => s.isReady);
   const [form, setForm] = useState<PasswordForm>(EMPTY);
   const [errors, setErrors] = useState<PasswordErrors>({});
   const [isSaving, setIsSaving] = useState(false);
@@ -84,10 +84,8 @@ export default function SecurityTab() {
         toast.success(response.message || "Password updated successfully!");
         setForm(EMPTY);
         setErrors({});
-        await user?.reload();
       }
     } catch (error: any) {
-      console.error("Failed to update password:", error);
       const msg: string = error?.message || "";
       if (msg.toLowerCase().includes("required")) {
         setErrors((prev) => ({
@@ -117,7 +115,7 @@ export default function SecurityTab() {
     setErrors({});
   };
 
-  if (!isLoaded) {
+  if (!isReady) {
     return (
       <div className="overflow-hidden bg-surface-800 shadow-[0px_4px_20px_rgba(15,20,34,0.4)] rounded-sm">
         <div className="px-6 py-6 flex items-center justify-center min-h-100">

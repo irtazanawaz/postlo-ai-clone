@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMediaTransferStore } from "@/lib/stores/mediaTransferStore";
 import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
@@ -27,7 +27,18 @@ interface CreatePostProps {
 
 function CreatePostForm({ initialCaption }: CreatePostProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const draft = useDraftPostStore();
+
+  const initialScheduledAt = useMemo(() => {
+    const dateParam = searchParams.get("date");
+    if (!dateParam || draft.editGroupId) return undefined;
+    const [y, m, d] = dateParam.split("-").map(Number);
+    if (!y || !m || !d) return undefined;
+    const dt = new Date(y, m - 1, d, 12, 0, 0);
+    return isNaN(dt.getTime()) ? undefined : dt.toISOString();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const editGroupId = draft.editGroupId;
   const accountEntries =
     draft.editSelectedAccounts.length > 0
@@ -113,6 +124,7 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
     initialSelectedAccounts,
     accountStates,
     accountDates,
+    initialScheduledAt,
     onSyncDraft: (c, m) => {
       draft.setCaption(c);
       draft.setUploadedMedia(m);
@@ -189,7 +201,8 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                         })),
                     ),
                   );
-                  router.push("/ai-post-writer");
+                  const dateParam = searchParams.get("date");
+                  router.push(dateParam ? `/ai-post-writer?date=${dateParam}` : "/ai-post-writer");
                 }}
                 className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold bg-ai-banner-btn font-sans"
               >

@@ -7,18 +7,20 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/landing-constants";
-import { useAuth } from "@clerk/nextjs";
+import { useAuthStore } from "@/lib/stores/authStore";
 import ThemeToggle from "../ui/ThemeToggle";
 import Reveal from "./Reveal";
 
-export default function Navbar() {
+export default function Navbar({ initialLoggedIn = false }: { initialLoggedIn?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-  const { isSignedIn, isLoaded } = useAuth();
+  const user = useAuthStore((s) => s.user);
+  const isReady = useAuthStore((s) => s.isReady);
 
-  const ctaHref = isSignedIn ? "/overview" : "/sign-in";
-  const ctaLabel = isLoaded ? (isSignedIn ? "Go to Dashboard" : "Start Free →") : "Start Free →";
+  const loggedIn = isReady ? !!user : initialLoggedIn;
+  const ctaHref = loggedIn ? "/overview" : "/sign-in";
+  const ctaLabel = loggedIn ? "Go to Dashboard" : "Start Free →";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -80,10 +82,7 @@ export default function Navbar() {
           <Reveal>
             <Link
               href={ctaHref}
-              className={cn(
-                "btn-primary-glow inline-flex items-center justify-center min-w-38 px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-opacity duration-200 hover:opacity-90 active:scale-95 cursor-pointer",
-                !isLoaded && "opacity-0 pointer-events-none",
-              )}
+              className="inline-flex items-center justify-center min-w-38 px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-opacity duration-200 hover:opacity-90 active:scale-95 cursor-pointer"
               style={{ background: "var(--color-primary)" }}
             >
               {ctaLabel}
@@ -150,10 +149,7 @@ export default function Navbar() {
           <Link
             href={ctaHref}
             onClick={closeMobile}
-            className={cn(
-              "inline-flex items-center justify-center min-w-38 px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold mt-1 cursor-pointer transition-opacity duration-200",
-              !isLoaded && "opacity-0 pointer-events-none",
-            )}
+            className="inline-flex items-center justify-center min-w-38 px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold mt-1 cursor-pointer transition-opacity duration-200"
             style={{ background: "var(--color-primary)" }}
           >
             {ctaLabel}

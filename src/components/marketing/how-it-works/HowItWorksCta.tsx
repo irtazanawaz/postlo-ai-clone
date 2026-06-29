@@ -1,11 +1,11 @@
 ﻿"use client";
 
-import { useAuth } from "@clerk/nextjs";
+import { useAuthStore } from "@/lib/stores/authStore";
 import Reveal from "@/components/marketing/Reveal";
 
 export default function HowItWorksCta() {
-  const { isSignedIn } = useAuth();
-  const ctaHref = isSignedIn ? "/overview" : "/sign-in";
+  const user = useAuthStore((s) => s.user);
+  const ctaHref = user ? "/overview" : "/sign-in";
   return (
     <section className="px-6 sm:px-16 py-20 sm:py-28 text-center relative overflow-hidden">
       <div className="absolute w-175 h-175 bg-primary rounded-full blur-[60px] opacity-[0.1] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
