@@ -291,6 +291,7 @@ interface ScheduleCalendarProps {
   onViewDateChange?: (date: Date) => void;
   initialDate?: Date;
   isLoading?: boolean;
+  onAddPost?: (date: string) => void;
 }
 
 export default function ScheduleCalendar({
@@ -300,6 +301,7 @@ export default function ScheduleCalendar({
   onViewDateChange,
   initialDate,
   isLoading,
+  onAddPost,
 }: ScheduleCalendarProps) {
   const [internalDate, setInternalDate] = useState(initialDate ?? new Date());
   const viewDate = viewDateProp ?? internalDate;
@@ -309,6 +311,7 @@ export default function ScheduleCalendar({
   const [dialogOpen, setDialogOpen] = useState(false);
   const [fetchedPost, setFetchedPost] = useState<PostViewPost | null>(null);
   const [editGroupId, setEditGroupId] = useState<string | null>(null);
+  const [hoveredDate, setHoveredDate] = useState<string | null>(null);
 
   const handlePostClick = (id: string) => {
     const p = postById?.get(id);
@@ -407,13 +410,32 @@ export default function ScheduleCalendar({
                 return (
                   <div
                     key={di}
-                    className={`flex flex-col gap-0.5 p-1.5 overflow-hidden rounded-lg cursor-pointer transition-all hover:brightness-90 border border-transparent ${cell.isCurrentMonth ? "bg-dark4" : "bg-dark3"}`}
+                    className={`relative flex flex-col gap-0.5 p-1.5 overflow-hidden rounded-lg transition-all hover:brightness-90 border border-transparent ${cell.isCurrentMonth ? "bg-dark4 cursor-pointer" : "bg-dark3"}`}
+                    onMouseEnter={() => cell.isCurrentMonth && setHoveredDate(dateStr)}
+                    onMouseLeave={() => setHoveredDate(null)}
                   >
-                    <span
-                      className={`self-start flex items-center justify-center size-6 rounded-full text-[12px] font-medium mb-0.5 font-sans shrink-0 ${cell.isCurrentMonth ? "text-off-white" : "text-placeholder"}`}
-                    >
-                      {cell.day}
-                    </span>
+                    <div className="flex items-center justify-between mb-0.5 shrink-0">
+                      <span
+                        className={`flex items-center justify-center size-6 rounded-full text-[12px] font-medium font-sans ${cell.isCurrentMonth ? "text-off-white" : "text-placeholder"}`}
+                      >
+                        {cell.day}
+                      </span>
+                      {onAddPost && cell.isCurrentMonth && hoveredDate === dateStr && (
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onAddPost(dateStr);
+                          }}
+                          className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-semibold font-sans transition-all cursor-pointer hover:opacity-90"
+                          style={{
+                            background: "linear-gradient(106deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
+                            color: "#fff",
+                          }}
+                        >
+                          + Add
+                        </button>
+                      )}
+                    </div>
                     {isLoading ? (
                       cell.isCurrentMonth && (
                         <div className="flex flex-col gap-1">
