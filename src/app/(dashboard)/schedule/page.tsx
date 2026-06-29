@@ -6,6 +6,7 @@ import { withPageTitle } from "@/lib/hoc/withPageTitle";
 import ScheduleCalendar from "@/components/dashboard/ScheduleCalendar";
 import UpcomingDialog from "@/components/dashboard/UpcomingDialog";
 import { useSchedulePosts } from "@/lib/hooks/useSchedulePosts";
+import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 
 function SchedulePage() {
   const router = useRouter();
@@ -40,6 +41,11 @@ function SchedulePage() {
         viewDate={viewDate}
         onViewDateChange={setViewDate}
         isLoading={isLoading}
+        onAddPost={(date) => {
+          useDraftPostStore.getState().clearDraft();
+          useDraftPostStore.getState().setReturnPath("/schedule");
+          router.push(`/create-post?date=${date}`);
+        }}
       />
 
       <UpcomingDialog

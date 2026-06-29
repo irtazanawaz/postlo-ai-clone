@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useRef, useEffect, useMemo } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useDraftAIPostStore } from "@/lib/stores/draftAIPostStore";
 import { useDraftPostStore } from "@/lib/stores/draftPostStore";
 import { usePostForm } from "@/lib/hooks/usePostForm";
@@ -31,9 +31,20 @@ const FORMATS = [
 
 const AIPostWriter = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const draft = useDraftAIPostStore();
   const postDraft = useDraftPostStore();
   const editGroupId = postDraft.editGroupId;
+
+  const initialScheduledAt = useMemo(() => {
+    const dateParam = searchParams.get("date");
+    if (!dateParam || editGroupId) return undefined;
+    const [y, m, d] = dateParam.split("-").map(Number);
+    if (!y || !m || !d) return undefined;
+    const dt = new Date(y, m - 1, d, 12, 0, 0);
+    return isNaN(dt.getTime()) ? undefined : dt.toISOString();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const isEditingDraft = !!editGroupId && !postDraft.editPostIsLive;
   const captionRef = useRef<HTMLTextAreaElement>(null);
 
@@ -125,6 +136,7 @@ const AIPostWriter = () => {
     initialSelectedAccounts,
     accountStates,
     accountDates,
+    initialScheduledAt,
     onSyncDraft: (c, m) => {
       draft.setCaption(c);
       draft.setUploadedMedia(m);
