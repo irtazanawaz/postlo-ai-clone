@@ -165,6 +165,16 @@ Supported formats:
 
 ---
 
+## Development Checks
+
+```bash
+pnpm lint
+pnpm type-check
+pnpm build
+```
+
+---
+
 ## Environment Variables
 
 Create a `.env.local` file at the project root:
