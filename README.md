@@ -29,6 +29,18 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
+## Development Checks
+
+Run these before committing changes:
+
+```bash
+pnpm lint
+pnpm type-check
+pnpm build
+```
+
+---
+
 ## Project Structure
 
 ```
