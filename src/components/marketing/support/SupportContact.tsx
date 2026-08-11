@@ -177,18 +177,6 @@ export default function SupportContact() {
                 >
                   Send us a message
                 </h3>
-                <p
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontWeight: 400,
-                    fontSize: 13,
-                    lineHeight: "21px",
-                    color: "var(--color-muted)",
-                    marginTop: 4,
-                  }}
-                >
-                  We'll respond to every message — usually within 2 hours.
-                </p>
               </div>
               <div
                 style={{
