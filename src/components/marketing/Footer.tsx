@@ -102,23 +102,46 @@ export default function Footer() {
               &copy; {new Date().getFullYear()} Postlo.ai — Post Once. Reach
               All.
             </p>
-            <div className="flex items-center gap-2">
-              {FOOTER_SOCIALS.map(({ Icon, href }, i) => (
-                <a
-                  key={i}
-                  href={href}
-                  className="flex items-center justify-center transition-all hover:-translate-y-0.5 hover:bg-primary/15 hover:border-primary/30"
-                  style={{
-                    width: 34,
-                    height: 34,
-                    background: "var(--color-dark3)",
-                    border: "1px solid var(--color-border)",
-                    borderRadius: 8,
-                  }}
-                >
-                  <Icon color="var(--color-off-white)" size={14} />
-                </a>
-              ))}
+            <div className="flex items-center gap-4">
+              <Link
+                href="/support"
+                className="transition-all hover:-translate-y-0.5 hover:bg-primary/15 hover:border-primary/30"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: 34,
+                  padding: "0 16px",
+                  background: "var(--color-dark3)",
+                  border: "1px solid var(--color-border)",
+                  borderRadius: 8,
+                  fontFamily: "var(--font-sans)",
+                  fontWeight: 500,
+                  fontSize: 13,
+                  lineHeight: "17px",
+                  color: "var(--color-off-white)",
+                }}
+              >
+                Support
+              </Link>
+              <div className="flex items-center gap-2">
+                {FOOTER_SOCIALS.map(({ Icon, href }, i) => (
+                  <a
+                    key={i}
+                    href={href}
+                    className="flex items-center justify-center transition-all hover:-translate-y-0.5 hover:bg-primary/15 hover:border-primary/30"
+                    style={{
+                      width: 34,
+                      height: 34,
+                      background: "var(--color-dark3)",
+                      border: "1px solid var(--color-border)",
+                      borderRadius: 8,
+                    }}
+                  >
+                    <Icon color="var(--color-off-white)" size={14} />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>

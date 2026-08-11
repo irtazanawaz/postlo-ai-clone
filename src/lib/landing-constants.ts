@@ -764,7 +764,6 @@ export const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: "How It Works", href: "/how-it-works" },
     { label: "AI Studio", href: "/ai-image-studio" },
     { label: "Media Gallery", href: "/media-gallery" },
-    { label: "Changelog", href: "#" },
   ],
   Pricing: [
     { label: "Plans", href: "/pricing" },
