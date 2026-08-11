@@ -46,7 +46,7 @@ export default function HowItWorksTimeline() {
                 marginBottom: 18,
               }}
             >
-              From Content Idea to Multi-Platform Publishing in Five Steps
+              Turn Your Content Ideas into Published Posts in Just Five Simple Steps
             </h2>
             <p
               style={{
