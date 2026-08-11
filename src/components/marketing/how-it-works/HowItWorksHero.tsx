@@ -135,9 +135,9 @@ export default function HowItWorksHero() {
                 margin: "0 auto 48px",
               }}
             >
-              From connecting your first account to creating content with AI and
-              publishing across every major platform, here is how Postlo helps
-              creators manage the full content workflow in one place.
+              From connecting your first account to creating AI-powered content
+              and publishing it across all major platforms, Postlo brings your
+              entire content workflow together in one seamless place.
             </p>
           </Reveal>
 
