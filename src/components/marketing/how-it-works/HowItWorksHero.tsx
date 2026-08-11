@@ -135,9 +135,9 @@ export default function HowItWorksHero() {
                 margin: "0 auto 48px",
               }}
             >
-              From connecting your first account to creating AI-powered content
-              and publishing it across all major platforms, Postlo brings your
-              entire content workflow together in one seamless place.
+              Connect your accounts, let AI craft content that sounds like you,
+              and publish everywhere that matters — all from one seamless
+              workflow built to keep your content moving.
             </p>
           </Reveal>
 
@@ -176,36 +176,6 @@ export default function HowItWorksHero() {
                 }}
               >
                 Start Free Today →
-              </a>
-              <a
-                href="#steps"
-                style={{
-                  background: "transparent",
-                  color: "var(--color-off-white)",
-                  padding: "16px 36px",
-                  borderRadius: 100,
-                  fontSize: 15,
-                  fontWeight: 500,
-                  textDecoration: "none",
-                  border: "1px solid var(--color-border)",
-                  display: "inline-block",
-                  fontFamily: "var(--font-sans)",
-                  transition: "all 0.3s",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                    "var(--color-border2)";
-                  (e.currentTarget as HTMLAnchorElement).style.background =
-                    "var(--color-border)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                    "var(--color-border)";
-                  (e.currentTarget as HTMLAnchorElement).style.background =
-                    "transparent";
-                }}
-              >
-                See How It Works
               </a>
             </div>
           </Reveal>
