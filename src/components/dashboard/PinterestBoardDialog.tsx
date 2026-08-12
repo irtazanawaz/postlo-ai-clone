@@ -62,7 +62,7 @@ function BoardTile({
           <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
             <path
               d="M1 3L3 5L7 1"
-              stroke="white"
+              stroke="var(--color-on-primary)"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -163,7 +163,7 @@ export default function PinterestBoardDialog({
             style={{
               fontFamily: "var(--font-sans)",
               background: "linear-gradient(106.53deg,var(--color-primary) 0%,var(--color-primary-dark) 100%)",
-              color: "#fff",
+              color: "var(--color-on-primary)",
             }}
           >
             {isSaving ? "Saving…" : "Confirm Board"}

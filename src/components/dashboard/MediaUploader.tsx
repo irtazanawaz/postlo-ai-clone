@@ -371,7 +371,7 @@ export default function MediaUploader({
               background: "var(--color-media-ai-badge)",
               borderRadius: 3,
               padding: "1px 4px",
-              color: "var(--color-dark)",
+              color: "var(--color-on-primary)",
             }}
           >
             AI

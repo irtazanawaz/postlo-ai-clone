@@ -116,7 +116,7 @@ export default function FaqSection({
                         transform: isOpen ? "rotate(45deg)" : "none",
                       }}
                     >
-                      <Plus size={14} color={isOpen ? "#ffffff" : "var(--color-primary)"} strokeWidth={2.5} />
+                      <Plus size={14} color={isOpen ? "var(--color-on-primary)" : "var(--color-primary)"} strokeWidth={2.5} />
                     </div>
                   </div>
                   <div

@@ -178,7 +178,7 @@ export default function SubAccountCard({
                 style={{
                   fontFamily: "var(--font-sans)",
                   border: "1px solid color-mix(in srgb,var(--color-primary) 25%,transparent)",
-                  color: "#fff",
+                  color: "var(--color-off-white)",
                   background: "color-mix(in srgb,var(--color-primary) 20%,transparent)",
                 }}
               >

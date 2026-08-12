@@ -263,7 +263,7 @@ export default function ImageCanvas({
             style={{
               fontFamily: "var(--font-sans)",
               background: "var(--color-primary)",
-              color: "#fff",
+              color: "var(--color-on-primary)",
               boxShadow: "0 2px 16px color-mix(in srgb,var(--color-primary) 40%,transparent)",
             }}
           >

@@ -69,7 +69,7 @@ export default function Pagination({
                 height: 32,
                 fontFamily: "var(--font-sans)",
                 background: currentPage === p ? "var(--color-primary)" : "transparent",
-                color: currentPage === p ? "#fff" : "var(--color-muted3)",
+                color: currentPage === p ? "var(--color-on-primary)" : "var(--color-muted3)",
                 border:
                   currentPage === p
                     ? "1px solid var(--color-primary)"

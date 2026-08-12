@@ -59,7 +59,7 @@ export default function PricingAddons() {
                 }}
               >
                 <div style={{ marginBottom: 14 }}>
-                  <Icon size={28} style={{ color: "var(--color-primary)" }} />
+                  <Icon size={28} style={{ color: "var(--color-primary-soft)" }} />
                 </div>
                 <div
                   style={{

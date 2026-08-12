@@ -60,7 +60,7 @@ function PageTile({
         ) : (
           <div
             className="w-full h-full flex items-center justify-center font-bold"
-            style={{ background: "color-mix(in srgb,var(--color-primary) 13%,transparent)", fontSize: 36, color: "var(--color-primary)" }}
+            style={{ background: "color-mix(in srgb,var(--color-primary) 13%,transparent)", fontSize: 36, color: "var(--color-primary-soft)" }}
           >
             {initial}
           </div>
@@ -187,7 +187,7 @@ export default function FacebookPageDialog({
           style={{
             fontFamily: "var(--font-sans)",
             background: "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
-            color: "#fff",
+            color: "var(--color-on-primary)",
           }}
         >
           {saving ? (

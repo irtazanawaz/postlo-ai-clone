@@ -204,9 +204,9 @@ function CreatePostForm({ initialCaption }: CreatePostProps) {
                   const dateParam = searchParams.get("date");
                   router.push(dateParam ? `/ai-post-writer?date=${dateParam}` : "/ai-post-writer");
                 }}
-                className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-white cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold bg-ai-banner-btn font-sans"
+                className="sm:shrink-0 flex items-center justify-center gap-1.5 px-4 py-2 rounded-[9px] text-on-primary cursor-pointer transition-opacity hover:opacity-90 text-[12px] font-semibold bg-ai-banner-btn font-sans"
               >
-                <span className="text-white text-[11px] font-bold">
+                <span className="text-on-primary text-[11px] font-bold">
                   Generate →
                 </span>
               </button>

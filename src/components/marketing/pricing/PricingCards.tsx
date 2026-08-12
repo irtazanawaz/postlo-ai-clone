@@ -85,7 +85,7 @@ export default function PricingCards({
                 }}
               />
               <div
-                className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[11px] font-bold uppercase text-white px-5 py-1.5 rounded-full whitespace-nowrap tracking-[1px]"
+                className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[11px] font-bold uppercase text-on-primary px-5 py-1.5 rounded-full whitespace-nowrap tracking-[1px]"
                 style={{
                   background:
                     "linear-gradient(135deg,var(--color-primary),#FF6B4A)",
@@ -140,7 +140,7 @@ export default function PricingCards({
               </ul>
               <a
                 href="/sign-up"
-                className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer border-0 text-white transition-all duration-300 no-underline hover:shadow-[0_12px_40px_color-mix(in_srgb,var(--color-primary)_45%,transparent)] hover:-translate-y-px"
+                className="block w-full p-3.75 rounded-[14px] font-semibold text-sm text-center cursor-pointer border-0 text-on-primary transition-all duration-300 no-underline hover:shadow-[0_12px_40px_color-mix(in_srgb,var(--color-primary)_45%,transparent)] hover:-translate-y-px"
                 style={{
                   background:
                     "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",

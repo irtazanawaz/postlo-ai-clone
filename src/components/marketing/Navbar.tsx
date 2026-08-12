@@ -84,7 +84,7 @@ export default function Navbar({ initialLoggedIn = false }: { initialLoggedIn?: 
           <Reveal>
             <Link
               href={ctaHref}
-              className="inline-flex items-center justify-center min-w-38 px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-opacity duration-200 hover:opacity-90 active:scale-95 cursor-pointer"
+              className="inline-flex items-center justify-center min-w-38 px-5.5 py-2.5 rounded-full text-on-primary text-[13px] font-semibold whitespace-nowrap transition-opacity duration-200 hover:opacity-90 active:scale-95 cursor-pointer"
               style={{ background: "var(--color-primary)" }}
             >
               {ctaLabel}
@@ -151,7 +151,7 @@ export default function Navbar({ initialLoggedIn = false }: { initialLoggedIn?: 
           <Link
             href={ctaHref}
             onClick={closeMobile}
-            className="inline-flex items-center justify-center min-w-38 px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold mt-1 cursor-pointer transition-opacity duration-200"
+            className="inline-flex items-center justify-center min-w-38 px-5.5 py-2.5 rounded-full text-on-primary text-[13px] font-semibold mt-1 cursor-pointer transition-opacity duration-200"
             style={{ background: "var(--color-primary)" }}
           >
             {ctaLabel}

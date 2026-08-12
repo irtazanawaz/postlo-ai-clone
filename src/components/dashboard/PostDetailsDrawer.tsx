@@ -248,7 +248,7 @@ export default function PostDetailsDrawer({
                 borderWidth: "1.5px",
               }}
             >
-              {selectAll && <Check size={14} color="#fff" />}
+              {selectAll && <Check size={14} color="var(--color-on-primary)" />}
             </div>
             Select All
           </button>
@@ -281,7 +281,7 @@ export default function PostDetailsDrawer({
                     borderWidth: "1.5px",
                   }}
                 >
-                  {isSelected && <Check size={14} color="#fff" />}
+                  {isSelected && <Check size={14} color="var(--color-on-primary)" />}
                 </div>
 
                 {/* Platform Info */}
@@ -295,7 +295,7 @@ export default function PostDetailsDrawer({
                       />
                     ) : (
                       <div
-                        className="size-10 rounded-full flex items-center justify-center text-white text-sm font-bold"
+                        className="size-10 rounded-full flex items-center justify-center text-on-primary text-sm font-bold"
                         style={{ background: "linear-gradient(135deg,var(--color-primary),#3B8BFF)" }}
                       >
                         {platform.accountName?.[0]?.toUpperCase() ?? "?"}

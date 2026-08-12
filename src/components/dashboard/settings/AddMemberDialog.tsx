@@ -97,7 +97,7 @@ export default function AddMemberDialog({
             padding: "12px 16px",
             background: "var(--color-primary)",
             borderRadius: 6,
-            color: "#fff",
+            color: "var(--color-on-primary)",
             cursor: loading ? "not-allowed" : "pointer",
             opacity: loading ? 0.8 : 1,
           }}

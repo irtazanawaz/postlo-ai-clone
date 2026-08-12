@@ -94,7 +94,7 @@ export default function PricingCompare() {
                       fontSize: 15,
                       padding: "16px 24px 20px",
                       textAlign: "center",
-                      color: "var(--color-primary)",
+                      color: "var(--color-primary-soft)",
                       borderBottom: "1px solid var(--color-border)",
                     }}
                   >
@@ -128,7 +128,7 @@ export default function PricingCompare() {
                           fontSize: 11,
                           letterSpacing: "2px",
                           textTransform: "uppercase",
-                          color: "var(--color-primary)",
+                          color: "var(--color-primary-soft)",
                           borderBottom: "1px solid var(--color-border)",
                         }}
                       >

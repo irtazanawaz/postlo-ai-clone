@@ -23,7 +23,7 @@ export default function RecentPosts({ posts, isLoading }: Props) {
         </p>
         <Link
           href="/recent-posts"
-          className="text-xs transition-opacity hover:opacity-80 cursor-pointer text-primary font-medium"
+          className="text-xs transition-opacity hover:opacity-80 cursor-pointer text-primary-soft font-medium"
         >
           View All
         </Link>

@@ -138,7 +138,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
           paddingTop: "68px",
           background:
             "radial-gradient(ellipse 80% 120% at 0% 50%, rgba(123,47,255,0.22) 0%, transparent 65%)," +
-            "radial-gradient(ellipse 60% 100% at 100% 50%, rgba(255,107,87,0.10) 0%, transparent 65%)," +
+            "radial-gradient(ellipse 60% 100% at 100% 50%, rgba(209,254,23,0.10) 0%, transparent 65%)," +
             "var(--color-dark2)",
         }}
       >
@@ -207,7 +207,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                   ) : (
                     <div
                       className="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-sm font-bold"
-                      style={{ background: "linear-gradient(135deg, var(--color-secondary), var(--color-primary))", color: "#fff" }}
+                      style={{ background: "linear-gradient(135deg, var(--color-secondary), var(--color-primary))", color: "var(--color-on-primary)" }}
                     >
                       {post.author?.name?.[0] ?? "A"}
                     </div>
@@ -328,7 +328,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                   ) : (
                     <div
                       className="w-[60px] h-[60px] rounded-full shrink-0 self-start flex items-center justify-center text-base font-bold"
-                      style={{ background: "linear-gradient(135deg, var(--color-secondary), var(--color-primary))", color: "#fff" }}
+                      style={{ background: "linear-gradient(135deg, var(--color-secondary), var(--color-primary))", color: "var(--color-on-primary)" }}
                     >
                       {post.author.name[0]}
                     </div>
@@ -342,9 +342,9 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                         <span
                           className="text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider"
                           style={{
-                            background: "rgba(255,107,87,0.1)",
-                            color: "var(--color-primary)",
-                            border: "1px solid rgba(255,107,87,0.2)",
+                            background: "rgba(209,254,23,0.1)",
+                            color: "var(--color-primary-soft)",
+                            border: "1px solid rgba(209,254,23,0.2)",
                           }}
                         >
                           {post.author.role}
@@ -374,11 +374,11 @@ export default async function BlogPostPage({ params }: { params: Params }) {
               <div
                 className="rounded-xl p-5 text-center"
                 style={{
-                  background: "linear-gradient(135deg, rgba(123,47,255,0.12) 0%, rgba(255,107,87,0.07) 100%)",
+                  background: "linear-gradient(135deg, rgba(123,47,255,0.12) 0%, rgba(209,254,23,0.07) 100%)",
                   border: "1px solid rgba(255,255,255,0.07)",
                 }}
               >
-                <p className="text-[10px] font-bold uppercase tracking-[2px] mb-2" style={{ color: "var(--color-primary)" }}>
+                <p className="text-[10px] font-bold uppercase tracking-[2px] mb-2" style={{ color: "var(--color-primary-soft)" }}>
                   Postlo AI
                 </p>
                 <p className="text-sm font-semibold mb-1.5" style={{ color: "var(--color-off-white)" }}>
@@ -389,7 +389,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                 </p>
                 <Link
                   href="/sign-up"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full text-white transition-all hover:opacity-90"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full text-on-primary transition-all hover:opacity-90"
                   style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))" }}
                 >
                   Try free <ArrowRight size={12} />
@@ -404,7 +404,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
         <div
           className="relative overflow-hidden rounded-2xl px-8 py-10 text-center"
           style={{
-            background: "linear-gradient(135deg, rgba(123,47,255,0.15) 0%, rgba(255,107,87,0.10) 100%)",
+            background: "linear-gradient(135deg, rgba(123,47,255,0.15) 0%, rgba(209,254,23,0.10) 100%)",
             border: "1px solid rgba(255,255,255,0.07)",
           }}
         >
@@ -417,7 +417,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
             style={{ width: 240, height: 240, bottom: -80, right: -40, background: "var(--color-primary)", opacity: 0.07, filter: "blur(60px)" }}
           />
           <div className="relative">
-            <p className="text-[11px] font-bold uppercase tracking-[2.5px] mb-3" style={{ color: "var(--color-primary)" }}>
+            <p className="text-[11px] font-bold uppercase tracking-[2.5px] mb-3" style={{ color: "var(--color-primary-soft)" }}>
               Postlo AI
             </p>
             <h2 className="text-2xl sm:text-3xl font-semibold mb-3 leading-snug" style={{ color: "var(--color-off-white)" }}>
@@ -428,10 +428,10 @@ export default async function BlogPostPage({ params }: { params: Params }) {
             </p>
             <Link
               href="/sign-up"
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-white transition-all hover:opacity-90 hover:gap-3"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-on-primary transition-all hover:opacity-90 hover:gap-3"
               style={{
                 background: "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))",
-                boxShadow: "0 8px 32px rgba(255,107,87,0.28)",
+                boxShadow: "0 8px 32px rgba(209,254,23,0.28)",
               }}
             >
               Get started free <ArrowRight size={15} />
@@ -458,7 +458,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
               </div>
               <Link
                 href="/blogs"
-                className="text-sm flex items-center gap-1 transition-colors hover:text-primary"
+                className="text-sm flex items-center gap-1 transition-colors hover:text-primary-soft"
                 style={{ color: "var(--color-muted2)" }}
               >
                 View all <ChevronRight size={14} />

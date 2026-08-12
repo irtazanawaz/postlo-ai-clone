@@ -48,7 +48,7 @@ export default function HowItWorksCta() {
             <div className="flex gap-3.5 justify-center flex-wrap">
               <a
                 href={ctaHref}
-                className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-white no-underline transition-all duration-300"
+                className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-on-primary no-underline transition-all duration-300"
                 style={{
                   background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
                 }}

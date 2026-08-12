@@ -58,7 +58,7 @@ const ConnectedAccounts = () => {
             padding: "8px 16px 7px",
             background: "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
             borderRadius: 9,
-            color: "#fff",
+            color: "var(--color-on-primary)",
           }}
         >
           <Plus size={15} />

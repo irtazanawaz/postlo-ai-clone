@@ -259,7 +259,7 @@ export default function SignUpPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-2.5 mt-1 rounded-[9px] font-sans text-sm font-semibold text-white bg-primary cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full py-2.5 mt-1 rounded-[9px] font-sans text-sm font-semibold text-on-primary bg-primary cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {isLoading ? "Creating account..." : "Sign Up"}
         </button>

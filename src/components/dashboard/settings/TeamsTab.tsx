@@ -151,7 +151,7 @@ export default function TeamsTab() {
               setEditingMember(null);
               openDialog();
             }}
-            className="flex items-center gap-2 text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-white"
+            className="flex items-center gap-2 text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-on-primary"
             style={{
               background:
                 "linear-gradient(106.53deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",

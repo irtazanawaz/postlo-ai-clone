@@ -215,7 +215,7 @@ function AccountWithPlatform({ post }: { post: Post }) {
           />
         ) : (
           <div
-            className="size-10 rounded-full flex items-center justify-center text-white text-sm font-bold"
+            className="size-10 rounded-full flex items-center justify-center text-on-primary text-sm font-bold"
             style={{ background: "linear-gradient(135deg,var(--color-primary),#3B8BFF)" }}
           >
             {post.integration.name?.[0]?.toUpperCase() ?? "?"}

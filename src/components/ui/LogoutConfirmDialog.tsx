@@ -48,13 +48,13 @@ export default function LogoutConfirmDialog({
             style={{
               fontFamily: "var(--font-sans)",
               background: "var(--color-primary)",
-              color: "#fff",
+              color: "var(--color-on-primary)",
               minWidth: 80,
               justifyContent: "center",
             }}
           >
             {isLoading && (
-              <span className="size-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin shrink-0" />
+              <span className="size-3.5 rounded-full border-2 border-on-primary/30 border-t-on-primary animate-spin shrink-0" />
             )}
             {isLoading ? "Logging out…" : "Log out"}
           </button>

@@ -312,7 +312,7 @@ const AIImageStudio = ({
               background: "var(--color-generate-btn)",
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "#ffffff",
+              color: "var(--color-on-primary)",
             }}
           >
             <Sparkles className="size-4" /> Generate Image

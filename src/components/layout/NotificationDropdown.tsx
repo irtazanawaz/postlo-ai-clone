@@ -27,7 +27,7 @@ const TYPE_CONFIG: Record<
   NotificationType,
   { icon: React.ElementType; color: string; bg: string }
 > = {
-  post: { icon: Calendar, color: "var(--color-primary)", bg: "color-mix(in srgb,var(--color-primary) 12%,transparent)" },
+  post: { icon: Calendar, color: "var(--color-primary-soft)", bg: "color-mix(in srgb,var(--color-primary) 12%,transparent)" },
   team: { icon: Users, color: "#28C76F", bg: "rgba(40,199,111,0.12)" },
   billing: { icon: CreditCard, color: "#FF9F43", bg: "rgba(255,159,67,0.12)" },
   schedule: { icon: Calendar, color: "#00CFE8", bg: "rgba(0,207,232,0.12)" },
@@ -179,7 +179,7 @@ export default function NotificationDropdown() {
                   className="flex items-center justify-center text-[10px] font-bold px-1.5 rounded-full"
                   style={{
                     background: "var(--color-primary)",
-                    color: "#fff",
+                    color: "var(--color-on-primary)",
                     minWidth: 18,
                     height: 18,
                   }}
@@ -192,7 +192,7 @@ export default function NotificationDropdown() {
               className="flex items-center gap-1.5 text-[12px] cursor-pointer transition-all hover:opacity-70"
               style={{
                 fontFamily: "var(--font-sans)",
-                color: "var(--color-primary)",
+                color: "var(--color-primary-soft)",
                 fontWeight: 500,
               }}
             >

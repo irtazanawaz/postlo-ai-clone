@@ -167,7 +167,7 @@ export default function DateBadgePicker({
             .themed-calendar-root .rdp-month { width: 100%; }
             .themed-rdp-selected button {
               background: var(--color-primary) !important;
-              color: #fff !important;
+              color: var(--color-on-primary) !important;
               box-shadow: 0 2px 16px color-mix(in srgb,var(--color-primary) 45%,transparent);
             }
             .themed-rdp-today button {

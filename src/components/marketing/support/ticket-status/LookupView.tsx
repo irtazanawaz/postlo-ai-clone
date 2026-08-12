@@ -93,7 +93,7 @@ export default function LookupView({ onSearch }: LookupViewProps) {
               fontFamily: "var(--font-sans)",
               fontSize: 13,
               fontWeight: 600,
-              color: "#fff",
+              color: "var(--color-on-primary)",
               cursor: "pointer",
               whiteSpace: "nowrap",
             }}

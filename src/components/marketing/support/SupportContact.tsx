@@ -488,7 +488,7 @@ export default function SupportContact() {
                       !canSubmit || sending
                         ? "color-mix(in srgb, var(--color-primary) 40%, transparent)"
                         : "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
-                    color: "white",
+                    color: "var(--color-on-primary)",
                     border: "none",
                     padding: 15,
                     borderRadius: 14,

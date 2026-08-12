@@ -132,7 +132,7 @@ export default function NotFound() {
         <div className="flex flex-wrap gap-3.5 justify-center">
           <Link
             href="/"
-            className="inline-block px-8 py-3.5 rounded-full text-[14px] font-semibold tracking-[0.3px] text-white"
+            className="inline-block px-8 py-3.5 rounded-full text-[14px] font-semibold tracking-[0.3px] text-on-primary"
             style={{ background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))" }}
           >
             ← Back to Home

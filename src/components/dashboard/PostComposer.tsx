@@ -172,7 +172,7 @@ export default function PostComposer({
           type="button"
           onClick={onPublish}
           disabled={isPublishing}
-          className="w-full py-3.5 rounded-[14px] text-white font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full py-3.5 rounded-[14px] text-on-primary font-semibold text-[15px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
           style={{
             background:
               "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",

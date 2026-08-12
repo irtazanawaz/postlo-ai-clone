@@ -83,7 +83,7 @@ export function Avatar({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        color: "#fff",
+        color: "var(--color-on-primary)",
         fontWeight: 700,
         fontSize: size < 30 ? 9 : 11,
         fontFamily: "var(--font-sans)",

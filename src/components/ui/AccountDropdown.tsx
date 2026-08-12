@@ -51,7 +51,7 @@ function ItemAvatar({ item }: { item: AccountDropdownItem }) {
 
   return (
     <div
-      className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-white text-[11px] font-bold"
+      className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-on-primary text-[11px] font-bold"
       style={{ background: "linear-gradient(135deg,var(--color-primary),#FF6B4A)" }}
     >
       {item.username[0]?.toUpperCase() ?? "?"}
@@ -64,7 +64,7 @@ function CheckIcon() {
     <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
       <path
         d="M1 5L4.5 8L11 1"
-        stroke="white"
+        stroke="var(--color-on-primary)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"

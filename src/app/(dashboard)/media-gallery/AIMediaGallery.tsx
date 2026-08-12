@@ -55,7 +55,7 @@ const AIMediaGallery = () => {
       <button
         onClick={() => router.push(TAB_EMPTY[filter].href)}
         className="mt-1 px-4 py-2 rounded-lg text-[12px] font-semibold cursor-pointer transition-all hover:opacity-85 active:scale-95"
-        style={{ background: "var(--color-primary)", color: "#fff", fontFamily: "var(--font-sans)", boxShadow: "0 2px 16px color-mix(in srgb,var(--color-primary) 40%,transparent)" }}
+        style={{ background: "var(--color-primary)", color: "var(--color-on-primary)", fontFamily: "var(--font-sans)", boxShadow: "0 2px 16px color-mix(in srgb,var(--color-primary) 40%,transparent)" }}
         onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 4px 24px color-mix(in srgb,var(--color-primary) 60%,transparent)")}
         onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 2px 16px color-mix(in srgb,var(--color-primary) 40%,transparent)")}>
         {TAB_EMPTY[filter].label}
@@ -95,7 +95,7 @@ const AIMediaGallery = () => {
                 className={[
                   "flex flex-1 sm:flex-none items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-md text-[12px] font-semibold cursor-pointer transition-all whitespace-nowrap",
                   isActive
-                    ? "bg-primary text-white"
+                    ? "bg-primary text-on-primary"
                     : "bg-transparent text-[var(--color-muted3)] hover:bg-primary/10 hover:text-primary-soft",
                 ].join(" ")}
                 style={{ fontFamily: "var(--font-sans)" }}>

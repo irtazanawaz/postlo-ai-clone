@@ -69,7 +69,7 @@ function BadgePill({ type }: { type: Badge }) {
   if (!type) return null;
   if (type === "new")
     return (
-      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-primary text-white">
+      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-primary text-on-primary">
         New
       </span>
     );
@@ -235,7 +235,7 @@ export default function Sidebar() {
           <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] transition-colors hover:bg-(--hover-subtle) cursor-pointer border border-white/10 text-[13px] font-medium text-off-white">
             <Plus className="size-4" /> New Post
           </button>
-          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] cursor-pointer transition-opacity hover:opacity-90 bg-primary text-[13px] font-semibold text-white">
+          <button className="flex items-center justify-center gap-1.5 w-full py-2 rounded-[10px] cursor-pointer transition-opacity hover:opacity-90 bg-primary text-[13px] font-semibold text-on-primary">
             <img src="/icons/✨.png" alt="" width={16} height={16} /> Generate
           </button>
         </div> */}
@@ -293,7 +293,7 @@ export default function Sidebar() {
               )}
             >
               <div
-                className="size-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 overflow-hidden capitalize"
+                className="size-7 rounded-full flex items-center justify-center text-on-primary text-xs font-bold shrink-0 overflow-hidden capitalize"
                 style={{
                   background: profileImage
                     ? "transparent"

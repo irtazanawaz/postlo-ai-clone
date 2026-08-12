@@ -83,7 +83,7 @@ const components: PortableTextComponents = {
     code: ({ children }) => (
       <code
         className="text-sm px-1.5 py-0.5 rounded font-mono"
-        style={{ background: "var(--color-dark4)", color: "var(--color-primary)" }}
+        style={{ background: "var(--color-dark4)", color: "var(--color-primary-soft)" }}
       >
         {children}
       </code>
@@ -94,7 +94,7 @@ const components: PortableTextComponents = {
         target={value?.blank ? "_blank" : undefined}
         rel={value?.blank ? "noopener noreferrer" : undefined}
         className="underline underline-offset-2 transition-colors hover:opacity-80"
-        style={{ color: "var(--color-primary)" }}
+        style={{ color: "var(--color-primary-soft)" }}
       >
         {children}
       </a>

@@ -30,7 +30,7 @@ const Settings = () => {
               onClick={() => setTab(key)}
               className={`shrink-0 flex items-center gap-1.5 px-3 py-2 sm:px-5 sm:py-2.5 rounded-[9px] text-[12px] sm:text-[13px] font-semibold cursor-pointer transition-all whitespace-nowrap font-sans border ${
                 tab === key
-                  ? "text-white border-primary"
+                  ? "text-on-primary border-primary"
                   : "text-muted3 border-border2 hover:text-off-white"
               }`}
               style={{

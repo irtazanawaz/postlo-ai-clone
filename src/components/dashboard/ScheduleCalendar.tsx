@@ -429,7 +429,7 @@ export default function ScheduleCalendar({
                           className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-semibold font-sans transition-all cursor-pointer hover:opacity-90"
                           style={{
                             background: "linear-gradient(106deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
-                            color: "#fff",
+                            color: "var(--color-on-primary)",
                           }}
                         >
                           + Add
