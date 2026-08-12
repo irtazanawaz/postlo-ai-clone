@@ -146,7 +146,7 @@ function GridItem({
         className="absolute top-2 left-2 z-10 rounded-md px-1.5 py-0.5 text-[8px] font-bold tracking-wide"
         style={{
           background: badge.color,
-          color: "#fff",
+          color: "var(--color-on-primary)",
           fontFamily: "var(--font-sans)",
         }}
       >
@@ -176,7 +176,7 @@ function GridItem({
           backdropFilter: selected ? "none" : "blur(2px)",
         }}
       >
-        {selected && <Check size={11} color="#fff" strokeWidth={3} />}
+        {selected && <Check size={11} color="var(--color-on-primary)" strokeWidth={3} />}
       </div>
     </div>
   );
@@ -379,7 +379,7 @@ export default function MediaPickerDialog({
                   style={{
                     fontFamily: "var(--font-sans)",
                     background: isActive ? "var(--color-primary)" : "transparent",
-                    color: isActive ? "#fff" : "var(--color-muted3)",
+                    color: isActive ? "var(--color-on-primary)" : "var(--color-muted3)",
                   }}
                 >
                   <span>{tab.icon}</span>

@@ -220,7 +220,7 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
                   />
                 ) : (
                   <div
-                    className="size-8 rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-[var(--color-surface-800)]"
+                    className="size-8 rounded-full flex items-center justify-center text-on-primary text-xs font-bold border-2 border-[var(--color-surface-800)]"
                     style={{
                       background:
                         "linear-gradient(135deg,var(--color-primary),#3B8BFF)",
@@ -246,7 +246,7 @@ function PlatformIconsCell({ postGroup }: { postGroup: PostGroup }) {
               className="size-8 rounded-full flex items-center justify-center text-[10px] font-bold border-2 border-[var(--color-surface-800)]"
               style={{
                 background: "var(--color-primary)",
-                color: "#fff",
+                color: "var(--color-on-primary)",
                 zIndex: 0,
               }}
             >

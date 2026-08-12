@@ -101,7 +101,7 @@ export const PostWriterMockup = () => (
           style={{
             fontFamily: "var(--font-sans)",
             fontSize: 10,
-            color: "var(--color-primary)",
+            color: "var(--color-primary-soft)",
             marginBottom: 6,
             letterSpacing: "0.12em",
             textTransform: "uppercase",
@@ -170,7 +170,7 @@ export const PostWriterMockup = () => (
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: 10,
-                color: "var(--color-primary)",
+                color: "var(--color-primary-soft)",
               }}
             >
               {tag}
@@ -190,7 +190,7 @@ export const PostWriterMockup = () => (
                 fontWeight: 500,
                 background: active ? "var(--color-primary)" : "var(--color-border)",
                 border: `1px solid ${active ? "var(--color-primary)" : "var(--color-border)"}`,
-                color: active ? "#fff" : "var(--color-muted)",
+                color: active ? "var(--color-on-primary)" : "var(--color-muted)",
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -201,7 +201,7 @@ export const PostWriterMockup = () => (
         </div>
         <div className="flex gap-2">
           <div
-            className="py-2 text-white flex items-center justify-center"
+            className="py-2 text-on-primary flex items-center justify-center"
             style={{
               background: "var(--color-primary)",
               fontFamily: "var(--font-sans)",
@@ -291,7 +291,7 @@ export const ImageGenMockup = () => (
               color: "var(--color-muted)",
             }}
           >
-            Golden hour rooftop, creator at laptop, <span style={{ color: "var(--color-primary)" }}>cinematic light</span>
+            Golden hour rooftop, creator at laptop, <span style={{ color: "var(--color-primary-soft)" }}>cinematic light</span>
           </p>
         </div>
         <div
@@ -301,7 +301,7 @@ export const ImageGenMockup = () => (
             fontFamily: "var(--font-sans)",
             fontSize: 10,
             fontWeight: 600,
-            color: "#fff",
+            color: "var(--color-on-primary)",
             padding: "12.5px 14px",
             borderRadius: 10,
             whiteSpace: "nowrap",
@@ -375,7 +375,7 @@ export const VideoGenMockup = () => {
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: 9,
-              color: "var(--color-primary)",
+              color: "var(--color-primary-soft)",
               marginBottom: 4,
               letterSpacing: "1.5px",
               textTransform: "uppercase",
@@ -493,7 +493,7 @@ export const VideoGenMockup = () => {
         ) : (
           <button
             onClick={() => { setProgress(0); setGenerating(true); }}
-            className="w-full py-2.5 rounded-full text-white cursor-pointer transition-opacity hover:opacity-80"
+            className="w-full py-2.5 rounded-full text-on-primary cursor-pointer transition-opacity hover:opacity-80"
             style={{
               background: "var(--color-primary)",
               fontFamily: "var(--font-sans)",

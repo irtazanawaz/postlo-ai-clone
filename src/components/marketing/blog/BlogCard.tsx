@@ -64,7 +64,7 @@ export default function BlogCard({ post }: Props) {
 
       <div className="flex flex-col flex-1 p-5">
         <h3
-          className="text-[15px] font-semibold leading-snug mb-2 line-clamp-2 transition-colors group-hover:text-primary"
+          className="text-[15px] font-semibold leading-snug mb-2 line-clamp-2 transition-colors group-hover:text-primary-soft"
           style={{ color: "var(--color-off-white)" }}
         >
           {post.title}

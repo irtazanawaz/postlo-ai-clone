@@ -63,7 +63,7 @@ export default function PlatformEditStatusDialog({ open, onClose, platforms, onP
 
         <button
           onClick={onProceed}
-          className="w-full py-3 rounded-xl font-semibold text-[13px] text-white cursor-pointer transition-opacity hover:opacity-90"
+          className="w-full py-3 rounded-xl font-semibold text-[13px] text-on-primary cursor-pointer transition-opacity hover:opacity-90"
           style={{ background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))", fontFamily: "var(--font-sans)" }}
         >
           Update

@@ -41,7 +41,7 @@ export default function PricingCta() {
             <div className="flex gap-3.5 justify-center flex-wrap">
               <a
                 href="/sign-up"
-                className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-white no-underline transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-block py-4 px-9 rounded-full text-[15px] font-semibold text-on-primary no-underline transition-all duration-300 hover:-translate-y-0.5"
                 style={{
                   background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
                 }}

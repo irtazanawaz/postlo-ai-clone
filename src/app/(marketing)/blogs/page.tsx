@@ -90,7 +90,7 @@ export default async function BlogsPage({
           paddingBottom: "5rem",
           background:
             "radial-gradient(ellipse 90% 70% at 15% 0%, rgba(123,47,255,0.18) 0%, transparent 65%)," +
-            "radial-gradient(ellipse 70% 60% at 85% 0%, rgba(255,107,87,0.10) 0%, transparent 65%)," +
+            "radial-gradient(ellipse 70% 60% at 85% 0%, rgba(209,254,23,0.10) 0%, transparent 65%)," +
             "var(--color-dark2)",
         }}
       >
@@ -112,7 +112,7 @@ export default async function BlogsPage({
         <div className="relative px-6 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 mb-6">
             <div className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--color-primary)" }} />
-            <p className="text-[11px] font-bold tracking-[3px] uppercase" style={{ color: "var(--color-primary)" }}>
+            <p className="text-[11px] font-bold tracking-[3px] uppercase" style={{ color: "var(--color-primary-soft)" }}>
               Postlo AI Blog
             </p>
             <div className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--color-primary)" }} />
@@ -238,10 +238,10 @@ export default async function BlogsPage({
             <div className="flex items-center gap-3 flex-wrap justify-center">
               <Link
                 href="/sign-up"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:opacity-90"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-on-primary transition-all hover:opacity-90"
                 style={{
                   background: "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))",
-                  boxShadow: "0 4px 20px rgba(255,107,87,0.2)",
+                  boxShadow: "0 4px 20px rgba(209,254,23,0.2)",
                 }}
               >
                 Get started free <ArrowRight size={13} />
@@ -304,7 +304,7 @@ function FeaturedPost({ post }: { post: NonNullable<FEATURED_BLOG_QUERY_RESULT> 
         <div className="flex items-center gap-3 mb-4">
           <span
             className="text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider"
-            style={{ background: "var(--color-primary)", color: "#fff" }}
+            style={{ background: "var(--color-primary)", color: "var(--color-on-primary)" }}
           >
             Featured
           </span>
@@ -321,7 +321,7 @@ function FeaturedPost({ post }: { post: NonNullable<FEATURED_BLOG_QUERY_RESULT> 
           )}
         </div>
         <h2
-          className="text-xl md:text-2xl font-semibold leading-snug mb-3 transition-colors group-hover:text-primary"
+          className="text-xl md:text-2xl font-semibold leading-snug mb-3 transition-colors group-hover:text-primary-soft"
           style={{ color: "var(--color-off-white)" }}
         >
           {post.title}
@@ -395,7 +395,7 @@ function Pagination({ currentPage, totalPages }: { currentPage: number; totalPag
           style={{
             background: p === currentPage ? "var(--color-primary)" : "var(--color-dark3)",
             borderColor: p === currentPage ? "var(--color-primary)" : "var(--color-border)",
-            color: p === currentPage ? "#fff" : "var(--color-muted2)",
+            color: p === currentPage ? "var(--color-on-primary)" : "var(--color-muted2)",
           }}
         >
           {p}

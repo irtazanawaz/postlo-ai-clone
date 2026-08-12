@@ -80,7 +80,7 @@ export default function CTA() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href={ctaHref}
-                className="btn-primary-glow text-white font-semibold w-full sm:w-auto text-center"
+                className="btn-primary-glow text-on-primary font-semibold w-full sm:w-auto text-center"
                 style={{
                   background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",
                   padding: "15px 36px",

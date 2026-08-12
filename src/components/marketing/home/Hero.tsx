@@ -161,7 +161,7 @@ export default function Hero() {
           >
             <Link
               href={ctaHref}
-              className="btn-primary-glow text-white font-semibold transition-all hover:-translate-y-0.5 w-full sm:w-auto text-center"
+              className="btn-primary-glow text-on-primary font-semibold transition-all hover:-translate-y-0.5 w-full sm:w-auto text-center"
               style={{
                 background: "var(--color-primary)",
                 padding: "15px 36px",

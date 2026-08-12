@@ -76,7 +76,7 @@ export const AIRewritePanel = ({ open, suggestion, onUse, onDiscard }: AIRewrite
           </button>
           <button
             onClick={() => suggestion && onUse(suggestion)}
-            className="px-4 py-2 rounded-lg text-[13px] font-semibold cursor-pointer transition-opacity hover:opacity-80 text-white"
+            className="px-4 py-2 rounded-lg text-[13px] font-semibold cursor-pointer transition-opacity hover:opacity-80 text-on-primary"
             style={{
               fontFamily: "var(--font-sans)",
               background: "linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))",

@@ -51,7 +51,7 @@ export default function ComingSoonPage({
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
                 <Link
                   href="/"
-                  className="btn-primary-glow px-5.5 py-2.5 rounded-full text-white text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95"
+                  className="btn-primary-glow px-5.5 py-2.5 rounded-full text-on-primary text-[13px] font-semibold whitespace-nowrap transition-all hover:opacity-90 active:scale-95"
                   style={{ background: "var(--color-primary)" }}
                 >
                   Back to Home

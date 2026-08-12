@@ -134,7 +134,7 @@ export default function FileUpload({
               }}
             >
               Drop files here or{" "}
-              <span style={{ color: "var(--color-primary)", fontWeight: 500 }}>
+              <span style={{ color: "var(--color-primary-soft)", fontWeight: 500 }}>
                 click to attach
               </span>
             </div>

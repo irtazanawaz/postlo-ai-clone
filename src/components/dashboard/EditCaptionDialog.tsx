@@ -174,7 +174,7 @@ export default function EditCaptionDialog({
               background: "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)",
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "#fff",
+              color: "var(--color-on-primary)",
               boxShadow: "0 4px 20px rgba(123,47,255,0.35)",
             }}
           >

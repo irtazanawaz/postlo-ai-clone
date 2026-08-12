@@ -134,7 +134,7 @@ export default function MediaPreviewDialog({
               background: isFirst ? "var(--color-dark4)" : "var(--color-primary)",
             }}
           >
-            <ArrowLeft size={13} color={isFirst ? "var(--color-muted3)" : "#fff"} />
+            <ArrowLeft size={13} color={isFirst ? "var(--color-muted3)" : "var(--color-on-primary)"} />
           </button>
         )}
 
@@ -147,7 +147,7 @@ export default function MediaPreviewDialog({
               background: isLast ? "var(--color-dark4)" : "var(--color-primary)",
             }}
           >
-            <ArrowRight size={13} color={isLast ? "var(--color-muted3)" : "#fff"} />
+            <ArrowRight size={13} color={isLast ? "var(--color-muted3)" : "var(--color-on-primary)"} />
           </button>
         )}
       </div>

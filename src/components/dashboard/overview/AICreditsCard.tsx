@@ -12,7 +12,7 @@ export default function AICreditsCard({ credits }: Props) {
         <p className="font-sans font-semibold text-sm text-off-white">
           AI Credits Usage
         </p>
-        <button className="text-xs transition-opacity hover:opacity-80 cursor-pointer text-primary font-sans font-medium">
+        <button className="text-xs transition-opacity hover:opacity-80 cursor-pointer text-primary-soft font-sans font-medium">
           Top up →
         </button>
       </div>

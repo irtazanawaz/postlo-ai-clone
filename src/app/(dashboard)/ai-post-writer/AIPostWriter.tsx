@@ -479,7 +479,7 @@ const AIPostWriter = () => {
                     style={{
                       background: tone === t.value ? "var(--color-primary)" : "transparent",
                       border: `1px solid ${tone === t.value ? "var(--color-primary)" : "var(--color-border)"}`,
-                      color: tone === t.value ? "#ffffff" : "var(--color-muted3)",
+                      color: tone === t.value ? "var(--color-on-primary)" : "var(--color-muted3)",
                       fontFamily: "var(--font-sans)",
                     }}
                   >
@@ -497,7 +497,7 @@ const AIPostWriter = () => {
                       background:
                         format === f.value ? "var(--color-primary)" : "transparent",
                       border: `1px solid ${format === f.value ? "var(--color-primary)" : "var(--color-border)"}`,
-                      color: format === f.value ? "#ffffff" : "var(--color-muted3)",
+                      color: format === f.value ? "var(--color-on-primary)" : "var(--color-muted3)",
                       fontFamily: "var(--font-sans)",
                     }}
                   >
@@ -508,7 +508,7 @@ const AIPostWriter = () => {
               <button
                 onClick={handleGenerate}
                 disabled={generating}
-                className="w-full py-2.5 rounded-[10px] text-white font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-2.5 rounded-[10px] text-on-primary font-semibold text-[13px] cursor-pointer transition-opacity hover:opacity-90 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{
                   background: "var(--color-generate-btn)",
                   fontFamily: "var(--font-sans)",

@@ -31,7 +31,7 @@ export default function TabSwitcher({
               border: isActive
                 ? "1px solid var(--color-primary)"
                 : "1px solid var(--color-border)",
-              color: isActive ? "#ffffff" : "var(--color-muted2)",
+              color: isActive ? "var(--color-on-primary)" : "var(--color-muted2)",
             }}
             onMouseEnter={(e) => {
               if (isActive) {

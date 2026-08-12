@@ -25,7 +25,7 @@ export default function RadioOption({
           background: checked ? "var(--color-primary)" : "transparent",
         }}
       >
-        {checked && <div className="size-1.5 rounded-full bg-white" />}
+        {checked && <div className="size-1.5 rounded-full bg-on-primary" />}
       </div>
       <span
         className="text-[13px] md:text-[15px]"

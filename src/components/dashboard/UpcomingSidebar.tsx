@@ -98,7 +98,7 @@ export default function UpcomingSidebar({
       <div className="flex items-center justify-end px-4 py-3 shrink-0 border-b border-border">
         <button
           onClick={onAdd}
-          className="flex items-center gap-1 px-2 py-1 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors text-[11px] font-semibold font-sans text-primary"
+          className="flex items-center gap-1 px-2 py-1 rounded-lg cursor-pointer hover:bg-(--hover-subtle) transition-colors text-[11px] font-semibold font-sans text-primary-soft"
         >
           <Plus size={11} /> Add
         </button>

@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #ff6b57;
-  --color-primary-dark: #e5533d;
-  --color-primary-light: #ff7d6d;
-  --color-primary-soft: #ffb3a7;
-  --color-primary-deeper: #c94330;
+  --color-primary: #d1fe17;
+  --color-primary-dark: #a3c612;
+  --color-primary-light: #d9fe41;
+  --color-primary-soft: #e6fe7f;
+  --color-primary-deeper: #88a50f;
+  --color-on-primary: #0a0a0f;
   --color-secondary: #7b2fff;
   --color-secondary-dark: #5b0fdf;
   --color-secondary-light: #8f3fff;
   --color-secondary-soft: #b78fff;
   --color-secondary-deeper: #6b1fff;
   --color-feat-icon-bg: #2a1510;
-  --color-step-badge-hover: #e5533d;
+  --color-step-badge-hover: #a3c612;
   --color-coral: #ff6b4a;
   --color-cursor-dot: var(--color-primary);
   --color-cursor-ring: color-mix(in srgb, var(--color-secondary) 80%, transparent);
@@ -139,15 +140,15 @@
   );
   --color-empty-icon: var(--color-primary-soft);
   /* Primary accent */
-  --color-primary: #ff6b57;
-  --color-primary-dark: #e5533d;
-  --color-primary-light: #ff7d6d;
-  --color-primary-soft: #e5533d;
-  --color-primary-deeper: #c94330;
-  --color-feat-icon-bg: #ffe4e0;
-  --color-step-badge-hover: #e5533d;
+  --color-primary: #d1fe17;
+  --color-primary-dark: #a3c612;
+  --color-primary-light: #d9fe41;
+  --color-primary-soft: #495908;
+  --color-primary-deeper: #88a50f;
+  --color-feat-icon-bg: #f2ffcf;
+  --color-step-badge-hover: #a3c612;
   --color-green-text: #15803d;
-  --color-icon-default: var(--color-primary);
+  --color-icon-default: var(--color-primary-soft);
   --color-draft-btn-bg: transparent;
   --color-emoji-btn-bg: #ffffff;
   --color-ai-banner-bg: color-mix(
@@ -160,7 +161,7 @@
     var(--color-primary) 25%,
     transparent
   );
-  --color-ai-banner-accent: var(--color-primary);
+  --color-ai-banner-accent: var(--color-primary-soft);
   --color-ai-banner-btn: var(--color-primary);
   --color-generate-btn: linear-gradient(
     106.53deg,
@@ -192,7 +193,7 @@
   }
 
   .new-post-btn {
-    color: var(--color-primary) !important;
+    color: var(--color-primary-soft) !important;
     border-color: color-mix(
       in srgb,
       var(--color-primary) 40%,
@@ -420,7 +421,7 @@
   /* Feature card hover */
   .feat-icon {
     background: var(--color-feat-icon-bg);
-    color: var(--color-primary);
+    color: var(--color-primary-soft);
     transition:
       background 0.4s ease,
       box-shadow 0.3s ease,
@@ -442,7 +443,7 @@
     box-shadow: 0 8px 24px
       color-mix(in srgb, var(--color-primary) 40%, transparent);
     transform: scale(1.03);
-    color: #ffffff !important;
+    color: var(--color-on-primary) !important;
   }
 
   /* How It Works step card hover */
@@ -482,7 +483,7 @@
     ) !important;
   }
   .step-card:hover .step-badge span {
-    color: #ffffff !important;
+    color: var(--color-on-primary) !important;
   }
 
   /* AI tool pages: col on mobile, row on desktop */

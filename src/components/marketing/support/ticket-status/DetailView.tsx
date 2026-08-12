@@ -40,9 +40,9 @@ function Timeline({ status }: { status: TicketData["status"] }) {
                 }}
               >
                 {done ? (
-                  <CheckCircle2 size={14} color="#fff" />
+                  <CheckCircle2 size={14} color="var(--color-on-primary)" />
                 ) : active ? (
-                  <Circle size={10} color="var(--color-primary)" fill="var(--color-primary)" />
+                  <Circle size={10} color="var(--color-primary-soft)" fill="var(--color-primary-soft)" />
                 ) : (
                   <Circle size={10} color="var(--color-border2)" />
                 )}
@@ -124,9 +124,9 @@ function UpdatesList({ updates }: { updates: TicketData["updates"] }) {
                 }}
               >
                 {u.done ? (
-                  <CheckCircle2 size={12} color="#fff" />
+                  <CheckCircle2 size={12} color="var(--color-on-primary)" />
                 ) : u.active ? (
-                  <Clock size={10} color="var(--color-primary)" />
+                  <Clock size={10} color="var(--color-primary-soft)" />
                 ) : (
                   <Circle size={10} color="var(--color-border2)" />
                 )}

@@ -121,7 +121,7 @@ export default function SignInPage() {
 
         <div className="flex flex-col items-center text-center gap-4">
           <div className="flex items-center justify-center size-16 rounded-full bg-primary/10 mb-2">
-            <MailIcon size={28} className="text-primary" />
+            <MailIcon size={28} className="text-primary-soft" />
           </div>
           <h1
             className="font-medium text-off-white"
@@ -138,7 +138,7 @@ export default function SignInPage() {
           <button
             onClick={handleResend}
             disabled={cooldown > 0 || isResending}
-            className="w-full py-2.5 mt-2 rounded-[9px] font-sans text-sm font-semibold text-white bg-primary cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full py-2.5 mt-2 rounded-[9px] font-sans text-sm font-semibold text-on-primary bg-primary cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isResending ? "Sending..." : cooldown > 0 ? `Resend in ${cooldown}s` : "Resend verification email"}
           </button>
@@ -208,7 +208,7 @@ export default function SignInPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-2.5 mt-1 rounded-[9px] font-sans text-sm font-semibold text-white bg-primary cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full py-2.5 mt-1 rounded-[9px] font-sans text-sm font-semibold text-on-primary bg-primary cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {isLoading ? "Signing in..." : "Sign In"}
         </button>

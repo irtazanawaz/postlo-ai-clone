@@ -124,7 +124,7 @@ const CurrentPlanPanel = () => {
 
         <div className="flex items-center gap-3 pt-1">
           <button
-            className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-white"
+            className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-on-primary"
             style={btnPrimary}
           >
             Save Changes
@@ -229,7 +229,7 @@ const PaymentMethodsPanel = () => {
 
         <div className="flex items-center gap-3 pt-3">
           <button
-            className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-white"
+            className="flex justify-center items-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-90 font-sans pt-2 px-4 pb-1.75 rounded-[9px] text-on-primary"
             style={btnPrimary}
           >
             Save Changes

@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
+    "check:contrast": "node scripts/check-theme-contrast.mjs",
     "sanity:extract": "sanity schema extract --enforce-required-fields",
     "sanity:typegen": "sanity schema extract --enforce-required-fields && sanity typegen generate"
   },

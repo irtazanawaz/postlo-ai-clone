@@ -89,7 +89,7 @@ export default function Header() {
 
           <Link
             href="/ai-image-studio"
-            className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-white cursor-pointer transition-opacity hover:opacity-90"
+            className="hidden sm:flex items-center gap-1.5 px-4 py-2 text-on-primary cursor-pointer transition-opacity hover:opacity-90"
             style={{
               background: "var(--color-primary)",
               fontSize: 13,

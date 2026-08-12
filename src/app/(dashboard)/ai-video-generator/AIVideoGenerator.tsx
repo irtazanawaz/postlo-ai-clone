@@ -212,7 +212,7 @@ const AIVideoGenerator = () => {
               background: "var(--color-generate-btn)",
               fontFamily: "var(--font-sans)",
               fontSize: 13,
-              color: "#fff",
+              color: "var(--color-on-primary)",
             }}
           >
             🎬 {isGenerating ? "Generating…" : "Generate Video (1 Credit)"}

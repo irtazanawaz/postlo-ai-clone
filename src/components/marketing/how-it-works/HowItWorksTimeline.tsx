@@ -107,7 +107,7 @@ export default function HowItWorksTimeline() {
                         position: "relative",
                       }}
                     >
-                      <Icon size={28} style={{ color: hoveredStep === num ? "#fff" : "var(--color-primary)" }} />
+                      <Icon size={28} style={{ color: hoveredStep === num ? "var(--color-on-primary)" : "var(--color-primary-soft)" }} />
                     </div>
                   </div>
                   <div style={{ paddingTop: 16 }}>
@@ -118,7 +118,7 @@ export default function HowItWorksTimeline() {
                         fontSize: 11,
                         letterSpacing: "2px",
                         textTransform: "uppercase",
-                        color: "var(--color-primary)",
+                        color: "var(--color-primary-soft)",
                         marginBottom: 8,
                       }}
                     >
